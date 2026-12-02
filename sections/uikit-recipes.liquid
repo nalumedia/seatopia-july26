@@ -1,0 +1,115 @@
+{%- comment -%}
+  UI kit — latest recipes (Ryan, 2026-12-02). Replaces the four-collection block on the homepage: a heading row
+  with a pill CTA, the newest articles from the recipes blog as tiles in the editorial how-it-works style (rule over
+  each column, rounded 4:3 photo, serif title, the standard "Made with {product}" EPA+DHA unit from
+  snippets/recipe-featured-product), then a deep-blue card for the free member cooking class that links to its page.
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{{ 'custom-jtpl.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+{%- liquid
+  assign s = section.settings
+  assign blog = blogs[s.blog]
+  assign limit = s.limit | default: 4
+-%}
+<div class="uikit uikit-section uikit-recipes{% if s.spacing == 'tight' %} uikit-section--tight{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="uikit-container">
+    <div class="uikit-recipes__head">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="uikit-overline uikit-recipes__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="uikit-h2 uikit-recipes__heading">{{ s.heading }}</h2>{%- endif -%}
+      </div>
+      {%- if s.cta_label != blank -%}
+        <a class="uikit-btn uikit-btn--primary uikit-btn--s uikit-recipes__cta" href="{{ s.cta_link | default: blog.url }}">{{ s.cta_label }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if blog != blank and blog.articles_count > 0 -%}
+      <ul class="uikit-recipes__grid uikit-recipes__grid--{{ limit | at_most: 4 }}" role="list">
+        {%- for a in blog.articles limit: limit -%}
+          <li class="uikit-recipes__item">
+            <a class="uikit-recipes__link" href="{{ a.url }}">
+              <span class="uikit-media uikit-recipes__media" style="--uk-ratio: 4 / 3;">
+                {%- if a.image != blank -%}
+                  {{ a.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 340px, (min-width: 600px) 50vw, 100vw', widths: '400,600,900', alt: a.image.alt | default: a.title | escape }}
+                {%- endif -%}
+              </span>
+              <span class="uikit-recipes__title">{{ a.title }}</span>
+            </a>
+            {%- render 'recipe-featured-product', article: a -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if s.class_heading != blank -%}
+      <div class="uikit-recipes__class">
+        <div class="uikit-recipes__class-copy">
+          {%- if s.class_eyebrow != blank -%}<p class="uikit-overline uikit-recipes__class-eyebrow">{{ s.class_eyebrow }}</p>{%- endif -%}
+          <h3 class="uikit-h3 uikit-recipes__class-heading">{{ s.class_heading }}</h3>
+          {%- if s.class_text != blank -%}<p class="uikit-body-m uikit-recipes__class-text">{{ s.class_text }}</p>{%- endif -%}
+        </div>
+        {%- if s.class_cta_label != blank and s.class_cta_link != blank -%}
+          <a class="uikit-btn uikit-btn--primary uikit-recipes__class-cta" href="{{ s.class_cta_link }}">{{ s.class_cta_label }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  .uikit-recipes__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+  .uikit .uikit-recipes__heading { margin: 0; }
+  .uikit-recipes__eyebrow { margin: 0 0 10px; color: var(--uk-gold); }
+  .uikit-recipes__cta { flex: 0 0 auto; }
+  .uikit-recipes__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  @media (min-width: 990px) { .uikit-recipes__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .uikit-recipes__grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .uikit-recipes__item { display: flex; flex-direction: column; padding-top: 20px; border-top: 1px solid var(--uk-rule); }
+  .uikit-recipes__link { display: block; color: inherit; text-decoration: none; }
+  .uikit-recipes__media { display: block; aspect-ratio: 4 / 3; margin-bottom: 16px; border-radius: var(--uk-radius-card); overflow: hidden; background: var(--uk-surface, #f8f6f3); }
+  .uikit-recipes__media img { transition: transform .6s ease; }
+  .uikit-recipes__link:hover .uikit-recipes__media img { transform: scale(1.03); }
+  .uikit-recipes__title { display: block; font-family: var(--uk-font-heading); font-weight: 300; font-size: 26px; line-height: 1.08; letter-spacing: -0.02em; color: var(--uk-heading); text-wrap: balance; }
+  .uikit-recipes__link:hover .uikit-recipes__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .uikit-recipes__item .recipe-product { margin-top: 12px; }
+  /* free cooking class card */
+  .uikit-recipes__class { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 48px; padding: 36px 40px; border-radius: var(--uk-radius-media); background: var(--uk-deep-deep-blue, #2e4b59); color: #fff; }
+  .uikit-recipes__class-copy { display: grid; gap: 10px; max-width: 640px; }
+  .uikit-recipes__class-eyebrow { margin: 0; color: var(--uk-gold); }
+  .uikit .uikit-recipes__class-heading { margin: 0; color: #fff; }
+  .uikit .uikit-recipes__class-text { margin: 0; color: rgba(255,255,255,.86); }
+  .uikit-recipes__class-cta { flex: 0 0 auto; }
+  @media (max-width: 749px) {
+    .uikit-recipes__head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+    .uikit-recipes__grid { grid-template-columns: 1fr; gap: 20px; }
+    .uikit-recipes__title { font-size: 24px; }
+    .uikit-recipes__class { flex-direction: column; align-items: flex-start; padding: 28px 24px; margin-top: 36px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "UI kit — recipes",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Latest from the kitchen" },
+    { "type": "blog", "id": "blog", "label": "Blog" },
+    { "type": "range", "id": "limit", "label": "Recipes to show", "min": 3, "max": 8, "step": 1, "default": 4 },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "All recipes" },
+    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Defaults to the blog." },
+    { "type": "header", "content": "Cooking class card" },
+    { "type": "text", "id": "class_eyebrow", "label": "Card eyebrow", "default": "Included with every order" },
+    { "type": "text", "id": "class_heading", "label": "Card heading", "default": "A free cooking class with a member of our culinary team." },
+    { "type": "textarea", "id": "class_text", "label": "Card text" },
+    { "type": "text", "id": "class_cta_label", "label": "Card button label", "default": "Book your class" },
+    { "type": "url", "id": "class_cta_link", "label": "Card button link" },
+    { "type": "text", "id": "anchor", "label": "Anchor id" },
+    {
+      "type": "select", "id": "spacing", "label": "Vertical spacing", "default": "default",
+      "options": [ { "value": "default", "label": "Default" }, { "value": "tight", "label": "Tight (half)" } ]
+    }
+  ],
+  "presets": [{ "name": "UI kit — recipes" }]
+}
+{% endschema %}
