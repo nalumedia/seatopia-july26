@@ -192,7 +192,11 @@
   .cart-drawer .cart-lines .horizontal-product__quantity > .grid { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .cart-drawer .cart-lines .horizontal-product__quantity .text-right { text-align: right; }
   .cart-drawer .cart-lines .horizontal-product__media { width: 56px; }
-  .cart-drawer .cart-lines .horizontal-product__details { grid-template-columns: minmax(0, 1fr); row-gap: 3px; }
+  .cart-drawer .cart-lines .horizontal-product__details { grid-template-columns: minmax(0, 1fr); row-gap: 3px; flex: 1 1 0%; }
+  /* favorites: both Add buttons under the product, side by side */
+  .cart-drawer .cart-fav { grid-template-columns: 48px minmax(0, 1fr); }
+  .cart-drawer .cart-fav__adds { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cart-drawer .cart-fav__adds .cart-fav__add { white-space: normal; line-height: 1.2; padding: 7px 10px; }
   .cart-drawer .cart-lines .horizontal-product__details .cart-line__omega { grid-column: 1; justify-self: start; white-space: normal; }
   .cart-drawer .cart-lines .horizontal-product__details .price { grid-column: 1; justify-self: start; }
   .cart-drawer .cart-lines .horizontal-product__details dl { font-size: 12px; }
