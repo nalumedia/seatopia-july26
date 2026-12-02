@@ -373,219 +373,80 @@
       }
     },
     "featured-product": {
-      "type": "featured-product",
+      "type": "uikit-curated-box",
+      "settings": {
+        "anchor": "curated-box",
+        "product": "seatopia-regenerative-seafood-bundle",
+        "style_option_name": "Style",
+        "size_option_name": "Size",
+        "eyebrow": "Curated boxes",
+        "heading": "Get started with a curated box",
+        "text": "<p>Hand-picked selections of third-party lab tested seafood, delivered snap-frozen to your door. Pick the box, pick the size, and the published EPA+DHA adds up.</p>",
+        "show_reviews": true,
+        "style_label": "Choose your box",
+        "size_label": "Choose your size",
+        "contents_heading": "What's in the box",
+        "contents_note": "Chef-curated selection. Exact varieties may shift slightly with the season and best available harvest.",
+        "ship_note": "Arrives snap frozen. Orders ship Tuesday and Wednesday. Taxes and shipping calculated at checkout."
+      },
       "blocks": {
-        "text": {
-          "type": "text",
-          "disabled": true,
+        "style_salmon": {
+          "type": "style",
           "settings": {
-            "icon": "none",
-            "icon_width": 20,
-            "text": "GET STARTED",
-            "text_size": "text-base"
+            "style_value": "Salmon Lovers",
+            "image": "shopify://shop_images/salmon-lovers-box-837422.png",
+            "description": "<p>Curated variety may include King Salmon, Atlantic Salmon, Steelhead, and Smoked Salmon selections.</p>"
           }
         },
-        "title": {
-          "type": "title",
+        "style_variety": {
+          "type": "style",
           "settings": {
-            "title_size": "product-title-md",
-            "title_size_mobile": "product-title-md",
-            "show_price": true,
-            "show_rating": true
+            "style_value": "Fish & Shellfish Variety",
+            "image": "shopify://shop_images/fish-shell-variety-box-700099.jpg",
+            "description": "<p>Curated variety of salmon, whitefish, and Peruvian scallops for adventurous palates.</p>"
           }
         },
-        "description": {
-          "type": "description",
+        "style_white": {
+          "type": "style",
           "settings": {
-            "text_size": "text-base"
+            "style_value": "White Fish Box",
+            "image": "shopify://shop_images/white-fish-box-281733.jpg",
+            "description": "<p>Curated variety may include Sea Bream, Branzino, Yellowtail, and Barramundi.</p>"
           }
         },
-        "countdown": {
-          "type": "countdown",
+        "size_12": {
+          "type": "size",
           "settings": {
-            "heading": "Hurry up!",
-            "subheading": "Sale end in:",
-            "color_text": "#e11d48",
-            "color_background": "#fff1f2",
-            "gradient_background": ""
+            "size_value": "12 Portions",
+            "tagline": "Perfect for you",
+            "badge": ""
           }
         },
-        "variant_picker": {
-          "type": "variant_picker",
+        "size_18": {
+          "type": "size",
           "settings": {
-            "show_variant_labels": true,
-            "picker_type": "button",
-            "enable_color_swatches": true,
-            "color_swatch_type": "color",
-            "size_chart": ""
+            "size_value": "18 Portions",
+            "tagline": "For you to share",
+            "badge": "Most Popular"
           }
         },
-        "collapsible_tab_94PV74": {
-          "type": "collapsible_tab",
+        "size_24": {
+          "type": "size",
           "settings": {
-            "style": "with-background",
-            "icon": "truck",
-            "heading": "Orders Ship on Tuesday & Wednesday",
-            "content": "",
-            "page": "",
-            "liquid": "Snap Frozen Guaranteed - Our seafood arrives super frozen or we will refund or send a replacement\n\nWe ship nationwide. Orders arrive 1-3 days after shipment. Orders received Tuesday prior to 12pm est will ship this week.",
-            "opened": false
-          }
-        },
-        "subscription_nDxw7e": {
-          "type": "subscription",
-          "settings": {
-            "subscription-title": ""
-          }
-        },
-        "inventory": {
-          "type": "inventory",
-          "disabled": true,
-          "settings": {
-            "inventory_threshold": 15,
-            "show_inventory_transfer": true,
-            "show_inventory_quantity": "low",
-            "color_scheme": "accent-1"
-          }
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_quantity_selector": false,
-            "show_price": true,
-            "show_dynamic_checkout": false,
-            "show_gift_card_recipient": false,
-            "enable_back_in_stock": false,
-            "show_back_in_stock_name": false,
-            "show_back_in_stock_phone": false
-          }
-        },
-        "complementary_8QrM9h": {
-          "type": "complementary",
-          "disabled": true,
-          "settings": {
-            "heading": "Pairs well with",
-            "product_limit": 10,
-            "show_vendor": true,
-            "show_price": true
-          }
-        },
-        "pickup_availability": {
-          "type": "pickup_availability",
-          "settings": {}
-        },
-        "share": {
-          "type": "share",
-          "disabled": true,
-          "settings": {
-            "share_label": "Share",
-            "show_help_desk": true,
-            "help_label": "Need help?",
-            "help_page": ""
-          }
-        },
-        "text_RbNKi8": {
-          "type": "text",
-          "settings": {
-            "icon": "truck",
-            "icon_width": 20,
-            "text": "Arrives snap frozen guaranteed",
-            "text_size": "text-base"
-          }
-        },
-        "text_8JLWWR": {
-          "type": "text",
-          "settings": {
-            "icon": "check_mark",
-            "icon_width": 20,
-            "text": "Tested to ≤ 0.1 ppm mercury &ndash; a tenth of the FDA action level, with no microplastics detected in third-party testing",
-            "text_size": "text-base"
-          }
-        },
-        "text_pctWtm": {
-          "type": "text",
-          "settings": {
-            "icon": "truck",
-            "icon_image": "shopify://shop_images/Screenshot_2025-05-12_at_4.28.22_PM.png",
-            "icon_width": 20,
-            "text": "FREE virtual cooking class",
-            "text_size": "text-base"
-          }
-        },
-        "icon_list_zgxTmd": {
-          "type": "icon_list",
-          "disabled": true,
-          "settings": {
-            "heading": "Lab Tested, Nutrient Rich & Published",
-            "enable_carousel": false,
-            "show_below_media": true
-          }
-        },
-        "text_Yjjd4e": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "icon": "box",
-            "icon_width": 20,
-            "text": "Complimentary shipping & returns",
-            "text_size": "text-base"
-          }
-        },
-        "read_more": {
-          "type": "read_more",
-          "disabled": true,
-          "settings": {}
-        },
-        "spinning_text": {
-          "type": "spinning_text",
-          "settings": {
-            "text": ""
+            "size_value": "24 Portions",
+            "tagline": "For your family",
+            "badge": ""
           }
         }
       },
       "block_order": [
-        "text",
-        "title",
-        "description",
-        "countdown",
-        "variant_picker",
-        "collapsible_tab_94PV74",
-        "subscription_nDxw7e",
-        "inventory",
-        "buy_buttons",
-        "complementary_8QrM9h",
-        "pickup_availability",
-        "share",
-        "text_RbNKi8",
-        "text_8JLWWR",
-        "text_pctWtm",
-        "icon_list_zgxTmd",
-        "text_Yjjd4e",
-        "read_more",
-        "spinning_text"
-      ],
-      "settings": {
-        "section_id": "",
-        "product": "seatopia-regenerative-seafood-bundle",
-        "enable_sticky_info": true,
-        "show_chef_notes": false,
-        "media_size": 64,
-        "gallery_layout": "thumbnail",
-        "thumbnail_position": "beside",
-        "image_ratio": "square",
-        "image_zoom": "lightbox",
-        "hide_variants": true,
-        "enable_video_autoplay": true,
-        "enable_video_looping": true,
-        "mobile_layout": "full_width",
-        "image_ratio_mobile": "square",
-        "mobile_thumbnail": false,
-        "padding_top": 120,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": false,
-        "rounded": true
-      }
+        "style_salmon",
+        "style_variety",
+        "style_white",
+        "size_12",
+        "size_18",
+        "size_24"
+      ]
     },
     "collection-list": {
       "type": "collection-list",
