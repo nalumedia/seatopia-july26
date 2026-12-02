@@ -61,15 +61,21 @@
 .cart-drawer .ship-qual__mark b { color: var(--uk-heading); }
 .cart-drawer .ship-qual__mark small { color: var(--uk-muted); opacity: 1; }
 /* how you'd like it: the purchase choice sits apart from the box, as a segmented control */
-.cart-drawer .cart-buy { display: grid; gap: 10px; margin-top: 20px; }
-.cart-drawer .cart-buy__label { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--uk-muted); }
-.cart-drawer .cart-buy .plan-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 0; border-radius: 0; background: transparent; overflow: visible; }
-.cart-drawer .cart-buy .plan-toggle__opt { grid-template-columns: 18px 1fr; row-gap: 4px; padding: 14px 16px; border: 1px solid var(--uk-rule); border-radius: 14px; background: var(--uk-white); align-content: start; }
+.cart-drawer .cart-buy { display: grid; gap: 8px; margin-top: 14px; } /* compact (Ryan, 2026-12-01: "Seatopians love" above the fold) */
+.cart-drawer .cart-buy__label { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--uk-muted); }
+.cart-drawer .cart-buy .plan-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.cart-drawer .cart-buy .plan-toggle__opt { grid-template-columns: 16px 1fr; column-gap: 8px; row-gap: 2px; padding: 10px 12px; border: 1px solid var(--uk-rule); border-radius: 12px; background: var(--uk-white); align-content: start; }
 .cart-drawer .cart-buy .plan-toggle__opt + .plan-toggle__opt { border-top: 1px solid var(--uk-rule); }
 .cart-drawer .cart-buy .plan-toggle__opt.is-active { border-color: var(--uk-heading); box-shadow: 0 0 0 1px var(--uk-heading); background: var(--uk-white); }
-.cart-drawer .cart-buy .plan-toggle__price { grid-column: 2; justify-self: start; font-size: 15px; }
-.cart-drawer .cart-buy .plan-toggle__note { grid-column: 2; }
-.cart-drawer .cart-buy .plan-toggle__more { grid-column: 1 / -1; padding: 4px 4px 0; }
+.cart-drawer .cart-buy .plan-toggle__dot { width: 16px; height: 16px; }
+.cart-drawer .cart-buy .plan-toggle__opt.is-active .plan-toggle__dot { border-width: 4.5px; }
+.cart-drawer .cart-buy .plan-toggle__name { font-size: 14px; line-height: 1.25; }
+.cart-drawer .cart-buy .plan-toggle__price { grid-column: 2; justify-self: start; font-size: 14px; }
+.cart-drawer .cart-buy .plan-toggle__note { grid-column: 2; font-size: 11px; line-height: 1.3; }
+.cart-drawer .cart-buy .plan-toggle__more { grid-column: 1 / -1; padding: 0; margin: 0; gap: 6px; }
+.cart-drawer .cart-buy .plan-toggle__freq-label { font-size: 11px; }
+.cart-drawer .cart-buy .plan-toggle__select { height: 32px; font-size: 13px; padding: 0 12px; }
+.cart-drawer .cart-buy .plan-toggle__why { padding: 0; gap: 4px 12px; font-size: 11px; }
 .cart-drawer .cart-buy .plan-toggle__why { grid-column: 1 / -1; padding: 2px 2px 0; color: var(--uk-heading); opacity: 1; }
 .cart-drawer .cart-buy .plan-toggle__why li { font-weight: 500; }
 /* the box: one white card holding the items, each with its published EPA+DHA, and the sum row */
