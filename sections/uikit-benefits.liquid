@@ -23,7 +23,7 @@
   <div class="uikit-container">
     {%- if section.settings.heading_position == 'above' -%}{{ uk_benefits_head }}{%- endif -%}
 
-    <ul class="uikit-benefits{% if section.settings.ruled %} uikit-benefits--ruled{% endif %} uikit-benefits--{{ section.settings.style | default: 'badges' }} uikit-benefits--align-{{ section.settings.align | default: 'start' }}" role="list">
+    <ul class="uikit-benefits{% if section.settings.ruled %} uikit-benefits--ruled{% endif %} uikit-benefits--{{ section.settings.style | default: 'badges' }} uikit-benefits--align-{{ section.settings.align | default: 'start' }}" style="--uk-cols: {{ section.blocks.size | at_least: 1 | at_most: 4 }}" role="list">
       {%- for block in section.blocks -%}
         <li class="uikit-benefits__item" {{ block.shopify_attributes }}>
           {%- if block.settings.icon != blank -%}
@@ -49,7 +49,7 @@
 </div>
 
 <style>
-  .uikit-benefits { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 40px; list-style: none; margin: 0; padding: 0; }
+  .uikit-benefits { display: grid; grid-template-columns: repeat(var(--uk-cols, 4), minmax(0,1fr)); gap: 40px; list-style: none; margin: 0; padding: 0; }
   .uikit-benefits__item { display: flex; flex-direction: column; gap: 10px; }
   .uikit-benefits__icon { display: block; width: 36px; height: 36px; margin-bottom: 6px; }
   .uikit-benefits__icon img, .uikit-benefits__icon svg { width: 100%; height: 100%; object-fit: contain; }
@@ -67,7 +67,7 @@
   .uikit-benefits__icon--figma svg { width: auto; height: auto; }
   /* Lockup style: Crimson Pro Light 40/48 heading, 15px body (customer design, Icons module). */
   .uikit-benefits--lockup .uikit-benefits__item { gap: 24px; }
-  .uikit-benefits--lockup .uikit-benefits__name { font-family: var(--uk-font-heading); font-weight: 300; font-size: 32px; line-height: 1.1; letter-spacing: -0.025em; color: var(--uk-heading); }
+  .uikit-benefits--lockup .uikit-benefits__name { font-family: var(--uk-font-heading); font-weight: 300; font-size: 32px; line-height: 1.1; letter-spacing: -0.025em; color: var(--uk-heading); text-wrap: balance; }
   .uikit-benefits--lockup .uikit-benefits__name + p { font-size: 15px; line-height: 1.4; letter-spacing: -0.005em; color: var(--uk-text); margin: -4px 0 0; }
   .uikit-benefits--align-center .uikit-benefits__item { align-items: center; text-align: center; }
   .uikit-benefits--align-center.uikit-benefits--ruled .uikit-benefits__item { padding-right: 20px; padding-left: 20px; }
@@ -76,7 +76,7 @@
     .uikit-benefits--lockup .uikit-benefits__name { font-size: 40px; line-height: 48px; }
   }
   @media (max-width: 989px) {
-    .uikit-benefits { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 32px; }
+    .uikit-benefits { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
     .uikit-benefits__head--below { margin-top: 64px; }
     .uikit-benefits__head--above { margin-bottom: 40px; }
     .uikit .uikit-benefits__intro { margin-top: 24px; }
