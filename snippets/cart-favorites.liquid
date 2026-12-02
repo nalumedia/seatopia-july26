@@ -16,8 +16,8 @@
   - compact: {Boolean} no pack-size chips, just the default pack's name and one Add button
     (the filled-cart drawer, quiet pass 2026-11-26). The empty state keeps the chips.
   - alc_unlocked: {Boolean} the subscription has reached the minimum, so items can be mixed:
-    the header offers "Add as: Subscription | One-time add-on" (default Subscription).
-    Before that, favorites follow the cart's single mode (all or nothing).
+    each row then offers "Add to subscription · $x" and "Add as one-time · $y" (Ryan, 2026-12-01: the
+    choice is per product, not a block-wide switch). Before that, favorites follow the cart's single mode.
 {%- endcomment -%}
 {%- liquid
   assign fav_limit = limit | default: 6
@@ -151,9 +151,21 @@
           </span>
         {%- endif -%}
       </span>
+      {%- if alc_unlocked and plan_any0 != '' -%}
+        {%- comment -%} Subscription unlocked: the choice lives on the row, not in a block-wide switch (Ryan, 2026-12-01). {%- endcomment -%}
+        <span class="cart-fav__adds">
+          <button type="button" class="cart-fav__add cart-fav__add--sub" data-plan-add="{{ v0.id }}" data-plan-id="{{ plan_any0 }}" data-fav-kind="sub" data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
+            Add to subscription &middot; <span data-fav-label>{{ sub0 | money_without_trailing_zeros }}</span>
+          </button>
+          <button type="button" class="cart-fav__add cart-fav__add--otp" data-plan-add="{{ v0.id }}" data-fav-kind="otp" data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
+            Add as one-time &middot; <span data-fav-label>{{ otp0 | money_without_trailing_zeros }}</span>
+          </button>
+        </span>
+      {%- else -%}
       <button type="button" class="cart-fav__add" data-plan-add="{{ v0.id }}"{% if plan0 != '' %} data-plan-id="{{ plan0 }}"{% endif %} data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
         Add &middot; <span data-fav-label>{{ price0 | money_without_trailing_zeros }}</span>
       </button>
+      {%- endif -%}
     </li>
     {%- assign shown = shown | plus: 1 -%}
   {%- endfor -%}
@@ -169,13 +181,7 @@
     <div class="cart-favs__top">
       <p class="cart-favs__head">{{ heading | default: 'Seatopians love' | escape }}{% if subscribe_mode and alc_unlocked != true %}<span> &middot; added to your subscription</span>{% endif %}</p>
       {%- if rv_count > 0 -%}
-        <p class="cart-favs__rating"><span class="cart-favs__stars" aria-hidden="true">★★★★★</span> {{ rv_rating | round: 1 }} from {{ rv_count_text }} reviews. <a href="/pages/reviews">Read all reviews</a></p>
-      {%- endif -%}
-      {%- if alc_unlocked -%}
-        <span class="cart-switch cart-favs__mode" role="group" aria-label="Add favorites as">
-          <button type="button" class="cart-switch__opt is-active" data-fav-mode-set="sub" aria-pressed="true">Subscription</button>
-          <button type="button" class="cart-switch__opt" data-fav-mode-set="otp" aria-pressed="false">One-time add-on</button>
-        </span>
+        <p class="cart-favs__rating"><span class="cart-favs__stars" aria-hidden="true">★★★★★</span> {{ rv_rating | round: 1 }} &middot; <a href="/pages/reviews">{{ rv_count_text }} reviews</a></p>
       {%- endif -%}
     </div>
     <ul class="cart-favs__list" role="list">{{ fav_rows }}</ul>
@@ -185,13 +191,13 @@
 
 <style>
   .cart-favs { display: grid; gap: 10px; text-align: left; }
-  .cart-favs__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .cart-favs__top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
   .cart-favs .cart-switch { display: inline-flex; border: 1px solid rgba(46, 75, 89, 0.35); border-radius: 999px; overflow: hidden; background: #fff; }
   .cart-favs .cart-switch__opt { font: inherit; font-size: 11px; font-weight: 600; padding: 4px 10px; border: 0; background: none; color: #2e4b59; cursor: pointer; }
   .cart-favs .cart-switch__opt.is-active { background: #2e4b59; color: #fff; }
   .cart-favs__head { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
   .cart-favs__head span { font-weight: 500; letter-spacing: 0; text-transform: none; opacity: .65; }
-  .cart-favs__rating { margin: 0; flex-basis: 100%; font-size: 13px; }
+  .cart-favs__rating { margin: 0; font-size: 13px; white-space: nowrap; }
   .cart-favs__rating a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .cart-favs__stars { color: #bb8f50; letter-spacing: 1px; }
   .cart-favs__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
@@ -215,5 +221,9 @@
     background: #fff; color: #2e4b59; border: 1px solid rgba(46, 75, 89, 0.45);
   }
   .cart-fav__add:hover { background: #2e4b59; border-color: #2e4b59; color: #fff; }
+  .cart-fav__adds { display: grid; gap: 5px; justify-items: stretch; }
+  .cart-fav__adds .cart-fav__add { padding: 6px 12px; font-size: 12px; text-align: center; }
+  .cart-fav__add--sub { background: #2e4b59; border-color: #2e4b59; color: #fff; }
+  .cart-fav__add--sub:hover { background: #1f3540; border-color: #1f3540; }
   .cart-favs[data-plan-busy] { opacity: .55; pointer-events: none; }
 </style>

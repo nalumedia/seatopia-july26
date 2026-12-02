@@ -219,3 +219,13 @@
 .uikit .uikit-endorse__media .uikit-stat { top: 54px; bottom: auto; left: 16px; right: auto; }
 .uikit .uikit-endorse__media .uikit-stat .uikit-stat__label { color: var(--uk-deep-deep-blue); text-shadow: none; letter-spacing: 0; text-transform: none; } /* the band remaps --uk-heading to white */
 .uikit .uikit-endorse__media .uikit-stat .uikit-stat__note { color: rgba(46,75,89,.72); text-shadow: none; }
+
+/* The panel in brief — snippets/uikit-analytes.liquid */
+.uikit .uikit-analytes { display: grid; gap: 6px; margin: 10px 0 6px; padding: 12px 14px; border-radius: 12px; background: var(--uk-surface, #f8f6f3); }
+.uikit .uikit-analytes__basis { margin: 0; font-family: var(--uk-font-body); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--uk-muted); }
+.uikit .uikit-analytes__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.uikit .uikit-analytes__list li { display: grid; gap: 1px; }
+.uikit .uikit-analytes__list b { font-family: var(--uk-font-heading); font-weight: 400; font-size: 20px; line-height: 1.05; letter-spacing: -.02em; color: var(--uk-heading); white-space: nowrap; }
+.uikit .uikit-analytes__list li:first-child b { color: var(--uk-gold); }
+.uikit .uikit-analytes__list span { font-family: var(--uk-font-body); font-size: 11px; color: var(--uk-muted); }
+.uikit .uikit-analytes__note { margin: 0; font-family: var(--uk-font-body); font-size: 11px; color: var(--uk-muted); }

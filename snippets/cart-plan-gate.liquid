@@ -270,20 +270,7 @@
               <span class="plan-toggle__select plan-toggle__select--single">{{ freq_name_list.first | default: plan_terms | escape }}</span>
             {%- endif -%}
           </label>
-          {%- comment -%}
-            Benefits: the product page's subscribe copy (snippets/rtx-pdp.liquid), with two
-            claims-guide changes. "Clean seafood" -> "seafood you can trust" (bare "clean" is an
-            unqualified benefit claim, 8.2; "Seafood you can trust" is green, 4.A). The member
-            gifts line shows only while the member rewards campaign switch is on (rule 11:
-            never promote an offer that is not live).
-          {%- endcomment -%}
-          <ul class="plan-toggle__perks">
-            {%- if settings.member_rewards_active -%}
-              <li>Free member gifts, rewards &amp; access to exclusive products 🎁</li>
-            {%- endif -%}
-            <li>Make seafood you can trust a regular part of how you eat</li>
-            <li>Easily manage your subscription in your member portal. Pause, skip, or cancel anytime.</li>
-          </ul>
+          {%- comment -%} The benefits now live in the .plan-toggle__why strip under both options (2026-12-01). {%- endcomment -%}
         </div>
       {%- else -%}
         <div class="plan-toggle__opt is-locked" aria-disabled="true">
@@ -711,15 +698,21 @@
        reaches the minimum). */
     const syncFavRow = (row, mode) => {
       const chip = row.querySelector('[data-fav-variant].is-active');
-      const add = row.querySelector('[data-plan-add]');
-      if (!add) return;
-      const src = chip || add;
-      if (chip) add.dataset.planAdd = chip.dataset.favVariant;
-      const plan = src.dataset.favPlan;
-      const sub = mode === 'sub' && plan;
-      if (sub) add.dataset.planId = plan; else delete add.dataset.planId;
-      const label = row.querySelector('[data-fav-label]');
-      if (label) label.textContent = sub ? src.dataset.favSub : src.dataset.favOtp;
+      const adds = row.querySelectorAll('[data-plan-add]');
+      if (!adds.length) return;
+      /* A row carries one Add (block mode decides sub/otp) or two (per-row choice once the
+         subscription is unlocked: data-fav-kind sub|otp). */
+      adds.forEach((add) => {
+        const src = chip || add;
+        if (chip) add.dataset.planAdd = chip.dataset.favVariant;
+        const plan = src.dataset.favPlan;
+        const kind = add.dataset.favKind;
+        const sub = kind ? kind === 'sub' && plan : mode === 'sub' && plan;
+        if (sub) add.dataset.planId = plan; else delete add.dataset.planId;
+        const label = add.querySelector('[data-fav-label]');
+        if (label) label.textContent = sub ? src.dataset.favSub : src.dataset.favOtp;
+      });
+      const src = chip || adds[0];
       /* the chip's published EPA+DHA for that pack size */
       const omega = row.querySelector('[data-fav-omega-label]');
       if (omega) { const mg = src.dataset.favOmega; omega.textContent = mg ? '+ ' + mg + ' mg EPA+DHA' : ''; omega.hidden = !mg; }
