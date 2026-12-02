@@ -291,6 +291,7 @@
   .bab__name { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.3; }
   .bab__name a { color: inherit; text-decoration: none; }
   .bab__omega-line { margin: 0; font-size: 12px; font-weight: 600; color: var(--uk-gold); }
+  .bab__omega-line small { font-size: 11px; font-weight: 500; opacity: .8; }
   .bab__omega-line[hidden] { display: none; }
   .bab__pick { display: flex; align-items: center; gap: 8px; }
   .bab__pick-label { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--uk-muted); }
@@ -593,7 +594,7 @@
       for (const c of this.cards) {
         const vid = c.input ? String(c.input.value) : null; const v = this.variants.get(vid); const qty = this.qtyFor(vid);
         if (c.price) c.price.textContent = v ? moneyShort(this.plan === 'subscribe' && v.plan ? v.sub_price : v.price) : '';
-        if (c.omega) { c.omega.hidden = !(v && v.omega); if (v && v.omega) c.omega.textContent = '+ ' + mg(v.omega) + ' mg EPA+DHA'; }
+        if (c.omega) { c.omega.hidden = !(v && v.omega); if (v && v.omega) c.omega.innerHTML = '+ ' + mg(v.omega) + ' mg EPA+DHA' + (v.servings > 1 ? ' <small>· ' + mg(v.omega / v.servings) + ' per portion</small>' : ''); }
         const inBox = qty > 0;
         c.root.classList.toggle('is-in-box', inBox);
         if (c.add) c.add.hidden = inBox; if (c.step) c.step.hidden = !inBox; if (c.qty) c.qty.textContent = qty;

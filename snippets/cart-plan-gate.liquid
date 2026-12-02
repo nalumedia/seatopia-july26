@@ -717,7 +717,7 @@
       const src = chip || adds[0];
       /* the chip's published EPA+DHA for that pack size */
       const omega = row.querySelector('[data-fav-omega-label]');
-      if (omega) { const mg = src.dataset.favOmega; omega.textContent = mg ? '+ ' + mg + ' mg EPA+DHA' : ''; omega.hidden = !mg; }
+      if (omega) { const mg = src.dataset.favOmega, per = src.dataset.favPortion; omega.innerHTML = mg ? '+ ' + mg + ' mg EPA+DHA' + (per ? ' <small>· ' + per + ' per portion</small>' : '') : ''; omega.hidden = !mg; }
     };
     document.addEventListener('click', (e) => {
       const modeBtn = e.target.closest('[data-fav-mode-set]');

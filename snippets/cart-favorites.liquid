@@ -101,11 +101,16 @@
             assign price = sub_price
           endif
           assign v_omega = ''
+          assign v_portion = ''
           if fav_nb and v.sku != blank and fav_nb[v.sku].epaDhaMg
             assign v_omega = fav_nb[v.sku].epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
+            assign v_serv = fav_nb[v.sku].servings | default: 1
+            if v_serv > 1
+              assign v_portion = fav_nb[v.sku].epaDhaMg | divided_by: v_serv | round | times: 100 | money_without_currency | split: '.' | first
+            endif
           endif
         -%}
-        <button type="button" class="cart-fav__pack{% if v.id == v0.id %} is-active{% endif %}" data-fav-variant="{{ v.id }}" data-fav-omega="{{ v_omega }}" data-fav-plan="{{ plan_id }}" data-fav-otp="{{ otp_price | money_without_trailing_zeros }}" data-fav-sub="{{ sub_price | money_without_trailing_zeros }}" aria-label="{{ v.title | escape }}, {{ price | money }}"{% unless v.available %} disabled{% endunless %}>{{ n }}</button>
+        <button type="button" class="cart-fav__pack{% if v.id == v0.id %} is-active{% endif %}" data-fav-variant="{{ v.id }}" data-fav-omega="{{ v_omega }}" data-fav-portion="{{ v_portion }}" data-fav-plan="{{ plan_id }}" data-fav-otp="{{ otp_price | money_without_trailing_zeros }}" data-fav-sub="{{ sub_price | money_without_trailing_zeros }}" aria-label="{{ v.title | escape }}, {{ price | money }}"{% unless v.available %} disabled{% endunless %}>{{ n }}</button>
       {%- endfor -%}
     {%- endcapture -%}
     {%- liquid
@@ -130,8 +135,13 @@
         assign plan0 = plan_any0
       endif
       assign omega0 = ''
+      assign portion0 = ''
       if fav_nb and v0.sku != blank and fav_nb[v0.sku].epaDhaMg
         assign omega0 = fav_nb[v0.sku].epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
+        assign serv0 = fav_nb[v0.sku].servings | default: 1
+        if serv0 > 1
+          assign portion0 = fav_nb[v0.sku].epaDhaMg | divided_by: serv0 | round | times: 100 | money_without_currency | split: '.' | first
+        endif
       endif
     -%}
     <li class="cart-fav" data-fav>
@@ -142,27 +152,27 @@
         <a href="{{ p.url }}" class="cart-fav__name reversed-link">{{ p.title | escape }}</a>
         {%- if chips and compact != true -%}
           <span class="cart-fav__packs" role="group" aria-label="Size for {{ p.title | escape }}">{{ fav_chips }}</span>
-          {%- if omega0 != '' -%}<span class="cart-fav__meta"><span class="cart-fav__omega" data-fav-omega-label>+ {{ omega0 }} mg EPA+DHA</span></span>{%- endif -%}
+          {%- if omega0 != '' -%}<span class="cart-fav__meta"><span class="cart-fav__omega" data-fav-omega-label>+ {{ omega0 }} mg EPA+DHA{% if portion0 != '' %} <small>· {{ portion0 }} per portion</small>{% endif %}</span></span>{%- endif -%}
         {%- else -%}
           <span class="cart-fav__meta">
             {%- if p.has_only_default_variant == false -%}<span class="cart-fav__variant">{{ v0.title | escape }}</span>{%- endif -%}
             {%- if p.has_only_default_variant == false and omega0 != '' -%}<span class="cart-fav__sep" aria-hidden="true">&middot;</span>{%- endif -%}
-            {%- if omega0 != '' -%}<span class="cart-fav__omega" data-fav-omega-label>+ {{ omega0 }} mg EPA+DHA</span>{%- endif -%}
+            {%- if omega0 != '' -%}<span class="cart-fav__omega" data-fav-omega-label>+ {{ omega0 }} mg EPA+DHA{% if portion0 != '' %} <small>· {{ portion0 }} per portion</small>{% endif %}</span>{%- endif -%}
           </span>
         {%- endif -%}
       </span>
       {%- if alc_unlocked and plan_any0 != '' -%}
         {%- comment -%} Subscription unlocked: the choice lives on the row, not in a block-wide switch (Ryan, 2026-12-01). {%- endcomment -%}
         <span class="cart-fav__adds">
-          <button type="button" class="cart-fav__add cart-fav__add--sub" data-plan-add="{{ v0.id }}" data-plan-id="{{ plan_any0 }}" data-fav-kind="sub" data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
+          <button type="button" class="cart-fav__add cart-fav__add--sub" data-plan-add="{{ v0.id }}" data-plan-id="{{ plan_any0 }}" data-fav-kind="sub" data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-portion="{{ portion0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
             Add to subscription &middot; <span data-fav-label>{{ sub0 | money_without_trailing_zeros }}</span>
           </button>
-          <button type="button" class="cart-fav__add cart-fav__add--otp" data-plan-add="{{ v0.id }}" data-fav-kind="otp" data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
+          <button type="button" class="cart-fav__add cart-fav__add--otp" data-plan-add="{{ v0.id }}" data-fav-kind="otp" data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-portion="{{ portion0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
             Add as one-time &middot; <span data-fav-label>{{ otp0 | money_without_trailing_zeros }}</span>
           </button>
         </span>
       {%- else -%}
-      <button type="button" class="cart-fav__add" data-plan-add="{{ v0.id }}"{% if plan0 != '' %} data-plan-id="{{ plan0 }}"{% endif %} data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
+      <button type="button" class="cart-fav__add" data-plan-add="{{ v0.id }}"{% if plan0 != '' %} data-plan-id="{{ plan0 }}"{% endif %} data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-portion="{{ portion0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
         Add &middot; <span data-fav-label>{{ price0 | money_without_trailing_zeros }}</span>
       </button>
       {%- endif -%}
@@ -209,6 +219,7 @@
   .cart-fav__name { font-size: 14px; font-weight: 500; line-height: 1.25; }
   .cart-fav__variant { opacity: .6; }
   .cart-fav__omega { font-weight: 600; color: #bb8f50; }
+  .cart-fav__omega small { font-size: 11px; font-weight: 500; opacity: .8; }
   .cart-fav__packs { display: flex; gap: 4px; flex-wrap: wrap; }
   .cart-fav__pack {
     min-width: 28px; height: 24px; padding: 0 6px; border-radius: 6px; cursor: pointer;

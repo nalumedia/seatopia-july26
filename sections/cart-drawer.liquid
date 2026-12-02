@@ -82,8 +82,9 @@
 /* the box: one white card holding the items, each with its published EPA+DHA, and the sum row */
 .cart-drawer .cart-box { background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); padding: 4px 20px 0; }
 .cart-drawer .cart-line__omega { display: block; font-size: 12px; font-weight: 600; color: var(--uk-gold); white-space: nowrap; }
+.cart-drawer .cart-line__omega small { font-size: 11px; font-weight: 500; opacity: .8; }
 /* line layout (Ryan, 2026-12-01): name · omega on one row, pack · price on the next, the plan switch under them */
-.cart-drawer .cart-lines .horizontal-product__details { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-items: baseline; }
+.cart-drawer .cart-lines .horizontal-product__details { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-items: baseline; flex: 1 1 auto; min-width: 0; }
 .cart-drawer .cart-lines .horizontal-product__details > .flex { display: contents; }
 .cart-drawer .cart-lines .horizontal-product__details .block.leading-tight { order: 1; grid-column: 1; }
 .cart-drawer .cart-lines .horizontal-product__details .cart-line__omega { order: 2; grid-column: 2; justify-self: end; }
@@ -185,6 +186,24 @@
 .cart-drawer .drawer__empty-message { color: var(--uk-muted); }
 .cart-drawer .drawer__empty-collections a { background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: 12px; padding: 14px 18px; }
 @media (max-width: 749px) {
+  /* mobile lines (Ryan, 2026-12-02): one column, nothing overlaps; the quantity column gets narrower */
+  .cart-drawer .cart-lines .horizontal-product { --cart-item-media-width: 56px; gap: 10px 12px; align-items: flex-start; flex-wrap: wrap; }
+  .cart-drawer .cart-lines .horizontal-product__quantity { flex: 1 0 100%; margin-left: 68px; padding-top: 0; }
+  .cart-drawer .cart-lines .horizontal-product__quantity > .grid { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .cart-drawer .cart-lines .horizontal-product__quantity .text-right { text-align: right; }
+  .cart-drawer .cart-lines .horizontal-product__media { width: 56px; }
+  .cart-drawer .cart-lines .horizontal-product__details { grid-template-columns: minmax(0, 1fr); row-gap: 3px; flex: 1 1 0%; }
+  /* favorites: both Add buttons under the product, side by side */
+  .cart-drawer .cart-fav { grid-template-columns: 48px minmax(0, 1fr); }
+  .cart-drawer .cart-fav__adds { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cart-drawer .cart-fav__adds .cart-fav__add { white-space: normal; line-height: 1.2; padding: 7px 10px; }
+  .cart-drawer .cart-lines .horizontal-product__details .cart-line__omega { grid-column: 1; justify-self: start; white-space: normal; }
+  .cart-drawer .cart-lines .horizontal-product__details .price { grid-column: 1; justify-self: start; }
+  .cart-drawer .cart-lines .horizontal-product__details dl { font-size: 12px; }
+  .cart-drawer .cart-lines .horizontal-product__details .cart-plan-row { margin-top: 4px; }
+  .cart-drawer .cart-lines .cart-quantity { width: 92px; height: 36px; }
+  .cart-drawer .cart-switch__opt { padding: 3px 8px; }
+  .cart-drawer .cart-buy .plan-toggle { grid-template-columns: 1fr; }
   .cart-drawer .drawer__header { padding: 24px 76px 14px 20px; }
   .cart-drawer .drawer__close { top: 18px; right: 18px; }
   .cart-drawer .drawer__title { font-size: 30px; }
@@ -570,7 +589,9 @@
                 </div>
                 {%- if line_nb and item.sku != blank and line_nb[item.sku].epaDhaMg -%}
                   {%- assign line_omega_mg = line_nb[item.sku].epaDhaMg | times: item.quantity | round | times: 100 | money_without_currency | split: '.' | first -%}
-                  <span class="cart-line__omega">+ {{ line_omega_mg }} mg EPA+DHA</span>
+                  {%- assign line_serv = line_nb[item.sku].servings | default: 1 -%}
+                  {%- assign line_per = line_nb[item.sku].epaDhaMg | divided_by: line_serv | round | times: 100 | money_without_currency | split: '.' | first -%}
+                  <span class="cart-line__omega">+ {{ line_omega_mg }} mg EPA+DHA <small>· {{ line_per }} per portion</small></span>
                 {%- endif -%}
                 {%- if item.line_level_discount_allocations != blank -%}
                   <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t | escape }}">
@@ -758,7 +779,9 @@
                 </div>
                 {%- if line_nb and item.sku != blank and line_nb[item.sku].epaDhaMg -%}
                   {%- assign line_omega_mg = line_nb[item.sku].epaDhaMg | times: item.quantity | round | times: 100 | money_without_currency | split: '.' | first -%}
-                  <span class="cart-line__omega">+ {{ line_omega_mg }} mg EPA+DHA</span>
+                  {%- assign line_serv = line_nb[item.sku].servings | default: 1 -%}
+                  {%- assign line_per = line_nb[item.sku].epaDhaMg | divided_by: line_serv | round | times: 100 | money_without_currency | split: '.' | first -%}
+                  <span class="cart-line__omega">+ {{ line_omega_mg }} mg EPA+DHA <small>· {{ line_per }} per portion</small></span>
                 {%- endif -%}
                 {%- if item.line_level_discount_allocations != blank -%}
                   <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t | escape }}">
