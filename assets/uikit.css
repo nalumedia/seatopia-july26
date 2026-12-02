@@ -229,3 +229,6 @@
 .uikit .uikit-analytes__list li:first-child b { color: var(--uk-gold); }
 .uikit .uikit-analytes__list span { font-family: var(--uk-font-body); font-size: 11px; color: var(--uk-muted); }
 .uikit .uikit-analytes__note { margin: 0; font-family: var(--uk-font-body); font-size: 11px; color: var(--uk-muted); }
+.uikit .uikit-analytes-omega { display: block; font-family: var(--uk-font-body); font-size: 12px; line-height: 1.35; color: var(--uk-muted); text-transform: none; letter-spacing: 0; font-weight: 400; }
+.uikit .uikit-analytes-omega b { font-weight: 600; color: var(--uk-gold); }
+.uikit .uikit-analytes-omega small { font-size: 11px; opacity: .85; }
