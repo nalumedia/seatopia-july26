@@ -69,7 +69,8 @@
           <div class="uikit-media uikit-cbox__img" style="--uk-ratio: 1;">
             {%- for block in section.blocks -%}
               {%- if block.type == 'style' and block.settings.image != blank -%}
-                {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '600,900,1200', sizes: '(min-width: 990px) 560px, 100vw', alt: block.settings.style_value | escape, 'data-cbox-img': block.settings.style_value | escape, hidden: true }}
+                {%- assign style_key = block.settings.style_value | escape -%}
+                {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '600,900,1200', sizes: '(min-width: 990px) 560px, 100vw', alt: style_key, 'data-cbox-img': style_key, hidden: true }}
               {%- endif -%}
             {%- endfor -%}
             <span class="uikit-stat uikit-stat--bl" data-cbox-stat hidden><b class="uikit-stat__value" data-cbox-stat-val></b><span class="uikit-stat__label" data-cbox-stat-label></span><small class="uikit-stat__note">Values vary by sample and season.</small></span>
