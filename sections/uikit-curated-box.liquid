@@ -70,7 +70,7 @@
             {%- for block in section.blocks -%}
               {%- if block.type == 'style' and block.settings.image != blank -%}
                 {%- assign style_key = block.settings.style_value | escape -%}
-                {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '600,900,1200', sizes: '(min-width: 990px) 560px, 100vw', alt: style_key, 'data-cbox-img': style_key, hidden: true }}
+                <img src="{{ block.settings.image | image_url: width: 1200 }}" srcset="{{ block.settings.image | image_url: width: 600 }} 600w, {{ block.settings.image | image_url: width: 900 }} 900w, {{ block.settings.image | image_url: width: 1200 }} 1200w" sizes="(min-width: 990px) 560px, 100vw" width="1200" height="1200" loading="lazy" alt="{{ style_key }}" data-cbox-img="{{ style_key }}" hidden>
               {%- endif -%}
             {%- endfor -%}
             <span class="uikit-stat uikit-stat--bl" data-cbox-stat hidden><b class="uikit-stat__value" data-cbox-stat-val></b><span class="uikit-stat__label" data-cbox-stat-label></span><small class="uikit-stat__note">Values vary by sample and season.</small></span>
