@@ -263,22 +263,44 @@
       }
     },
     "multicolumn_with_icons_WdipEA": {
-      "type": "seatopia-standard",
+      "type": "uikit-benefits",
       "settings": {
-        "variant": "ribbon",
-        "show_coa": false,
-        "show_ocean": false,
-        "show_header": false,
-        "eyebrow": "",
         "heading": "",
-        "cta_label": "",
-        "cta_link": "",
-        "color_background": "#cc4c2d",
-        "color_text": "",
-        "color_background_full": "",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
+        "text": "",
+        "heading_position": "above",
+        "ruled": true
+      },
+      "blocks": {
+        "b_hg": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "mercury",
+            "title": "≤ 0.1 ppm mercury",
+            "text": "Tested to ≤ 0.1 ppm mercury, a tenth of the FDA action level."
+          }
+        },
+        "b_mp": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "microplastics",
+            "title": "No microplastics detected",
+            "text": "No microplastics detected in third-party testing, down to 1 micron."
+          }
+        },
+        "b_o3": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "waves",
+            "title": "Omega-3s quantified",
+            "text": "We test and publish omega-3, protein, selenium, vitamin D and B12, product by product."
+          }
+        }
+      },
+      "block_order": [
+        "b_hg",
+        "b_mp",
+        "b_o3"
+      ]
     },
     "1788968720a7a5a6cb": {
       "type": "_blocks",
