@@ -36,6 +36,8 @@
               </span>
               <span class="uikit-recipes__title">{{ a.title }}</span>
             </a>
+            {%- comment -%} Same creator byline as the recipes page (snippets/recipe-creator-byline, custom.recipe_creators). {%- endcomment -%}
+            <div class="uikit-recipes__byline">{%- render 'recipe-creator-byline', article: a, blog: blog -%}</div>
             {%- render 'recipe-featured-product', article: a -%}
           </li>
         {%- endfor -%}
@@ -71,6 +73,8 @@
   .uikit-recipes__link:hover .uikit-recipes__media img { transform: scale(1.03); }
   .uikit-recipes__title { display: block; font-family: var(--uk-font-heading); font-weight: 300; font-size: 26px; line-height: 1.08; letter-spacing: -0.02em; color: var(--uk-heading); text-wrap: balance; }
   .uikit-recipes__link:hover .uikit-recipes__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .uikit-recipes__byline { margin-top: 10px; }
+  .uikit-recipes__byline:empty { display: none; }
   .uikit-recipes__item .recipe-product { margin-top: 12px; }
   /* free cooking class card */
   .uikit-recipes__class { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 48px; padding: 36px 40px; border-radius: var(--uk-radius-media); background: var(--uk-deep-deep-blue, #2e4b59); color: #fff; }
