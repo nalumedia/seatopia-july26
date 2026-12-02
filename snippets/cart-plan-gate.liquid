@@ -652,6 +652,9 @@
       if (sub) add.dataset.planId = plan; else delete add.dataset.planId;
       const label = row.querySelector('[data-fav-label]');
       if (label) label.textContent = sub ? src.dataset.favSub : src.dataset.favOtp;
+      /* the chip's published EPA+DHA for that pack size */
+      const omega = row.querySelector('[data-fav-omega-label]');
+      if (omega) { const mg = src.dataset.favOmega; omega.textContent = mg ? '+ ' + mg + ' mg EPA+DHA' : ''; omega.hidden = !mg; }
     };
     document.addEventListener('click', (e) => {
       const modeBtn = e.target.closest('[data-fav-mode-set]');

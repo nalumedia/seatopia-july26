@@ -20,6 +20,8 @@
 {%- endcomment -%}
 {%- liquid
   assign fav_limit = limit | default: 6
+  # published EPA+DHA per unit sold, from the shop metafield the omega card reads (scripts/nutrition)
+  assign fav_nb = shop.metafields.custom.nutrition_by_sku.value
   assign sub_count = 0
   assign convertible_otp = 0
   assign preferred_plan = blank
@@ -97,8 +99,12 @@
           if subscribe_mode and plan_id != ''
             assign price = sub_price
           endif
+          assign v_omega = ''
+          if fav_nb and v.sku != blank and fav_nb[v.sku].epaDhaMg
+            assign v_omega = fav_nb[v.sku].epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
+          endif
         -%}
-        <button type="button" class="cart-fav__pack{% if v.id == v0.id %} is-active{% endif %}" data-fav-variant="{{ v.id }}" data-fav-plan="{{ plan_id }}" data-fav-otp="{{ otp_price | money_without_trailing_zeros }}" data-fav-sub="{{ sub_price | money_without_trailing_zeros }}" aria-label="{{ v.title | escape }}, {{ price | money }}"{% unless v.available %} disabled{% endunless %}>{{ n }}</button>
+        <button type="button" class="cart-fav__pack{% if v.id == v0.id %} is-active{% endif %}" data-fav-variant="{{ v.id }}" data-fav-omega="{{ v_omega }}" data-fav-plan="{{ plan_id }}" data-fav-otp="{{ otp_price | money_without_trailing_zeros }}" data-fav-sub="{{ sub_price | money_without_trailing_zeros }}" aria-label="{{ v.title | escape }}, {{ price | money }}"{% unless v.available %} disabled{% endunless %}>{{ n }}</button>
       {%- endfor -%}
     {%- endcapture -%}
     {%- liquid
@@ -122,6 +128,10 @@
         assign price0 = sub0
         assign plan0 = plan_any0
       endif
+      assign omega0 = ''
+      if fav_nb and v0.sku != blank and fav_nb[v0.sku].epaDhaMg
+        assign omega0 = fav_nb[v0.sku].epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
+      endif
     -%}
     <li class="cart-fav" data-fav>
       {%- if p.featured_image -%}
@@ -134,8 +144,11 @@
         {%- elsif p.has_only_default_variant == false -%}
           <span class="cart-fav__variant">{{ v0.title | escape }}</span>
         {%- endif -%}
+        {%- if omega0 != '' -%}
+          <span class="cart-fav__omega" data-fav-omega-label>+ {{ omega0 }} mg EPA+DHA</span>
+        {%- endif -%}
       </span>
-      <button type="button" class="cart-fav__add" data-plan-add="{{ v0.id }}"{% if plan0 != '' %} data-plan-id="{{ plan0 }}"{% endif %} data-fav-plan="{{ plan_any0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
+      <button type="button" class="cart-fav__add" data-plan-add="{{ v0.id }}"{% if plan0 != '' %} data-plan-id="{{ plan0 }}"{% endif %} data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
         Add &middot; <span data-fav-label>{{ price0 | money_without_trailing_zeros }}</span>
       </button>
     </li>
@@ -172,6 +185,7 @@
   .cart-fav__body { min-width: 0; display: grid; gap: 5px; }
   .cart-fav__name { font-size: 14px; font-weight: 500; line-height: 1.25; }
   .cart-fav__variant { font-size: 12px; opacity: .6; }
+  .cart-fav__omega { font-size: 12px; font-weight: 600; color: #bb8f50; }
   .cart-fav__packs { display: flex; gap: 4px; flex-wrap: wrap; }
   .cart-fav__pack {
     min-width: 28px; height: 24px; padding: 0 6px; border-radius: 6px; cursor: pointer;
