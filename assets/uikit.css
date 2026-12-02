@@ -217,5 +217,5 @@
 .uikit .uikit-stat__label { display: block; font-family: var(--uk-font-body); font-size: 12px; font-weight: 500; line-height: 1.3; color: var(--uk-heading); }
 .uikit .uikit-stat__note { display: block; font-family: var(--uk-font-body); font-size: 11px; line-height: 1.3; color: var(--uk-muted); }
 .uikit .uikit-endorse__media .uikit-stat { top: 54px; bottom: auto; left: 16px; right: auto; }
-.uikit .uikit-endorse__media .uikit-stat .uikit-stat__label { color: var(--uk-heading); text-shadow: none; letter-spacing: 0; text-transform: none; }
-.uikit .uikit-endorse__media .uikit-stat .uikit-stat__note { color: var(--uk-muted); text-shadow: none; }
+.uikit .uikit-endorse__media .uikit-stat .uikit-stat__label { color: var(--uk-deep-deep-blue); text-shadow: none; letter-spacing: 0; text-transform: none; } /* the band remaps --uk-heading to white */
+.uikit .uikit-endorse__media .uikit-stat .uikit-stat__note { color: rgba(46,75,89,.72); text-shadow: none; }
