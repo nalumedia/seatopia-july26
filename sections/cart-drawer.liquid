@@ -81,10 +81,16 @@
 .cart-drawer .cart-buy .plan-toggle__why li { font-weight: 500; }
 /* the box: one white card holding the items, each with its published EPA+DHA, and the sum row */
 .cart-drawer .cart-box { background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); padding: 4px 20px 0; }
-.cart-drawer .cart-line__omega { display: block; font-size: 12px; font-weight: 600; color: var(--uk-gold); white-space: nowrap; }
+.cart-drawer .cart-line__omega { display: block; font-size: 12px; font-weight: 600; color: var(--uk-gold); white-space: normal; text-align: right; line-height: 1.3; }
+.cart-drawer .cart-line__omega small { display: block; white-space: nowrap; }
+.cart-drawer .cart-line__omega { white-space: nowrap; }
 .cart-drawer .cart-line__omega small { font-size: 11px; font-weight: 500; opacity: .8; }
 /* line layout (Ryan, 2026-12-01): name · omega on one row, pack · price on the next, the plan switch under them */
-.cart-drawer .cart-lines .horizontal-product__details { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-items: baseline; flex: 1 1 auto; min-width: 0; }
+/* Name + omega share the first row, pack + price the second. The omega column can never grow past 55% or overflow
+   its track, so a long "+4,070 mg EPA+DHA · 2,035 per portion" wraps instead of being drawn over the name (Ryan, 2026-12-02). */
+.cart-drawer .cart-lines .horizontal-product__details { display: grid; grid-template-columns: minmax(45%, 1fr) minmax(0, max-content); column-gap: 12px; row-gap: 4px; align-items: baseline; flex: 1 1 auto; min-width: 0; }
+.cart-drawer .cart-lines .horizontal-product__details .cart-line__omega { max-width: 100%; min-width: 0; }
+.cart-drawer .cart-lines .horizontal-product__details dl { white-space: nowrap; }
 .cart-drawer .cart-lines .horizontal-product__details > .flex { display: contents; }
 .cart-drawer .cart-lines .horizontal-product__details .block.leading-tight { order: 1; grid-column: 1; }
 .cart-drawer .cart-lines .horizontal-product__details .cart-line__omega { order: 2; grid-column: 2; justify-self: end; }
@@ -188,7 +194,8 @@
 @media (max-width: 749px) {
   /* mobile lines (Ryan, 2026-12-02): one column, nothing overlaps; the quantity column gets narrower */
   .cart-drawer .cart-lines .horizontal-product { --cart-item-media-width: 56px; gap: 10px 12px; align-items: flex-start; flex-wrap: wrap; }
-  .cart-drawer .cart-lines .horizontal-product__quantity { flex: 1 0 100%; margin-left: 68px; padding-top: 0; }
+  /* the row must not exceed the line: 100% minus the media column, or "Remove" gets clipped at the drawer edge */
+  .cart-drawer .cart-lines .horizontal-product__quantity { flex: 0 0 calc(100% - 68px); max-width: calc(100% - 68px); margin-left: 68px; padding-top: 0; }
   .cart-drawer .cart-lines .horizontal-product__quantity > .grid { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .cart-drawer .cart-lines .horizontal-product__quantity .text-right { text-align: right; }
   .cart-drawer .cart-lines .horizontal-product__media { width: 56px; }
@@ -197,7 +204,9 @@
   .cart-drawer .cart-fav { grid-template-columns: 48px minmax(0, 1fr); }
   .cart-drawer .cart-fav__adds { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 6px; }
   .cart-drawer .cart-fav__adds .cart-fav__add { white-space: normal; line-height: 1.2; padding: 7px 10px; }
-  .cart-drawer .cart-lines .horizontal-product__details .cart-line__omega { grid-column: 1; justify-self: start; white-space: normal; }
+  .cart-drawer .cart-lines .horizontal-product__details .cart-line__omega { grid-column: 1; justify-self: start; text-align: left; }
+  .cart-drawer .cart-lines .horizontal-product__details .cart-line__omega small { display: inline; }
+  .cart-drawer .cart-lines .horizontal-product__details .cart-line__omega small::before { content: "\00b7\00a0"; }
   .cart-drawer .cart-lines .horizontal-product__details .price { grid-column: 1; justify-self: start; }
   .cart-drawer .cart-lines .horizontal-product__details dl { font-size: 12px; }
   .cart-drawer .cart-lines .horizontal-product__details .cart-plan-row { margin-top: 4px; }
@@ -591,7 +600,7 @@
                   {%- assign line_omega_mg = line_nb[item.sku].epaDhaMg | times: item.quantity | round | times: 100 | money_without_currency | split: '.' | first -%}
                   {%- assign line_serv = line_nb[item.sku].servings | default: 1 -%}
                   {%- assign line_per = line_nb[item.sku].epaDhaMg | divided_by: line_serv | round | times: 100 | money_without_currency | split: '.' | first -%}
-                  <span class="cart-line__omega">+ {{ line_omega_mg }} mg EPA+DHA <small>· {{ line_per }} per portion</small></span>
+                  <span class="cart-line__omega">+ {{ line_omega_mg }} mg EPA+DHA <small>{{ line_per }} per portion</small></span>
                 {%- endif -%}
                 {%- if item.line_level_discount_allocations != blank -%}
                   <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t | escape }}">
@@ -781,7 +790,7 @@
                   {%- assign line_omega_mg = line_nb[item.sku].epaDhaMg | times: item.quantity | round | times: 100 | money_without_currency | split: '.' | first -%}
                   {%- assign line_serv = line_nb[item.sku].servings | default: 1 -%}
                   {%- assign line_per = line_nb[item.sku].epaDhaMg | divided_by: line_serv | round | times: 100 | money_without_currency | split: '.' | first -%}
-                  <span class="cart-line__omega">+ {{ line_omega_mg }} mg EPA+DHA <small>· {{ line_per }} per portion</small></span>
+                  <span class="cart-line__omega">+ {{ line_omega_mg }} mg EPA+DHA <small>{{ line_per }} per portion</small></span>
                 {%- endif -%}
                 {%- if item.line_level_discount_allocations != blank -%}
                   <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t | escape }}">
