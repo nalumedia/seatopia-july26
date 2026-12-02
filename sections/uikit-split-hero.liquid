@@ -1,0 +1,107 @@
+{%- comment -%}
+  UI kit — split hero (Ryan, 2026-12-02): image and copy combined in one band instead of a text block above a
+  separate image. Two layouts: `split` (image one side, copy on a deep-blue or sand panel the other, like Maui Nui)
+  and `overlay` (copy sits on the image behind a soft wash, like Fulton Fish Market). Built as the B hero for the
+  homepage Intelligems test (templates/index.hero-b.json), copy identical to the A hero so only the layout varies.
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+{%- liquid
+  assign s = section.settings
+  assign img = s.image
+  assign img_m = s.image_mobile | default: s.image
+-%}
+<div class="uikit uikit-shero uikit-shero--{{ s.layout }} uikit-shero--panel-{{ s.panel }}{% if s.image_side == 'right' %} uikit-shero--flip{% endif %}" style="--shero-min: {{ s.min_height }}px;">
+  <div class="uikit-shero__media">
+    {%- if img != blank -%}
+      <picture>
+        {%- if img_m != img -%}<source media="(max-width: 749px)" srcset="{{ img_m | image_url: width: 900 }} 900w, {{ img_m | image_url: width: 1200 }} 1200w">{%- endif -%}
+        {{ img | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '800,1200,1600,2000', sizes: '(min-width: 990px) 50vw, 100vw', alt: img.alt | default: s.heading | escape }}
+      </picture>
+    {%- endif -%}
+  </div>
+  <div class="uikit-shero__panel">
+    <div class="uikit-shero__copy">
+      {%- if s.eyebrow != blank -%}<p class="uikit-overline uikit-shero__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h1 class="uikit-h1 uikit-shero__heading">{{ s.heading }}</h1>{%- endif -%}
+      {%- if s.text != blank -%}<div class="uikit-body-l uikit-prose uikit-shero__text">{{ s.text }}</div>{%- endif -%}
+      {%- if s.cta_label != blank or s.cta2_label != blank -%}
+        <div class="uikit-shero__ctas">
+          {%- if s.cta_label != blank -%}<a class="uikit-btn uikit-btn--primary" href="{{ s.cta_link | default: '#' }}">{{ s.cta_label }}</a>{%- endif -%}
+          {%- if s.cta2_label != blank -%}<a class="uikit-btn uikit-btn--secondary{% if s.panel == 'deep' and s.layout == 'split' %} uikit-btn--on-dark{% endif %}" href="{{ s.cta2_link | default: '#' }}">{{ s.cta2_label }}</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if s.note != blank -%}<p class="uikit-body-s uikit-shero__note">{{ s.note }}</p>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .uikit-shero { position: relative; display: grid; min-height: var(--shero-min, 560px); overflow: hidden; }
+  .uikit-shero__media { position: relative; min-height: 320px; }
+  .uikit-shero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .uikit-shero__panel { display: flex; align-items: center; }
+  .uikit-shero__copy { display: grid; gap: 18px; max-width: 560px; padding: 56px 40px; }
+  .uikit .uikit-shero__heading { margin: 0; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.05; letter-spacing: -.02em; }
+  .uikit .uikit-shero__text { max-width: 48ch; }
+  .uikit-shero__ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .uikit-shero__note { margin: 0; opacity: .8; }
+  /* split: image | panel */
+  .uikit-shero--split { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 990px) {
+    .uikit-shero--split { grid-template-columns: 1fr 1fr; }
+    .uikit-shero--split .uikit-shero__media { min-height: var(--shero-min, 560px); }
+    .uikit-shero--split.uikit-shero--flip .uikit-shero__media { order: 2; }
+    .uikit-shero--split .uikit-shero__copy { padding: 72px 64px; margin: 0 auto; }
+  }
+  .uikit-shero--panel-deep .uikit-shero__panel { background: var(--uk-deep-deep-blue, #2e4b59); --uk-heading: #fff; --uk-text: rgba(255,255,255,.9); --uk-muted: rgba(255,255,255,.74); color: #fff; }
+  .uikit-shero--panel-deep .uikit-shero__heading, .uikit-shero--panel-deep .uikit-shero__text, .uikit-shero--panel-deep .uikit-shero__note { color: #fff; }
+  .uikit-shero--panel-deep .uikit-shero__eyebrow { color: var(--uk-gold); }
+  .uikit-shero--panel-sand .uikit-shero__panel { background: var(--uk-surface, #f8f6f3); }
+  /* overlay: copy over the image */
+  .uikit-shero--overlay { grid-template-columns: minmax(0, 1fr); }
+  .uikit-shero--overlay .uikit-shero__media { position: absolute; inset: 0; min-height: 0; }
+  .uikit-shero--overlay .uikit-shero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(248,246,243,.96) 0%, rgba(248,246,243,.82) 38%, rgba(248,246,243,0) 68%); }
+  .uikit-shero--overlay.uikit-shero--flip .uikit-shero__media::after { background: linear-gradient(270deg, rgba(248,246,243,.96) 0%, rgba(248,246,243,.82) 38%, rgba(248,246,243,0) 68%); }
+  .uikit-shero--overlay .uikit-shero__panel { position: relative; min-height: var(--shero-min, 560px); }
+  .uikit-shero--overlay.uikit-shero--flip .uikit-shero__panel { justify-content: flex-end; }
+  .uikit-shero--overlay .uikit-shero__copy { padding: 72px 64px; }
+  @media (max-width: 989px) {
+    .uikit-shero--overlay .uikit-shero__media { position: relative; min-height: 320px; }
+    .uikit-shero--overlay .uikit-shero__media::after { background: linear-gradient(180deg, rgba(248,246,243,0) 55%, rgba(248,246,243,1) 100%); }
+    .uikit-shero--overlay .uikit-shero__panel { min-height: 0; margin-top: -72px; }
+    .uikit-shero--overlay .uikit-shero__copy { padding: 0 20px 36px; }
+    .uikit-shero__copy { padding: 28px 20px 36px; gap: 14px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "UI kit — split hero",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "default": "split", "options": [
+      { "value": "split", "label": "Split: image beside the copy" },
+      { "value": "overlay", "label": "Overlay: copy on the image" }
+    ]},
+    { "type": "select", "id": "image_side", "label": "Image side", "default": "left", "options": [
+      { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }
+    ]},
+    { "type": "select", "id": "panel", "label": "Copy panel", "default": "deep", "options": [
+      { "value": "deep", "label": "Deep blue" }, { "value": "sand", "label": "Sand" }
+    ]},
+    { "type": "range", "id": "min_height", "label": "Minimum height (desktop)", "min": 420, "max": 760, "step": 20, "unit": "px", "default": 580 },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile)" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Lab-tested, delicious seafood delivered to your door" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "text", "id": "cta2_label", "label": "Second button label" },
+    { "type": "url", "id": "cta2_link", "label": "Second button link" },
+    { "type": "text", "id": "note", "label": "Note under the buttons" }
+  ],
+  "presets": [{ "name": "UI kit — split hero" }]
+}
+{% endschema %}

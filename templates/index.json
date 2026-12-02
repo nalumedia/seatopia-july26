@@ -137,7 +137,7 @@
         "button_7UWzcR": {
           "type": "button",
           "settings": {
-            "button_label": "Try Now & Get FREE Shipping",
+            "button_label": "Get Started",
             "button_link": "shopify://collections/build-your-own-box",
             "button_style": "primary",
             "button_size": "md",
@@ -263,22 +263,62 @@
       }
     },
     "multicolumn_with_icons_WdipEA": {
-      "type": "seatopia-standard",
+      "type": "uikit-benefits",
       "settings": {
-        "variant": "ribbon",
-        "show_coa": false,
-        "show_ocean": false,
-        "show_header": false,
-        "eyebrow": "",
         "heading": "",
-        "cta_label": "",
-        "cta_link": "",
-        "color_background": "#cc4c2d",
-        "color_text": "",
-        "color_background_full": "",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
+        "text": "",
+        "heading_position": "above",
+        "ruled": false,
+        "style": "lockup",
+        "align": "center",
+        "spacing": "tight",
+        "link": "/pages/why-clean-seafood-matters",
+        "animate": true,
+        "live_api": "https://getdeep.blue/api/public/mangrove-widget",
+        "live_trees_fallback": 18121,
+        "live_acres_fallback": "22.7"
+      },
+      "blocks": {
+        "b_hg": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "thermometer",
+            "title": "≤ 0.1 ppm mercury",
+            "text": "Tested to ≤ 0.1 ppm mercury, a tenth of the FDA action level."
+          }
+        },
+        "b_mp": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "microplastic",
+            "title": "No microplastics detected",
+            "text": "No microplastics detected in third-party testing, down to 1 micron."
+          }
+        },
+        "b_o3": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "omega3",
+            "title": "Omega-3s quantified",
+            "text": "We test and publish omega-3, protein, selenium, vitamin D and B12, product by product."
+          }
+        },
+        "b_oc": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "ocean",
+            "title": "A mangrove for every order",
+            "text": "Every Seatopia box ordered plants one mangrove tree in Tarakan, Indonesia. [mangroves] trees and [acres] acres planted so far.",
+            "link": "/pages/our-regenerative-impact"
+          }
+        }
+      },
+      "block_order": [
+        "b_hg",
+        "b_mp",
+        "b_o3",
+        "b_oc"
+      ]
     },
     "1788968720a7a5a6cb": {
       "type": "_blocks",

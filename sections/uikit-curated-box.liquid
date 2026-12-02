@@ -1,0 +1,348 @@
+{%- comment -%}
+  UI kit — curated box unit (Ryan, 2026-12-02): the homepage "Get started with a curated box", on the same model as
+  the cart drawer and the box builder so the three shopping units feel like one. One product with a Style option and a
+  Size option: choose the box (image, what's inside, published EPA+DHA across the box), the size, then "How would you
+  like it delivered" with the saving, the frequency and the benefits, then one Add button that puts the box in the
+  cart (with the selling plan) and opens the drawer.
+
+  Data: variant metafield custom.box_components (JSON [{sku,name,quantity}]) for "What's inside"; shop metafield
+  custom.nutrition_by_sku for the box's EPA+DHA total and portions (the one source every omega surface reads).
+  Claims guide §8.8: the aggregate is "N mg EPA+DHA across the box's N portions, as tested. Values vary by sample
+  and season." Blocks carry the style images/descriptions and the size taglines, mirroring curated-boxes-funnel.
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+{%- liquid
+  assign s = section.settings
+  assign p = s.product
+  assign nb = shop.metafields.custom.nutrition_by_sku.value
+  assign style_name = s.style_option_name | default: 'Style'
+  assign size_name = s.size_option_name | default: 'Size'
+  assign style_idx = 0
+  assign size_idx = 1
+  for opt in p.options_with_values
+    if opt.name == style_name
+      assign style_idx = forloop.index0
+    endif
+    if opt.name == size_name
+      assign size_idx = forloop.index0
+    endif
+  endfor
+  assign plan_min_cents = settings.threshold_amount | default: '125' | strip | times: 100
+  assign rating_obj = p.metafields.reviews.rating.value
+  assign rating = rating_obj.rating | default: rating_obj
+  assign rating_count = p.metafields.reviews.rating_count.value
+-%}
+{%- capture variants_json -%}
+[
+{%- for v in p.variants -%}
+  {%- unless forloop.first -%},{%- endunless -%}
+  {%- liquid
+    assign box_mg = 0
+    assign box_port = 0
+    if nb and v.sku != blank and nb[v.sku].epaDhaMg
+      assign box_mg = nb[v.sku].epaDhaMg | round
+      assign box_port = nb[v.sku].servings | round
+    endif
+  -%}
+  {
+    "id": {{ v.id }}, "sku": {{ v.sku | json }}, "style": {{ v.options[style_idx] | json }}, "size": {{ v.options[size_idx] | json }},
+    "price": {{ v.price }}, "available": {{ v.available }},
+    "components": {{ v.metafields.custom.box_components.value | json }},
+    "omega": {{ box_mg }}, "portions": {{ box_port }},
+    "plans": [
+      {%- for a in v.selling_plan_allocations -%}
+        {%- unless forloop.first -%},{%- endunless -%}
+        { "id": {{ a.selling_plan.id }}, "name": {{ a.selling_plan.name | split: ' (' | first | json }}, "price": {{ a.price }} }
+      {%- endfor -%}
+    ]
+  }
+{%- endfor -%}
+]
+{%- endcapture -%}
+
+<div class="uikit uikit-section uikit-cbox"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="uikit-container">
+    <curated-box class="uikit-cbox__app" data-min="{{ plan_min_cents }}" data-style-name="{{ style_name | escape }}" data-size-name="{{ size_name | escape }}">
+      <script type="application/json" data-cbox-variants>{{ variants_json | strip_newlines }}</script>
+      <div class="uikit-cbox__grid">
+        <div class="uikit-cbox__media">
+          <div class="uikit-media uikit-cbox__img" style="--uk-ratio: 1;">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'style' and block.settings.image != blank -%}
+                {%- assign style_key = block.settings.style_value | escape -%}
+                <img src="{{ block.settings.image | image_url: width: 1200 }}" srcset="{{ block.settings.image | image_url: width: 600 }} 600w, {{ block.settings.image | image_url: width: 900 }} 900w, {{ block.settings.image | image_url: width: 1200 }} 1200w" sizes="(min-width: 990px) 560px, 100vw" width="1200" height="1200" loading="lazy" alt="{{ style_key }}" data-cbox-img="{{ style_key }}" hidden>
+              {%- endif -%}
+            {%- endfor -%}
+            <span class="uikit-stat uikit-stat--bl" data-cbox-stat hidden><b class="uikit-stat__value" data-cbox-stat-val></b><span class="uikit-stat__label" data-cbox-stat-label></span><small class="uikit-stat__note">Values vary by sample and season.</small></span>
+          </div>
+          <div class="uikit-cbox__inside">
+            <p class="uikit-overline">{{ s.contents_heading | default: "What's in the box" }}</p>
+            <ul class="uikit-cbox__list" role="list" data-cbox-contents></ul>
+            {%- if s.contents_note != blank -%}<p class="uikit-body-s uikit-muted">{{ s.contents_note }}</p>{%- endif -%}
+          </div>
+        </div>
+
+        <div class="uikit-cbox__panel">
+          {%- if s.eyebrow != blank -%}<p class="uikit-overline">{{ s.eyebrow }}</p>{%- endif -%}
+          {%- if s.heading != blank -%}<h2 class="uikit-h2 uikit-cbox__heading">{{ s.heading }}</h2>{%- endif -%}
+          {%- if s.show_reviews and rating != blank -%}
+            <p class="uikit-body-s uikit-cbox__rating"><span class="uikit-cbox__stars" aria-hidden="true">★★★★★</span> {{ rating | round: 2 }} from {{ rating_count }} reviews of our Curated Boxes</p>
+          {%- endif -%}
+          {%- if s.text != blank -%}<div class="uikit-body-m uikit-prose">{{ s.text }}</div>{%- endif -%}
+
+          <div class="uikit-cbox__step">
+            <p class="uikit-cbox__label">{{ s.style_label | default: 'Choose your box' }}</p>
+            <div class="uikit-cbox__styles" role="radiogroup" aria-label="{{ style_name | escape }}">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'style' -%}
+                  <button type="button" class="uikit-cbox__style" role="radio" aria-checked="false" data-cbox-style="{{ block.settings.style_value | escape }}" {{ block.shopify_attributes }}>
+                    {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 200 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}
+                    <span class="uikit-cbox__style-body">
+                      <b>{{ block.settings.style_value }}</b>
+                      <span class="uikit-cbox__style-desc">{{ block.settings.description | strip_html }}</span>
+                      <span class="uikit-cbox__style-meta" data-cbox-style-meta="{{ block.settings.style_value | escape }}"></span>
+                    </span>
+                    <i class="uikit-cbox__radio" aria-hidden="true"></i>
+                  </button>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+
+          <div class="uikit-cbox__step">
+            <p class="uikit-cbox__label">{{ s.size_label | default: 'Choose your size' }}</p>
+            <div class="uikit-cbox__sizes" role="radiogroup" aria-label="{{ size_name | escape }}">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'size' -%}
+                  <button type="button" class="uikit-cbox__size" role="radio" aria-checked="false" data-cbox-size="{{ block.settings.size_value | escape }}" {{ block.shopify_attributes }}>
+                    {%- if block.settings.badge != blank -%}<span class="uikit-cbox__badge">{{ block.settings.badge }}</span>{%- endif -%}
+                    <b>{{ block.settings.size_value }}</b>
+                    {%- if block.settings.tagline != blank -%}<span class="uikit-cbox__size-tag">{{ block.settings.tagline }}</span>{%- endif -%}
+                    <span class="uikit-cbox__size-meta" data-cbox-size-meta="{{ block.settings.size_value | escape }}"></span>
+                  </button>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+
+          <div class="uikit-cbox__step">
+            <p class="uikit-cbox__label">How would you like it delivered</p>
+            <div class="uikit-cbox__toggle">
+              <button type="button" class="uikit-cbox__opt" data-cbox-plan="onetime" aria-pressed="false">
+                <i class="uikit-cbox__radio" aria-hidden="true"></i>
+                <span class="uikit-cbox__opt-name">One-time purchase</span>
+                <span class="uikit-cbox__opt-price" data-cbox-price-otp></span>
+                <span class="uikit-cbox__opt-note">We ship Tuesdays &amp; Wednesdays every week.</span>
+              </button>
+              <button type="button" class="uikit-cbox__opt is-active" data-cbox-plan="subscribe" aria-pressed="true">
+                <i class="uikit-cbox__radio" aria-hidden="true"></i>
+                <span class="uikit-cbox__opt-name">Subscribe &amp; Save <span data-cbox-save></span></span>
+                <span class="uikit-cbox__opt-price"><span data-cbox-price-sub></span> <s data-cbox-price-was></s></span>
+                <span class="uikit-cbox__opt-note" data-cbox-sub-note></span>
+              </button>
+            </div>
+            <label class="uikit-cbox__freq" data-cbox-freq-wrap>
+              <span>Delivery</span>
+              <select data-cbox-freq aria-label="Delivery frequency"></select>
+            </label>
+            <ul class="uikit-cbox__why" role="list" aria-label="Subscriber benefits" data-cbox-why></ul>
+          </div>
+
+          <div class="uikit-cbox__cta">
+            <button type="button" class="uikit-btn uikit-btn--primary uikit-cbox__add" data-cbox-add>Add to my box</button>
+            <p class="uikit-body-s uikit-muted" data-cbox-note>{{ s.ship_note | default: 'Arrives snap frozen. Taxes and shipping calculated at checkout.' }}</p>
+            <p class="uikit-body-s uikit-cbox__error" data-cbox-error hidden></p>
+          </div>
+        </div>
+      </div>
+    </curated-box>
+  </div>
+</div>
+
+<style>
+  .uikit-cbox__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+  @media (min-width: 990px) { .uikit-cbox__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; } .uikit-cbox__media { position: sticky; top: 96px; } }
+  .uikit-cbox__media { display: grid; gap: 18px; }
+  .uikit-cbox__img img[hidden] { display: none; }
+  .uikit-cbox__inside { display: grid; gap: 10px; padding: 18px 20px; background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); }
+  .uikit-cbox__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .uikit-cbox__list li { display: flex; justify-content: space-between; gap: 12px; font-family: var(--uk-font-body); font-size: 14px; color: var(--uk-text); padding-bottom: 6px; border-bottom: 1px solid var(--uk-rule); }
+  .uikit-cbox__list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .uikit-cbox__list b { font-weight: 600; color: var(--uk-heading); white-space: nowrap; }
+  .uikit-cbox__list small { color: var(--uk-muted); }
+  .uikit-cbox__panel { display: grid; gap: 18px; }
+  .uikit .uikit-cbox__heading { margin: 0; }
+  .uikit-cbox__rating { margin: 0; }
+  .uikit-cbox__stars { color: var(--uk-gold); letter-spacing: 1px; }
+  .uikit-cbox__step { display: grid; gap: 10px; }
+  .uikit-cbox__label { margin: 0; font-family: var(--uk-font-body); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--uk-muted); }
+  .uikit-cbox__styles { display: grid; gap: 8px; }
+  .uikit-cbox__style { display: grid; grid-template-columns: 56px minmax(0, 1fr) 18px; gap: 12px; align-items: center; width: 100%; padding: 10px 12px; border: 1px solid var(--uk-rule); border-radius: 14px; background: var(--uk-white); text-align: left; cursor: pointer; font: inherit; color: inherit; }
+  .uikit-cbox__style img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; }
+  .uikit-cbox__style-body { display: grid; gap: 2px; min-width: 0; }
+  .uikit-cbox__style b { font-family: var(--uk-font-body); font-size: 15px; font-weight: 600; color: var(--uk-heading); }
+  .uikit-cbox__style-desc { font-family: var(--uk-font-body); font-size: 12px; line-height: 1.35; color: var(--uk-muted); }
+  .uikit-cbox__style-meta { font-family: var(--uk-font-body); font-size: 12px; font-weight: 600; color: var(--uk-gold); }
+  .uikit-cbox__style-meta small { font-weight: 500; color: var(--uk-muted); }
+  .uikit-cbox__radio { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(17,24,39,.35); display: block; }
+  .uikit-cbox__style[aria-checked="true"], .uikit-cbox__size[aria-checked="true"], .uikit-cbox__opt.is-active { border-color: var(--uk-heading); box-shadow: 0 0 0 1px var(--uk-heading); }
+  .uikit-cbox__style[aria-checked="true"] .uikit-cbox__radio, .uikit-cbox__opt.is-active .uikit-cbox__radio { border: 5px solid var(--uk-heading); }
+  .uikit-cbox__sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .uikit-cbox__size { position: relative; display: grid; gap: 2px; padding: 12px 12px; border: 1px solid var(--uk-rule); border-radius: 14px; background: var(--uk-white); text-align: left; cursor: pointer; font: inherit; color: inherit; }
+  .uikit-cbox__size b { font-family: var(--uk-font-body); font-size: 14px; font-weight: 600; color: var(--uk-heading); }
+  .uikit-cbox__size-tag { font-family: var(--uk-font-body); font-size: 11px; color: var(--uk-muted); }
+  .uikit-cbox__size-meta { font-family: var(--uk-font-body); font-size: 12px; font-weight: 600; color: var(--uk-heading); margin-top: 4px; }
+  .uikit-cbox__size-meta small { display: block; font-weight: 400; color: var(--uk-muted); }
+  .uikit-cbox__badge { position: absolute; top: -9px; right: 10px; font-family: var(--uk-font-body); font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--uk-gold); color: #fff; }
+  .uikit-cbox__toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .uikit-cbox__opt { display: grid; grid-template-columns: 16px 1fr; column-gap: 8px; row-gap: 2px; align-content: start; width: 100%; padding: 10px 12px; border: 1px solid var(--uk-rule); border-radius: 12px; background: var(--uk-white); text-align: left; cursor: pointer; font: inherit; color: inherit; }
+  .uikit-cbox__opt .uikit-cbox__radio { width: 16px; height: 16px; margin-top: 1px; }
+  .uikit-cbox__opt.is-active .uikit-cbox__radio { border-width: 4.5px; }
+  .uikit-cbox__opt-name { font-family: var(--uk-font-body); font-size: 14px; font-weight: 500; line-height: 1.25; color: var(--uk-heading); }
+  .uikit-cbox__opt-price { grid-column: 2; font-family: var(--uk-font-body); font-size: 14px; font-weight: 600; color: var(--uk-heading); }
+  .uikit-cbox__opt-price s { font-weight: 400; color: var(--uk-muted); margin-left: 4px; }
+  .uikit-cbox__opt-note { grid-column: 2; font-family: var(--uk-font-body); font-size: 11px; line-height: 1.3; color: var(--uk-muted); }
+  .uikit-cbox__freq { display: flex; align-items: center; gap: 10px; }
+  .uikit-cbox__freq[hidden] { display: none; }
+  .uikit-cbox__freq span { font-family: var(--uk-font-body); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--uk-muted); }
+  .uikit-cbox__freq select { flex: 1; height: 34px; border-radius: 999px; padding: 0 12px; font: inherit; font-size: 13px; font-weight: 500; border: 1px solid var(--uk-rule); background: var(--uk-white); color: inherit; }
+  .uikit-cbox__why { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: var(--uk-font-body); font-size: 11px; font-weight: 500; color: var(--uk-heading); }
+  .uikit-cbox__why[hidden] { display: none; }
+  .uikit-cbox__why li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .uikit-cbox__why li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--uk-gold); flex: none; }
+  .uikit-cbox__cta { display: grid; gap: 8px; }
+  .uikit-cbox__add { width: 100%; min-height: 54px; font-size: 16px; }
+  .uikit-cbox__add[disabled] { opacity: .6; cursor: default; }
+  .uikit-cbox__cta p { margin: 0; text-align: center; }
+  .uikit-cbox__error { color: #a33; }
+  .uikit-cbox__error[hidden] { display: none; }
+  @media (max-width: 749px) { .uikit-cbox__sizes { grid-template-columns: 1fr; } .uikit-cbox__toggle { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+(function () {
+  if (customElements.get('curated-box')) return;
+  const money = (c) => '$' + (Math.round(c) / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const moneyShort = (c) => money(c).replace(/\.00$/, '');
+  const mg = (n) => Math.round(n).toLocaleString('en-US');
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const shortName = (n) => String(n || '').replace(/\s*\([^)]*\)\s*$/, '');
+  class CuratedBox extends HTMLElement {
+    connectedCallback() {
+      try { this.variants = JSON.parse(this.querySelector('[data-cbox-variants]').textContent) || []; } catch (e) { this.variants = []; }
+      this.min = parseInt(this.dataset.min || '0', 10);
+      const first = this.variants.find((v) => v.available) || this.variants[0] || {};
+      this.boxStyle = first.style; this.boxSize = first.size; this.plan = 'subscribe';
+      this.freq = (first.plans && first.plans[0]) ? String(first.plans[0].id) : '';
+      this.addEventListener('click', (e) => {
+        const st = e.target.closest('[data-cbox-style]'); if (st) { this.boxStyle = st.dataset.cboxStyle; this.render(); return; }
+        const sz = e.target.closest('[data-cbox-size]'); if (sz) { this.boxSize = sz.dataset.cboxSize; this.render(); return; }
+        const pl = e.target.closest('[data-cbox-plan]'); if (pl) { this.plan = pl.dataset.cboxPlan; this.render(); return; }
+        if (e.target.closest('[data-cbox-add]')) this.add();
+      });
+      this.addEventListener('change', (e) => { if (e.target.matches('[data-cbox-freq]')) { this.freq = e.target.value; this.render(); } });
+      this.render();
+    }
+    current() { return this.variants.find((v) => v.style === this.boxStyle && v.size === this.boxSize) || null; }
+    bySize(size) { return this.variants.find((v) => v.style === this.boxStyle && v.size === size); }
+    render() {
+      const v = this.current(); if (!v) return;
+      const plan = (v.plans || []).find((p) => String(p.id) === this.freq) || (v.plans || [])[0] || null;
+      if (plan) this.freq = String(plan.id);
+      const subPrice = plan ? plan.price : v.price, saves = v.price - subPrice;
+      /* image + stat */
+      this.querySelectorAll('[data-cbox-img]').forEach((img) => { img.hidden = img.dataset.cboxImg !== this.boxStyle; });
+      const stat = this.querySelector('[data-cbox-stat]');
+      if (stat) { stat.hidden = !(v.omega > 0); if (v.omega > 0) { this.querySelector('[data-cbox-stat-val]').textContent = mg(v.omega) + ' mg'; this.querySelector('[data-cbox-stat-label]').textContent = `EPA+DHA across the box's ${v.portions} portions, as tested`; } }
+      /* contents */
+      const list = this.querySelector('[data-cbox-contents]');
+      if (list) list.innerHTML = (v.components || []).map((c) => `<li><span>${esc(shortName(c.name))} <small>· ${esc(String(c.name).match(/\(([^)]*)\)/)?.[1] || '')}</small></span><b>× ${c.quantity}</b></li>`).join('');
+      /* style cards */
+      this.querySelectorAll('[data-cbox-style]').forEach((b) => b.setAttribute('aria-checked', b.dataset.cboxStyle === this.boxStyle ? 'true' : 'false'));
+      this.querySelectorAll('[data-cbox-style-meta]').forEach((m) => {
+        const vs = this.variants.filter((x) => x.style === m.dataset.cboxStyleMeta && x.available);
+        if (!vs.length) { m.textContent = ''; return; }
+        const cheapest = vs.reduce((a, b) => (a.price <= b.price ? a : b));
+        const per = cheapest.portions ? cheapest.omega / cheapest.portions : 0;
+        m.innerHTML = (per ? `${mg(per)} mg EPA+DHA per portion` : '') + ` <small>· from ${moneyShort(cheapest.price)}</small>`;
+      });
+      /* size cards */
+      this.querySelectorAll('[data-cbox-size]').forEach((b) => { const sv = this.bySize(b.dataset.cboxSize); b.setAttribute('aria-checked', b.dataset.cboxSize === this.boxSize ? 'true' : 'false'); b.disabled = !sv || !sv.available; });
+      this.querySelectorAll('[data-cbox-size-meta]').forEach((m) => {
+        const sv = this.bySize(m.dataset.cboxSizeMeta); if (!sv) { m.textContent = ''; return; }
+        const sp = (sv.plans && sv.plans[0]) ? sv.plans[0].price : sv.price;
+        const n = parseInt(sv.size, 10) || sv.portions || 0;
+        m.innerHTML = `${moneyShort(this.plan === 'subscribe' ? sp : sv.price)}${n ? ` <small>${money((this.plan === 'subscribe' ? sp : sv.price) / n)} per portion</small>` : ''}`;
+      });
+      /* delivery */
+      this.querySelectorAll('[data-cbox-plan]').forEach((b) => { const on = b.dataset.cboxPlan === this.plan; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
+      const set = (sel, t) => { const el = this.querySelector(sel); if (el) el.textContent = t; };
+      set('[data-cbox-price-otp]', money(v.price)); set('[data-cbox-price-sub]', money(subPrice)); set('[data-cbox-price-was]', money(v.price));
+      set('[data-cbox-save]', saves > 0 ? money(saves) : '');
+      const freqSel = this.querySelector('[data-cbox-freq]'), freqWrap = this.querySelector('[data-cbox-freq-wrap]');
+      if (freqSel) { freqSel.innerHTML = (v.plans || []).map((p) => `<option value="${p.id}"${String(p.id) === this.freq ? ' selected' : ''}>${esc(p.name)}</option>`).join(''); }
+      if (freqWrap) freqWrap.hidden = this.plan !== 'subscribe' || !(v.plans || []).length;
+      const days = (v.plans || []).map((p) => (String(p.name).match(/(\d+)/) || [])[1]).filter(Boolean).filter((d, i, a) => a.indexOf(d) === i);
+      const daysText = days.length > 1 ? days.slice(0, -1).join(', ') + ' or ' + days[days.length - 1] + ' days' : (days[0] ? days[0] + ' days' : '');
+      const why = [saves > 0 ? `${Math.round((saves / v.price) * 100)}% off every box` : '', daysText ? `Every ${daysText}, your call` : '', 'Pause, skip or cancel anytime'].filter(Boolean);
+      const whyEl = this.querySelector('[data-cbox-why]');
+      if (whyEl) { whyEl.innerHTML = why.map((w) => `<li>${esc(w)}</li>`).join(''); whyEl.hidden = this.plan === 'subscribe'; }
+      set('[data-cbox-sub-note]', this.plan === 'subscribe' ? `${saves > 0 ? "You're saving " + money(saves) + '. ' : ''}${why.slice(1).join('. ')}.` : (daysText ? `Delivered every ${daysText}.` : ''));
+      const add = this.querySelector('[data-cbox-add]');
+      if (add) { add.disabled = !v.available; add.textContent = v.available ? `Add to my box · ${money(this.plan === 'subscribe' ? subPrice : v.price)}` : 'Sold out'; }
+    }
+    async add() {
+      const v = this.current(); if (!v) return;
+      const btn = this.querySelector('[data-cbox-add]'), err = this.querySelector('[data-cbox-error]');
+      const body = { items: [{ id: v.id, quantity: 1 }] };
+      if (this.plan === 'subscribe' && this.freq) body.items[0].selling_plan = Number(this.freq);
+      btn.disabled = true; const label = btn.textContent; btn.textContent = 'Adding…'; if (err) err.hidden = true;
+      try {
+        const res = await fetch(((window.theme && theme.routes && theme.routes.cart_add_url) || '/cart/add') + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+        const j = await res.json().catch(() => null);
+        if (!res.ok || (j && j.status)) throw new Error((j && j.description) || 'Could not add that box.');
+        /* the theme's own refresh: the drawer re-renders itself and opens (assets/cart.js) */
+        document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { source: 'curated-box', open: true } }));
+      } catch (e) { if (err) { err.textContent = e.message || 'Something went wrong.'; err.hidden = false; } }
+      finally { btn.disabled = false; btn.textContent = label; }
+    }
+  }
+  customElements.define('curated-box', CuratedBox);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "UI kit — curated box",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id" },
+    { "type": "product", "id": "product", "label": "Product", "info": "One product with a Style option and a Size option." },
+    { "type": "text", "id": "style_option_name", "label": "Style option name", "default": "Style" },
+    { "type": "text", "id": "size_option_name", "label": "Size option name", "default": "Size" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get started with a curated box" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "show_reviews", "label": "Show the product rating", "default": true },
+    { "type": "text", "id": "style_label", "label": "Style step label", "default": "Choose your box" },
+    { "type": "text", "id": "size_label", "label": "Size step label", "default": "Choose your size" },
+    { "type": "text", "id": "contents_heading", "label": "Contents heading", "default": "What's in the box" },
+    { "type": "text", "id": "contents_note", "label": "Contents note" },
+    { "type": "text", "id": "ship_note", "label": "Note under the button" }
+  ],
+  "blocks": [
+    { "type": "style", "name": "Box style", "settings": [
+      { "type": "text", "id": "style_value", "label": "Style option value" },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "richtext", "id": "description", "label": "Description" }
+    ]},
+    { "type": "size", "name": "Box size", "settings": [
+      { "type": "text", "id": "size_value", "label": "Size option value" },
+      { "type": "text", "id": "tagline", "label": "Tagline" },
+      { "type": "text", "id": "badge", "label": "Badge" }
+    ]}
+  ],
+  "presets": [{ "name": "UI kit — curated box" }]
+}
+{% endschema %}
