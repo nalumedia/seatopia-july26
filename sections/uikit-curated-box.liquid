@@ -29,7 +29,8 @@
     endif
   endfor
   assign plan_min_cents = settings.threshold_amount | default: '125' | strip | times: 100
-  assign rating = p.metafields.reviews.rating.value
+  assign rating_obj = p.metafields.reviews.rating.value
+  assign rating = rating_obj.rating | default: rating_obj
   assign rating_count = p.metafields.reviews.rating_count.value
 -%}
 {%- capture variants_json -%}
