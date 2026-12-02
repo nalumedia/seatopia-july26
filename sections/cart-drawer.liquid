@@ -112,6 +112,14 @@
 /* empty state */
 .cart-drawer .drawer__empty-text { font-family: var(--uk-font-heading); font-weight: 300; color: var(--uk-heading); }
 .cart-drawer .drawer__empty-collections a { font-weight: 500; color: var(--uk-heading); }
+/* empty state: the favorites card needs the full drawer width, not the centred column */
+.cart-drawer .drawer__empty { width: 100%; max-width: none; }
+.cart-drawer .drawer__empty .cart-favs { text-align: left; }
+.cart-drawer .drawer__empty .cart-fav { grid-template-columns: 56px 1fr auto; }
+.cart-drawer .cart-fav__packs { gap: 6px; }
+.cart-drawer .cart-fav__pack { min-width: 30px; height: 26px; }
+.cart-drawer .drawer__empty-message { color: var(--uk-muted); }
+.cart-drawer .drawer__empty-collections a { background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: 12px; padding: 14px 18px; }
 @media (max-width: 749px) {
   .cart-drawer .drawer__header { padding: 24px 20px 14px; }
   .cart-drawer .drawer__title { font-size: 30px; }
