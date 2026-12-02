@@ -1,0 +1,459 @@
+{
+  "sections": {
+    "main-product": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "text": "{{ product.vendor }}",
+            "text_size": "text-base"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "product-title-md",
+            "title_size_mobile": "product-title-md",
+            "show_price": true,
+            "show_rating": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "text_size": "text-base"
+          }
+        },
+        "countdown": {
+          "type": "countdown",
+          "settings": {
+            "heading": "Hurry up!",
+            "subheading": "Sale end in:",
+            "color_text": "#ee1c25",
+            "color_background": "#fdd4cd",
+            "gradient_background": ""
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "show_variant_labels": true,
+            "picker_type": "button",
+            "enable_color_swatches": true,
+            "color_swatch_type": "color",
+            "size_chart": ""
+          }
+        },
+        "inventory": {
+          "type": "inventory",
+          "settings": {
+            "inventory_threshold": 15,
+            "show_inventory_transfer": true,
+            "show_inventory_quantity": "low",
+            "color_scheme": "accent-1"
+          }
+        },
+        "subscription_CThHTM": {
+          "type": "subscription",
+          "settings": {
+            "subscription-title": "",
+            "hide_product_id": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_price": true,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "enable_back_in_stock": true,
+            "show_back_in_stock_name": false,
+            "show_back_in_stock_phone": false
+          }
+        },
+        "product_bundle_6wW6de": {
+          "type": "product_bundle",
+          "settings": {
+            "icon": "heart",
+            "icon_width": 20,
+            "heading": "Add these favorites to your box",
+            "products": [
+              "mcfarland-springs-trout-hot-dogs",
+              "lab-tested-salmon-roe-caviar",
+              "king-salmon"
+            ],
+            "metafield": "",
+            "opened": true,
+            "clickable": true
+          }
+        },
+        "complementary": {
+          "type": "complementary",
+          "settings": {
+            "heading": "Pairs well with",
+            "product_limit": 4,
+            "show_vendor": false,
+            "show_price": true
+          }
+        },
+        "text_Th7cYq": {
+          "type": "text",
+          "settings": {
+            "icon": "truck",
+            "icon_width": 20,
+            "text": "Blast-frozen, with a frozen delivery guarantee",
+            "text_size": "text-base"
+          }
+        },
+        "text_fTFEKp": {
+          "type": "text",
+          "settings": {
+            "icon": "check_mark",
+            "icon_width": 20,
+            "text": "Every supplier is third-party tested for nutrition, mercury and microplastics",
+            "text_size": "text-base"
+          }
+        },
+        "text_Fwgp7Y": {
+          "type": "text",
+          "settings": {
+            "icon": "support",
+            "icon_width": 20,
+            "text": "FREE virtual cooking class with every order",
+            "text_size": "text-base"
+          }
+        },
+        "icon_list_xPzcE7": {
+          "type": "icon_list",
+          "settings": {
+            "heading": "Lab testing results",
+            "enable_carousel": false,
+            "show_below_media": true
+          }
+        },
+        "sticky_buy_button": {
+          "type": "sticky_buy_button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "description",
+        "countdown",
+        "variant_picker",
+        "inventory",
+        "subscription_CThHTM",
+        "buy_buttons",
+        "product_bundle_6wW6de",
+        "complementary",
+        "text_Th7cYq",
+        "text_fTFEKp",
+        "text_Fwgp7Y",
+        "icon_list_xPzcE7",
+        "sticky_buy_button"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_sticky_info": true,
+        "media_size": 66,
+        "gallery_layout": "scroll",
+        "thumbnail_position": "beside",
+        "image_ratio": "adapt_first",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "mobile_layout": "full_width",
+        "image_ratio_mobile": "adapt_first",
+        "mobile_thumbnail": false,
+        "padding_top": 0,
+        "padding_bottom": 84,
+        "divider": false,
+        "full_width": true,
+        "rounded": false
+      }
+    },
+    "panels": {
+      "type": "uikit-panels",
+      "settings": {
+        "eyebrow": "The Seatopia Standard",
+        "anchor": "lab-panels",
+        "heading": "Our Rainbow Trout Fillet, by the numbers",
+        "text": "<p>Every supplier is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard. Here is what Edacious measured in our Rainbow Trout Fillet, per 6 oz fillet.</p>",
+        "footnote": "<p>Our limit is 0.1 ppm methylmercury, a tenth of the FDA action level. LOQ is the lowest level the lab can measure. Nutrition results describe tested samples; values vary by sample and season.</p>"
+      },
+      "blocks": {
+        "p_trout": {
+          "type": "panel",
+          "settings": {
+            "name": "Rainbow Trout Fillet",
+            "detail": "6 oz, skin-on",
+            "portion": "6 oz fillet",
+            "headline_value": "1,499 mg",
+            "headline_label": "EPA+DHA",
+            "stat_1": "Protein::37.4 g",
+            "stat_2": "Vitamin D::27.5 mcg",
+            "stat_3": "Selenium::44.5 mcg",
+            "stat_4": "Omega 6:3 ratio::0.62",
+            "stat_5": "Mercury::Below LOQ",
+            "note": "Means across Edacious samples tested November 2025 to November 2026: 424 mg EPA and 1,075 mg DHA per fillet. Lead, cadmium and inorganic arsenic also came back below LOQ.",
+            "recipe": "seafood-recipes/white-bean-potato-salad-with-rainbow-trout-and-aromatics"
+          }
+        }
+      },
+      "block_order": [
+        "p_trout"
+      ]
+    },
+    "steps": {
+      "type": "uikit-how-it-works",
+      "settings": {
+        "heading": "Crisp skin, about ten minutes."
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/trout_side.png",
+            "title": "Thaw it in the fridge",
+            "text": "Take the fillet out of the vacuum bag, set it on a plate under a paper towel, and leave it overnight. Never on the counter or in the sealed packaging."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/trout_skindown.png",
+            "title": "Pat dry, salt, skin side down",
+            "text": "Pat the skin dry, salt both sides, and lay it skin side down in a hot, lightly oiled pan. Press it flat for ten seconds so the thin skin crisps evenly. Four to five minutes, until the flesh turns opaque most of the way up."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/trout_close_up.jpg",
+            "title": "Flip for a minute, then rest",
+            "text": "Turn it for the last minute, rest it for two, and finish with lemon or brown butter. The FDA conservatively suggests cooking to an internal temperature of 145 °F."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "farm": {
+      "type": "uikit-feature",
+      "settings": {
+        "image": "shopify://shop_images/McFarland_Susan_river.jpg",
+        "image_side": "left",
+        "ratio": "4 / 3",
+        "eyebrow": "The farm",
+        "heading": "Raised in spring water at the headwaters of the Susan River.",
+        "heading_is_quote": false,
+        "text": "<p>McFarland Springs is a family-run farm outside Susanville, California. Biologist David McFarland started it in 1984 to raise Eagle Lake rainbow trout, a strain that was once endangered, on land. The water surfaces from a mountain spring on the property at 40 to 60 °F year round and moves through low-density raceways by gravity.</p><p>What the trout eat, and why the farm does it that way, is on the farm page, with the lab panels.</p>",
+        "cta_label": "Visit McFarland Springs",
+        "cta_link": "shopify://pages/mcfarland-springs"
+      }
+    },
+    "doctors": {
+      "type": "uikit-trust",
+      "settings": {
+        "heading": "Trusted by doctors and thousands of subscribers",
+        "text": "What the doctors who eat it say.",
+        "stat_1": "54,000+::orders delivered",
+        "stat_2": "Thousands::of subscribers",
+        "stat_3": "140+::analytes on our lab panel"
+      },
+      "blocks": {
+        "d_hyman": {
+          "type": "doctor",
+          "settings": {
+            "image": "shopify://shop_images/05212021_Mark_Hyman9087-Edit.jpg",
+            "name": "Dr. Mark Hyman, MD",
+            "role": "Functional medicine physician",
+            "disclosure": "Paid partner",
+            "quote": "“We are what our food eats.”",
+            "link": "shopify://pages/mark-hyman",
+            "link_label": "Why he supports Seatopia"
+          }
+        },
+        "d_norwitz": {
+          "type": "doctor",
+          "settings": {
+            "image": "shopify://shop_images/Nick_1.webp",
+            "name": "Dr. Nick Norwitz, MD PhD",
+            "role": "Physician and researcher",
+            "disclosure": "Paid partner",
+            "quote": "“Given how much seafood I eat, quality matters. Seatopia delivers on nutrient density and purity, while proving that exceptional nutrition and regenerative aquaculture can go hand in hand.”",
+            "link": "/pages/nick-norwitz-seatopia",
+            "link_label": "Why he supports Seatopia"
+          }
+        },
+        "d_means": {
+          "type": "doctor",
+          "settings": {
+            "image": "shopify://shop_images/DrCaseyMeans-Seatopia-33.jpg",
+            "name": "Dr. Casey Means, MD",
+            "role": "Physician and author",
+            "disclosure": "",
+            "quote": "“Regenerative aquaculture is seafood production that enhances, rather than depletes, the oceans.”",
+            "link": "/pages/casey-means-good-energy",
+            "link_label": "Why she supports Seatopia"
+          }
+        }
+      },
+      "block_order": [
+        "d_hyman",
+        "d_norwitz",
+        "d_means"
+      ]
+    },
+    "faq": {
+      "type": "uikit-faq",
+      "settings": {
+        "heading": "Trout questions, answered",
+        "faq_schema": false,
+        "footnote": "<p>Nutrition results describe tested samples; values vary by sample and season. Dr. Mark Hyman and Dr. Nick Norwitz are paid partners. <a href=\"/policies/shipping-policy\">Frozen delivery guarantee terms</a>.</p>"
+      },
+      "blocks": {
+        "q_what": {
+          "type": "question",
+          "settings": {
+            "question": "What is Eagle Lake rainbow trout?",
+            "answer": "<p>Eagle Lake rainbow trout is a strain of rainbow trout (<em>Oncorhynchus mykiss</em>) native to Eagle Lake in Lassen County, California, a short drive from the farm. McFarland Springs has raised it on land since 1984. Ours arrives as 6 oz skin-on fillets, one fillet per serving, blast-frozen to -10°F and vacuum sealed.</p>"
+          }
+        },
+        "q_cook": {
+          "type": "question",
+          "settings": {
+            "question": "How do I cook a skin-on trout fillet?",
+            "answer": "<p>Thaw it overnight in the fridge, pat the skin dry and salt both sides. Lay it skin side down in a hot, lightly oiled pan and press it flat for ten seconds; the skin is thin and crisps fast, so keep the heat up and don’t move it. After four to five minutes, when the flesh has turned opaque most of the way up, turn it for a final minute and rest it for two.</p><p>Sweet, mild and fine-flaked, it takes lemon, brown butter, dill or a quick pan sauce. The FDA conservatively suggests cooking to an internal temperature of 145 °F.</p>"
+          }
+        },
+        "q_serving": {
+          "type": "question",
+          "settings": {
+            "question": "How much is one fillet?",
+            "answer": "<p>One 6 oz fillet is one serving.</p><p>We consider one portion to be 4 to 6 ounces of cooked fish, which matches the FDA’s definition of a serving of seafood. That is the guideline behind how much fish by weight goes into a box described in servings. Some of our fish, such as king salmon, come in larger pieces of 7.5 to 8.5 oz, so a single piece can be two nutritional servings.</p><p>Many of our members work with a nutritionist or practitioner, or use an app, to decide what they should be eating for protein, fats or specific nutrients. The right amount and frequency for you is personal, and our job is to give you the data that makes the decision easy.</p>"
+          }
+        },
+        "q_test": {
+          "type": "question",
+          "settings": {
+            "question": "How often do you test?",
+            "answer": "<p>All new species from new farms are tested before joining the Seatopia portfolio. For example, branzino is a species we buy from Esteros Lubimar, a farm. We then test multiple samples from all suppliers at random to make sure they stay compliant with the standard.</p><p>Testing random samples is the best way for us to keep products compliant today. As testing costs come down we will increase both the frequency and the number of analytes.</p>"
+          }
+        },
+        "q_mercury": {
+          "type": "question",
+          "settings": {
+            "question": "Is your seafood mercury free?",
+            "answer": "<p>Most fish naturally contain trace amounts of mercury, and it is close to impossible to find seafood that is genuinely “mercury free.” Mercury can sit below what a test can detect, so “mercury free” may not be true even when a result reads zero.</p><p>That is why we talk about mercury <strong>safe</strong> instead, and why we define it: our standard is 0.1 ppm methylmercury or below, a tenth of the FDA’s 1.0 ppm action level. Every supplier is tested against that standard before we approve them, then audited at random to make sure they stay compliant.</p><p>We also test selenium and look at the selenium-to-mercury ratio, because selenium in fish binds mercury so that less of it is absorbed.</p><p>FDA and EPA recommend 2 to 3 servings a week, 4 oz each, from their “Best Choices” list for people who are pregnant or breastfeeding. Salmon is on that list.</p>"
+          }
+        },
+        "q_micro": {
+          "type": "question",
+          "settings": {
+            "question": "Is it microplastic free?",
+            "answer": "<p><strong>We do not claim to be “microplastic free.”</strong> As with mercury, particles could exist below what a test can detect, and some scientists think nanoparticles may be everywhere on earth.</p><p>What we can say is that samples from every farm in the Seatopia portfolio have been tested and no microplastics were detected, which means no particles showed up down to 1 micron: a thousandth of a millimetre. We ship samples straight from our warehouse to the lab, so it is the same fish that gets shipped to you, already cut, blast frozen and vacuum sealed in its packaging.</p><p>Our fish is vacuum-sealed for freshness and safety, and the best available science suggests microplastics come more from what is inside the fish than from what it is wrapped in. Microplastics usually enter a fish through the food chain, when it eats contaminated prey or feed. That is why we lab test the edible portion of the fish itself. If a sample does not pass our microplastic threshold, we do not sell that fish.</p>"
+          }
+        },
+        "q_ship": {
+          "type": "question",
+          "settings": {
+            "question": "How is it shipped?",
+            "answer": "<p>Every fillet is individually vacuum sealed and blast-frozen to -10°F at harvest, then shipped frozen nationwide with a frozen delivery guarantee. Orders received by Tuesday 12pm EST ship that week and arrive 1–3 days after shipment. <a href=\"/policies/shipping-policy\">Frozen delivery guarantee terms</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_what",
+        "q_cook",
+        "q_serving",
+        "q_test",
+        "q_mercury",
+        "q_micro",
+        "q_ship"
+      ]
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "product_limit": 6,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "More from our farm partners",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "#fafafa",
+        "color_button_background": "#1c2427",
+        "color_button_gradient": "",
+        "padding_top": 68,
+        "padding_bottom": 64,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
+    },
+    "reviews": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_qjqwUD": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_qjqwUD"
+      ],
+      "settings": {
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    }
+  },
+  "order": [
+    "main-product",
+    "panels",
+    "steps",
+    "farm",
+    "doctors",
+    "faq",
+    "product-recommendations",
+    "reviews"
+  ]
+}
