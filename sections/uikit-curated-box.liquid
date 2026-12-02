@@ -301,10 +301,8 @@
         const res = await fetch(((window.theme && theme.routes && theme.routes.cart_add_url) || '/cart/add') + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
         const j = await res.json().catch(() => null);
         if (!res.ok || (j && j.status)) throw new Error((j && j.description) || 'Could not add that box.');
-        const cart = await fetch('/cart.js', { headers: { Accept: 'application/json' } }).then((r) => r.json()).catch(() => null);
-        if (window.theme && theme.pubsub && theme.pubsub.PUB_SUB_EVENTS && cart) theme.pubsub.publish(theme.pubsub.PUB_SUB_EVENTS.cartUpdate, { source: 'curated-box', cart });
+        /* the theme's own refresh: the drawer re-renders itself and opens (assets/cart.js) */
         document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { source: 'curated-box', open: true } }));
-        const drawer = document.querySelector('cart-drawer'); if (drawer && typeof drawer.show === 'function') drawer.show();
       } catch (e) { if (err) { err.textContent = e.message || 'Something went wrong.'; err.hidden = false; } }
       finally { btn.disabled = false; btn.textContent = label; }
     }
