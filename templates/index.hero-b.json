@@ -1597,6 +1597,57 @@
         "cta2_link": "",
         "note": ""
       }
+    },
+    "how_it_works": {
+      "type": "uikit-how-it-works",
+      "settings": {
+        "heading": "How Seatopia works",
+        "style": "editorial",
+        "cta_label": "Get Started",
+        "cta_link": "#curated-box",
+        "anchor": "how-it-works",
+        "spacing": "default"
+      },
+      "blocks": {
+        "h1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/ora-king-salmon-farm-2.jpg",
+            "title": "We source from farms we name",
+            "text": "Every farm is third-party certified and tested before it is approved. We publish the panels: mercury at or below 0.1 ppm, no microplastics detected, and omega-3s product by product.",
+            "stat_value": "",
+            "stat_label": "",
+            "stat_note": ""
+          }
+        },
+        "h2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hyman-uikit-step-box.jpg",
+            "title": "Choose a curated box, or build your own",
+            "text": "Pick a chef-curated box or build your own from single cuts. Order by Tuesday 12pm EST for delivery that week.",
+            "stat_value": "",
+            "stat_label": "",
+            "stat_note": ""
+          }
+        },
+        "h3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hyman-uikit-step-delivery.jpg",
+            "title": "Your seafood arrives at your door",
+            "text": "Blast-frozen at harvest, shipped Tuesdays and Wednesdays, and guaranteed to arrive frozen. Recipes from top chefs and cooking classes when you want them.",
+            "stat_value": "",
+            "stat_label": "",
+            "stat_note": ""
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3"
+      ]
     }
   },
   "order": [
@@ -1605,6 +1656,7 @@
     "multicolumn_with_icons_WdipEA",
     "1788968720a7a5a6cb",
     "custom_liquid_UB8bMU",
+    "how_it_works",
     "featured-product",
     "collection-list",
     "rich_text_BFR9mU",

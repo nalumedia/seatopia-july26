@@ -109,82 +109,6 @@
         "parallax_direction": "vertical"
       }
     },
-    "rich_text_CqnX7t": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_EagKLn": {
-          "type": "heading",
-          "settings": {
-            "heading": "Lab-tested, delicious seafood delivered to your door",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_Vx89fD": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Third-party lab tested, full of Omega-3s, tested to ≤ 0.1 ppm mercury &ndash; a tenth of the FDA action level, with no microplastics detected in third-party testing</p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "button_7UWzcR": {
-          "type": "button",
-          "settings": {
-            "button_label": "Get Started",
-            "button_link": "shopify://collections/build-your-own-box",
-            "button_style": "primary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_EagKLn",
-        "text_Vx89fD",
-        "button_7UWzcR"
-      ],
-      "name": "t:sections.rich-text.presets.name",
-      "settings": {
-        "custom-class": "",
-        "section_id": "",
-        "text_alignment": "center",
-        "text_alignment_mobile": "center",
-        "heading": "",
-        "heading_size": "title-md",
-        "heading_alignment": "text-center md:items-center",
-        "heading_width": "small",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "button_label": "",
-        "button_link": "",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 60,
-        "padding_bottom": 60,
-        "divider": false,
-        "narrow": true,
-        "rounded": false
-      }
-    },
     "image_with_text_overlay_k6LEdr": {
       "type": "image-with-text-overlay",
       "blocks": {
@@ -1740,15 +1664,84 @@
         "full_width": false,
         "rounded": true
       }
+    },
+    "how_it_works": {
+      "type": "uikit-how-it-works",
+      "settings": {
+        "heading": "How Seatopia works",
+        "style": "editorial",
+        "cta_label": "Get Started",
+        "cta_link": "#curated-box",
+        "anchor": "how-it-works",
+        "spacing": "default"
+      },
+      "blocks": {
+        "h1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/ora-king-salmon-farm-2.jpg",
+            "title": "We source from farms we name",
+            "text": "Every farm is third-party certified and tested before it is approved. We publish the panels: mercury at or below 0.1 ppm, no microplastics detected, and omega-3s product by product.",
+            "stat_value": "",
+            "stat_label": "",
+            "stat_note": ""
+          }
+        },
+        "h2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hyman-uikit-step-box.jpg",
+            "title": "Choose a curated box, or build your own",
+            "text": "Pick a chef-curated box or build your own from single cuts. Order by Tuesday 12pm EST for delivery that week.",
+            "stat_value": "",
+            "stat_label": "",
+            "stat_note": ""
+          }
+        },
+        "h3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hyman-uikit-step-delivery.jpg",
+            "title": "Your seafood arrives at your door",
+            "text": "Blast-frozen at harvest, shipped Tuesdays and Wednesdays, and guaranteed to arrive frozen. Recipes from top chefs and cooking classes when you want them.",
+            "stat_value": "",
+            "stat_label": "",
+            "stat_note": ""
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3"
+      ]
+    },
+    "hero_a": {
+      "type": "uikit-split-hero",
+      "settings": {
+        "layout": "centered",
+        "image_side": "left",
+        "panel": "deep",
+        "min_height": 420,
+        "eyebrow": "",
+        "heading": "Lab-tested, delicious seafood delivered to your door",
+        "text": "<p>Third-party lab tested, full of Omega-3s, tested to ≤ 0.1 ppm mercury – a tenth of the FDA action level, with no microplastics detected in third-party testing</p>",
+        "cta_label": "Get Started",
+        "cta_link": "shopify://collections/build-your-own-box",
+        "cta2_label": "",
+        "cta2_link": "",
+        "note": ""
+      }
     }
   },
   "order": [
     "slideshow",
-    "rich_text_CqnX7t",
+    "hero_a",
     "image_with_text_overlay_k6LEdr",
     "multicolumn_with_icons_WdipEA",
     "1788968720a7a5a6cb",
     "custom_liquid_UB8bMU",
+    "how_it_works",
     "featured-product",
     "collection-list",
     "rich_text_BFR9mU",
