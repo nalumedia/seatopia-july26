@@ -200,18 +200,22 @@
       # Only the plan's own published wording - no subscription terms beyond it (claims guide 4.F).
       assign plan_terms = plan_name_full | replace: ' (', ' · ' | remove: ')'
       # "every 30, 45 or 60 days" from the plan names, for the subtext before Subscribe is chosen
-      assign freq_days_all = ''
+      # (two plans can share a day count, e.g. two 60-day plans: list each number once)
+      assign freq_days_all = ','
       for fname in freq_name_list
         assign fwords = fname | downcase | split: ' '
         for fw in fwords
           assign fn = fw | plus: 0
           if fn > 0
-            assign freq_days_all = freq_days_all | append: fn | append: ','
+            assign fn_key = ',' | append: fn | append: ','
+            unless freq_days_all contains fn_key
+              assign freq_days_all = freq_days_all | append: fn | append: ','
+            endunless
             break
           endif
         endfor
       endfor
-      assign freq_days_arr = freq_days_all | split: ','
+      assign freq_days_arr = freq_days_all | remove_first: ',' | split: ','
       assign freq_days_text = ''
       if freq_days_arr.size == 1
         assign freq_days_text = freq_days_arr.first | append: ' days'
@@ -221,24 +225,34 @@
         assign freq_days_text = freq_head | append: ' or ' | append: freq_last | append: ' days'
       endif
     -%}
+    {%- liquid
+      # What subscribing saves on this box, for the option label (Ryan, 2026-12-01: "Subscribe & Save <amount>")
+      assign sub_saves = all_otp_order | minus: all_sub_order
+      if mode == 'subscribe'
+        assign sub_saves = all_otp_order | minus: order_total
+      elsif mode == 'alc'
+        assign sub_saves = sub_otp_equiv | minus: sub_total
+      endif
+    -%}
     <cart-plan-gate class="plan-toggle" data-mode="{{ mode }}">
       <button type="button" class="plan-toggle__opt{% if mode == 'onetime' %} is-active{% endif %}" data-plan-all="onetime" aria-pressed="{% if mode == 'onetime' %}true{% else %}false{% endif %}">
         <span class="plan-toggle__dot" aria-hidden="true"></span>
         <span class="plan-toggle__name">One-time purchase</span>
         <span class="plan-toggle__price">{{ all_otp_order | money }}</span>
+        <span class="plan-toggle__note">We ship Tuesdays &amp; Wednesdays every week.</span>
       </button>
 
       {%- if mode == 'subscribe' or mode == 'alc' or sub_if_all >= plan_min -%}
         <button type="button" class="plan-toggle__opt{% if mode == 'subscribe' or mode == 'alc' %} is-active{% endif %}"{% unless mode == 'alc' %} data-plan-all="subscribe"{% endunless %} aria-pressed="{% if mode == 'subscribe' or mode == 'alc' %}true{% else %}false{% endif %}">
           <span class="plan-toggle__dot" aria-hidden="true"></span>
-          <span class="plan-toggle__name">Subscribe &amp; Save{% if toggle_pct > 0 %} {{ toggle_pct }}%{% endif %}</span>
+          <span class="plan-toggle__name">Subscribe &amp; Save{% if sub_saves > 0 %} {{ sub_saves | money }}{% elsif toggle_pct > 0 %} {{ toggle_pct }}%{% endif %}</span>
           <span class="plan-toggle__price">
             {%- if mode == 'subscribe' -%}{{ order_total | money }} <s>{{ all_otp_order | money }}</s>{%- elsif mode == 'alc' -%}{{ sub_total | money }}{%- else -%}{{ all_sub_order | money }} <s>{{ all_otp_order | money }}</s>{%- endif -%}
           </span>
           {%- if mode == 'alc' -%}
             <span class="plan-toggle__note">Plus {{ order_total | minus: sub_total | money }} in one-time add-ons this order.</span>
           {%- elsif mode == 'onetime' and freq_days_text != '' -%}
-            <span class="plan-toggle__note">Receive your box every {{ freq_days_text }}. Pause, skip or cancel anytime.</span>
+            <span class="plan-toggle__note">Delivered every {{ freq_days_text }}.</span>
           {%- endif -%}
         </button>
         <div class="plan-toggle__more">
@@ -276,6 +290,19 @@
           <span class="plan-toggle__note">Add {{ sub_if_all_gap | money }} more to unlock subscriber benefits</span>
         </div>
       {%- endif -%}
+
+      {%- comment -%}
+        Member benefits, shown whichever option is chosen (Ryan, 2026-12-01: "a clean way to highlight
+        those member benefits"). Each line is a mechanic the membership page already states
+        (sections/membership.liquid FAQ): the plan discount, the frequencies from the live selling
+        plans, pause/skip/cancel, and the gifts line only while the rewards switch is on (rule 11).
+      {%- endcomment -%}
+      <ul class="plan-toggle__why" aria-label="Subscriber benefits">
+        {%- if toggle_pct > 0 -%}<li>{{ toggle_pct }}% off every box</li>{%- endif -%}
+        {%- if freq_days_text != '' -%}<li>Every {{ freq_days_text }}, your call</li>{%- endif -%}
+        <li>Pause, skip or cancel anytime</li>
+        {%- if settings.member_rewards_active -%}<li>Member gifts &amp; rewards</li>{%- endif -%}
+      </ul>
 
       <script type="application/json" data-plan-lines>
         [
@@ -506,6 +533,9 @@
   .plan-toggle[data-mode="onetime"] .plan-toggle__more { display: none; } /* delivery picker + perks only once Subscribe is chosen */
   .plan-toggle__note { grid-column: 2 / -1; font-size: 12px; opacity: .65; }
   .plan-toggle[data-plan-busy] { pointer-events: none; }
+  .plan-toggle__why { list-style: none; margin: 0; padding: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; opacity: .8; }
+  .plan-toggle__why li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .plan-toggle__why li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #bb8f50; flex: none; }
   /* Loading: a thin bar under the drawer header, and a soft dim on the cart page. */
   cart-drawer[data-loading] .drawer__header::after {
     content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 35%;

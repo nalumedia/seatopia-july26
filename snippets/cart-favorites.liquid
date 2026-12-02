@@ -3,7 +3,8 @@
   "You may also like" carousel and its View buttons, and fills the empty cart.
 
   Products come from the build-your-own-box collection (passed in), in collection order,
-  skipping anything already in the cart. Each row: product, pack-size chips, "Add · $price".
+  skipping anything already in the cart. Each row: product, pack-size chips, "Add · $price". The compact row keeps the pack name and the
+  omega figure on one meta line under the name (Ryan, 2026-12-01: less vertical space).
   Chips use the same rule as the product cards (up to five sizes, each a number or "Single").
   When the cart is on subscription (every line that can subscribe already does), favorites
   are added as a subscription at the plan price, so they join the box instead of breaking it.
@@ -141,11 +142,13 @@
         <a href="{{ p.url }}" class="cart-fav__name reversed-link">{{ p.title | escape }}</a>
         {%- if chips and compact != true -%}
           <span class="cart-fav__packs" role="group" aria-label="Size for {{ p.title | escape }}">{{ fav_chips }}</span>
-        {%- elsif p.has_only_default_variant == false -%}
-          <span class="cart-fav__variant">{{ v0.title | escape }}</span>
-        {%- endif -%}
-        {%- if omega0 != '' -%}
-          <span class="cart-fav__omega" data-fav-omega-label>+ {{ omega0 }} mg EPA+DHA</span>
+          {%- if omega0 != '' -%}<span class="cart-fav__meta"><span class="cart-fav__omega" data-fav-omega-label>+ {{ omega0 }} mg EPA+DHA</span></span>{%- endif -%}
+        {%- else -%}
+          <span class="cart-fav__meta">
+            {%- if p.has_only_default_variant == false -%}<span class="cart-fav__variant">{{ v0.title | escape }}</span>{%- endif -%}
+            {%- if p.has_only_default_variant == false and omega0 != '' -%}<span class="cart-fav__sep" aria-hidden="true">&middot;</span>{%- endif -%}
+            {%- if omega0 != '' -%}<span class="cart-fav__omega" data-fav-omega-label>+ {{ omega0 }} mg EPA+DHA</span>{%- endif -%}
+          </span>
         {%- endif -%}
       </span>
       <button type="button" class="cart-fav__add" data-plan-add="{{ v0.id }}"{% if plan0 != '' %} data-plan-id="{{ plan0 }}"{% endif %} data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
@@ -191,13 +194,15 @@
   .cart-favs__rating { margin: 0; flex-basis: 100%; font-size: 13px; }
   .cart-favs__rating a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .cart-favs__stars { color: #bb8f50; letter-spacing: 1px; }
-  .cart-favs__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .cart-favs__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .cart-fav { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; }
   .cart-fav__img img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; display: block; }
-  .cart-fav__body { min-width: 0; display: grid; gap: 5px; }
+  .cart-fav__body { min-width: 0; display: grid; gap: 2px; }
+  .cart-fav__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; font-size: 12px; line-height: 1.3; }
+  .cart-fav__sep { opacity: .4; }
   .cart-fav__name { font-size: 14px; font-weight: 500; line-height: 1.25; }
-  .cart-fav__variant { font-size: 12px; opacity: .6; }
-  .cart-fav__omega { font-size: 12px; font-weight: 600; color: #bb8f50; }
+  .cart-fav__variant { opacity: .6; }
+  .cart-fav__omega { font-weight: 600; color: #bb8f50; }
   .cart-fav__packs { display: flex; gap: 4px; flex-wrap: wrap; }
   .cart-fav__pack {
     min-width: 28px; height: 24px; padding: 0 6px; border-radius: 6px; cursor: pointer;
