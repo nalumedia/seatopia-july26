@@ -106,9 +106,11 @@
         "heading": "",
         "text": "",
         "heading_position": "above",
-        "ruled": true,
+        "ruled": false,
         "style": "lockup",
-        "align": "center"
+        "align": "center",
+        "spacing": "tight",
+        "link": "/pages/why-clean-seafood-matters"
       },
       "blocks": {
         "b_hg": {
@@ -134,12 +136,22 @@
             "title": "Omega-3s quantified",
             "text": "We test and publish omega-3, protein, selenium, vitamin D and B12, product by product."
           }
+        },
+        "b_oc": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "ocean",
+            "title": "A mangrove for every order",
+            "text": "Every Seatopia box ordered plants one mangrove tree in Tarakan, Indonesia, and the count is live.",
+            "link": "/pages/our-regenerative-impact"
+          }
         }
       },
       "block_order": [
         "b_hg",
         "b_mp",
-        "b_o3"
+        "b_o3",
+        "b_oc"
       ]
     },
     "1788968720a7a5a6cb": {
