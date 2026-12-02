@@ -17,58 +17,15 @@
     },
     "build_a_box": {
       "type": "build-a-box",
-      "blocks": {
-        "t1": {
-          "type": "tier",
-          "settings": {
-            "amount": 125,
-            "label": "Flat Rate Shipping",
-            "icon": ""
-          }
-        },
-        "t2": {
-          "type": "tier",
-          "settings": {
-            "amount": 300,
-            "label": "Free Salmon Roe Caviar",
-            "icon": ""
-          }
-        },
-        "t3": {
-          "type": "tier",
-          "settings": {
-            "amount": 500,
-            "label": "Free Shipping",
-            "icon": ""
-          }
-        }
-      },
-      "block_order": [
-        "t1",
-        "t2",
-        "t3"
-      ],
       "settings": {
         "collection": "build-your-own-box",
         "products": [],
         "sku_allowlist": "",
         "columns": 4,
-        "badge_label": "Omega-3",
-        "add_label": "Add",
-        "box_title": "Your Box",
-        "min_subtotal": 125,
-        "checkout_label": "Checkout",
-        "fine_print": "$125 minimum for flat rate shipping",
+        "checkout_label": "Check out",
+        "fine_print": "Taxes and shipping calculated at checkout.",
         "show_subscribe": true,
-        "subscribe_label": "Subscribe & Save 10%",
         "subscribe_discount": 10,
-        "omega3_metafield": "custom.omega3",
-        "omega3_title": "Omega-3 in this box",
-        "omega3_target": 2000,
-        "omega3_note": "<p>EPA+DHA per serving, lab-tested, against a ~2,000 mg/day target per person.</p>",
-        "show_email": true,
-        "email_label": "Your email — unlocks a FREE Seafood Detox eBook",
-        "email_placeholder": "you@email.com",
         "heading": "Build your own box",
         "heading_size": "title-lg tracking-heading",
         "heading_alignment": "text-center md:items-center",
@@ -81,7 +38,8 @@
         "padding_top": 40,
         "padding_bottom": 72,
         "divider": false,
-        "full_width": false
+        "full_width": false,
+        "free_shipping_amount": 500
       }
     }
   },
