@@ -4,7 +4,8 @@
   free-shipping bar plus the separate "Minimum orders $125" line in the drawer.
 
   One line per stage over a single bar that runs $0 -> $125 (flat-rate minimum) -> the free-shipping
-  threshold, with both milestones marked, so the whole journey is visible (Ryan, 2026-12-01).
+  threshold, with both milestones marked, so the whole journey is visible (Ryan, 2026-12-01). The dots sit on the
+  track and the labels in their own row beneath it, so neither covers the bar (Ryan, 2026-12-01, pass 2).
 
   Accepts:
   - free_min: {Number} free-shipping threshold in dollars (the drawer's free_shipping_minimum_amount), optional
@@ -79,13 +80,15 @@
     {%- endcase -%}
     <div class="ship-qual__track" role="img" aria-label="{{ order_total | money }} of {{ bar_max | money_without_trailing_zeros }}">
       <span class="ship-qual__fill" style="width: {{ bar_pct | round: 1 }}%"></span>
-      <span class="ship-qual__mark{% if order_total >= plan_min %} is-done{% endif %}" style="left: {{ flat_pos | round: 1 }}%">
-        <i aria-hidden="true"></i><b>{{ plan_min | money_without_trailing_zeros }}</b><small>Flat-rate shipping</small>
-      </span>
+      <i class="ship-qual__dot{% if order_total >= plan_min %} is-done{% endif %}" style="left: {{ flat_pos | round: 1 }}%" aria-hidden="true"></i>
       {%- if free_min_cents > plan_min -%}
-        <span class="ship-qual__mark ship-qual__mark--end{% if order_total >= free_min_cents %} is-done{% endif %}" style="left: 100%">
-          <i aria-hidden="true"></i><b>{{ free_min_cents | money_without_trailing_zeros }}</b><small>Free shipping</small>
-        </span>
+        <i class="ship-qual__dot{% if order_total >= free_min_cents %} is-done{% endif %}" style="left: 100%" aria-hidden="true"></i>
+      {%- endif -%}
+    </div>
+    <div class="ship-qual__marks" aria-hidden="true">
+      <span class="ship-qual__mark{% if order_total >= plan_min %} is-done{% endif %}" style="left: {{ flat_pos | round: 1 }}%"><b>{{ plan_min | money_without_trailing_zeros }}</b><small>Flat-rate shipping</small></span>
+      {%- if free_min_cents > plan_min -%}
+        <span class="ship-qual__mark ship-qual__mark--end{% if order_total >= free_min_cents %} is-done{% endif %}"><b>{{ free_min_cents | money_without_trailing_zeros }}</b><small>Free shipping</small></span>
       {%- endif -%}
     </div>
   </div>
@@ -97,13 +100,13 @@
   .ship-qual__promo { margin: 0 0 2px; justify-self: start; padding: 5px 12px; border-radius: 999px; background: #2e4b59; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.3; }
   .ship-qual__promo--center { justify-self: center; }
   .ship-qual__check { color: #2e7d5b; font-weight: 700; margin-right: 2px; }
-  .ship-qual__track { position: relative; height: 6px; margin: 6px 0 34px; border-radius: 999px; background: rgba(17, 24, 39, 0.1); }
+  .ship-qual__track { position: relative; height: 6px; margin: 8px 0 0; border-radius: 999px; background: rgba(17, 24, 39, 0.1); }
   .ship-qual__fill { display: block; height: 100%; border-radius: inherit; background: #2e4b59; }
-  .ship-qual__mark { position: absolute; top: 50%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; text-align: center; white-space: nowrap; }
-  .ship-qual__mark--end { transform: translate(-100%, -50%); justify-items: end; text-align: right; }
-  .ship-qual__mark--end i { margin-right: -1px; }
-  .ship-qual__mark i { display: block; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid rgba(17, 24, 39, 0.25); box-sizing: border-box; }
-  .ship-qual__mark.is-done i { background: #2e4b59; border-color: #2e4b59; }
+  .ship-qual__dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; border: 2px solid rgba(17, 24, 39, 0.25); box-sizing: border-box; }
+  .ship-qual__dot.is-done { background: #2e4b59; border-color: #2e4b59; }
+  .ship-qual__marks { position: relative; height: 32px; margin-top: 10px; }
+  .ship-qual__mark { position: absolute; top: 0; transform: translateX(-50%); display: grid; justify-items: center; gap: 1px; text-align: center; white-space: nowrap; }
+  .ship-qual__mark--end { left: auto; right: 0; transform: none; justify-items: end; text-align: right; }
   .ship-qual__mark b { font-size: 12px; font-weight: 600; line-height: 1.2; }
   .ship-qual__mark small { font-size: 11px; opacity: .65; line-height: 1.2; }
 </style>

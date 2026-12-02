@@ -10,7 +10,8 @@
   portion count says so. Renders nothing when no line has data.
 
   Accepts nothing; reads the cart. Rendered (hidden) at the top of the drawer's scrollable area in sections/cart-drawer.liquid and mirrored
-  into the header subtitle: "My Box" / "16,192 mg EPA+DHA across your 6 portions, as tested" (Ryan, 2026-12-01).
+  into the header subtitle: "My Box" / "16,192 mg EPA+DHA across your 3 items · 6 portions, as tested" (the item count lives here, not as a
+  badge on the title) (Ryan, 2026-12-01).
 {%- endcomment -%}
 {%- liquid
   assign nb = shop.metafields.custom.nutrition_by_sku.value
@@ -42,7 +43,7 @@
   <div class="cart-omega" data-cart-omega>
     <p class="cart-omega__line">
       <span class="cart-omega__value">{{ total_display }} mg</span>
-      <span class="cart-omega__label">EPA+DHA across your {{ portions_display }} portion{% if portions_display != 1 %}s{% endif %}, as tested</span>
+      <span class="cart-omega__label">EPA+DHA across your {{ cart.item_count }} item{% if cart.item_count != 1 %}s{% endif %} &middot; {{ portions_display }} portion{% if portions_display != 1 %}s{% endif %}, as tested</span>
     </p>
     <p class="cart-omega__note">Values vary by sample and season. Published lab results, summed per portion.</p>
   </div>
