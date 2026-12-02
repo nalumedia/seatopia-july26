@@ -1,0 +1,412 @@
+{
+  "sections": {
+    "main-product": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "text": "Yamato Soysauce & Miso · Kanazawa, Japan · since 1911",
+            "text_size": "text-base"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "product-title-md",
+            "title_size_mobile": "product-title-md",
+            "show_price": true,
+            "show_rating": false
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "text_size": "text-base"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_price": true,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false,
+            "enable_back_in_stock": true,
+            "show_back_in_stock_name": false,
+            "show_back_in_stock_phone": false
+          }
+        },
+        "product_bundle": {
+          "type": "product_bundle",
+          "settings": {
+            "icon": "heart",
+            "icon_width": 20,
+            "heading": "Add these favorites to your box",
+            "products": [
+              "king-salmon",
+              "atlantic-salmon-2x-6oz-portions",
+              "kurotakesou-yuzu-kosho-4oz"
+            ],
+            "metafield": "",
+            "opened": true,
+            "clickable": true
+          }
+        },
+        "t_aged": {
+          "type": "text",
+          "settings": {
+            "icon": "time",
+            "icon_width": 20,
+            "text": "Aged twelve months in wooden kioke barrels",
+            "text_size": "text-base"
+          }
+        },
+        "t_raw": {
+          "type": "text",
+          "settings": {
+            "icon": "check_mark",
+            "icon_width": 20,
+            "text": "Unpasteurized. Three ingredients: organic soybeans, organic rice, salt",
+            "text_size": "text-base"
+          }
+        },
+        "t_class": {
+          "type": "text",
+          "settings": {
+            "icon": "support",
+            "icon_width": 20,
+            "text": "FREE virtual cooking class with every order",
+            "text_size": "text-base"
+          }
+        },
+        "tab_label": {
+          "type": "collapsible_tab",
+          "settings": {
+            "style": "with-background",
+            "icon": "file_text",
+            "heading": "From the label",
+            "page": "",
+            "liquid": "",
+            "opened": false,
+            "content": "<p><strong>Name:</strong> Kanae organic rice miso (有機米みそ). <strong>Ingredients:</strong> organic soybeans (Japan), organic rice, salt. <strong>Contains:</strong> soybeans. <strong>Net weight:</strong> 400 g (14.1 oz).</p><p><strong>Nutrition per 100 g, as stated by the maker (estimated values):</strong> energy 200 kcal, protein 10.0 g, fat 6.7 g, carbohydrate 26.7 g, salt equivalent 11.0 g.</p><p><strong>Certification:</strong> certified organic under Japan’s JAS organic standard; the JAS mark and certifier number 01-020B are printed on the lid.</p><p><strong>Maker:</strong> Yamato Soysauce &amp; Miso Co., Ltd., Ono, Kanazawa, Ishikawa, Japan.</p>"
+          }
+        },
+        "tab_store": {
+          "type": "collapsible_tab",
+          "settings": {
+            "style": "with-background",
+            "icon": "box",
+            "heading": "Storing it",
+            "page": "",
+            "liquid": "",
+            "opened": false,
+            "content": "<p>Kanae is unpasteurized, so the label asks for it to be kept refrigerated (below 10 °C / 50 °F) once opened and used promptly. Unopened, keep it out of direct sun and away from heat and humidity. The best-before date is printed on the tub.</p>"
+          }
+        },
+        "tab_use": {
+          "type": "collapsible_tab",
+          "settings": {
+            "style": "with-background",
+            "icon": "chat_bubble",
+            "heading": "How we use it",
+            "page": "",
+            "liquid": "",
+            "opened": false,
+            "content": "<p>Whisked with sake and a little sugar into the marinade for <a href=\"/blogs/seafood-recipes/broiled-miso-salmon-bowl-sushi-rice-avocado\">Nobu-style miso-glazed king salmon</a>. Stirred into a ginger broth for <a href=\"/blogs/seafood-recipes/poached-steelhead-in-a-miso-ginger-broth\">poached steelhead</a>. Or the all-purpose version in <a href=\"/blogs/seafood-recipes/seafood-101-miso-marinade\">Seafood 101: miso marinade</a>.</p>"
+          }
+        },
+        "sticky_buy_button": {
+          "type": "sticky_buy_button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "description",
+        "buy_buttons",
+        "product_bundle",
+        "t_aged",
+        "t_raw",
+        "t_class",
+        "tab_label",
+        "tab_store",
+        "tab_use",
+        "sticky_buy_button"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_sticky_info": true,
+        "media_size": 66,
+        "gallery_layout": "scroll",
+        "thumbnail_position": "beside",
+        "image_ratio": "adapt_first",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "mobile_layout": "full_width",
+        "image_ratio_mobile": "adapt_first",
+        "mobile_thumbnail": false,
+        "padding_top": 0,
+        "padding_bottom": 84,
+        "divider": false,
+        "full_width": true,
+        "rounded": false
+      }
+    },
+    "maker": {
+      "type": "uikit-feature",
+      "settings": {
+        "image": "shopify://shop_images/miso_label.png",
+        "image_side": "left",
+        "ratio": "590 / 669",
+        "eyebrow": "The maker",
+        "heading": "Made in Kanazawa by a miso house founded in 1911.",
+        "heading_is_quote": false,
+        "text": "<p>Yamato Soysauce &amp; Miso has made soy sauce and miso in the Ono district of Kanazawa, on Japan’s west coast, since 1911. Kanae is its organic rice miso: Japanese organic soybeans, Japanese organic rice and salt, fermented in wooden kioke barrels and aged for twelve months, then packed unpasteurized.</p><p>Twelve months is a long age for a rice miso. It is what gives Kanae its deep colour and its rounded, savory depth, and it is why a spoonful does so much in a marinade or a broth.</p>",
+        "cta_label": "Seafood 101: miso marinade",
+        "cta_link": "/blogs/seafood-recipes/seafood-101-miso-marinade"
+      }
+    },
+    "steps": {
+      "type": "uikit-how-it-works",
+      "settings": {
+        "heading": "Miso-glazed salmon, three steps.",
+        "cta_label": "Get the full recipe",
+        "cta_link": "/blogs/seafood-recipes/broiled-miso-salmon-bowl-sushi-rice-avocado"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/miso-bento-02-sake-miso-reduction.jpg",
+            "title": "Make the glaze",
+            "text": "Warm sake, miso and a little coconut sugar in a saucepan until the sugar dissolves and the sauce thickens slightly. Let it cool."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/miso-bento-05-salmon-in-marinade.jpg",
+            "title": "Marinate",
+            "text": "Thaw the salmon overnight in the fridge, pat it dry, and submerge it in the cooled marinade. Two days in the fridge is the Nobu way; even a few hours makes a difference."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/miso-bento-06-broiling.jpg",
+            "title": "Broil",
+            "text": "Wipe off the excess, then broil until the edges caramelise to deep golden brown. The FDA conservatively suggests cooking to an internal temperature of 145 °F."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "faq": {
+      "type": "uikit-faq",
+      "settings": {
+        "heading": "Miso questions, answered",
+        "faq_schema": false,
+        "footnote": "<p>Nutrition values are the maker’s own, printed on the label per 100 g and marked as estimates. Organic status is the Japanese JAS certification shown on the lid.</p>"
+      },
+      "blocks": {
+        "q_what": {
+          "type": "question",
+          "settings": {
+            "question": "What kind of miso is Kanae?",
+            "answer": "<p>A rice miso: organic soybeans and organic rice koji, fermented with salt in wooden kioke barrels and aged for twelve months. The long age gives it a deep reddish-brown colour and a rounded, savory flavour with more depth than a young white miso. It is sold unpasteurized, the way it comes out of the barrel.</p>"
+          }
+        },
+        "q_raw": {
+          "type": "question",
+          "settings": {
+            "question": "Is it pasteurized?",
+            "answer": "<p>No. The label reads 生味噌, raw miso, which means it has not been heat-treated after fermentation. That is why it needs the fridge once opened. Add it at the end of cooking when you can; a long boil flattens the aroma of any miso.</p>"
+          }
+        },
+        "q_salt": {
+          "type": "question",
+          "settings": {
+            "question": "How salty is it?",
+            "answer": "<p>The maker’s label states 11.0 g of salt equivalent per 100 g, which is typical for a long-aged rice miso. A little goes a long way: most marinades and broths want a tablespoon or two, and you can always add more.</p>"
+          }
+        },
+        "q_ingredients": {
+          "type": "question",
+          "settings": {
+            "question": "What is in it?",
+            "answer": "<p>Three ingredients on the label: organic soybeans grown in Japan, organic rice, and salt. It contains soybeans. No wheat is listed, but it is not certified gluten-free, so treat that as unverified if it matters to you.</p>"
+          }
+        },
+        "q_store": {
+          "type": "question",
+          "settings": {
+            "question": "How do I store it?",
+            "answer": "<p>Unopened, somewhere cool and out of direct sun. Once opened, in the fridge below 10 °C / 50 °F, lid on, and used within a reasonable time. The best-before date is printed on the tub.</p>"
+          }
+        },
+        "q_ship": {
+          "type": "question",
+          "settings": {
+            "question": "How does it ship?",
+            "answer": "<p>It ships from our warehouse with the rest of your order, so add it to a seafood box and it arrives together.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_what",
+        "q_raw",
+        "q_salt",
+        "q_ingredients",
+        "q_store",
+        "q_ship"
+      ]
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "product_limit": 6,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Pairs with",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "#fafafa",
+        "color_button_background": "#1c2427",
+        "color_button_gradient": "",
+        "padding_top": 68,
+        "padding_bottom": 64,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
+    },
+    "reviews": {
+      "type": "uikit-reviews",
+      "blocks": {
+        "r_lori": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "The Best",
+            "quote": "The most delicious fish we have ever had. Every piece is so fresh and perfect!",
+            "name": "Lori O.",
+            "date": "11/16/2026",
+            "product": "white-fish-box",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_tpm": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Honestly best fish I’ve ever had",
+            "quote": "I’ve never been able to cook really good fish at home, and I swear this is some of the best fish I’ve ever had, at home OR in a restaurant. The quality is incredible, it tastes so fresh, and I love that it comes in individually portioned packets.",
+            "name": "T. P. M.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_rosemary": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Scallops - tender and flavorful!",
+            "quote": "I made a fresh mixed veggie/scallop stirfry with shallots, coconut aminos and sesame oil and it was heavenly. The scallops were tender...buttery and delish!",
+            "name": "Rosemary L.",
+            "date": "11/11/2026",
+            "product": "scallop-meat-16oz",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_nathan": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Best tasting",
+            "quote": "The best tasting salmon I have ever had.",
+            "name": "Nathan R.",
+            "date": "11/10/2026",
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_andrea": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "king salmon",
+            "quote": "this was the most delicious salmon, I have had in a long time. thank you!!!",
+            "name": "Andrea B.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_ora": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Incredible Salmon",
+            "quote": "I now prefer to eat salmon at home over any of the best restaurants in NYC! Wow! Delicious…and knowing that it is tested and for microplastics and carefully sourced is what keeps me coming back for more! Thanks you for making this available!",
+            "name": "Anonymous",
+            "date": "11/18/2026",
+            "product": "buy-ora-king-salmon-portion-new-zealand",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "r_lori",
+        "r_tpm",
+        "r_rosemary",
+        "r_nathan",
+        "r_andrea",
+        "r_ora"
+      ],
+      "settings": {
+        "anchor": "customer-reviews",
+        "heading": "What people are saying",
+        "show_rating": true,
+        "all_reviews_link": "/pages/reviews",
+        "all_reviews_label": "Read all reviews"
+      }
+    }
+  },
+  "order": [
+    "main-product",
+    "maker",
+    "steps",
+    "faq",
+    "product-recommendations",
+    "reviews"
+  ]
+}
