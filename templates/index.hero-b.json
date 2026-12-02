@@ -110,7 +110,11 @@
         "style": "lockup",
         "align": "center",
         "spacing": "tight",
-        "link": "/pages/why-clean-seafood-matters"
+        "link": "/pages/why-clean-seafood-matters",
+        "animate": true,
+        "live_api": "https://getdeep.blue/api/public/mangrove-widget",
+        "live_trees_fallback": 18121,
+        "live_acres_fallback": "22.7"
       },
       "blocks": {
         "b_hg": {
@@ -142,7 +146,7 @@
           "settings": {
             "icon_name": "ocean",
             "title": "A mangrove for every order",
-            "text": "Every Seatopia box ordered plants one mangrove tree in Tarakan, Indonesia, and the count is live.",
+            "text": "Every Seatopia box ordered plants one mangrove tree in Tarakan, Indonesia. [mangroves] trees and [acres] acres planted so far.",
             "link": "/pages/our-regenerative-impact"
           }
         }
