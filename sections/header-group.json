@@ -14,19 +14,6 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
-        "announcement-2": {
-          "type": "announcement",
-          "disabled": true,
-          "settings": {
-            "icon": "none",
-            "text": "🍂 Celebrate the Autumn Equinox with $20 OFF your next order using <strong>AUTUMN26</strong>",
-            "link": "shopify://pages/the-autumn-equinox",
-            "hide_icon_mobile": false,
-            "text_mobile": "🍂 Celebrate the Autumn Equinox with $20 OFF your next order using <strong>AUTUMN26</strong>",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
         "announcement_mrCFnq": {
           "type": "announcement",
           "disabled": true,
@@ -51,12 +38,24 @@
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
+        },
+        "announcement_holiday": {
+          "type": "announcement",
+          "settings": {
+            "icon": "none",
+            "text": "Holiday Shipping Deadline: December 15th",
+            "link": "",
+            "hide_icon_mobile": false,
+            "text_mobile": "Holiday Shipping Deadline: December 15th",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
         }
       },
       "block_order": [
-        "announcement-2",
         "announcement_mrCFnq",
-        "announcement-1"
+        "announcement-1",
+        "announcement_holiday"
       ],
       "settings": {
         "show_social": false,
