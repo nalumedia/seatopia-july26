@@ -194,7 +194,8 @@
 @media (max-width: 749px) {
   /* mobile lines (Ryan, 2026-12-02): one column, nothing overlaps; the quantity column gets narrower */
   .cart-drawer .cart-lines .horizontal-product { --cart-item-media-width: 56px; gap: 10px 12px; align-items: flex-start; flex-wrap: wrap; }
-  .cart-drawer .cart-lines .horizontal-product__quantity { flex: 1 0 100%; margin-left: 68px; padding-top: 0; }
+  /* the row must not exceed the line: 100% minus the media column, or "Remove" gets clipped at the drawer edge */
+  .cart-drawer .cart-lines .horizontal-product__quantity { flex: 0 0 calc(100% - 68px); max-width: calc(100% - 68px); margin-left: 68px; padding-top: 0; }
   .cart-drawer .cart-lines .horizontal-product__quantity > .grid { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .cart-drawer .cart-lines .horizontal-product__quantity .text-right { text-align: right; }
   .cart-drawer .cart-lines .horizontal-product__media { width: 56px; }
@@ -205,7 +206,7 @@
   .cart-drawer .cart-fav__adds .cart-fav__add { white-space: normal; line-height: 1.2; padding: 7px 10px; }
   .cart-drawer .cart-lines .horizontal-product__details .cart-line__omega { grid-column: 1; justify-self: start; text-align: left; }
   .cart-drawer .cart-lines .horizontal-product__details .cart-line__omega small { display: inline; }
-  .cart-drawer .cart-lines .horizontal-product__details .cart-line__omega small::before { content: "\00b7 "; }
+  .cart-drawer .cart-lines .horizontal-product__details .cart-line__omega small::before { content: "\00b7\00a0"; }
   .cart-drawer .cart-lines .horizontal-product__details .price { grid-column: 1; justify-self: start; }
   .cart-drawer .cart-lines .horizontal-product__details dl { font-size: 12px; }
   .cart-drawer .cart-lines .horizontal-product__details .cart-plan-row { margin-top: 4px; }
