@@ -157,8 +157,17 @@
 {%- endcapture -%}
 {%- if fav_rows != blank -%}
   <div class="cart-favs" data-cart-favs data-fav-mode="{{ fav_mode }}">
+    {%- liquid
+      # the homepage band's review line, from Judge.me's shop metafields (never typed)
+      assign rv_count = shop.metafields.judgeme.all_reviews_count | plus: 0
+      assign rv_rating = shop.metafields.judgeme.all_reviews_rating | plus: 0.0
+      assign rv_count_text = rv_count | times: 100 | money_without_currency | split: '.' | first
+    -%}
     <div class="cart-favs__top">
-      <p class="cart-favs__head">{{ heading | default: 'Add these favorites' | escape }}{% if subscribe_mode and alc_unlocked != true %}<span> &middot; added to your subscription</span>{% endif %}</p>
+      <p class="cart-favs__head">{{ heading | default: 'Seatopians love' | escape }}{% if subscribe_mode and alc_unlocked != true %}<span> &middot; added to your subscription</span>{% endif %}</p>
+      {%- if rv_count > 0 -%}
+        <p class="cart-favs__rating"><span class="cart-favs__stars" aria-hidden="true">★★★★★</span> {{ rv_rating | round: 1 }} from {{ rv_count_text }} reviews. <a href="/pages/reviews">Read all reviews</a></p>
+      {%- endif -%}
       {%- if alc_unlocked -%}
         <span class="cart-switch cart-favs__mode" role="group" aria-label="Add favorites as">
           <button type="button" class="cart-switch__opt is-active" data-fav-mode-set="sub" aria-pressed="true">Subscription</button>
@@ -179,6 +188,9 @@
   .cart-favs .cart-switch__opt.is-active { background: #2e4b59; color: #fff; }
   .cart-favs__head { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
   .cart-favs__head span { font-weight: 500; letter-spacing: 0; text-transform: none; opacity: .65; }
+  .cart-favs__rating { margin: 0; flex-basis: 100%; font-size: 13px; }
+  .cart-favs__rating a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .cart-favs__stars { color: #bb8f50; letter-spacing: 1px; }
   .cart-favs__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .cart-fav { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; }
   .cart-fav__img img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; display: block; }

@@ -199,6 +199,27 @@
       endfor
       # Only the plan's own published wording - no subscription terms beyond it (claims guide 4.F).
       assign plan_terms = plan_name_full | replace: ' (', ' · ' | remove: ')'
+      # "every 30, 45 or 60 days" from the plan names, for the subtext before Subscribe is chosen
+      assign freq_days_all = ''
+      for fname in freq_name_list
+        assign fwords = fname | downcase | split: ' '
+        for fw in fwords
+          assign fn = fw | plus: 0
+          if fn > 0
+            assign freq_days_all = freq_days_all | append: fn | append: ','
+            break
+          endif
+        endfor
+      endfor
+      assign freq_days_arr = freq_days_all | split: ','
+      assign freq_days_text = ''
+      if freq_days_arr.size == 1
+        assign freq_days_text = freq_days_arr.first | append: ' days'
+      elsif freq_days_arr.size > 1
+        assign freq_last = freq_days_arr | last
+        assign freq_head = freq_days_arr | pop | join: ', '
+        assign freq_days_text = freq_head | append: ' or ' | append: freq_last | append: ' days'
+      endif
     -%}
     <cart-plan-gate class="plan-toggle" data-mode="{{ mode }}">
       <button type="button" class="plan-toggle__opt{% if mode == 'onetime' %} is-active{% endif %}" data-plan-all="onetime" aria-pressed="{% if mode == 'onetime' %}true{% else %}false{% endif %}">
@@ -216,6 +237,8 @@
           </span>
           {%- if mode == 'alc' -%}
             <span class="plan-toggle__note">Plus {{ order_total | minus: sub_total | money }} in one-time add-ons this order.</span>
+          {%- elsif mode == 'onetime' and freq_days_text != '' -%}
+            <span class="plan-toggle__note">Receive your box every {{ freq_days_text }}. Pause, skip or cancel anytime.</span>
           {%- endif -%}
         </button>
         <div class="plan-toggle__more">
