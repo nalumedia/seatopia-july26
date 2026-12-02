@@ -624,15 +624,19 @@
       }
     }
 
-    /* Frequency: every line that can subscribe moves to the chosen plan (subscribing the cart if it was one-time). */
+    /* Frequency: every line that can subscribe moves to the chosen plan (subscribing the cart if it was one-time).
+       Capture phase + stopPropagation: the theme's <cart-items> listens for every `change` inside the cart and
+       treats the target as a quantity input (validateQuantity -> setValidity -> target.select()), which throws on
+       a <select> and leaves a "You can only set this to undefined" validity bubble on the dropdown (2026-12-01). */
     document.addEventListener('change', (e) => {
       const sel = e.target.closest('[data-plan-freq]');
       if (!sel) return;
+      e.stopPropagation();
       const gate = sel.closest('cart-plan-gate');
       let lines = [];
       try { lines = JSON.parse(gate.querySelector('[data-plan-lines]').textContent) || []; } catch (err) {}
       apply(lines.filter((l) => l.plan).map((l) => ({ variant: l.variant, plan: sel.value })), gate);
-    });
+    }, true);
 
     /* Favorites: the Add button adds the active chip's variant, as a subscription or a one-time
        add-on depending on the block's mode (the mode switch appears once the subscription

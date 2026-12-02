@@ -43,6 +43,11 @@
 .cart-drawer .ship-qual__bar span, .cart-drawer .ship-qual__bar--free span { background: var(--uk-gold); }
 .cart-drawer .ship-qual__check { color: var(--uk-gold); }
 .cart-drawer .ship-qual__promo { background: var(--uk-heading); font-family: var(--uk-font-body); }
+/* omega-3 total (snippets/cart-omega.liquid): the published EPA+DHA across the box */
+.cart-drawer .cart-omega { display: grid; gap: 4px; padding: 16px 20px; background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); }
+.cart-drawer .cart-omega__line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; color: var(--uk-heading); font-size: 15px; line-height: 1.35; }
+.cart-drawer .cart-omega__value { font-family: var(--uk-font-heading); font-weight: 400; font-size: 26px; line-height: 1; letter-spacing: -.02em; color: var(--uk-gold); white-space: nowrap; }
+.cart-drawer .cart-omega__note { margin: 0; font-size: 12px; color: var(--uk-muted); }
 /* plan toggle card */
 .cart-drawer .plan-toggle { margin: 0; gap: 0; border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); background: var(--uk-white); overflow: hidden; }
 .cart-drawer .plan-toggle__opt { padding: 16px 20px; border: 0; border-radius: 0; background: transparent; column-gap: 14px; }
@@ -252,6 +257,7 @@
                 # minimum message here (snippets/cart-shipping-qualify.liquid).
                 render 'cart-shipping-qualify', free_min: minimum_amount, promo_label: section.settings.free_shipping_promo_label
               -%}
+              {%- render 'cart-omega' -%}
               {%- render 'cart-promo-banner' -%}
 
               {%- liquid
