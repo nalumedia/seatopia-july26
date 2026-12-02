@@ -81,10 +81,15 @@
 .cart-drawer .cart-buy .plan-toggle__why li { font-weight: 500; }
 /* the box: one white card holding the items, each with its published EPA+DHA, and the sum row */
 .cart-drawer .cart-box { background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); padding: 4px 20px 0; }
-.cart-drawer .cart-line__omega { display: block; font-size: 12px; font-weight: 600; color: var(--uk-gold); white-space: nowrap; }
+.cart-drawer .cart-line__omega { display: block; font-size: 12px; font-weight: 600; color: var(--uk-gold); white-space: normal; text-align: right; line-height: 1.3; }
+.cart-drawer .cart-line__omega small { white-space: nowrap; }
 .cart-drawer .cart-line__omega small { font-size: 11px; font-weight: 500; opacity: .8; }
 /* line layout (Ryan, 2026-12-01): name · omega on one row, pack · price on the next, the plan switch under them */
-.cart-drawer .cart-lines .horizontal-product__details { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-items: baseline; flex: 1 1 auto; min-width: 0; }
+/* Name + omega share the first row, pack + price the second. The omega column can never grow past 55% or overflow
+   its track, so a long "+4,070 mg EPA+DHA · 2,035 per portion" wraps instead of being drawn over the name (Ryan, 2026-12-02). */
+.cart-drawer .cart-lines .horizontal-product__details { display: grid; grid-template-columns: minmax(45%, 1fr) minmax(0, max-content); column-gap: 12px; row-gap: 4px; align-items: baseline; flex: 1 1 auto; min-width: 0; }
+.cart-drawer .cart-lines .horizontal-product__details .cart-line__omega { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.cart-drawer .cart-lines .horizontal-product__details dl { white-space: nowrap; }
 .cart-drawer .cart-lines .horizontal-product__details > .flex { display: contents; }
 .cart-drawer .cart-lines .horizontal-product__details .block.leading-tight { order: 1; grid-column: 1; }
 .cart-drawer .cart-lines .horizontal-product__details .cart-line__omega { order: 2; grid-column: 2; justify-self: end; }
