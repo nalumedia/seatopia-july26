@@ -1,0 +1,216 @@
+{%- comment -%}
+  UI kit — partner application form. Built for /pages/pro (Practitioner Partners) on the
+  contact form's pattern: Shopify's contact form by default, or Klaviyo's public client API
+  when "Send to" is Klaviyo. Every submission then becomes one event (the metric name below)
+  on the applicant's profile with every answer as a property, the same answers are written
+  to the profile as practitioner_* properties, and the applicant joins the list. Verification
+  happens off the page: the brief gives two business days.
+  Claims guide: the form makes no claim. Copy around it comes from the page template.
+{%- endcomment -%}
+{%- render 'uikit-fonts' -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign categories = s.categories | newline_to_br | split: '<br />'
+  assign volumes = s.volumes | newline_to_br | split: '<br />'
+  assign uk_form_id = 'UkApply-' | append: section.id
+-%}
+<div class="uikit uikit-section uikit-apply-wrap"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="uikit-container uikit-apply">
+    <div class="uikit-apply__head">
+      {%- if s.eyebrow != blank -%}<p class="uikit-overline">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="uikit-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="uikit-body-m uikit-prose uikit-apply__intro">{{ s.text }}</div>{%- endif -%}
+      {%- if s.aside != blank -%}<div class="uikit-body-s uikit-muted uikit-prose uikit-apply__aside">{{ s.aside }}</div>{%- endif -%}
+    </div>
+    {%- form 'contact', id: uk_form_id, class: 'uikit-apply__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="uikit-body-m uikit-apply__ok" role="status">{{ s.success }}</p>
+      {%- else -%}
+        {%- if form.errors -%}<p class="uikit-body-s uikit-apply__err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <input type="hidden" name="contact[page]" value="{{ page.title | default: request.path | escape }}">
+        <input type="hidden" name="contact[program]" value="Practitioner Partners">
+
+        <div class="uikit-apply__row">
+          <label class="uikit-apply__field"><span class="uikit-label-s">Full name</span><input type="text" name="contact[name]" autocomplete="name" required></label>
+          <label class="uikit-apply__field"><span class="uikit-label-s">Email</span><input type="email" name="contact[email]" autocomplete="email" required></label>
+        </div>
+
+        <fieldset class="uikit-apply__choices">
+          <legend class="uikit-label-m">Which best describes you?</legend>
+          {%- for c in categories -%}
+            {%- assign cc = c | strip -%}
+            {%- if cc != blank -%}
+              <label class="uikit-apply__chip"><input type="radio" name="contact[category]" value="{{ cc | escape }}" required><span class="uikit-body-s">{{ cc }}</span></label>
+            {%- endif -%}
+          {%- endfor -%}
+        </fieldset>
+
+        <div class="uikit-apply__row">
+          <label class="uikit-apply__field"><span class="uikit-label-s">Credential and issuing body</span><input type="text" name="contact[credential]" placeholder="e.g. RDN, Commission on Dietetic Registration" required></label>
+          <label class="uikit-apply__field"><span class="uikit-label-s">License or certification number</span><input type="text" name="contact[license]" autocomplete="off"></label>
+        </div>
+        <div class="uikit-apply__row">
+          <label class="uikit-apply__field"><span class="uikit-label-s">Practice or business name</span><input type="text" name="contact[practice]" autocomplete="organization" required></label>
+          <label class="uikit-apply__field"><span class="uikit-label-s">Website or Instagram</span><input type="text" name="contact[website]" autocomplete="url" placeholder="https://"></label>
+        </div>
+        <div class="uikit-apply__row">
+          <label class="uikit-apply__field"><span class="uikit-label-s">City and state</span><input type="text" name="contact[location]" autocomplete="address-level2" required></label>
+          <label class="uikit-apply__field"><span class="uikit-label-s">Phone (optional)</span><input type="tel" name="contact[phone]" autocomplete="tel"></label>
+        </div>
+
+        <fieldset class="uikit-apply__choices">
+          <legend class="uikit-label-m">How do you see clients?</legend>
+          <label class="uikit-apply__chip"><input type="radio" name="contact[setting]" value="In an office or clinic" required><span class="uikit-body-s">In an office or clinic</span></label>
+          <label class="uikit-apply__chip"><input type="radio" name="contact[setting]" value="Telehealth or online"><span class="uikit-body-s">Telehealth or online</span></label>
+          <label class="uikit-apply__chip"><input type="radio" name="contact[setting]" value="Both"><span class="uikit-body-s">Both</span></label>
+        </fieldset>
+
+        <fieldset class="uikit-apply__choices">
+          <legend class="uikit-label-m">Roughly how many clients do you see a month?</legend>
+          {%- for v in volumes -%}
+            {%- assign vv = v | strip -%}
+            {%- if vv != blank -%}
+              <label class="uikit-apply__chip"><input type="radio" name="contact[clients]" value="{{ vv | escape }}" required><span class="uikit-body-s">{{ vv }}</span></label>
+            {%- endif -%}
+          {%- endfor -%}
+        </fieldset>
+
+        <fieldset class="uikit-apply__choices">
+          <legend class="uikit-label-m">Commission</legend>
+          <label class="uikit-apply__chip"><input type="radio" name="contact[commission]" value="Commission, disclosed to my clients" required><span class="uikit-body-s">Commission, disclosed to my clients</span></label>
+          <label class="uikit-apply__chip"><input type="radio" name="contact[commission]" value="Product credit instead"><span class="uikit-body-s">Product credit instead</span></label>
+          <label class="uikit-apply__chip"><input type="radio" name="contact[commission]" value="Neither, just the client offer"><span class="uikit-body-s">Neither, just the client offer</span></label>
+        </fieldset>
+
+        <label class="uikit-apply__field"><span class="uikit-label-s">Anything we should know? (optional)</span><textarea name="contact[body]" rows="3" placeholder="How you'd share it with clients, who referred you, questions."></textarea></label>
+
+        <label class="uikit-apply__consent"><input type="checkbox" name="contact[consent]" value="yes" required><span class="uikit-body-s">{{ s.consent }}</span></label>
+        <button type="submit" class="uikit-btn uikit-btn--primary">{{ s.button }}</button>
+        <p class="uikit-body-s uikit-apply__err" role="alert" data-uk-err hidden>Something went wrong. Please try again, or email nemo@seatopia.fish.</p>
+      {%- endif -%}
+    {%- endform -%}
+    <p class="uikit-body-m uikit-apply__ok" role="status" data-uk-ok hidden>{{ s.success }}</p>
+  </div>
+</div>
+<style>
+  .uikit-apply { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 60px; align-items: start; }
+  .uikit-apply__head { display: flex; flex-direction: column; gap: 20px; position: sticky; top: calc(var(--sticky-header-height, 0px) + 24px); }
+  .uikit .uikit-apply__intro, .uikit .uikit-apply__aside { color: var(--uk-heading); }
+  .uikit-apply__intro a, .uikit-apply__aside a { color: inherit; }
+  .uikit .uikit-apply__aside { padding-top: 16px; border-top: 1px solid var(--uk-rule); }
+  .uikit-apply__form { display: flex; flex-direction: column; gap: 22px; padding: 32px; border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); background: var(--uk-white); }
+  .uikit-apply__choices { display: flex; flex-wrap: wrap; gap: 8px; border: 0; margin: 0; padding: 0; }
+  .uikit-apply__choices legend { width: 100%; margin-bottom: 10px; color: var(--uk-heading); }
+  .uikit-apply__chip { position: relative; }
+  .uikit-apply__chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .uikit-apply__chip span { display: inline-block; padding: 9px 16px; border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-pill); color: var(--uk-heading); }
+  .uikit-apply__chip input:checked + span { background: var(--uk-heading); border-color: var(--uk-heading); color: var(--uk-white); }
+  .uikit-apply__chip input:focus-visible + span { outline: 2px solid var(--uk-gold); outline-offset: 2px; }
+  .uikit-apply__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .uikit-apply__field { display: flex; flex-direction: column; gap: 8px; color: var(--uk-heading); }
+  .uikit-apply__field input, .uikit-apply__field textarea { width: 100%; padding: 14px 16px; border: 1px solid var(--uk-rule); border-radius: 10px; background: var(--uk-white); color: var(--uk-heading); font: inherit; }
+  .uikit-apply__field input::placeholder, .uikit-apply__field textarea::placeholder { color: var(--uk-heading); opacity: .45; }
+  .uikit-apply__field input:focus, .uikit-apply__field textarea:focus { outline: none; border-color: var(--uk-heading); }
+  .uikit-apply__form .uikit-btn { align-self: flex-start; }
+  .uikit-apply__consent { display: flex; align-items: flex-start; gap: 10px; color: var(--uk-heading); cursor: pointer; }
+  .uikit-apply__consent input { margin-top: 3px; accent-color: var(--uk-heading); }
+  .uikit .uikit-apply__ok { color: var(--uk-heading); padding: 24px; border: 1px solid var(--uk-gold); border-radius: var(--uk-radius-card); }
+  .uikit .uikit-apply__err { color: #a23b2a; }
+  .uikit-apply__ok[hidden], .uikit-apply__err[hidden] { display: none; }
+  @media (max-width: 989px) {
+    .uikit-apply { grid-template-columns: 1fr; gap: 32px; }
+    .uikit-apply__head { position: static; }
+    .uikit-apply__form { padding: 20px; }
+    .uikit-apply__row { grid-template-columns: 1fr; }
+  }
+</style>
+{%- if s.destination == 'klaviyo' and s.klaviyo_key != blank -%}
+<script>
+  /* Sends the application to Klaviyo instead of the store inbox: one
+     "{{ s.klaviyo_metric | escape }}" event per submission carrying every answer, the same
+     answers written to the profile as practitioner_* properties, and the applicant joins
+     list {{ s.klaviyo_list | escape }}. Klaviyo's public client API, no secret on the page. */
+  (function () {
+    var root = document.getElementById('shopify-section-{{ section.id }}');
+    var form = root && root.querySelector('form');
+    if (!form) return;
+    var KEY = {{ s.klaviyo_key | json }}, LIST = {{ s.klaviyo_list | json }}, METRIC = {{ s.klaviyo_metric | json }};
+    var post = function (path, body) {
+      return fetch('https://a.klaviyo.com/client/' + path + '/?company_id=' + encodeURIComponent(KEY), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/vnd.api+json', 'revision': '2024-10-15' },
+        body: JSON.stringify(body)
+      }).then(function (r) { if (!r.ok) throw new Error(r.status); });
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = new FormData(form);
+      var val = function (n) { return (f.get('contact[' + n + ']') || '').toString().trim(); };
+      var name = val('name'), parts = name.split(/\s+/);
+      var answers = {
+        category: val('category'), credential: val('credential'), license: val('license'),
+        practice: val('practice'), website: val('website'), location: val('location'),
+        setting: val('setting'), clients: val('clients'), commission: val('commission'),
+        notes: val('body'), page: val('page'), program: val('program')
+      };
+      var props = {};
+      Object.keys(answers).forEach(function (k) { if (k !== 'notes' && k !== 'page' && k !== 'program') props['practitioner_' + k] = answers[k]; });
+      props.practitioner_status = 'applied';
+      props.practitioner_applied_at = new Date().toISOString();
+      var profileAttrs = { email: val('email'), first_name: parts[0] || '', last_name: parts.slice(1).join(' '), properties: props };
+      if (val('phone')) profileAttrs.phone_number = val('phone');
+      if (val('practice')) profileAttrs.organization = val('practice');
+      var profile = { data: { type: 'profile', attributes: profileAttrs } };
+      var btn = form.querySelector('[type="submit"]'), err = form.querySelector('[data-uk-err]');
+      if (btn) btn.disabled = true;
+      if (err) err.hidden = true;
+      var jobs = [post('events', { data: { type: 'event', attributes: {
+        properties: Object.assign({ name: name }, answers),
+        metric: { data: { type: 'metric', attributes: { name: METRIC } } },
+        profile: profile
+      } } })];
+      if (LIST) {
+        jobs.push(post('subscriptions', { data: { type: 'subscription', attributes: {
+          custom_source: 'Practitioner Partners application',
+          profile: { data: { type: 'profile', attributes: { email: val('email') } } }
+        }, relationships: { list: { data: { type: 'list', id: LIST } } } } }));
+      }
+      Promise.all(jobs).then(function () {
+        form.hidden = true;
+        var ok = root.querySelector('[data-uk-ok]'); if (ok) { ok.hidden = false; ok.scrollIntoView({ block: 'center' }); }
+      }).catch(function () {
+        if (btn) btn.disabled = false;
+        if (err) err.hidden = false;
+      });
+    });
+  })();
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "UI kit — apply form",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Apply to partner" },
+    { "type": "richtext", "id": "text", "label": "Intro" },
+    { "type": "richtext", "id": "aside", "label": "Small print beside the form" },
+    { "type": "textarea", "id": "categories", "label": "Practitioner categories", "info": "One per line.", "default": "Functional or integrative medicine clinician\nRegistered dietitian or certified nutritionist\nPerinatal practitioner\nCoach or trainer\nIntegrative bodyworker\nAnother licensed or certified practice" },
+    { "type": "textarea", "id": "volumes", "label": "Client volume options", "info": "One per line.", "default": "Under 20\n20 to 50\n50 to 150\nMore than 150" },
+    { "type": "text", "id": "consent", "label": "Consent line", "default": "Email me about my application and the Practitioner Partners program. Unsubscribe anytime." },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Submit application" },
+    { "type": "text", "id": "success", "label": "Thank-you message", "default": "Thank you. We verify every application within two business days and will email you either way." },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "info": "Link to it with #your-id." },
+    { "type": "header", "content": "Where applications go" },
+    {
+      "type": "select", "id": "destination", "label": "Send to", "default": "shopify",
+      "options": [ { "value": "shopify", "label": "Store contact email" }, { "value": "klaviyo", "label": "Klaviyo (event + list)" } ]
+    },
+    { "type": "text", "id": "klaviyo_key", "label": "Klaviyo public API key" },
+    { "type": "text", "id": "klaviyo_list", "label": "Klaviyo list ID" },
+    { "type": "text", "id": "klaviyo_metric", "label": "Klaviyo event name", "default": "Practitioner Application Submitted" }
+  ],
+  "presets": [{ "name": "UI kit — apply form" }]
+}
+{% endschema %}

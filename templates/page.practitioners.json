@@ -1,0 +1,427 @@
+{
+  "sections": {
+    "hero": {
+      "type": "uikit-hero",
+      "settings": {
+        "heading": "Seafood you can recommend, with the lab results to back it up.",
+        "subheading": "Seatopia Practitioner Partners is for licensed and certified professionals who tell other people what to eat. Every supplier is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard, and we publish the panel.",
+        "chip": "Applications verified within two business days",
+        "cta_label": "Apply to partner",
+        "cta_link": "#apply",
+        "cta2_label": "See the testing programme",
+        "cta2_link": "/pages/seatopia-testing-commitment",
+        "note": "The offer is proof, not discount: a practitioner kit, a verified sample box, member pricing for your household, and a personal code for your clients. Commission is opt-in and disclosed, or taken as product credit.",
+        "image": "shopify://shop_images/hyman-uikit-hand-roll-hero.jpg",
+        "rating_product": "seatopia-regenerative-seafood-bundle",
+        "quote": "We are what our food eats.",
+        "quote_name": "Dr. Mark Hyman, MD, paid partner",
+        "partner": "none"
+      },
+      "blocks": {
+        "badge_coa": {
+          "type": "badge",
+          "settings": {
+            "icon_name": "fish",
+            "text": "Third-party Certificates of Analysis from Edacious and EMSL"
+          }
+        },
+        "badge_hg": {
+          "type": "badge",
+          "settings": {
+            "icon_name": "mercury",
+            "text": "Our limit is 0.1 ppm methylmercury, a tenth of the FDA action level"
+          }
+        },
+        "badge_mp": {
+          "type": "badge",
+          "settings": {
+            "icon_name": "microplastics",
+            "text": "Zero microplastics detected"
+          }
+        },
+        "badge_farms": {
+          "type": "badge",
+          "settings": {
+            "icon_name": "waves",
+            "text": "Farms named, panels published"
+          }
+        }
+      },
+      "block_order": [
+        "badge_coa",
+        "badge_hg",
+        "badge_mp",
+        "badge_farms"
+      ]
+    },
+    "benefits": {
+      "type": "uikit-benefits",
+      "settings": {
+        "heading": "What a Practitioner Partner gets.",
+        "text": "Four things, each built so the recommendation stays yours.",
+        "heading_position": "above",
+        "ruled": true
+      },
+      "blocks": {
+        "b_kit": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "fish",
+            "title": "The practitioner kit",
+            "text": "The Seatopia Standard on one page, a Certificate of Analysis for every product, and the FDA and EPA advice on eating fish with the source linked. Hand it over in the office or forward it from telehealth."
+          }
+        },
+        "b_box": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "waves",
+            "title": "A verified sample box",
+            "text": "Taste it before you recommend it. Once you are verified, a sample box ships to you blast-frozen, with the frozen delivery guarantee."
+          }
+        },
+        "b_member": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "mercury",
+            "title": "Member pricing for your household",
+            "text": "Your own orders get member pricing for as long as you are in the programme."
+          }
+        },
+        "b_code": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "microplastics",
+            "title": "A personal code for your clients",
+            "text": "A flat-dollar offer on a code that is yours, so a client gets something real and we can see which recommendations came from you."
+          }
+        }
+      },
+      "block_order": [
+        "b_kit",
+        "b_box",
+        "b_member",
+        "b_code"
+      ]
+    },
+    "steps": {
+      "type": "uikit-how-it-works",
+      "settings": {
+        "heading": "How it works."
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hyman-uikit-step-box.jpg",
+            "title": "Apply in two minutes",
+            "text": "Tell us your credential, your practice and how you see clients. No audience size, no follower count."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hyman-uikit-step-delivery.jpg",
+            "title": "We verify within two business days",
+            "text": "We check the license or certification, then send the kit, ship the sample box, and open your partner portal with your code."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hyman-uikit-step-plate.jpg",
+            "title": "Share it the way you work",
+            "text": "In the office: the kit, printed, and a QR code to your link. Telehealth: the same kit as a PDF your clients can forward. Either way, the code is yours."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "band": {
+      "type": "uikit-text-band",
+      "settings": {
+        "eyebrow": "How we pay",
+        "heading": "The recommendation is never bought.",
+        "text": "<p>Commission is opt-in. If you take it, it is disclosed to your clients. If you would rather not, take it as product credit, or take nothing but the client offer. You choose on the application, and your clients get the same offer whichever you pick.</p>",
+        "tight": false
+      }
+    },
+    "panels": {
+      "type": "uikit-panels",
+      "blocks": {
+        "p_ora": {
+          "type": "panel",
+          "settings": {
+            "name": "Ora King Salmon",
+            "detail": "8.5 oz portions",
+            "portion": "6 oz serving",
+            "headline_value": "2,414 mg",
+            "headline_label": "EPA+DHA",
+            "embed_product": "",
+            "embed_config": "",
+            "product": "king-salmon",
+            "recipe": "seafood-recipes/king-salmon-poke-bowls",
+            "note": "Means across three samples, Nov 2025 panel. Values vary by sample and season. The Certificate of Analysis is on the product page.",
+            "stat_1": "Protein::33.0 g",
+            "stat_2": "Vitamin D::34.9 mcg",
+            "stat_3": "Selenium::44.8 mcg",
+            "stat_4": "Vitamin E::25.8 mg",
+            "stat_5": "Mercury::Below LOQ"
+          }
+        },
+        "p_alp": {
+          "type": "panel",
+          "settings": {
+            "name": "Alpine King Salmon",
+            "detail": "2 × 7 oz",
+            "portion": "7 oz portion",
+            "headline_value": "2,315 mg",
+            "headline_label": "EPA+DHA",
+            "embed_product": "mt-cook-king-salmon",
+            "embed_config": "5wfy5l",
+            "product": "mt-cook-alpine-salmon-7oz-filet",
+            "recipe": "seafood-recipes/mt-cook-salmon-roe-poke-bowl-with-orange-butter-rice",
+            "note": "Means across samples tested. Open the lab panel below for the full results.",
+            "stat_1": "Protein::39.1 g",
+            "stat_2": "Vitamin D::41.9 mcg",
+            "stat_3": "Selenium::69.1 mcg",
+            "stat_4": "Vitamin E::13.9 mg",
+            "stat_5": "Mercury::0.033 ppm"
+          }
+        },
+        "p_atl": {
+          "type": "panel",
+          "settings": {
+            "name": "Atlantic Salmon",
+            "detail": "2 × 6 oz",
+            "portion": "6 oz portion",
+            "headline_value": "1,963 mg",
+            "headline_label": "EPA+DHA",
+            "embed_product": "bakkafrost-atlantic-salmon-fillet",
+            "embed_config": "huzutw",
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "recipe": "seafood-recipes/one-pan-mediterranean-salmon-pasta",
+            "note": "Means across samples tested. Open the lab panel below for the full results.",
+            "stat_1": "Protein::36.7 g",
+            "stat_2": "Vitamin D::13.2 mcg",
+            "stat_3": "Selenium::28.1 mcg",
+            "stat_4": "Potassium::919 mg",
+            "stat_5": "Mercury::0.037 ppm"
+          }
+        },
+        "p_stl": {
+          "type": "panel",
+          "settings": {
+            "name": "Steelhead Sashimi Loin",
+            "detail": "2 × 5 oz",
+            "portion": "5 oz portion",
+            "headline_value": "1,067 mg",
+            "headline_label": "EPA+DHA",
+            "embed_product": "caleta-bay-steelhead-trout-loin",
+            "embed_config": "8uxc5v",
+            "product": "steelhead-sashimi-loin-12oz",
+            "recipe": "seafood-recipes/cured-steelhead-loin-lox-bagel",
+            "note": "Means across samples tested. Open the lab panel below for the full results.",
+            "stat_1": "Protein::29.7 g",
+            "stat_2": "Vitamin D::11.3 mcg",
+            "stat_3": "Selenium::27.8 mcg",
+            "stat_4": "Vitamin B12::3.1 mcg",
+            "stat_5": "Mercury::Below LOQ"
+          }
+        }
+      },
+      "block_order": [
+        "p_ora",
+        "p_alp",
+        "p_atl",
+        "p_stl"
+      ],
+      "settings": {
+        "eyebrow": "The Seatopia Standard",
+        "anchor": "lab-panels",
+        "heading": "What your clients see on every product page.",
+        "text": "<p>Every farm partner is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard. Edacious runs the nutrient and contaminant panel; EMSL tests for microplastics down to 1 micron.</p>",
+        "total_value": "",
+        "total_label": "",
+        "footnote": "<p>Nutrition results describe tested samples; values vary by sample and season.</p>"
+      }
+    },
+    "endorsements": {
+      "type": "uikit-endorsements",
+      "blocks": {
+        "e_hyman": {
+          "type": "endorser",
+          "settings": {
+            "image": "shopify://shop_images/05212021_Mark_Hyman9087-Edit.jpg",
+            "name": "Dr. Mark Hyman, MD",
+            "role": "Functional medicine physician",
+            "quote": "“We are what our food eats.”",
+            "disclosure": "Paid partner",
+            "link": "shopify://pages/mark-hyman",
+            "link_label": "Why he supports Seatopia"
+          }
+        },
+        "e_means": {
+          "type": "endorser",
+          "settings": {
+            "image": "shopify://shop_images/DrCaseyMeans-Seatopia-33.jpg",
+            "name": "Dr. Casey Means, MD",
+            "role": "Physician and author",
+            "quote": "“Regenerative aquaculture is seafood production that enhances, rather than depletes, the oceans.”",
+            "disclosure": "",
+            "link": "/pages/casey-means-good-energy",
+            "link_label": "Why she supports Seatopia"
+          }
+        },
+        "e_norwitz": {
+          "type": "endorser",
+          "settings": {
+            "image": "shopify://shop_images/Nick_1.webp",
+            "name": "Dr. Nick Norwitz, MD PhD",
+            "role": "Physician and researcher",
+            "quote": "“Given how much seafood I eat, quality matters. Seatopia delivers on nutrient density and purity, while proving that exceptional nutrition and regenerative aquaculture can go hand in hand.”",
+            "disclosure": "Paid partner",
+            "link": "/pages/nick-norwitz-seatopia",
+            "link_label": "Why he supports Seatopia"
+          }
+        }
+      },
+      "block_order": [
+        "e_hyman",
+        "e_means",
+        "e_norwitz"
+      ],
+      "settings": {
+        "anchor": "endorsements",
+        "tone": "deep",
+        "show_rating": true,
+        "eyebrow": "",
+        "heading": "Trusted by doctors and thousands of subscribers",
+        "cta_label": "Read the reviews",
+        "cta_link": "/pages/reviews"
+      }
+    },
+    "who": {
+      "type": "uikit-feature",
+      "settings": {
+        "image": "shopify://shop_images/omegamaxxing-11-salmon-fillets.jpg",
+        "image_side": "right",
+        "ratio": "4 / 3",
+        "eyebrow": "Who it's for",
+        "heading": "People who tell other people what to eat.",
+        "heading_is_quote": false,
+        "text": "<p>Functional and integrative medicine clinicians. Registered dietitians and certified nutritionists. Perinatal practitioners: midwives, doulas, lactation consultants. Coaches and trainers. Integrative bodyworkers: chiropractors, acupuncturists, massage therapists.</p><p>Licensed or certified in your field, with clients who ask you what to buy. If you are not sure you qualify, apply and tell us about your practice.</p>",
+        "cta_label": "Apply to partner",
+        "cta_link": "#apply"
+      }
+    },
+    "apply": {
+      "type": "uikit-apply",
+      "settings": {
+        "eyebrow": "Practitioner Partners",
+        "heading": "Apply to partner.",
+        "text": "<p>Two minutes. We verify every application within two business days, then send the kit, ship your sample box and open your partner portal.</p>",
+        "aside": "<p>Questions first? Email <a href=\"mailto:nemo@seatopia.fish\">nemo@seatopia.fish</a>.</p>",
+        "categories": "Functional or integrative medicine clinician\nRegistered dietitian or certified nutritionist\nPerinatal practitioner\nCoach or trainer\nIntegrative bodyworker\nAnother licensed or certified practice",
+        "volumes": "Under 20\n20 to 50\n50 to 150\nMore than 150",
+        "consent": "Email me about my application and the Practitioner Partners program. Unsubscribe anytime.",
+        "button": "Submit application",
+        "success": "Thank you. We verify every application within two business days and will email you either way.",
+        "anchor": "apply",
+        "destination": "klaviyo",
+        "klaviyo_key": "UzEgpY",
+        "klaviyo_metric": "Practitioner Application Submitted"
+      }
+    },
+    "faq": {
+      "type": "uikit-faq",
+      "settings": {
+        "heading": "Questions, answered",
+        "faq_schema": false,
+        "footnote": "<p>Dr. Mark Hyman and Dr. Nick Norwitz are paid partners. Nutrition results describe tested samples; values vary by sample and season.</p>"
+      },
+      "blocks": {
+        "q_who": {
+          "type": "question",
+          "settings": {
+            "question": "Who qualifies?",
+            "answer": "<p>Anyone licensed or certified in a field where clients ask what to eat: functional and integrative medicine clinicians, registered dietitians and certified nutritionists, perinatal practitioners, coaches and trainers, and integrative bodyworkers. We verify the credential, not the audience. There is no follower count.</p>"
+          }
+        },
+        "q_comm": {
+          "type": "question",
+          "settings": {
+            "question": "Do I have to take a commission?",
+            "answer": "<p>No. Commission is opt-in. If you take it, it is disclosed to your clients. You can take product credit instead, or nothing but the client offer. The client offer is the same whichever you choose.</p>"
+          }
+        },
+        "q_kit": {
+          "type": "question",
+          "settings": {
+            "question": "What is in the practitioner kit?",
+            "answer": "<p>The Seatopia Standard on one page, a third-party Certificate of Analysis for every product we sell, and the FDA and EPA advice on eating fish with the source linked. It comes as a PDF you can forward or print.</p>"
+          }
+        },
+        "q_preg": {
+          "type": "question",
+          "settings": {
+            "question": "Can I share this with pregnant or breastfeeding clients?",
+            "answer": "<p>That is your call. The kit includes the FDA and EPA advice on eating fish, with the source linked. FDA and EPA recommend 2 to 3 servings a week, 4 oz each, from their “Best Choices” list for people who are pregnant or breastfeeding. Salmon is on that list.</p>"
+          }
+        },
+        "q_test": {
+          "type": "question",
+          "settings": {
+            "question": "How often do you test?",
+            "answer": "<p>All new species from new farms are tested before joining the Seatopia portfolio. For example, branzino is a species we buy from Esteros Lubimar, a farm. We then test multiple samples from all suppliers at random to make sure they stay compliant with the standard.</p><p>Testing random samples is the best way for us to keep products compliant today. As testing costs come down we will increase both the frequency and the number of analytes.</p>"
+          }
+        },
+        "q_micro": {
+          "type": "question",
+          "settings": {
+            "question": "Is it microplastic free?",
+            "answer": "<p><strong>We do not claim to be “microplastic free.”</strong> As with mercury, particles could exist below what a test can detect, and some scientists think nanoparticles may be everywhere on earth.</p><p>What we can say is that samples from every farm in the Seatopia portfolio have been tested and no microplastics were detected, which means no particles showed up down to 1 micron: a thousandth of a millimetre. We ship samples straight from our warehouse to the lab, so it is the same fish that gets shipped to you, already cut, blast frozen and vacuum sealed in its packaging.</p><p>Our fish is vacuum-sealed for freshness and safety, and the best available science suggests microplastics come more from what is inside the fish than from what it is wrapped in. Microplastics usually enter a fish through the food chain, when it eats contaminated prey or feed. That is why we lab test the edible portion of the fish itself. If a sample does not pass our microplastic threshold, we do not sell that fish.</p>"
+          }
+        },
+        "q_serving": {
+          "type": "question",
+          "settings": {
+            "question": "What counts as a serving?",
+            "answer": "<p>We consider one portion to be 4 to 6 ounces of cooked fish, which matches the FDA’s definition of a serving of seafood. That is the guideline behind how much fish by weight goes into a box described in servings. Some of our fish, such as king salmon, come in larger pieces of 7.5 to 8.5 oz, so a single piece can be two nutritional servings.</p><p>Many of our members work with a nutritionist or practitioner, or use an app, to decide what they should be eating for protein, fats or specific nutrients. The right amount and frequency for you is personal, and our job is to give you the data that makes the decision easy.</p>"
+          }
+        },
+        "q_after": {
+          "type": "question",
+          "settings": {
+            "question": "What happens after I apply?",
+            "answer": "<p>We verify within two business days and email you either way. Once verified, the kit arrives by email, the sample box ships, and you get an invitation to your partner portal, where your personal code lives and where commission or product credit is tracked if you opted in.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_who",
+        "q_comm",
+        "q_kit",
+        "q_preg",
+        "q_test",
+        "q_micro",
+        "q_serving",
+        "q_after"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "benefits",
+    "steps",
+    "band",
+    "panels",
+    "endorsements",
+    "who",
+    "apply",
+    "faq"
+  ]
+}
