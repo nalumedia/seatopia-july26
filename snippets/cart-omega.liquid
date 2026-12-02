@@ -1,0 +1,48 @@
+{%- comment -%}
+  Omega-3 in the cart: the published EPA+DHA total across the portions in the box, summed from
+  the shop metafield custom.nutrition_by_sku (built by scripts/nutrition/build_nutrition_by_sku.py
+  from the context repo's lab data; one record per SKU a cart line can carry, with the per-unit
+  EPA+DHA already multiplied out for packs and curated boxes: {SKU: {name, servings, epaDhaMg}}).
+
+  Claims guide §4.E / §8.8: figures as supplied, with the variance note in the same visual unit.
+  The wording mirrors the live Eudēmonia box aggregate ("EPA+DHA across the box's N portions, as
+  tested. Values vary by sample and season."). Lines without a lab record are left out and the
+  portion count says so. Renders nothing when no line has data.
+
+  Accepts nothing; reads the cart. Rendered in sections/cart-drawer.liquid as the sum row at the foot of the items card.
+{%- endcomment -%}
+{%- liquid
+  assign nb = shop.metafields.custom.nutrition_by_sku.value
+  assign total_mg = 0
+  assign portions = 0
+  assign all_portions = 0
+  assign lines_with_data = 0
+  if nb
+    for item in cart.items
+      if item.product.type == 'Gift Cards' or item.sku == blank
+        continue
+      endif
+      assign rec = nb[item.sku]
+      if rec and rec.epaDhaMg
+        assign line_mg = rec.epaDhaMg | times: item.quantity
+        assign line_portions = rec.servings | times: item.quantity
+        assign total_mg = total_mg | plus: line_mg
+        assign portions = portions | plus: line_portions
+        assign all_portions = all_portions | plus: line_portions
+        assign lines_with_data = lines_with_data | plus: 1
+      endif
+    endfor
+  endif
+  # "8,052" from 805200 cents, in the shop's number format, without the decimals
+  assign total_display = total_mg | round | times: 100 | money_without_currency | split: '.' | first
+  assign portions_display = portions | round
+-%}
+{%- if lines_with_data > 0 and total_mg > 0 -%}
+  <div class="cart-omega" data-cart-omega>
+    <p class="cart-omega__line">
+      <span class="cart-omega__label">EPA+DHA across your {{ portions_display }} portion{% if portions_display != 1 %}s{% endif %}, as tested</span>
+      <span class="cart-omega__value">{{ total_display }} mg</span>
+    </p>
+    <p class="cart-omega__note">Values vary by sample and season. Published lab results, summed per portion.</p>
+  </div>
+{%- endif -%}

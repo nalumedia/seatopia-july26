@@ -43,6 +43,20 @@
 .cart-drawer .ship-qual__bar span, .cart-drawer .ship-qual__bar--free span { background: var(--uk-gold); }
 .cart-drawer .ship-qual__check { color: var(--uk-gold); }
 .cart-drawer .ship-qual__promo { background: var(--uk-heading); font-family: var(--uk-font-body); }
+/* the box: one white card holding the items, each with its published EPA+DHA, and the sum row */
+.cart-drawer .cart-box { background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); padding: 4px 20px 0; }
+.cart-drawer .cart-line__omega { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--uk-gold); }
+.cart-drawer .cart-omega { display: grid; gap: 4px; margin: 4px -20px 0; padding: 16px 20px 18px; border-top: 1px solid var(--uk-rule); background: var(--uk-surface); border-radius: 0 0 var(--uk-radius-card) var(--uk-radius-card); }
+.cart-drawer .cart-omega__line { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--uk-heading); font-size: 14px; font-weight: 500; line-height: 1.35; }
+.cart-drawer .cart-omega__value { font-family: var(--uk-font-heading); font-weight: 400; font-size: 26px; line-height: 1; letter-spacing: -.02em; color: var(--uk-gold); white-space: nowrap; }
+.cart-drawer .cart-omega__note { margin: 0; font-size: 12px; color: var(--uk-muted); }
+/* footer: savings line, total on the button, tax note under it */
+.cart-drawer .cart-savings { margin: 0; font: inherit; font-size: 14px; line-height: 1.4; color: var(--uk-heading); background: none; border: 0; padding: 0; text-align: left; }
+.cart-drawer .cart-savings--on { color: var(--uk-gold); font-weight: 600; }
+.cart-drawer .cart-savings--off { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--uk-gold); }
+.cart-drawer .drawer__checkout-total { font-weight: 500; opacity: .9; margin-left: 2px; }
+.cart-drawer .drawer__footer-note { font-size: 12px; color: var(--uk-muted); text-align: center; }
+.cart-drawer .drawer__footer-note a { color: inherit; }
 /* plan toggle card */
 .cart-drawer .plan-toggle { margin: 0; gap: 0; border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); background: var(--uk-white); overflow: hidden; }
 .cart-drawer .plan-toggle__opt { padding: 16px 20px; border: 0; border-radius: 0; background: transparent; column-gap: 14px; }
@@ -60,7 +74,7 @@
 .cart-drawer .plan-toggle__select { border-color: var(--uk-rule); }
 .cart-drawer .plan-toggle__perks li::before { color: var(--uk-gold); }
 /* lines */
-.cart-drawer .cart-lines { background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); padding: 4px 20px; }
+.cart-drawer .cart-lines { background: transparent; border: 0; border-radius: 0; padding: 0; }
 .cart-drawer .cart-lines .horizontal-product { --cart-item-media-width: 64px; gap: 16px; padding-block: 16px; border: 0; }
 .cart-drawer .cart-lines .horizontal-product + .horizontal-product,
 .cart-drawer .cart-lines .one-time-cart-items + .one-time-cart-items .horizontal-product,
@@ -89,6 +103,8 @@
 .cart-drawer .cart-fav__img img { width: 56px; height: 56px; border-radius: 12px; }
 .cart-drawer .cart-fav__name { font-size: 15px; font-weight: 500; color: var(--uk-heading); }
 .cart-drawer .cart-fav__variant { font-size: 13px; color: var(--uk-muted); opacity: 1; }
+.cart-drawer .cart-fav__omega { font-size: 13px; font-weight: 600; color: var(--uk-gold); }
+.cart-drawer .cart-fav__omega[hidden] { display: none; }
 .cart-drawer .cart-fav__add { height: 38px; padding: 0 16px; border: 1px solid var(--uk-gray-2); color: var(--uk-text); background: var(--uk-white); font-size: 14px; }
 .cart-drawer .cart-fav__add:hover { background: var(--uk-heading); border-color: var(--uk-heading); color: var(--uk-white); }
 .cart-drawer .cart-fav__pack { border-radius: 8px; border-color: var(--uk-rule); }
@@ -97,7 +113,7 @@
 .cart-drawer .drawer__footer-top { border-top: 0; padding: 0 28px 4px; justify-content: flex-start; }
 .cart-drawer .drawer__footer-top > button { justify-content: flex-start; }
 .cart-drawer .drawer__footer-top > button span { font-size: 13px; color: var(--uk-muted); opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
-.cart-drawer .drawer__footer-bottom { background: var(--uk-white); border-top: 1px solid var(--uk-rule); padding: 22px 28px 28px; gap: 18px; }
+.cart-drawer .drawer__footer-bottom { background: var(--uk-white); border-top: 1px solid var(--uk-rule); padding: 18px 28px 22px; gap: 14px; }
 .cart-drawer .drawer__footer-bottom .tax-note { font-size: 13px; color: var(--uk-muted); opacity: 1; }
 .cart-drawer .drawer__footer-bottom .tax-note a { color: inherit; }
 .cart-drawer .totals__subtotal { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--uk-muted); }
@@ -296,6 +312,8 @@
     # All or nothing until the subscription itself reaches the minimum; from there, à la
     # carte: each item can be subscription or a one-time add-on (Ryan, 2026-10-08).
     assign plan_min_cents = settings.threshold_amount | default: '125' | strip | times: 100
+    # published EPA+DHA per unit sold, for the "+ N mg" line under each item (scripts/nutrition)
+    assign line_nb = shop.metafields.custom.nutrition_by_sku.value
     assign alc_unlocked = false
     if grp_sub_total >= plan_min_cents
       assign alc_unlocked = true
@@ -364,6 +382,7 @@
   </style>
   {%- capture plan_state_top -%}{%- render 'cart-plan-state' -%}{%- endcapture -%}
   {%- render 'cart-plan-gate', state: plan_state_top, part: 'toggle' -%}
+  <div class="cart-box">
   <ul class="horizontal-products grid cart-lines" role="list">
 
     {%- if grp_sub_count > 0 -%}
@@ -499,6 +518,10 @@
                     </span>
                   {%- endif -%}
                 </div>
+                {%- if line_nb and item.sku != blank and line_nb[item.sku].epaDhaMg -%}
+                  {%- assign line_omega_mg = line_nb[item.sku].epaDhaMg | times: item.quantity | round | times: 100 | money_without_currency | split: '.' | first -%}
+                  <span class="cart-line__omega">+ {{ line_omega_mg }} mg EPA+DHA</span>
+                {%- endif -%}
                 {%- if item.line_level_discount_allocations != blank -%}
                   <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t | escape }}">
                     {%- for discount_allocation in item.line_level_discount_allocations -%}
@@ -683,6 +706,10 @@
                     </span>
                   {%- endif -%}
                 </div>
+                {%- if line_nb and item.sku != blank and line_nb[item.sku].epaDhaMg -%}
+                  {%- assign line_omega_mg = line_nb[item.sku].epaDhaMg | times: item.quantity | round | times: 100 | money_without_currency | split: '.' | first -%}
+                  <span class="cart-line__omega">+ {{ line_omega_mg }} mg EPA+DHA</span>
+                {%- endif -%}
                 {%- if item.line_level_discount_allocations != blank -%}
                   <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t | escape }}">
                     {%- for discount_allocation in item.line_level_discount_allocations -%}
@@ -775,6 +802,8 @@
  {% render 'rtx-gift' %}
 {%endcomment %}
   </ul>
+  {%- render 'cart-omega' -%}
+  </div>
 </cart-items>
 
               {%- render 'gift-wrapping',
@@ -940,26 +969,7 @@
                       {%- endfor -%}
                     </ul>
                   {%- endif -%}
-                  <div class="grid grid-cols-2 gap-4">
-                    <div class="tax-note text-sm sm:text-base rte">
-                      {%- liquid
-                        if cart.taxes_included and shop.shipping_policy.body != blank
-                          echo 'cart.general.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url
-                        elsif cart.taxes_included
-                          echo 'cart.general.taxes_included_but_shipping_at_checkout' | t
-                        elsif shop.shipping_policy.body != blank
-                          echo 'cart.general.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url
-                        else
-                          echo 'cart.general.taxes_and_shipping_at_checkout' | t
-                        endif
-                      -%}
-                    </div>
-                    <div class="totals grid place-self-end gap-1">
-                      <span class="totals__subtotal text-sm sm:text-base">{{ 'cart.general.subtotal' | t }}</span>
-                      <div class="totals__subtotal-value text-lg-2xl font-bold leading-none tracking-tight">{{ cart.total_price | money_with_currency }}</div>
-                    </div>
                   </div>
-                </div>
   
                 {%- comment -%}
                   September member rewards. Sits at the one-time-vs-subscribe
@@ -974,6 +984,7 @@
                 {%- capture plan_state -%}{%- render 'cart-plan-state' -%}{%- endcapture -%}
                 {%- assign plan_state = plan_state | strip -%}
                 {%- render 'cart-plan-gate', state: plan_state -%}
+                {%- render 'cart-plan-gate', state: plan_state, part: 'savings' -%}
 
                 {%- if section.settings.show_checkout_button or section.settings.show_view_cart_button -%}
                   <form action="{{ routes.cart_url }}" method="POST" novalidate class="drawer__footer-buttons grid grid-cols-12 gap-4">
@@ -985,6 +996,7 @@
                             render 'icon', icon: 'lock', size: 'sm', class: 'hidden sm:block'
                             echo 'cart.general.checkout' | t
                           -%}
+                          <span class="drawer__checkout-total">&middot; {{ cart.total_price | money }}</span>
                         </span>
                       </button>
                     {%- endif -%}
@@ -997,6 +1009,19 @@
                     {%- endif -%}
                   </form>
                 {%- endif -%}
+                <div class="tax-note drawer__footer-note rte">
+                  {%- liquid
+                        if cart.taxes_included and shop.shipping_policy.body != blank
+                          echo 'cart.general.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url
+                        elsif cart.taxes_included
+                          echo 'cart.general.taxes_included_but_shipping_at_checkout' | t
+                        elsif shop.shipping_policy.body != blank
+                          echo 'cart.general.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url
+                        else
+                          echo 'cart.general.taxes_and_shipping_at_checkout' | t
+                        endif
+                      -%}
+                </div>
               </div>
             </div>
           </div>

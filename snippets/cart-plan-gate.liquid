@@ -280,6 +280,19 @@
       <p class="plan-gate__error" data-plan-error hidden></p>
     </cart-plan-gate>
   {%- endif -%}
+{%- elsif part == 'savings' -%}
+  {%- comment -%} Footer line above the checkout button: what the subscription saves, or could save. {%- endcomment -%}
+  {%- if sub_total > 0 -%}
+    {%- assign saved = sub_otp_equiv | minus: sub_total -%}
+    {%- if saved > 0 -%}
+      <p class="cart-savings cart-savings--on">You're saving {{ saved | money }}{% if toggle_pct > 0 %} ({{ toggle_pct }}%){% endif %} with your subscription.</p>
+    {%- endif -%}
+  {%- elsif convertible > 0 and sub_if_all >= plan_min -%}
+    {%- assign could = convertible_otp_total | minus: convert_total -%}
+    {%- if could > 0 -%}
+      <button type="button" class="cart-savings cart-savings--off" data-plan-subscribe-all>Subscribe to your cart and save {{ could | money }}</button>
+    {%- endif -%}
+  {%- endif -%}
 {%- else -%}
 
 {%- if state == 'below-min' and show_min -%}
@@ -624,15 +637,19 @@
       }
     }
 
-    /* Frequency: every line that can subscribe moves to the chosen plan (subscribing the cart if it was one-time). */
+    /* Frequency: every line that can subscribe moves to the chosen plan (subscribing the cart if it was one-time).
+       Capture phase + stopPropagation: the theme's <cart-items> listens for every `change` inside the cart and
+       treats the target as a quantity input (validateQuantity -> setValidity -> target.select()), which throws on
+       a <select> and leaves a "You can only set this to undefined" validity bubble on the dropdown (2026-12-01). */
     document.addEventListener('change', (e) => {
       const sel = e.target.closest('[data-plan-freq]');
       if (!sel) return;
+      e.stopPropagation();
       const gate = sel.closest('cart-plan-gate');
       let lines = [];
       try { lines = JSON.parse(gate.querySelector('[data-plan-lines]').textContent) || []; } catch (err) {}
       apply(lines.filter((l) => l.plan).map((l) => ({ variant: l.variant, plan: sel.value })), gate);
-    });
+    }, true);
 
     /* Favorites: the Add button adds the active chip's variant, as a subscription or a one-time
        add-on depending on the block's mode (the mode switch appears once the subscription
@@ -648,6 +665,9 @@
       if (sub) add.dataset.planId = plan; else delete add.dataset.planId;
       const label = row.querySelector('[data-fav-label]');
       if (label) label.textContent = sub ? src.dataset.favSub : src.dataset.favOtp;
+      /* the chip's published EPA+DHA for that pack size */
+      const omega = row.querySelector('[data-fav-omega-label]');
+      if (omega) { const mg = src.dataset.favOmega; omega.textContent = mg ? '+ ' + mg + ' mg EPA+DHA' : ''; omega.hidden = !mg; }
     };
     document.addEventListener('click', (e) => {
       const modeBtn = e.target.closest('[data-fav-mode-set]');
@@ -670,6 +690,8 @@
     });
 
     document.addEventListener('click', (e) => {
+      const sa = e.target.closest('[data-plan-subscribe-all]');
+      if (sa) { const opt = document.querySelector('.plan-toggle [data-plan-all="subscribe"]'); if (opt) opt.click(); return; }
       const el = e.target.closest('[data-plan-line], [data-plan-unsub], [data-plan-unsub-all], [data-plan-add], [data-plan-all]');
       if (!el) return;
       const gate = el.closest('cart-plan-gate');

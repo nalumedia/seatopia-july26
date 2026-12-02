@@ -1,0 +1,2580 @@
+{
+ "generated": "2026-12-01",
+ "contextCommit": "651ca01",
+ "basis": "Per-serving means from Edacious samples (product_nutrition_summary.csv); values vary by sample and season.",
+ "nutrition_by_sku": {
+  "SF-OKS-KGS-SHP-001": {
+   "name": "Ora King, King Salmon (8.5oz)",
+   "slug": "ora-king-salmon",
+   "servingOz": 8.5,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 1371.0,
+    "dhaMg": 2655.0,
+    "epaDhaMg": 4026.0,
+    "proteinG": 46.8,
+    "vitaminDMcg": 42.4,
+    "seleniumMcg": 61.0
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-OKS-KGS-SHP-001",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 4026.0
+   }
+  },
+  "SF-MCA-KGS-SHP-001": {
+   "name": "Mt. Cook, Alpine Salmon (7oz)",
+   "slug": "mt-cook-king-salmon",
+   "servingOz": 7.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 856.0,
+    "dhaMg": 1733.0,
+    "epaDhaMg": 2588.0,
+    "proteinG": 36.6,
+    "vitaminDMcg": 44.6,
+    "seleniumMcg": 59.2
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-MCA-KGS-SHP-001",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 2588.0
+   }
+  },
+  "SF-BAK-ATS-SHP-002": {
+   "name": "Bakkafrost, Atlantic Salmon (6oz)",
+   "slug": "bakkafrost-atlantic-salmon-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 735.0,
+    "dhaMg": 1299.0,
+    "epaDhaMg": 2035.0,
+    "proteinG": 35.1,
+    "vitaminDMcg": 12.8,
+    "seleniumMcg": 27.2
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-BAK-ATS-SHP-002",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 2035.0
+   }
+  },
+  "SF-CLB-STT-SHP-002": {
+   "name": "Caleta Bay, A&I Steelhead Loin (12oz)",
+   "slug": "caleta-bay-steelhead-trout-loin",
+   "servingOz": 5.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 366.0,
+    "dhaMg": 820.0,
+    "epaDhaMg": 1186.0,
+    "proteinG": 29.1,
+    "vitaminDMcg": 11.8,
+    "seleniumMcg": 24.4
+   },
+   "n": 6,
+   "source": "Edacious",
+   "component": "SF-CLB-STT-SHP-002",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 2372.0
+   }
+  },
+  "SF-CLB-STT-SHP-009": {
+   "name": "Caleta Bay, Steelhead (6oz)",
+   "slug": "caleta-bay-steelhead-trout-loin",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 439.0,
+    "dhaMg": 984.0,
+    "epaDhaMg": 1424.0,
+    "proteinG": 34.9,
+    "vitaminDMcg": 14.1,
+    "seleniumMcg": 29.3
+   },
+   "n": 6,
+   "source": "Edacious",
+   "component": "SF-CLB-STT-SHP-009",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 1424.0
+   }
+  },
+  "SF-CLB-STT-SHP-001": {
+   "name": "Caleta Bay, Cold Smoked A&I Steelhead (4oz)",
+   "slug": "smoked-steelhead-trout-lox",
+   "servingOz": 4.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 272.0,
+    "dhaMg": 872.0,
+    "epaDhaMg": 1143.0,
+    "proteinG": 22.2,
+    "vitaminDMcg": 11.2,
+    "seleniumMcg": 27.3
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-CLB-STT-SHP-001",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 1143.0
+   }
+  },
+  "SF-HVF-STT-SHP-001": {
+   "name": "Hudson Valley Fisheries, Steelhead (6oz)",
+   "slug": "hudson-valley-steelhead-trout-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 565.0,
+    "dhaMg": 1563.0,
+    "epaDhaMg": 2128.0,
+    "proteinG": 34.0,
+    "vitaminDMcg": null,
+    "seleniumMcg": 26.7
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-HVF-STT-SHP-001",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 2128.0
+   }
+  },
+  "SF-MCF-RBT-SHP-001": {
+   "name": "McFarland Springs, Trout Fillet (6oz)",
+   "slug": "mcfarland-springs-rainbow-trout",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 424.0,
+    "dhaMg": 1075.0,
+    "epaDhaMg": 1499.0,
+    "proteinG": 37.4,
+    "vitaminDMcg": 27.5,
+    "seleniumMcg": 44.5
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-MCF-RBT-SHP-001",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 1499.0
+   }
+  },
+  "SF-MCF-RBT-BLK-001": {
+   "name": "McFarland Springs, Trout Dogs (4-pack)",
+   "slug": "mcfarland-springs-trout-dogs",
+   "servingOz": 3.2,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 502.0,
+    "dhaMg": 1348.0,
+    "epaDhaMg": 1850.0,
+    "proteinG": 15.7,
+    "vitaminDMcg": 26.2,
+    "seleniumMcg": 17.2
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-MCF-RBT-BLK-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 7400.0
+   }
+  },
+  "SF-EST-BRZ-SHP-001": {
+   "name": "Esteros Lubimar, Branzino (6oz)",
+   "slug": "esteros-lubimar-branzino-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 455.0,
+    "dhaMg": 913.0,
+    "epaDhaMg": 1369.0,
+    "proteinG": 35.1,
+    "vitaminDMcg": 6.4,
+    "seleniumMcg": 25.2
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-EST-BRZ-SHP-001",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 1369.0
+   }
+  },
+  "SF-EST-BRE-SHP-001": {
+   "name": "Esteros Lubimar, Sea Bream (6oz)",
+   "slug": "esteros-lubimar-sea-bream-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 425.0,
+    "dhaMg": 1054.0,
+    "epaDhaMg": 1479.0,
+    "proteinG": 35.2,
+    "vitaminDMcg": 20.9,
+    "seleniumMcg": 27.4
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-EST-BRE-SHP-001",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 1479.0
+   }
+  },
+  "SF-AUS-BRM-SHP-001": {
+   "name": "Australis, Barramundi (6oz)",
+   "slug": "barramundi",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 46.0,
+    "dhaMg": 139.0,
+    "epaDhaMg": 185.0,
+    "proteinG": 35.8,
+    "vitaminDMcg": null,
+    "seleniumMcg": 34.6
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-AUS-BRM-SHP-001",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 185.0
+   }
+  },
+  "SF-AUS-BRM-SHP-005": {
+   "name": "Australis, Barramundi (8oz)",
+   "slug": "barramundi",
+   "servingOz": 8.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 62.0,
+    "dhaMg": 185.0,
+    "epaDhaMg": 247.0,
+    "proteinG": 47.7,
+    "vitaminDMcg": null,
+    "seleniumMcg": 46.1
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-AUS-BRM-SHP-005",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 247.0
+   }
+  },
+  "SF-AUS-BRM-SHP-009": {
+   "name": "Australis, Barramundi (3-5oz)",
+   "slug": "barramundi",
+   "servingOz": 4.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 31.0,
+    "dhaMg": 92.0,
+    "epaDhaMg": 123.0,
+    "proteinG": 23.9,
+    "vitaminDMcg": null,
+    "seleniumMcg": 23.1
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-AUS-BRM-SHP-009",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 123.0
+   }
+  },
+  "SF-SEC-SCL-SHP-001": {
+   "name": "Seacorp, Half Shell Scallops (16oz)",
+   "slug": "half-shell-scallops",
+   "servingOz": 2.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 34.0,
+    "dhaMg": 23.0,
+    "epaDhaMg": 57.0,
+    "proteinG": 8.2,
+    "vitaminDMcg": null,
+    "seleniumMcg": 7.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SEC-SCL-SHP-001",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 114.0
+   }
+  },
+  "SF-SEC-SCL-SHP-009": {
+   "name": "Seacorp, Scallop Meat (16oz)",
+   "slug": "half-shell-scallops",
+   "servingOz": 2.0,
+   "servingsPerPackage": 8.0,
+   "perServing": {
+    "epaMg": 34.0,
+    "dhaMg": 23.0,
+    "epaDhaMg": 57.0,
+    "proteinG": 8.2,
+    "vitaminDMcg": null,
+    "seleniumMcg": 7.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SEC-SCL-SHP-009",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 456.0
+   }
+  },
+  "SF-TAR-BTS-SHP-001": {
+   "name": "Tarakan, Black Tiger Shrimp (16oz)",
+   "slug": "mangrove-black-tiger-shrimp",
+   "servingOz": 4.0,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 27.0,
+    "dhaMg": 25.0,
+    "epaDhaMg": 51.0,
+    "proteinG": 20.1,
+    "vitaminDMcg": null,
+    "seleniumMcg": 18.0
+   },
+   "n": 6,
+   "source": "Edacious",
+   "component": "SF-TAR-BTS-SHP-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 204.0
+   }
+  },
+  "SF-KFC-YLT-SHP-001": {
+   "name": "The Kingfish Company, Yellowtail (8oz)",
+   "slug": "yellowtail-sashimi-loin",
+   "servingOz": 8.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 375.0,
+    "dhaMg": 1096.0,
+    "epaDhaMg": 1471.0,
+    "proteinG": 53.3,
+    "vitaminDMcg": 4.4,
+    "seleniumMcg": 43.2
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-KFC-YLT-SHP-001",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 1471.0
+   }
+  },
+  "SF-MAR-OST-BLK-001": {
+   "name": "Marshallberg, Classic Osetra Caviar (30g)",
+   "slug": "marshallberg-classic-osetra-caviar",
+   "servingOz": 0.25,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 31.0,
+    "dhaMg": 74.0,
+    "epaDhaMg": 105.0,
+    "proteinG": 1.9,
+    "vitaminDMcg": 0.2,
+    "seleniumMcg": 4.9
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-MAR-OST-BLK-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 420.0
+   }
+  },
+  "SF-YRV-SLC-BLK-001": {
+   "name": "Yarra Valley, First Harvest Salmon Caviar (30g)",
+   "slug": "salmon-roe-caviar",
+   "servingOz": 0.25,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 32.0,
+    "dhaMg": 93.0,
+    "epaDhaMg": 124.0,
+    "proteinG": 1.8,
+    "vitaminDMcg": 0.4,
+    "seleniumMcg": 6.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-YRV-SLC-BLK-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 496.0
+   }
+  },
+  "SF-SIC-RBT-BLK-001": {
+   "name": "Smoke in Chimneys, Whole Trout (12oz)",
+   "slug": "smoke-in-chimneys-rainbow-trout",
+   "servingOz": 6.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 309.0,
+    "dhaMg": 787.0,
+    "epaDhaMg": 1096.0,
+    "proteinG": 32.0,
+    "vitaminDMcg": 21.0,
+    "seleniumMcg": 40.1
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SIC-RBT-BLK-001",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 2192.0
+   }
+  },
+  "SF-SIC-RBT-BLK-005": {
+   "name": "Smoke in Chimneys, Smoked Trout Fillet (5.5oz)",
+   "slug": "smoke-in-chimneys-rainbow-trout",
+   "servingOz": 5.5,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 283.0,
+    "dhaMg": 721.0,
+    "epaDhaMg": 1005.0,
+    "proteinG": 29.4,
+    "vitaminDMcg": 19.2,
+    "seleniumMcg": 36.7
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SIC-RBT-BLK-005",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 1005.0
+   }
+  },
+  "SF-SEA-ATS-SHP-001": {
+   "name": "Bakkafrost, Atlantic Salmon (6oz)",
+   "slug": "bakkafrost-atlantic-salmon-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 735.0,
+    "dhaMg": 1299.0,
+    "epaDhaMg": 2035.0,
+    "proteinG": 35.1,
+    "vitaminDMcg": 12.8,
+    "seleniumMcg": 27.2
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-BAK-ATS-SHP-002",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 4070.0
+   },
+   "packs": 2,
+   "frontName": "Atlantic Salmon - 2-Pack"
+  },
+  "SF-SEA-ATS-SHP-002": {
+   "name": "Bakkafrost, Atlantic Salmon (6oz)",
+   "slug": "bakkafrost-atlantic-salmon-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 735.0,
+    "dhaMg": 1299.0,
+    "epaDhaMg": 2035.0,
+    "proteinG": 35.1,
+    "vitaminDMcg": 12.8,
+    "seleniumMcg": 27.2
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-BAK-ATS-SHP-002",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 8140.0
+   },
+   "packs": 4,
+   "frontName": "Atlantic Salmon - 4-Pack"
+  },
+  "SF-SEA-ATS-SHP-003": {
+   "name": "Bakkafrost, Atlantic Salmon (6oz)",
+   "slug": "bakkafrost-atlantic-salmon-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 735.0,
+    "dhaMg": 1299.0,
+    "epaDhaMg": 2035.0,
+    "proteinG": 35.1,
+    "vitaminDMcg": 12.8,
+    "seleniumMcg": 27.2
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-BAK-ATS-SHP-002",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 16280.0
+   },
+   "packs": 8,
+   "frontName": "Atlantic Salmon - 8-Pack"
+  },
+  "SF-SEA-ATS-SHP-004": {
+   "name": "Bakkafrost, Atlantic Salmon (6oz)",
+   "slug": "bakkafrost-atlantic-salmon-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 735.0,
+    "dhaMg": 1299.0,
+    "epaDhaMg": 2035.0,
+    "proteinG": 35.1,
+    "vitaminDMcg": 12.8,
+    "seleniumMcg": 27.2
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-BAK-ATS-SHP-002",
+   "servings": 12.0,
+   "perUnit": {
+    "epaDhaMg": 24420.0
+   },
+   "packs": 12,
+   "frontName": "Atlantic Salmon - 12-Pack"
+  },
+  "SF-SEA-BRM-SHP-001": {
+   "name": "Australis, Barramundi (6oz)",
+   "slug": "barramundi",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 46.0,
+    "dhaMg": 139.0,
+    "epaDhaMg": 185.0,
+    "proteinG": 35.8,
+    "vitaminDMcg": null,
+    "seleniumMcg": 34.6
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-AUS-BRM-SHP-001",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 370.0
+   },
+   "packs": 2,
+   "frontName": "Barramundi - 2-Pack"
+  },
+  "SF-SEA-BRM-SHP-002": {
+   "name": "Australis, Barramundi (6oz)",
+   "slug": "barramundi",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 46.0,
+    "dhaMg": 139.0,
+    "epaDhaMg": 185.0,
+    "proteinG": 35.8,
+    "vitaminDMcg": null,
+    "seleniumMcg": 34.6
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-AUS-BRM-SHP-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 740.0
+   },
+   "packs": 4,
+   "frontName": "Barramundi - 4-Pack"
+  },
+  "SF-SEA-BRM-SHP-003": {
+   "name": "Australis, Barramundi (6oz)",
+   "slug": "barramundi",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 46.0,
+    "dhaMg": 139.0,
+    "epaDhaMg": 185.0,
+    "proteinG": 35.8,
+    "vitaminDMcg": null,
+    "seleniumMcg": 34.6
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-AUS-BRM-SHP-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 1480.0
+   },
+   "packs": 8,
+   "frontName": "Barramundi - 8-Pack"
+  },
+  "SF-SEA-BRM-SHP-004": {
+   "name": "Australis, Barramundi (6oz)",
+   "slug": "barramundi",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 46.0,
+    "dhaMg": 139.0,
+    "epaDhaMg": 185.0,
+    "proteinG": 35.8,
+    "vitaminDMcg": null,
+    "seleniumMcg": 34.6
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-AUS-BRM-SHP-001",
+   "servings": 12.0,
+   "perUnit": {
+    "epaDhaMg": 2220.0
+   },
+   "packs": 12,
+   "frontName": "Barramundi - 12-Pack"
+  },
+  "SF-SEA-BRZ-SHP-001": {
+   "name": "Esteros Lubimar, Branzino (6oz)",
+   "slug": "esteros-lubimar-branzino-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 455.0,
+    "dhaMg": 913.0,
+    "epaDhaMg": 1369.0,
+    "proteinG": 35.1,
+    "vitaminDMcg": 6.4,
+    "seleniumMcg": 25.2
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-EST-BRZ-SHP-001",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 2738.0
+   },
+   "packs": 2,
+   "frontName": "Branzino - 2-Pack"
+  },
+  "SF-SEA-BRZ-SHP-002": {
+   "name": "Esteros Lubimar, Branzino (6oz)",
+   "slug": "esteros-lubimar-branzino-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 455.0,
+    "dhaMg": 913.0,
+    "epaDhaMg": 1369.0,
+    "proteinG": 35.1,
+    "vitaminDMcg": 6.4,
+    "seleniumMcg": 25.2
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-EST-BRZ-SHP-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 5476.0
+   },
+   "packs": 4,
+   "frontName": "Branzino - 4-Pack"
+  },
+  "SF-SEA-BRZ-SHP-003": {
+   "name": "Esteros Lubimar, Branzino (6oz)",
+   "slug": "esteros-lubimar-branzino-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 455.0,
+    "dhaMg": 913.0,
+    "epaDhaMg": 1369.0,
+    "proteinG": 35.1,
+    "vitaminDMcg": 6.4,
+    "seleniumMcg": 25.2
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-EST-BRZ-SHP-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 10952.0
+   },
+   "packs": 8,
+   "frontName": "Branzino - 8-Pack"
+  },
+  "SF-SEA-BRZ-SHP-004": {
+   "name": "Esteros Lubimar, Branzino (6oz)",
+   "slug": "esteros-lubimar-branzino-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 455.0,
+    "dhaMg": 913.0,
+    "epaDhaMg": 1369.0,
+    "proteinG": 35.1,
+    "vitaminDMcg": 6.4,
+    "seleniumMcg": 25.2
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-EST-BRZ-SHP-001",
+   "servings": 12.0,
+   "perUnit": {
+    "epaDhaMg": 16428.0
+   },
+   "packs": 12,
+   "frontName": "Branzino - 12-Pack"
+  },
+  "SF-MCF-RBT-BLK-002": {
+   "name": "McFarland Springs, Trout Dogs (4-pack)",
+   "slug": "mcfarland-springs-trout-dogs",
+   "servingOz": 3.2,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 502.0,
+    "dhaMg": 1348.0,
+    "epaDhaMg": 1850.0,
+    "proteinG": 15.7,
+    "vitaminDMcg": 26.2,
+    "seleniumMcg": 17.2
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-MCF-RBT-BLK-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 14800.0
+   },
+   "packs": 2,
+   "frontName": "Rainbow Trout Hot Dogs - 2-Pack"
+  },
+  "SF-MCF-RBT-BLK-003": {
+   "name": "McFarland Springs, Trout Dogs (4-pack)",
+   "slug": "mcfarland-springs-trout-dogs",
+   "servingOz": 3.2,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 502.0,
+    "dhaMg": 1348.0,
+    "epaDhaMg": 1850.0,
+    "proteinG": 15.7,
+    "vitaminDMcg": 26.2,
+    "seleniumMcg": 17.2
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-MCF-RBT-BLK-001",
+   "servings": 16.0,
+   "perUnit": {
+    "epaDhaMg": 29600.0
+   },
+   "packs": 4,
+   "frontName": "Rainbow Trout Hot Dogs - 4-Pack"
+  },
+  "SF-MCF-RBT-BLK-004": {
+   "name": "McFarland Springs, Trout Dogs (4-pack)",
+   "slug": "mcfarland-springs-trout-dogs",
+   "servingOz": 3.2,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 502.0,
+    "dhaMg": 1348.0,
+    "epaDhaMg": 1850.0,
+    "proteinG": 15.7,
+    "vitaminDMcg": 26.2,
+    "seleniumMcg": 17.2
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-MCF-RBT-BLK-001",
+   "servings": 32.0,
+   "perUnit": {
+    "epaDhaMg": 59200.0
+   },
+   "packs": 8,
+   "frontName": "Rainbow Trout Hot Dogs - 8-Pack"
+  },
+  "SF-MCF-RBT-BLK-005": {
+   "name": "McFarland Springs, Trout Dogs (4-pack)",
+   "slug": "mcfarland-springs-trout-dogs",
+   "servingOz": 3.2,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 502.0,
+    "dhaMg": 1348.0,
+    "epaDhaMg": 1850.0,
+    "proteinG": 15.7,
+    "vitaminDMcg": 26.2,
+    "seleniumMcg": 17.2
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-MCF-RBT-BLK-001",
+   "servings": 48.0,
+   "perUnit": {
+    "epaDhaMg": 88800.0
+   },
+   "packs": 12,
+   "frontName": "Rainbow Trout Hot Dogs - 12-Pack"
+  },
+  "SF-MCF-RBT-SHP-002": {
+   "name": "McFarland Springs, Trout Fillet (6oz)",
+   "slug": "mcfarland-springs-rainbow-trout",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 424.0,
+    "dhaMg": 1075.0,
+    "epaDhaMg": 1499.0,
+    "proteinG": 37.4,
+    "vitaminDMcg": 27.5,
+    "seleniumMcg": 44.5
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-MCF-RBT-SHP-001",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 2998.0
+   },
+   "packs": 2,
+   "frontName": "Rainbow Trout Fillets - 2-Pack"
+  },
+  "SF-MCF-RBT-SHP-003": {
+   "name": "McFarland Springs, Trout Fillet (6oz)",
+   "slug": "mcfarland-springs-rainbow-trout",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 424.0,
+    "dhaMg": 1075.0,
+    "epaDhaMg": 1499.0,
+    "proteinG": 37.4,
+    "vitaminDMcg": 27.5,
+    "seleniumMcg": 44.5
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-MCF-RBT-SHP-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 5996.0
+   },
+   "packs": 4,
+   "frontName": "Rainbow Trout Fillets - 4-Pack"
+  },
+  "SF-MCF-RBT-SHP-004": {
+   "name": "McFarland Springs, Trout Fillet (6oz)",
+   "slug": "mcfarland-springs-rainbow-trout",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 424.0,
+    "dhaMg": 1075.0,
+    "epaDhaMg": 1499.0,
+    "proteinG": 37.4,
+    "vitaminDMcg": 27.5,
+    "seleniumMcg": 44.5
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-MCF-RBT-SHP-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 11992.0
+   },
+   "packs": 8,
+   "frontName": "Rainbow Trout Fillets - 8-Pack"
+  },
+  "SF-MCF-RBT-SHP-005": {
+   "name": "McFarland Springs, Trout Fillet (6oz)",
+   "slug": "mcfarland-springs-rainbow-trout",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 424.0,
+    "dhaMg": 1075.0,
+    "epaDhaMg": 1499.0,
+    "proteinG": 37.4,
+    "vitaminDMcg": 27.5,
+    "seleniumMcg": 44.5
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-MCF-RBT-SHP-001",
+   "servings": 12.0,
+   "perUnit": {
+    "epaDhaMg": 17988.0
+   },
+   "packs": 12,
+   "frontName": "Rainbow Trout Fillets - 12-Pack"
+  },
+  "SF-SEA-STT-SHP-007": {
+   "name": "Caleta Bay, Cold Smoked A&I Steelhead (4oz)",
+   "slug": "smoked-steelhead-trout-lox",
+   "servingOz": 4.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 272.0,
+    "dhaMg": 872.0,
+    "epaDhaMg": 1143.0,
+    "proteinG": 22.2,
+    "vitaminDMcg": 11.2,
+    "seleniumMcg": 27.3
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-CLB-STT-SHP-001",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 2286.0
+   },
+   "packs": 2,
+   "frontName": "Cold-Smoked Lox - 2-Pack"
+  },
+  "SF-SEA-STT-SHP-008": {
+   "name": "Caleta Bay, Cold Smoked A&I Steelhead (4oz)",
+   "slug": "smoked-steelhead-trout-lox",
+   "servingOz": 4.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 272.0,
+    "dhaMg": 872.0,
+    "epaDhaMg": 1143.0,
+    "proteinG": 22.2,
+    "vitaminDMcg": 11.2,
+    "seleniumMcg": 27.3
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-CLB-STT-SHP-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 4572.0
+   },
+   "packs": 4,
+   "frontName": "Cold-Smoked Lox - 4-Pack"
+  },
+  "SF-SEA-STT-SHP-009": {
+   "name": "Caleta Bay, Cold Smoked A&I Steelhead (4oz)",
+   "slug": "smoked-steelhead-trout-lox",
+   "servingOz": 4.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 272.0,
+    "dhaMg": 872.0,
+    "epaDhaMg": 1143.0,
+    "proteinG": 22.2,
+    "vitaminDMcg": 11.2,
+    "seleniumMcg": 27.3
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-CLB-STT-SHP-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 9144.0
+   },
+   "packs": 8,
+   "frontName": "Cold-Smoked Lox - 8-Pack"
+  },
+  "SF-SEA-STT-SHP-013": {
+   "name": "Caleta Bay, Cold Smoked A&I Steelhead (4oz)",
+   "slug": "smoked-steelhead-trout-lox",
+   "servingOz": 4.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 272.0,
+    "dhaMg": 872.0,
+    "epaDhaMg": 1143.0,
+    "proteinG": 22.2,
+    "vitaminDMcg": 11.2,
+    "seleniumMcg": 27.3
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-CLB-STT-SHP-001",
+   "servings": 12.0,
+   "perUnit": {
+    "epaDhaMg": 13716.0
+   },
+   "packs": 12,
+   "frontName": "Cold-Smoked Lox - 12-Pack"
+  },
+  "SF-SEA-SCL-SHP-001": {
+   "name": "Seacorp, Half Shell Scallops (16oz)",
+   "slug": "half-shell-scallops",
+   "servingOz": 2.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 34.0,
+    "dhaMg": 23.0,
+    "epaDhaMg": 57.0,
+    "proteinG": 8.2,
+    "vitaminDMcg": null,
+    "seleniumMcg": 7.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SEC-SCL-SHP-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 228.0
+   },
+   "packs": 2,
+   "frontName": "Half-Shell Scallops - 2-Pack"
+  },
+  "SF-SEA-SCL-SHP-002": {
+   "name": "Seacorp, Half Shell Scallops (16oz)",
+   "slug": "half-shell-scallops",
+   "servingOz": 2.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 34.0,
+    "dhaMg": 23.0,
+    "epaDhaMg": 57.0,
+    "proteinG": 8.2,
+    "vitaminDMcg": null,
+    "seleniumMcg": 7.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SEC-SCL-SHP-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 456.0
+   },
+   "packs": 4,
+   "frontName": "Half-Shell Scallops - 4-Pack"
+  },
+  "SF-SEA-SCL-SHP-003": {
+   "name": "Seacorp, Half Shell Scallops (16oz)",
+   "slug": "half-shell-scallops",
+   "servingOz": 2.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 34.0,
+    "dhaMg": 23.0,
+    "epaDhaMg": 57.0,
+    "proteinG": 8.2,
+    "vitaminDMcg": null,
+    "seleniumMcg": 7.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SEC-SCL-SHP-001",
+   "servings": 16.0,
+   "perUnit": {
+    "epaDhaMg": 912.0
+   },
+   "packs": 8,
+   "frontName": "Half-Shell Scallops - 8-Pack"
+  },
+  "SF-SEA-SCL-SHP-008": {
+   "name": "Seacorp, Half Shell Scallops (16oz)",
+   "slug": "half-shell-scallops",
+   "servingOz": 2.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 34.0,
+    "dhaMg": 23.0,
+    "epaDhaMg": 57.0,
+    "proteinG": 8.2,
+    "vitaminDMcg": null,
+    "seleniumMcg": 7.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SEC-SCL-SHP-001",
+   "servings": 24.0,
+   "perUnit": {
+    "epaDhaMg": 1368.0
+   },
+   "packs": 12,
+   "frontName": "Half-Shell Scallops - 12-Pack"
+  },
+  "SF-SIC-RBT-BLK-006": {
+   "name": "Smoke in Chimneys, Smoked Trout Fillet (5.5oz)",
+   "slug": "smoke-in-chimneys-rainbow-trout",
+   "servingOz": 5.5,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 283.0,
+    "dhaMg": 721.0,
+    "epaDhaMg": 1005.0,
+    "proteinG": 29.4,
+    "vitaminDMcg": 19.2,
+    "seleniumMcg": 36.7
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SIC-RBT-BLK-005",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 2010.0
+   },
+   "packs": 2,
+   "frontName": "Hot Smoked Trout - 2-Pack"
+  },
+  "SF-SIC-RBT-BLK-007": {
+   "name": "Smoke in Chimneys, Smoked Trout Fillet (5.5oz)",
+   "slug": "smoke-in-chimneys-rainbow-trout",
+   "servingOz": 5.5,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 283.0,
+    "dhaMg": 721.0,
+    "epaDhaMg": 1005.0,
+    "proteinG": 29.4,
+    "vitaminDMcg": 19.2,
+    "seleniumMcg": 36.7
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SIC-RBT-BLK-005",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 4020.0
+   },
+   "packs": 4,
+   "frontName": "Hot Smoked Trout - 4-Pack"
+  },
+  "SF-SIC-RBT-BLK-008": {
+   "name": "Smoke in Chimneys, Smoked Trout Fillet (5.5oz)",
+   "slug": "smoke-in-chimneys-rainbow-trout",
+   "servingOz": 5.5,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 283.0,
+    "dhaMg": 721.0,
+    "epaDhaMg": 1005.0,
+    "proteinG": 29.4,
+    "vitaminDMcg": 19.2,
+    "seleniumMcg": 36.7
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SIC-RBT-BLK-005",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 8040.0
+   },
+   "packs": 8,
+   "frontName": "Hot Smoked Trout - 8-Pack"
+  },
+  "SF-SEA-KGS-SHP-001": {
+   "name": "Ora King, King Salmon (8.5oz)",
+   "slug": "ora-king-salmon",
+   "servingOz": 8.5,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 1371.0,
+    "dhaMg": 2655.0,
+    "epaDhaMg": 4026.0,
+    "proteinG": 46.8,
+    "vitaminDMcg": 42.4,
+    "seleniumMcg": 61.0
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-OKS-KGS-SHP-001",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 8052.0
+   },
+   "packs": 2,
+   "frontName": "King Salmon - 2-Pack"
+  },
+  "SF-SEA-KGS-SHP-002": {
+   "name": "Ora King, King Salmon (8.5oz)",
+   "slug": "ora-king-salmon",
+   "servingOz": 8.5,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 1371.0,
+    "dhaMg": 2655.0,
+    "epaDhaMg": 4026.0,
+    "proteinG": 46.8,
+    "vitaminDMcg": 42.4,
+    "seleniumMcg": 61.0
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-OKS-KGS-SHP-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 16104.0
+   },
+   "packs": 4,
+   "frontName": "King Salmon - 4-Pack"
+  },
+  "SF-SEA-KGS-SHP-003": {
+   "name": "Ora King, King Salmon (8.5oz)",
+   "slug": "ora-king-salmon",
+   "servingOz": 8.5,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 1371.0,
+    "dhaMg": 2655.0,
+    "epaDhaMg": 4026.0,
+    "proteinG": 46.8,
+    "vitaminDMcg": 42.4,
+    "seleniumMcg": 61.0
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-OKS-KGS-SHP-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 32208.0
+   },
+   "packs": 8,
+   "frontName": "King Salmon - 8-Pack"
+  },
+  "SF-SEA-KGS-SHP-004": {
+   "name": "Ora King, King Salmon (8.5oz)",
+   "slug": "ora-king-salmon",
+   "servingOz": 8.5,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 1371.0,
+    "dhaMg": 2655.0,
+    "epaDhaMg": 4026.0,
+    "proteinG": 46.8,
+    "vitaminDMcg": 42.4,
+    "seleniumMcg": 61.0
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-OKS-KGS-SHP-001",
+   "servings": 12.0,
+   "perUnit": {
+    "epaDhaMg": 48312.0
+   },
+   "packs": 12,
+   "frontName": "King Salmon - 12-Pack"
+  },
+  "SF-TAR-BTS-SHP-002": {
+   "name": "Tarakan, Black Tiger Shrimp (16oz)",
+   "slug": "mangrove-black-tiger-shrimp",
+   "servingOz": 4.0,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 27.0,
+    "dhaMg": 25.0,
+    "epaDhaMg": 51.0,
+    "proteinG": 20.1,
+    "vitaminDMcg": null,
+    "seleniumMcg": 18.0
+   },
+   "n": 6,
+   "source": "Edacious",
+   "component": "SF-TAR-BTS-SHP-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 408.0
+   },
+   "packs": 2,
+   "frontName": "Black Tiger Shrimp - 2-Pack"
+  },
+  "SF-TAR-BTS-SHP-003": {
+   "name": "Tarakan, Black Tiger Shrimp (16oz)",
+   "slug": "mangrove-black-tiger-shrimp",
+   "servingOz": 4.0,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 27.0,
+    "dhaMg": 25.0,
+    "epaDhaMg": 51.0,
+    "proteinG": 20.1,
+    "vitaminDMcg": null,
+    "seleniumMcg": 18.0
+   },
+   "n": 6,
+   "source": "Edacious",
+   "component": "SF-TAR-BTS-SHP-001",
+   "servings": 16.0,
+   "perUnit": {
+    "epaDhaMg": 816.0
+   },
+   "packs": 4,
+   "frontName": "Black Tiger Shrimp - 4-Pack"
+  },
+  "SF-TAR-BTS-SHP-004": {
+   "name": "Tarakan, Black Tiger Shrimp (16oz)",
+   "slug": "mangrove-black-tiger-shrimp",
+   "servingOz": 4.0,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 27.0,
+    "dhaMg": 25.0,
+    "epaDhaMg": 51.0,
+    "proteinG": 20.1,
+    "vitaminDMcg": null,
+    "seleniumMcg": 18.0
+   },
+   "n": 6,
+   "source": "Edacious",
+   "component": "SF-TAR-BTS-SHP-001",
+   "servings": 32.0,
+   "perUnit": {
+    "epaDhaMg": 1632.0
+   },
+   "packs": 8,
+   "frontName": "Black Tiger Shrimp - 8-Pack"
+  },
+  "SF-TAR-BTS-SHP-005": {
+   "name": "Tarakan, Black Tiger Shrimp (16oz)",
+   "slug": "mangrove-black-tiger-shrimp",
+   "servingOz": 4.0,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 27.0,
+    "dhaMg": 25.0,
+    "epaDhaMg": 51.0,
+    "proteinG": 20.1,
+    "vitaminDMcg": null,
+    "seleniumMcg": 18.0
+   },
+   "n": 6,
+   "source": "Edacious",
+   "component": "SF-TAR-BTS-SHP-001",
+   "servings": 48.0,
+   "perUnit": {
+    "epaDhaMg": 2448.0
+   },
+   "packs": 12,
+   "frontName": "Black Tiger Shrimp - 12-Pack"
+  },
+  "SF-SEA-AKS-SHP-001": {
+   "name": "Mt. Cook, Alpine Salmon (7oz)",
+   "slug": "mt-cook-king-salmon",
+   "servingOz": 7.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 856.0,
+    "dhaMg": 1733.0,
+    "epaDhaMg": 2588.0,
+    "proteinG": 36.6,
+    "vitaminDMcg": 44.6,
+    "seleniumMcg": 59.2
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-MCA-KGS-SHP-001",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 5176.0
+   },
+   "packs": 2,
+   "frontName": "Alpine King Salmon  - 2-Pack"
+  },
+  "SF-SEA-AKS-SHP-002": {
+   "name": "Mt. Cook, Alpine Salmon (7oz)",
+   "slug": "mt-cook-king-salmon",
+   "servingOz": 7.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 856.0,
+    "dhaMg": 1733.0,
+    "epaDhaMg": 2588.0,
+    "proteinG": 36.6,
+    "vitaminDMcg": 44.6,
+    "seleniumMcg": 59.2
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-MCA-KGS-SHP-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 10352.0
+   },
+   "packs": 4,
+   "frontName": "Alpine King Salmon  - 4-Pack"
+  },
+  "SF-SEA-AKS-SHP-003": {
+   "name": "Mt. Cook, Alpine Salmon (7oz)",
+   "slug": "mt-cook-king-salmon",
+   "servingOz": 7.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 856.0,
+    "dhaMg": 1733.0,
+    "epaDhaMg": 2588.0,
+    "proteinG": 36.6,
+    "vitaminDMcg": 44.6,
+    "seleniumMcg": 59.2
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-MCA-KGS-SHP-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 20704.0
+   },
+   "packs": 8,
+   "frontName": "Alpine King Salmon  - 8-Pack"
+  },
+  "SF-SEA-AKS-SHP-004": {
+   "name": "Mt. Cook, Alpine Salmon (7oz)",
+   "slug": "mt-cook-king-salmon",
+   "servingOz": 7.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 856.0,
+    "dhaMg": 1733.0,
+    "epaDhaMg": 2588.0,
+    "proteinG": 36.6,
+    "vitaminDMcg": 44.6,
+    "seleniumMcg": 59.2
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-MCA-KGS-SHP-001",
+   "servings": 12.0,
+   "perUnit": {
+    "epaDhaMg": 31056.0
+   },
+   "packs": 12,
+   "frontName": "Alpine King Salmon  - 12-Pack"
+  },
+  "SF-OKS-KGS-SHP-002": {
+   "name": "Ora King, King Salmon (8.5oz)",
+   "slug": "ora-king-salmon",
+   "servingOz": 8.5,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 1371.0,
+    "dhaMg": 2655.0,
+    "epaDhaMg": 4026.0,
+    "proteinG": 46.8,
+    "vitaminDMcg": 42.4,
+    "seleniumMcg": 61.0
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-OKS-KGS-SHP-001",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 8052.0
+   },
+   "packs": 2,
+   "frontName": "Ora King Salmon - 2-Pack"
+  },
+  "SF-OKS-KGS-SHP-003": {
+   "name": "Ora King, King Salmon (8.5oz)",
+   "slug": "ora-king-salmon",
+   "servingOz": 8.5,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 1371.0,
+    "dhaMg": 2655.0,
+    "epaDhaMg": 4026.0,
+    "proteinG": 46.8,
+    "vitaminDMcg": 42.4,
+    "seleniumMcg": 61.0
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-OKS-KGS-SHP-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 16104.0
+   },
+   "packs": 4,
+   "frontName": "Ora King Salmon - 4-Pack"
+  },
+  "SF-OKS-KGS-SHP-004": {
+   "name": "Ora King, King Salmon (8.5oz)",
+   "slug": "ora-king-salmon",
+   "servingOz": 8.5,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 1371.0,
+    "dhaMg": 2655.0,
+    "epaDhaMg": 4026.0,
+    "proteinG": 46.8,
+    "vitaminDMcg": 42.4,
+    "seleniumMcg": 61.0
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-OKS-KGS-SHP-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 32208.0
+   },
+   "packs": 8,
+   "frontName": "Ora King Salmon - 8-Pack"
+  },
+  "SF-OKS-KGS-SHP-005": {
+   "name": "Ora King, King Salmon (8.5oz)",
+   "slug": "ora-king-salmon",
+   "servingOz": 8.5,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 1371.0,
+    "dhaMg": 2655.0,
+    "epaDhaMg": 4026.0,
+    "proteinG": 46.8,
+    "vitaminDMcg": 42.4,
+    "seleniumMcg": 61.0
+   },
+   "n": 5,
+   "source": "Edacious",
+   "component": "SF-OKS-KGS-SHP-001",
+   "servings": 12.0,
+   "perUnit": {
+    "epaDhaMg": 48312.0
+   },
+   "packs": 12,
+   "frontName": "Ora King Salmon - 12-Pack"
+  },
+  "SF-SEA-SCL-SHP-004": {
+   "name": "Seacorp, Scallop Meat (16oz)",
+   "slug": "half-shell-scallops",
+   "servingOz": 2.0,
+   "servingsPerPackage": 8.0,
+   "perServing": {
+    "epaMg": 34.0,
+    "dhaMg": 23.0,
+    "epaDhaMg": 57.0,
+    "proteinG": 8.2,
+    "vitaminDMcg": null,
+    "seleniumMcg": 7.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SEC-SCL-SHP-009",
+   "servings": 16.0,
+   "perUnit": {
+    "epaDhaMg": 912.0
+   },
+   "packs": 2,
+   "frontName": "Scallops - 2-Pack"
+  },
+  "SF-SEA-SCL-SHP-005": {
+   "name": "Seacorp, Scallop Meat (16oz)",
+   "slug": "half-shell-scallops",
+   "servingOz": 2.0,
+   "servingsPerPackage": 8.0,
+   "perServing": {
+    "epaMg": 34.0,
+    "dhaMg": 23.0,
+    "epaDhaMg": 57.0,
+    "proteinG": 8.2,
+    "vitaminDMcg": null,
+    "seleniumMcg": 7.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SEC-SCL-SHP-009",
+   "servings": 32.0,
+   "perUnit": {
+    "epaDhaMg": 1824.0
+   },
+   "packs": 4,
+   "frontName": "Scallops - 4-Pack"
+  },
+  "SF-SEA-SCL-SHP-006": {
+   "name": "Seacorp, Scallop Meat (16oz)",
+   "slug": "half-shell-scallops",
+   "servingOz": 2.0,
+   "servingsPerPackage": 8.0,
+   "perServing": {
+    "epaMg": 34.0,
+    "dhaMg": 23.0,
+    "epaDhaMg": 57.0,
+    "proteinG": 8.2,
+    "vitaminDMcg": null,
+    "seleniumMcg": 7.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SEC-SCL-SHP-009",
+   "servings": 64.0,
+   "perUnit": {
+    "epaDhaMg": 3648.0
+   },
+   "packs": 8,
+   "frontName": "Scallops - 8-Pack"
+  },
+  "SF-SEA-SCL-SHP-007": {
+   "name": "Seacorp, Scallop Meat (16oz)",
+   "slug": "half-shell-scallops",
+   "servingOz": 2.0,
+   "servingsPerPackage": 8.0,
+   "perServing": {
+    "epaMg": 34.0,
+    "dhaMg": 23.0,
+    "epaDhaMg": 57.0,
+    "proteinG": 8.2,
+    "vitaminDMcg": null,
+    "seleniumMcg": 7.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SEC-SCL-SHP-009",
+   "servings": 96.0,
+   "perUnit": {
+    "epaDhaMg": 5472.0
+   },
+   "packs": 12,
+   "frontName": "Scallops - 12-Pack"
+  },
+  "SF-SEA-BRE-SHP-001": {
+   "name": "Esteros Lubimar, Sea Bream (6oz)",
+   "slug": "esteros-lubimar-sea-bream-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 425.0,
+    "dhaMg": 1054.0,
+    "epaDhaMg": 1479.0,
+    "proteinG": 35.2,
+    "vitaminDMcg": 20.9,
+    "seleniumMcg": 27.4
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-EST-BRE-SHP-001",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 2958.0
+   },
+   "packs": 2,
+   "frontName": "Sea Bream - 2-Pack"
+  },
+  "SF-SEA-BRE-SHP-002": {
+   "name": "Esteros Lubimar, Sea Bream (6oz)",
+   "slug": "esteros-lubimar-sea-bream-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 425.0,
+    "dhaMg": 1054.0,
+    "epaDhaMg": 1479.0,
+    "proteinG": 35.2,
+    "vitaminDMcg": 20.9,
+    "seleniumMcg": 27.4
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-EST-BRE-SHP-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 5916.0
+   },
+   "packs": 4,
+   "frontName": "Sea Bream - 4-Pack"
+  },
+  "SF-SEA-BRE-SHP-003": {
+   "name": "Esteros Lubimar, Sea Bream (6oz)",
+   "slug": "esteros-lubimar-sea-bream-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 425.0,
+    "dhaMg": 1054.0,
+    "epaDhaMg": 1479.0,
+    "proteinG": 35.2,
+    "vitaminDMcg": 20.9,
+    "seleniumMcg": 27.4
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-EST-BRE-SHP-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 11832.0
+   },
+   "packs": 8,
+   "frontName": "Sea Bream - 8-Pack"
+  },
+  "SF-SEA-BRE-SHP-004": {
+   "name": "Esteros Lubimar, Sea Bream (6oz)",
+   "slug": "esteros-lubimar-sea-bream-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 425.0,
+    "dhaMg": 1054.0,
+    "epaDhaMg": 1479.0,
+    "proteinG": 35.2,
+    "vitaminDMcg": 20.9,
+    "seleniumMcg": 27.4
+   },
+   "n": 9,
+   "source": "Edacious",
+   "component": "SF-EST-BRE-SHP-001",
+   "servings": 12.0,
+   "perUnit": {
+    "epaDhaMg": 17748.0
+   },
+   "packs": 12,
+   "frontName": "Sea Bream - 12-Pack"
+  },
+  "SF-SEA-STT-SHP-001": {
+   "name": "Hudson Valley Fisheries, Steelhead (6oz)",
+   "slug": "hudson-valley-steelhead-trout-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 565.0,
+    "dhaMg": 1563.0,
+    "epaDhaMg": 2128.0,
+    "proteinG": 34.0,
+    "vitaminDMcg": null,
+    "seleniumMcg": 26.7
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-HVF-STT-SHP-001",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 4256.0
+   },
+   "packs": 2,
+   "frontName": "Steelhead - 2-Pack"
+  },
+  "SF-SEA-STT-SHP-002": {
+   "name": "Hudson Valley Fisheries, Steelhead (6oz)",
+   "slug": "hudson-valley-steelhead-trout-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 565.0,
+    "dhaMg": 1563.0,
+    "epaDhaMg": 2128.0,
+    "proteinG": 34.0,
+    "vitaminDMcg": null,
+    "seleniumMcg": 26.7
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-HVF-STT-SHP-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 8512.0
+   },
+   "packs": 4,
+   "frontName": "Steelhead - 4-Pack"
+  },
+  "SF-SEA-STT-SHP-003": {
+   "name": "Hudson Valley Fisheries, Steelhead (6oz)",
+   "slug": "hudson-valley-steelhead-trout-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 565.0,
+    "dhaMg": 1563.0,
+    "epaDhaMg": 2128.0,
+    "proteinG": 34.0,
+    "vitaminDMcg": null,
+    "seleniumMcg": 26.7
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-HVF-STT-SHP-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 17024.0
+   },
+   "packs": 8,
+   "frontName": "Steelhead - 8-Pack"
+  },
+  "SF-SEA-STT-SHP-004": {
+   "name": "Hudson Valley Fisheries, Steelhead (6oz)",
+   "slug": "hudson-valley-steelhead-trout-fillet",
+   "servingOz": 6.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 565.0,
+    "dhaMg": 1563.0,
+    "epaDhaMg": 2128.0,
+    "proteinG": 34.0,
+    "vitaminDMcg": null,
+    "seleniumMcg": 26.7
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-HVF-STT-SHP-001",
+   "servings": 12.0,
+   "perUnit": {
+    "epaDhaMg": 25536.0
+   },
+   "packs": 12,
+   "frontName": "Steelhead -12-Pack"
+  },
+  "SF-SEA-STT-SHP-010": {
+   "name": "Caleta Bay, A&I Steelhead Loin (12oz)",
+   "slug": "caleta-bay-steelhead-trout-loin",
+   "servingOz": 5.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 366.0,
+    "dhaMg": 820.0,
+    "epaDhaMg": 1186.0,
+    "proteinG": 29.1,
+    "vitaminDMcg": 11.8,
+    "seleniumMcg": 24.4
+   },
+   "n": 6,
+   "source": "Edacious",
+   "component": "SF-CLB-STT-SHP-002",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 4744.0
+   },
+   "packs": 2,
+   "frontName": "Steelhead Sashimi Loin - 2-Pack"
+  },
+  "SF-SEA-STT-SHP-011": {
+   "name": "Caleta Bay, A&I Steelhead Loin (12oz)",
+   "slug": "caleta-bay-steelhead-trout-loin",
+   "servingOz": 5.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 366.0,
+    "dhaMg": 820.0,
+    "epaDhaMg": 1186.0,
+    "proteinG": 29.1,
+    "vitaminDMcg": 11.8,
+    "seleniumMcg": 24.4
+   },
+   "n": 6,
+   "source": "Edacious",
+   "component": "SF-CLB-STT-SHP-002",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 9488.0
+   },
+   "packs": 4,
+   "frontName": "Steelhead Sashimi Loin - 4-Pack"
+  },
+  "SF-SEA-STT-SHP-012": {
+   "name": "Caleta Bay, A&I Steelhead Loin (12oz)",
+   "slug": "caleta-bay-steelhead-trout-loin",
+   "servingOz": 5.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 366.0,
+    "dhaMg": 820.0,
+    "epaDhaMg": 1186.0,
+    "proteinG": 29.1,
+    "vitaminDMcg": 11.8,
+    "seleniumMcg": 24.4
+   },
+   "n": 6,
+   "source": "Edacious",
+   "component": "SF-CLB-STT-SHP-002",
+   "servings": 16.0,
+   "perUnit": {
+    "epaDhaMg": 18976.0
+   },
+   "packs": 8,
+   "frontName": "Steelhead Sashimi Loin - 8-Pack"
+  },
+  "SF-SEA-STT-SHP-005": {
+   "name": "Caleta Bay, A&I Steelhead Loin (12oz)",
+   "slug": "caleta-bay-steelhead-trout-loin",
+   "servingOz": 5.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 366.0,
+    "dhaMg": 820.0,
+    "epaDhaMg": 1186.0,
+    "proteinG": 29.1,
+    "vitaminDMcg": 11.8,
+    "seleniumMcg": 24.4
+   },
+   "n": 6,
+   "source": "Edacious",
+   "component": "SF-CLB-STT-SHP-002",
+   "servings": 24.0,
+   "perUnit": {
+    "epaDhaMg": 28464.0
+   },
+   "packs": 12,
+   "frontName": "Steelhead Sashimi Loin - 12-Pack"
+  },
+  "SF-SEA-RBT-BLK-001": {
+   "name": "Smoke in Chimneys, Whole Trout (12oz)",
+   "slug": "smoke-in-chimneys-rainbow-trout",
+   "servingOz": 6.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 309.0,
+    "dhaMg": 787.0,
+    "epaDhaMg": 1096.0,
+    "proteinG": 32.0,
+    "vitaminDMcg": 21.0,
+    "seleniumMcg": 40.1
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SIC-RBT-BLK-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 4384.0
+   },
+   "packs": 2,
+   "frontName": "Whole Trout - 2-Pack"
+  },
+  "SF-SEA-RBT-BLK-002": {
+   "name": "Smoke in Chimneys, Whole Trout (12oz)",
+   "slug": "smoke-in-chimneys-rainbow-trout",
+   "servingOz": 6.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 309.0,
+    "dhaMg": 787.0,
+    "epaDhaMg": 1096.0,
+    "proteinG": 32.0,
+    "vitaminDMcg": 21.0,
+    "seleniumMcg": 40.1
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SIC-RBT-BLK-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 8768.0
+   },
+   "packs": 4,
+   "frontName": "Whole Trout - 4-Pack"
+  },
+  "SF-SEA-RBT-BLK-003": {
+   "name": "Smoke in Chimneys, Whole Trout (12oz)",
+   "slug": "smoke-in-chimneys-rainbow-trout",
+   "servingOz": 6.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 309.0,
+    "dhaMg": 787.0,
+    "epaDhaMg": 1096.0,
+    "proteinG": 32.0,
+    "vitaminDMcg": 21.0,
+    "seleniumMcg": 40.1
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SIC-RBT-BLK-001",
+   "servings": 16.0,
+   "perUnit": {
+    "epaDhaMg": 17536.0
+   },
+   "packs": 8,
+   "frontName": "Whole Trout - 8-Pack"
+  },
+  "SF-SEA-RBT-BLK-004": {
+   "name": "Smoke in Chimneys, Whole Trout (12oz)",
+   "slug": "smoke-in-chimneys-rainbow-trout",
+   "servingOz": 6.0,
+   "servingsPerPackage": 2.0,
+   "perServing": {
+    "epaMg": 309.0,
+    "dhaMg": 787.0,
+    "epaDhaMg": 1096.0,
+    "proteinG": 32.0,
+    "vitaminDMcg": 21.0,
+    "seleniumMcg": 40.1
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-SIC-RBT-BLK-001",
+   "servings": 24.0,
+   "perUnit": {
+    "epaDhaMg": 26304.0
+   },
+   "packs": 12,
+   "frontName": "Whole Trout - 12-Pack"
+  },
+  "SF-SEA-YLT-SHP-001": {
+   "name": "The Kingfish Company, Yellowtail (8oz)",
+   "slug": "yellowtail-sashimi-loin",
+   "servingOz": 8.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 375.0,
+    "dhaMg": 1096.0,
+    "epaDhaMg": 1471.0,
+    "proteinG": 53.3,
+    "vitaminDMcg": 4.4,
+    "seleniumMcg": 43.2
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-KFC-YLT-SHP-001",
+   "servings": 2.0,
+   "perUnit": {
+    "epaDhaMg": 2942.0
+   },
+   "packs": 2,
+   "frontName": "Yellowtail Sashimi Loin - 2-Pack"
+  },
+  "SF-SEA-YLT-SHP-002": {
+   "name": "The Kingfish Company, Yellowtail (8oz)",
+   "slug": "yellowtail-sashimi-loin",
+   "servingOz": 8.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 375.0,
+    "dhaMg": 1096.0,
+    "epaDhaMg": 1471.0,
+    "proteinG": 53.3,
+    "vitaminDMcg": 4.4,
+    "seleniumMcg": 43.2
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-KFC-YLT-SHP-001",
+   "servings": 4.0,
+   "perUnit": {
+    "epaDhaMg": 5884.0
+   },
+   "packs": 4,
+   "frontName": "Yellowtail Sashimi Loin - 4-Pack"
+  },
+  "SF-SEA-YLT-SHP-003": {
+   "name": "The Kingfish Company, Yellowtail (8oz)",
+   "slug": "yellowtail-sashimi-loin",
+   "servingOz": 8.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 375.0,
+    "dhaMg": 1096.0,
+    "epaDhaMg": 1471.0,
+    "proteinG": 53.3,
+    "vitaminDMcg": 4.4,
+    "seleniumMcg": 43.2
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-KFC-YLT-SHP-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 11768.0
+   },
+   "packs": 8,
+   "frontName": "Yellowtail Sashimi Loin - 8-Pack"
+  },
+  "SF-SEA-SRC-BLK-001": {
+   "name": "Yarra Valley, First Harvest Salmon Caviar (30g)",
+   "slug": "salmon-roe-caviar",
+   "servingOz": 0.25,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 32.0,
+    "dhaMg": 93.0,
+    "epaDhaMg": 124.0,
+    "proteinG": 1.8,
+    "vitaminDMcg": 0.4,
+    "seleniumMcg": 6.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-YRV-SLC-BLK-001",
+   "servings": 8.0,
+   "perUnit": {
+    "epaDhaMg": 992.0
+   },
+   "packs": 2,
+   "frontName": "Salmon Roe Caviar - 2-Pack"
+  },
+  "SF-SEA-SRC-BLK-002": {
+   "name": "Yarra Valley, First Harvest Salmon Caviar (30g)",
+   "slug": "salmon-roe-caviar",
+   "servingOz": 0.25,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 32.0,
+    "dhaMg": 93.0,
+    "epaDhaMg": 124.0,
+    "proteinG": 1.8,
+    "vitaminDMcg": 0.4,
+    "seleniumMcg": 6.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-YRV-SLC-BLK-001",
+   "servings": 16.0,
+   "perUnit": {
+    "epaDhaMg": 1984.0
+   },
+   "packs": 4,
+   "frontName": "Salmon Roe Caviar - 4-Pack"
+  },
+  "SF-SEA-SRC-BLK-003": {
+   "name": "Yarra Valley, First Harvest Salmon Caviar (30g)",
+   "slug": "salmon-roe-caviar",
+   "servingOz": 0.25,
+   "servingsPerPackage": 4.0,
+   "perServing": {
+    "epaMg": 32.0,
+    "dhaMg": 93.0,
+    "epaDhaMg": 124.0,
+    "proteinG": 1.8,
+    "vitaminDMcg": 0.4,
+    "seleniumMcg": 6.4
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-YRV-SLC-BLK-001",
+   "servings": 32.0,
+   "perUnit": {
+    "epaDhaMg": 3968.0
+   },
+   "packs": 8,
+   "frontName": "Salmon Roe Caviar - 8-Pack"
+  },
+  "SF-SEA-SLB-12-001": {
+   "name": "Curated box SF-SEA-SLB-12-001",
+   "component": null,
+   "slug": null,
+   "box": true,
+   "components": [
+    {
+     "sku": "SF-BAK-ATS-SHP-002",
+     "quantity": 6,
+     "servings": 6.0
+    },
+    {
+     "sku": "SF-MCA-KGS-SHP-001",
+     "quantity": 4,
+     "servings": 4.0
+    },
+    {
+     "sku": "SF-CLB-STT-SHP-002",
+     "quantity": 1,
+     "servings": 2.0
+    }
+   ],
+   "componentsWithoutData": [],
+   "servings": 12.0,
+   "perUnit": {
+    "epaDhaMg": 24934.0
+   },
+   "n": null,
+   "source": "Edacious (per component)"
+  },
+  "SF-SEA-SLB-18-001": {
+   "name": "Curated box SF-SEA-SLB-18-001",
+   "component": null,
+   "slug": null,
+   "box": true,
+   "components": [
+    {
+     "sku": "SF-BAK-ATS-SHP-002",
+     "quantity": 8,
+     "servings": 8.0
+    },
+    {
+     "sku": "SF-MCA-KGS-SHP-001",
+     "quantity": 6,
+     "servings": 6.0
+    },
+    {
+     "sku": "SF-CLB-STT-SHP-002",
+     "quantity": 2,
+     "servings": 4.0
+    }
+   ],
+   "componentsWithoutData": [],
+   "servings": 18.0,
+   "perUnit": {
+    "epaDhaMg": 36552.0
+   },
+   "n": null,
+   "source": "Edacious (per component)"
+  },
+  "SF-SEA-SLB-24-001": {
+   "name": "Curated box SF-SEA-SLB-24-001",
+   "component": null,
+   "slug": null,
+   "box": true,
+   "components": [
+    {
+     "sku": "SF-BAK-ATS-SHP-002",
+     "quantity": 10,
+     "servings": 10.0
+    },
+    {
+     "sku": "SF-CLB-STT-SHP-009",
+     "quantity": 6,
+     "servings": 6.0
+    },
+    {
+     "sku": "SF-MCA-KGS-SHP-001",
+     "quantity": 4,
+     "servings": 4.0
+    },
+    {
+     "sku": "SF-CLB-STT-SHP-002",
+     "quantity": 2,
+     "servings": 4.0
+    }
+   ],
+   "componentsWithoutData": [],
+   "servings": 24.0,
+   "perUnit": {
+    "epaDhaMg": 43990.0
+   },
+   "n": null,
+   "source": "Edacious (per component)"
+  },
+  "SF-SEA-FSV-12-001": {
+   "name": "Curated box SF-SEA-FSV-12-001",
+   "component": null,
+   "slug": null,
+   "box": true,
+   "components": [
+    {
+     "sku": "SF-BAK-ATS-SHP-002",
+     "quantity": 6,
+     "servings": 6.0
+    },
+    {
+     "sku": "SF-EST-BRE-SHP-001",
+     "quantity": 2,
+     "servings": 2.0
+    },
+    {
+     "sku": "SF-MCA-KGS-SHP-001",
+     "quantity": 2,
+     "servings": 2.0
+    },
+    {
+     "sku": "SF-TAR-BTS-SHP-001",
+     "quantity": 1,
+     "servings": 4.0
+    }
+   ],
+   "componentsWithoutData": [],
+   "servings": 14.0,
+   "perUnit": {
+    "epaDhaMg": 20548.0
+   },
+   "n": null,
+   "source": "Edacious (per component)"
+  },
+  "SF-SEA-FSV-18-001": {
+   "name": "Curated box SF-SEA-FSV-18-001",
+   "component": null,
+   "slug": null,
+   "box": true,
+   "components": [
+    {
+     "sku": "SF-BAK-ATS-SHP-002",
+     "quantity": 4,
+     "servings": 4.0
+    },
+    {
+     "sku": "SF-AUS-BRM-SHP-001",
+     "quantity": 2,
+     "servings": 2.0
+    },
+    {
+     "sku": "SF-CLB-STT-SHP-009",
+     "quantity": 2,
+     "servings": 2.0
+    },
+    {
+     "sku": "SF-EST-BRE-SHP-001",
+     "quantity": 2,
+     "servings": 2.0
+    },
+    {
+     "sku": "SF-MCA-KGS-SHP-001",
+     "quantity": 2,
+     "servings": 2.0
+    },
+    {
+     "sku": "SF-CLB-STT-SHP-002",
+     "quantity": 1,
+     "servings": 2.0
+    },
+    {
+     "sku": "SF-TAR-BTS-SHP-001",
+     "quantity": 1,
+     "servings": 4.0
+    }
+   ],
+   "componentsWithoutData": [],
+   "servings": 18.0,
+   "perUnit": {
+    "epaDhaMg": 22068.0
+   },
+   "n": null,
+   "source": "Edacious (per component)"
+  },
+  "SF-SEA-FSV-24-001": {
+   "name": "Curated box SF-SEA-FSV-24-001",
+   "component": null,
+   "slug": null,
+   "box": true,
+   "components": [
+    {
+     "sku": "SF-BAK-ATS-SHP-002",
+     "quantity": 6,
+     "servings": 6.0
+    },
+    {
+     "sku": "SF-AUS-BRM-SHP-001",
+     "quantity": 4,
+     "servings": 4.0
+    },
+    {
+     "sku": "SF-MCA-KGS-SHP-001",
+     "quantity": 4,
+     "servings": 4.0
+    },
+    {
+     "sku": "SF-CLB-STT-SHP-009",
+     "quantity": 2,
+     "servings": 2.0
+    },
+    {
+     "sku": "SF-EST-BRE-SHP-001",
+     "quantity": 2,
+     "servings": 2.0
+    },
+    {
+     "sku": "SF-CLB-STT-SHP-002",
+     "quantity": 1,
+     "servings": 2.0
+    },
+    {
+     "sku": "SF-TAR-BTS-SHP-001",
+     "quantity": 1,
+     "servings": 4.0
+    }
+   ],
+   "componentsWithoutData": [],
+   "servings": 24.0,
+   "perUnit": {
+    "epaDhaMg": 31684.0
+   },
+   "n": null,
+   "source": "Edacious (per component)"
+  },
+  "SF-SEA-GMW-12-001": {
+   "name": "Curated box SF-SEA-GMW-12-001",
+   "component": null,
+   "slug": null,
+   "box": true,
+   "components": [
+    {
+     "sku": "SF-AUS-BRM-SHP-001",
+     "quantity": 6,
+     "servings": 6.0
+    },
+    {
+     "sku": "SF-EST-BRE-SHP-001",
+     "quantity": 4,
+     "servings": 4.0
+    },
+    {
+     "sku": "SF-EST-BRZ-SHP-001",
+     "quantity": 2,
+     "servings": 2.0
+    }
+   ],
+   "componentsWithoutData": [],
+   "servings": 12.0,
+   "perUnit": {
+    "epaDhaMg": 9764.0
+   },
+   "n": null,
+   "source": "Edacious (per component)"
+  },
+  "SF-SEA-GMW-18-001": {
+   "name": "Curated box SF-SEA-GMW-18-001",
+   "component": null,
+   "slug": null,
+   "box": true,
+   "components": [
+    {
+     "sku": "SF-AUS-BRM-SHP-001",
+     "quantity": 8,
+     "servings": 8.0
+    },
+    {
+     "sku": "SF-EST-BRE-SHP-001",
+     "quantity": 6,
+     "servings": 6.0
+    },
+    {
+     "sku": "SF-EST-BRZ-SHP-001",
+     "quantity": 4,
+     "servings": 4.0
+    }
+   ],
+   "componentsWithoutData": [],
+   "servings": 18.0,
+   "perUnit": {
+    "epaDhaMg": 15830.0
+   },
+   "n": null,
+   "source": "Edacious (per component)"
+  },
+  "SF-SEA-GMW-24-001": {
+   "name": "Curated box SF-SEA-GMW-24-001",
+   "component": null,
+   "slug": null,
+   "box": true,
+   "components": [
+    {
+     "sku": "SF-AUS-BRM-SHP-001",
+     "quantity": 10,
+     "servings": 10.0
+    },
+    {
+     "sku": "SF-EST-BRE-SHP-001",
+     "quantity": 8,
+     "servings": 8.0
+    },
+    {
+     "sku": "SF-EST-BRZ-SHP-001",
+     "quantity": 6,
+     "servings": 6.0
+    }
+   ],
+   "componentsWithoutData": [],
+   "servings": 24.0,
+   "perUnit": {
+    "epaDhaMg": 21896.0
+   },
+   "n": null,
+   "source": "Edacious (per component)"
+  }
+ },
+ "omega_by_sku": {
+  "SF-OKS-KGS-SHP-001": {
+   "name": "Ora King, King Salmon (8.5oz)",
+   "servingOz": 8.5,
+   "epaDhaMg": 4026.0
+  },
+  "SF-MCA-KGS-SHP-001": {
+   "name": "Mt. Cook, Alpine Salmon (7oz)",
+   "servingOz": 7.0,
+   "epaDhaMg": 2588.0
+  },
+  "SF-BAK-ATS-SHP-002": {
+   "name": "Bakkafrost, Atlantic Salmon (6oz)",
+   "servingOz": 6.0,
+   "epaDhaMg": 2035.0
+  },
+  "SF-CLB-STT-SHP-002": {
+   "name": "Caleta Bay, A&I Steelhead Loin (12oz)",
+   "servingOz": 5.0,
+   "epaDhaMg": 1186.0
+  },
+  "SF-CLB-STT-SHP-009": {
+   "name": "Caleta Bay, Steelhead (6oz)",
+   "servingOz": 6.0,
+   "epaDhaMg": 1424.0
+  },
+  "SF-CLB-STT-SHP-001": {
+   "name": "Caleta Bay, Cold Smoked A&I Steelhead (4oz)",
+   "servingOz": 4.0,
+   "epaDhaMg": 1143.0
+  },
+  "SF-HVF-STT-SHP-001": {
+   "name": "Hudson Valley Fisheries, Steelhead (6oz)",
+   "servingOz": 6.0,
+   "epaDhaMg": 2128.0
+  },
+  "SF-MCF-RBT-SHP-001": {
+   "name": "McFarland Springs, Trout Fillet (6oz)",
+   "servingOz": 6.0,
+   "epaDhaMg": 1499.0
+  },
+  "SF-MCF-RBT-BLK-001": {
+   "name": "McFarland Springs, Trout Dogs (4-pack)",
+   "servingOz": 3.2,
+   "epaDhaMg": 1850.0
+  },
+  "SF-EST-BRZ-SHP-001": {
+   "name": "Esteros Lubimar, Branzino (6oz)",
+   "servingOz": 6.0,
+   "epaDhaMg": 1369.0
+  },
+  "SF-EST-BRE-SHP-001": {
+   "name": "Esteros Lubimar, Sea Bream (6oz)",
+   "servingOz": 6.0,
+   "epaDhaMg": 1479.0
+  },
+  "SF-AUS-BRM-SHP-001": {
+   "name": "Australis, Barramundi (6oz)",
+   "servingOz": 6.0,
+   "epaDhaMg": 185.0
+  },
+  "SF-AUS-BRM-SHP-005": {
+   "name": "Australis, Barramundi (8oz)",
+   "servingOz": 8.0,
+   "epaDhaMg": 247.0
+  },
+  "SF-AUS-BRM-SHP-009": {
+   "name": "Australis, Barramundi (3-5oz)",
+   "servingOz": 4.0,
+   "epaDhaMg": 123.0
+  },
+  "SF-SEC-SCL-SHP-001": {
+   "name": "Seacorp, Half Shell Scallops (16oz)",
+   "servingOz": 2.0,
+   "epaDhaMg": 57.0
+  },
+  "SF-SEC-SCL-SHP-009": {
+   "name": "Seacorp, Scallop Meat (16oz)",
+   "servingOz": 2.0,
+   "epaDhaMg": 57.0
+  },
+  "SF-TAR-BTS-SHP-001": {
+   "name": "Tarakan, Black Tiger Shrimp (16oz)",
+   "servingOz": 4.0,
+   "epaDhaMg": 51.0
+  },
+  "SF-KFC-YLT-SHP-001": {
+   "name": "The Kingfish Company, Yellowtail (8oz)",
+   "servingOz": 8.0,
+   "epaDhaMg": 1471.0
+  },
+  "SF-MAR-OST-BLK-001": {
+   "name": "Marshallberg, Classic Osetra Caviar (30g)",
+   "servingOz": 0.25,
+   "epaDhaMg": 105.0
+  },
+  "SF-YRV-SLC-BLK-001": {
+   "name": "Yarra Valley, First Harvest Salmon Caviar (30g)",
+   "servingOz": 0.25,
+   "epaDhaMg": 124.0
+  },
+  "SF-SIC-RBT-BLK-001": {
+   "name": "Smoke in Chimneys, Whole Trout (12oz)",
+   "servingOz": 6.0,
+   "epaDhaMg": 1096.0
+  },
+  "SF-SIC-RBT-BLK-005": {
+   "name": "Smoke in Chimneys, Smoked Trout Fillet (5.5oz)",
+   "servingOz": 5.5,
+   "epaDhaMg": 1005.0
+  }
+ }
+}
