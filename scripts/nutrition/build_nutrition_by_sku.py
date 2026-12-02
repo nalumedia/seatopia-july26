@@ -64,6 +64,8 @@ def component_record(sku):
             'proteinG': num(s['protein_g_per_serving']),
             'vitaminDMcg': num(s['vitamin_d_mcg_per_serving']),
             'seleniumMcg': num(s['selenium_mcg_per_serving']),
+            # tested mercury per the summary row: a number in ppm, or "<LOQ" (below the limit of quantitation)
+            'mercuryPpm': num(s.get('mercury_ppm')) if num(s.get('mercury_ppm')) is not None else (s.get('mercury_ppm') or None),
         },
         'n': int(num(s.get('epa_n')) or 0),
         'source': s.get('epa_source') or 'Edacious',
@@ -136,6 +138,11 @@ slim = {'_generated': out['generated'], '_contextCommit': ctx_commit, '_basis': 
 for sku, rec in by_sku.items():
     slim[sku] = {'name': rec['name'], 'servings': rec['servings'], 'servingOz': rec.get('servingOz'),
                  'epaDhaMg': rec['perUnit']['epaDhaMg']}
+    # per-serving analytes for surfaces that show the panel in brief (uikit-analytes); boxes have none
+    ps = rec.get('perServing')
+    if ps and ps.get('epaDhaMg') is not None:
+        slim[sku]['perServing'] = {k: ps.get(k) for k in ('epaDhaMg', 'proteinG', 'vitaminDMcg', 'seleniumMcg', 'mercuryPpm')}
+        slim[sku]['n'] = rec.get('n')
 SLIM = OUT.with_name('shop_metafields.json')
 SLIM.write_text(json.dumps({'nutrition_by_sku': slim, 'omega_by_sku': omega}, ensure_ascii=False) + '\n', encoding='utf-8')
 print(f'shop metafield payloads -> {SLIM}')

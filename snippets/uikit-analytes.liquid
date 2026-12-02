@@ -1,0 +1,52 @@
+{%- comment -%}
+  UI kit — the panel in brief for one product (Ryan, 2026-12-01: "show the analytes, like how a practitioner
+  would think about what is in the boxes"). Reads the shop metafield custom.nutrition_by_sku (built by
+  scripts/nutrition/build_nutrition_by_sku.py from the context repo's lab data) by the product's first
+  available variant SKU. Tested portions carry perServing {epaDhaMg, proteinG, vitaminDMcg, seleniumMcg,
+  mercuryPpm}; curated boxes carry only the EPA+DHA total across their portions.
+
+  Claims guide §8.8: published results in the three-part format; the variance sentence is in the unit.
+
+  Accepts:
+  - product: {Object} product
+{%- endcomment -%}
+{%- if product != blank -%}
+  {%- liquid
+    assign an_v = product.selected_or_first_available_variant
+    assign an_nb = shop.metafields.custom.nutrition_by_sku.value
+    assign an_rec = blank
+    if an_nb and an_v.sku != blank
+      assign an_rec = an_nb[an_v.sku]
+    endif
+  -%}
+  {%- if an_rec and an_rec.perServing -%}
+    {%- liquid
+      assign ps = an_rec.perServing
+      assign an_mg = ps.epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
+      assign an_oz = an_rec.servingOz | round: 1 | append: ' oz' | replace: '.0 oz', ' oz'
+    -%}
+    <div class="uikit-analytes">
+      <p class="uikit-analytes__basis">Per {{ an_oz }} serving, as tested</p>
+      <ul class="uikit-analytes__list" role="list">
+        <li><b>{{ an_mg }} mg</b><span>EPA+DHA</span></li>
+        {%- if ps.proteinG -%}<li><b>{{ ps.proteinG | round: 1 }} g</b><span>Protein</span></li>{%- endif -%}
+        {%- if ps.vitaminDMcg -%}<li><b>{{ ps.vitaminDMcg | round: 1 }} mcg</b><span>Vitamin D</span></li>{%- endif -%}
+        {%- if ps.seleniumMcg -%}<li><b>{{ ps.seleniumMcg | round: 1 }} mcg</b><span>Selenium</span></li>{%- endif -%}
+        {%- if ps.mercuryPpm -%}
+          {%- if ps.mercuryPpm contains 'LOQ' -%}<li><b>Below LOQ</b><span>Mercury</span></li>{%- else -%}<li><b>{{ ps.mercuryPpm | round: 3 }} ppm</b><span>Mercury</span></li>{%- endif -%}
+        {%- endif -%}
+      </ul>
+      <p class="uikit-analytes__note">Values vary by sample and season.</p>
+    </div>
+  {%- elsif an_rec and an_rec.epaDhaMg -%}
+    {%- liquid
+      assign an_mg = an_rec.epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
+      assign an_port = an_rec.servings | round
+    -%}
+    <div class="uikit-analytes">
+      <p class="uikit-analytes__basis">Across the box's {{ an_port }} portions, as tested</p>
+      <ul class="uikit-analytes__list" role="list"><li><b>{{ an_mg }} mg</b><span>EPA+DHA</span></li></ul>
+      <p class="uikit-analytes__note">Values vary by sample and season. Published lab results, summed per portion.</p>
+    </div>
+  {%- endif -%}
+{%- endif -%}

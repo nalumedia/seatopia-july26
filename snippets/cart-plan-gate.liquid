@@ -711,15 +711,21 @@
        reaches the minimum). */
     const syncFavRow = (row, mode) => {
       const chip = row.querySelector('[data-fav-variant].is-active');
-      const add = row.querySelector('[data-plan-add]');
-      if (!add) return;
-      const src = chip || add;
-      if (chip) add.dataset.planAdd = chip.dataset.favVariant;
-      const plan = src.dataset.favPlan;
-      const sub = mode === 'sub' && plan;
-      if (sub) add.dataset.planId = plan; else delete add.dataset.planId;
-      const label = row.querySelector('[data-fav-label]');
-      if (label) label.textContent = sub ? src.dataset.favSub : src.dataset.favOtp;
+      const adds = row.querySelectorAll('[data-plan-add]');
+      if (!adds.length) return;
+      /* A row carries one Add (block mode decides sub/otp) or two (per-row choice once the
+         subscription is unlocked: data-fav-kind sub|otp). */
+      adds.forEach((add) => {
+        const src = chip || add;
+        if (chip) add.dataset.planAdd = chip.dataset.favVariant;
+        const plan = src.dataset.favPlan;
+        const kind = add.dataset.favKind;
+        const sub = kind ? kind === 'sub' && plan : mode === 'sub' && plan;
+        if (sub) add.dataset.planId = plan; else delete add.dataset.planId;
+        const label = add.querySelector('[data-fav-label]');
+        if (label) label.textContent = sub ? src.dataset.favSub : src.dataset.favOtp;
+      });
+      const src = chip || adds[0];
       /* the chip's published EPA+DHA for that pack size */
       const omega = row.querySelector('[data-fav-omega-label]');
       if (omega) { const mg = src.dataset.favOmega; omega.textContent = mg ? '+ ' + mg + ' mg EPA+DHA' : ''; omega.hidden = !mg; }
