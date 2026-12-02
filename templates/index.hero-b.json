@@ -106,13 +106,15 @@
         "heading": "",
         "text": "",
         "heading_position": "above",
-        "ruled": true
+        "ruled": true,
+        "style": "lockup",
+        "align": "center"
       },
       "blocks": {
         "b_hg": {
           "type": "benefit",
           "settings": {
-            "icon_name": "mercury",
+            "icon_name": "thermometer",
             "title": "≤ 0.1 ppm mercury",
             "text": "Tested to ≤ 0.1 ppm mercury, a tenth of the FDA action level."
           }
@@ -120,7 +122,7 @@
         "b_mp": {
           "type": "benefit",
           "settings": {
-            "icon_name": "microplastics",
+            "icon_name": "microplastic",
             "title": "No microplastics detected",
             "text": "No microplastics detected in third-party testing, down to 1 micron."
           }
@@ -128,7 +130,7 @@
         "b_o3": {
           "type": "benefit",
           "settings": {
-            "icon_name": "waves",
+            "icon_name": "omega3",
             "title": "Omega-3s quantified",
             "text": "We test and publish omega-3, protein, selenium, vitamin D and B12, product by product."
           }

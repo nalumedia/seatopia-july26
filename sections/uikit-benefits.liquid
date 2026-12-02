@@ -1,6 +1,9 @@
 {%- comment -%}
   UI kit — benefit badges. Figma node 47:441 / 47:442, and the proof band 47:419
   (heading and intro above, icon lockups below) when "Heading position" is Above.
+  "Lockup" style = the customer-design Icons module (Figma oYr7uZWZYeMO9IRU2Goslj node 3832:13622): the four
+  line icons from that file (assets/uikit-icon-*.svg, used verbatim), a Crimson Pro Light 40px heading and 15px
+  body, each column ruled above. "Align" centres the column content (Ryan, 2026-12-02).
 {%- endcomment -%}
 
 {%- capture uk_benefits_head -%}
@@ -20,13 +23,16 @@
   <div class="uikit-container">
     {%- if section.settings.heading_position == 'above' -%}{{ uk_benefits_head }}{%- endif -%}
 
-    <ul class="uikit-benefits{% if section.settings.ruled %} uikit-benefits--ruled{% endif %}" role="list">
+    <ul class="uikit-benefits{% if section.settings.ruled %} uikit-benefits--ruled{% endif %} uikit-benefits--{{ section.settings.style | default: 'badges' }} uikit-benefits--align-{{ section.settings.align | default: 'start' }}" role="list">
       {%- for block in section.blocks -%}
         <li class="uikit-benefits__item" {{ block.shopify_attributes }}>
           {%- if block.settings.icon != blank -%}
             <span class="uikit-benefits__icon">
               {{ block.settings.icon | image_url: width: 72 | image_tag: loading: 'lazy', alt: '' }}
             </span>
+          {%- elsif block.settings.icon_name == 'thermometer' or block.settings.icon_name == 'microplastic' or block.settings.icon_name == 'omega3' or block.settings.icon_name == 'ocean' -%}
+            {%- assign icon_file = 'uikit-icon-' | append: block.settings.icon_name | append: '.svg' -%}
+            <span class="uikit-benefits__icon uikit-benefits__icon--figma" aria-hidden="true">{{ icon_file | inline_asset_content }}</span>
           {%- elsif block.settings.icon_name != 'none' -%}
             <span class="uikit-benefits__icon">{% render 'uikit-icon', name: block.settings.icon_name %}</span>
           {%- endif -%}
@@ -56,6 +62,19 @@
   .uikit-benefits--ruled { gap: 20px; }
   .uikit-benefits--ruled .uikit-benefits__item { border-top: 1px solid var(--uk-rule); padding: 40px 20px 40px 0; gap: 24px; }
   .uikit-benefits--ruled .uikit-benefits__icon { margin-bottom: 0; }
+  /* Figma line icons keep their own width/height; the box is the tallest one (the thermometer, 44px). */
+  .uikit-benefits__icon--figma { width: auto; height: 44px; display: flex; align-items: center; }
+  .uikit-benefits__icon--figma svg { width: auto; height: auto; }
+  /* Lockup style: Crimson Pro Light 40/48 heading, 15px body (customer design, Icons module). */
+  .uikit-benefits--lockup .uikit-benefits__item { gap: 24px; }
+  .uikit-benefits--lockup .uikit-benefits__name { font-family: var(--uk-font-heading); font-weight: 300; font-size: 32px; line-height: 1.1; letter-spacing: -0.025em; color: var(--uk-heading); }
+  .uikit-benefits--lockup .uikit-benefits__name + p { font-size: 15px; line-height: 1.4; letter-spacing: -0.005em; color: var(--uk-text); margin: -4px 0 0; }
+  .uikit-benefits--align-center .uikit-benefits__item { align-items: center; text-align: center; }
+  .uikit-benefits--align-center.uikit-benefits--ruled .uikit-benefits__item { padding-right: 20px; padding-left: 20px; }
+  .uikit-benefits--align-center .uikit-benefits__icon--figma { justify-content: center; }
+  @media (min-width: 990px) {
+    .uikit-benefits--lockup .uikit-benefits__name { font-size: 40px; line-height: 48px; }
+  }
   @media (max-width: 989px) {
     .uikit-benefits { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 32px; }
     .uikit-benefits__head--below { margin-top: 64px; }
@@ -80,7 +99,15 @@
       "type": "select", "id": "heading_position", "label": "Heading position", "default": "below",
       "options": [ { "value": "above", "label": "Above badges" }, { "value": "below", "label": "Below badges" } ]
     },
-    { "type": "checkbox", "id": "ruled", "label": "Rule above each badge", "default": false }
+    { "type": "checkbox", "id": "ruled", "label": "Rule above each badge", "default": false },
+    {
+      "type": "select", "id": "style", "label": "Style", "default": "badges",
+      "options": [ { "value": "badges", "label": "Badges (bold label)" }, { "value": "lockup", "label": "Lockup (serif heading)" } ]
+    },
+    {
+      "type": "select", "id": "align", "label": "Align", "default": "start",
+      "options": [ { "value": "start", "label": "Left" }, { "value": "center", "label": "Center" } ]
+    }
   ],
   "blocks": [
     {
@@ -95,7 +122,11 @@
             { "value": "fish", "label": "Fish" },
             { "value": "mercury", "label": "Mercury (Hg)" },
             { "value": "microplastics", "label": "Microplastics" },
-            { "value": "waves", "label": "Waves" }
+            { "value": "waves", "label": "Waves" },
+            { "value": "thermometer", "label": "Thermometer (customer design)" },
+            { "value": "microplastic", "label": "Microplastic bottle (customer design)" },
+            { "value": "omega3", "label": "Omega-3 fish (customer design)" },
+            { "value": "ocean", "label": "Ocean globe (customer design)" }
           ]
         },
         { "type": "text", "id": "title", "label": "Title", "default": "Low mercury" },
