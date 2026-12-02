@@ -1,0 +1,295 @@
+{%- comment -%}
+  UI kit — the published lab results (Ryan, 2026-12-02: "apply the new vibe to why-clean-seafood-matters ...
+  now that we have the data ourselves, show farms and products, show all the Edacious certificates of analysis
+  and microplastics"). Reads the shop metafield custom.lab_results (scripts/nutrition/build_lab_results.py, from
+  the context repo's data/nutrition): one row per tested product we sell, per-serving and per-100 g means,
+  sample counts, labs, mercury, the microplastics certificate (public PDF) and the Edacious embed config.
+
+  Four views in one section, each a switch: the numbers band, the chart (EPA / DHA / ALA stacked, sorted,
+  per serving or per 100 g), the comparison table (every analyte for every product, with %DV where FDA
+  publishes one), and the certificates. Plus "The standard, against the others" as blocks (claims guide
+  §5.1 rows). Claims guide §8.8: figure, serving, variance sentence in the same unit; "no microplastics
+  detected" (verb), never "free"; sample basis shown because there is room.
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+{%- liquid
+  assign s = section.settings
+  assign data = shop.metafields.custom.lab_results.value
+-%}
+<div class="uikit uikit-section uikit-lab"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="uikit-container">
+    <div class="uikit-lab__head">
+      {%- if s.eyebrow != blank -%}<p class="uikit-overline">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="uikit-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="uikit-body-m uikit-prose uikit-lab__intro">{{ s.text }}</div>{%- endif -%}
+    </div>
+
+    {%- if data == blank -%}
+      <p class="uikit-body-m uikit-muted">The lab results data is not published yet (shop metafield custom.lab_results).</p>
+    {%- else -%}
+    <lab-results class="uikit-lab__app" data-dv-protein="50" data-dv-vitd="20" data-dv-selenium="55" data-hg-limit="0.1">
+      <script type="application/json" data-lab-json>{{ shop.metafields.custom.lab_results }}</script>
+
+      {%- if s.show_numbers -%}
+        <ul class="uikit-lab__numbers" role="list" data-lab-numbers>
+          <li><b data-lab-n-products>–</b><span>products on the panel</span></li>
+          <li><b data-lab-n-samples>–</b><span>samples behind the means</span></li>
+          <li><b>135 to 142</b><span>analytes per sample</span></li>
+          <li><b data-lab-n-mp>–</b><span>microplastics certificates, none detected</span></li>
+        </ul>
+      {%- endif -%}
+
+      <div class="uikit-lab__controls">
+        <div class="uikit-lab__seg" role="group" aria-label="Basis">
+          <button type="button" class="is-active" data-lab-basis="serving" aria-pressed="true">Per serving</button>
+          <button type="button" data-lab-basis="per100" aria-pressed="false">Per 100 g</button>
+        </div>
+        <div class="uikit-lab__tabs" role="tablist">
+          {%- if s.show_chart -%}<button type="button" role="tab" class="is-active" data-lab-tab="chart" aria-selected="true">Chart</button>{%- endif -%}
+          {%- if s.show_table -%}<button type="button" role="tab" data-lab-tab="table" aria-selected="false"{% unless s.show_chart %} class="is-active"{% endunless %}>Every analyte</button>{%- endif -%}
+          {%- if s.show_certificates -%}<button type="button" role="tab" data-lab-tab="certs" aria-selected="false">Certificates</button>{%- endif -%}
+        </div>
+      </div>
+
+      {%- if s.show_chart -%}
+        <div class="uikit-lab__view" data-lab-view="chart">
+          <p class="uikit-label-s uikit-lab__legend"><i class="uikit-lab__sw uikit-lab__sw--epa"></i> EPA <i class="uikit-lab__sw uikit-lab__sw--dha"></i> DHA <i class="uikit-lab__sw uikit-lab__sw--ala"></i> ALA <span class="uikit-muted">· sorted by EPA+DHA</span></p>
+          <ol class="uikit-lab__rows" role="list" data-lab-rows></ol>
+        </div>
+      {%- endif -%}
+
+      {%- if s.show_table -%}
+        <div class="uikit-lab__view" data-lab-view="table" hidden>
+          <div class="uikit-lab__scroll"><table class="uikit-lab__table" data-lab-table></table></div>
+          <p class="uikit-body-s uikit-muted uikit-lab__dv">%DV: percent of the FDA Daily Value for adults (protein 50 g, vitamin D 20 mcg, selenium 55 mcg). Mercury is shown against the Seatopia Standard's 0.1 ppm limit; the FDA action level is 1.0 ppm.</p>
+        </div>
+      {%- endif -%}
+
+      {%- if s.show_certificates -%}
+        <div class="uikit-lab__view" data-lab-view="certs" hidden>
+          <ul class="uikit-lab__certs" role="list" data-lab-certs></ul>
+        </div>
+      {%- endif -%}
+
+      <div class="uikit-body-s uikit-muted uikit-lab__basis" data-lab-basis-note></div>
+    </lab-results>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="uikit-lab__pillars">
+        {%- if s.pillars_heading != blank -%}<h3 class="uikit-h3">{{ s.pillars_heading }}</h3>{%- endif -%}
+        <div class="uikit-lab__scroll">
+          <table class="uikit-lab__ptable">
+            <thead><tr><th>Testing pillar</th><th>Other standards</th><th class="is-brand">The Seatopia Standard</th></tr></thead>
+            <tbody>
+              {%- for block in section.blocks -%}
+                <tr {{ block.shopify_attributes }}><th>{{ block.settings.pillar }}</th><td>{{ block.settings.others }}</td><td class="is-brand">{{ block.settings.seatopia }}</td></tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if s.footnote != blank -%}<div class="uikit-body-s uikit-muted uikit-prose uikit-lab__foot">{{ s.footnote }}</div>{%- endif -%}
+  </div>
+</div>
+
+<style>
+  .uikit-lab__head { max-width: 760px; margin-bottom: 32px; display: grid; gap: 12px; }
+  .uikit-lab__numbers { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+  .uikit-lab__numbers li { display: grid; gap: 4px; padding: 18px 20px; background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); }
+  .uikit-lab__numbers b { font-family: var(--uk-font-heading); font-weight: 400; font-size: 36px; line-height: 1; letter-spacing: -.02em; color: var(--uk-gold); }
+  .uikit-lab__numbers span { font-family: var(--uk-font-body); font-size: 13px; color: var(--uk-muted); }
+  .uikit-lab__controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .uikit-lab__seg { display: inline-flex; border: 1px solid var(--uk-rule); border-radius: 999px; background: var(--uk-white); overflow: hidden; }
+  .uikit-lab__seg button { font-family: var(--uk-font-body); font-size: 13px; font-weight: 600; padding: 9px 16px; border: 0; background: none; color: var(--uk-heading); cursor: pointer; }
+  .uikit-lab__seg button.is-active { background: var(--uk-heading); color: #fff; }
+  .uikit-lab__tabs { display: inline-flex; gap: 4px; }
+  .uikit-lab__tabs button { font-family: var(--uk-font-body); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 10px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--uk-muted); cursor: pointer; }
+  .uikit-lab__tabs button.is-active { color: var(--uk-heading); border-bottom-color: var(--uk-gold); }
+  .uikit-lab__view[hidden] { display: none; }
+  .uikit-lab__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 14px; }
+  .uikit-lab__sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+  .uikit-lab__sw--epa { background: #2e4b59; } .uikit-lab__sw--dha { background: #5a8599; } .uikit-lab__sw--ala { background: #bcd3de; }
+  .uikit-lab__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .uikit-lab__row { display: grid; grid-template-columns: 56px minmax(180px, 260px) minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 14px; background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: 14px; }
+  .uikit-lab__thumb { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: var(--uk-surface); }
+  .uikit-lab__who { display: grid; gap: 3px; min-width: 0; }
+  .uikit-lab__who a { font-family: var(--uk-font-body); font-size: 15px; font-weight: 600; color: var(--uk-heading); text-decoration: none; }
+  .uikit-lab__who a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .uikit-lab__who small { font-family: var(--uk-font-body); font-size: 12px; color: var(--uk-muted); line-height: 1.3; }
+  .uikit-lab__who small a { font-size: 12px; font-weight: 500; color: var(--uk-muted); text-decoration: underline; text-underline-offset: 2px; }
+  .uikit-lab__mp { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; letter-spacing: .02em; padding: 2px 8px; border-radius: 999px; width: max-content; text-decoration: none !important; }
+  .uikit-lab__mp--nd { background: #e8f1ec; color: #2e7d5b; } .uikit-lab__mp--tested { background: #f1ede6; color: #7a5a2a; } .uikit-lab__mp--none { background: #f1f1f1; color: #6f6f6f; }
+  .uikit-lab__bar { position: relative; height: 30px; border-radius: 8px; background: var(--uk-surface); overflow: hidden; display: flex; }
+  .uikit-lab__seg-bar { height: 100%; display: flex; align-items: center; padding: 0 8px; font-family: var(--uk-font-body); font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; transition: width .4s ease; }
+  .uikit-lab__seg-bar--epa { background: #2e4b59; } .uikit-lab__seg-bar--dha { background: #5a8599; } .uikit-lab__seg-bar--ala { background: #bcd3de; color: #2e4b59; }
+  .uikit-lab__val { text-align: right; display: grid; gap: 2px; white-space: nowrap; }
+  .uikit-lab__val b { font-family: var(--uk-font-heading); font-weight: 400; font-size: 22px; line-height: 1; letter-spacing: -.02em; color: var(--uk-heading); }
+  .uikit-lab__val small { font-family: var(--uk-font-body); font-size: 11px; color: var(--uk-muted); }
+  .uikit-lab__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--uk-rule); border-radius: 14px; background: var(--uk-white); }
+  .uikit-lab__table { border-collapse: separate; border-spacing: 0; min-width: 100%; font-family: var(--uk-font-body); font-size: 13px; }
+  .uikit-lab__table th, .uikit-lab__table td { padding: 10px 12px; border-bottom: 1px solid var(--uk-rule); text-align: right; white-space: nowrap; vertical-align: middle; }
+  .uikit-lab__table thead th { position: sticky; top: 0; background: var(--uk-white); z-index: 2; vertical-align: bottom; }
+  .uikit-lab__table th:first-child, .uikit-lab__table td:first-child { position: sticky; left: 0; background: var(--uk-white); text-align: left; z-index: 1; font-weight: 600; color: var(--uk-heading); min-width: 150px; }
+  .uikit-lab__table thead th:first-child { z-index: 3; }
+  .uikit-lab__table .uikit-lab__group td { background: var(--uk-surface); color: var(--uk-muted); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-align: left; position: sticky; left: 0; }
+  .uikit-lab__colhead { display: grid; justify-items: end; gap: 4px; min-width: 120px; }
+  .uikit-lab__colhead img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+  .uikit-lab__colhead b { font-weight: 600; color: var(--uk-heading); white-space: normal; text-align: right; line-height: 1.2; max-width: 140px; }
+  .uikit-lab__colhead small { font-weight: 400; color: var(--uk-muted); font-size: 11px; }
+  .uikit-lab__table td b { font-weight: 600; color: var(--uk-heading); }
+  .uikit-lab__table td small { display: block; font-size: 11px; color: var(--uk-muted); }
+  .uikit-lab__table td.is-hg b { color: #2e7d5b; }
+  .uikit-lab__dv { margin: 10px 0 0; }
+  .uikit-lab__certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .uikit-lab__cert { display: grid; gap: 10px; padding: 16px; background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: 14px; }
+  .uikit-lab__cert-head { display: flex; align-items: center; gap: 12px; }
+  .uikit-lab__cert-head img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+  .uikit-lab__cert-head b { font-family: var(--uk-font-body); font-size: 15px; font-weight: 600; color: var(--uk-heading); display: block; }
+  .uikit-lab__cert-head small { font-family: var(--uk-font-body); font-size: 12px; color: var(--uk-muted); }
+  .uikit-lab__cert-line { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: center; padding-top: 10px; border-top: 1px solid var(--uk-rule); font-family: var(--uk-font-body); font-size: 13px; }
+  .uikit-lab__cert-line span { color: var(--uk-muted); line-height: 1.35; }
+  .uikit-lab__cert-line span b { color: var(--uk-heading); font-weight: 600; }
+  .uikit-lab__cert-btn { font-family: var(--uk-font-body); font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(46,75,89,.45); background: #fff; color: var(--uk-heading); text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .uikit-lab__cert-btn:hover { background: var(--uk-heading); color: #fff; }
+  .uikit-lab__embed { grid-column: 1 / -1; }
+  .uikit-lab__embed[hidden] { display: none; }
+  .uikit-lab__basis { margin-top: 18px; max-width: 900px; }
+  .uikit-lab__pillars { margin-top: 56px; display: grid; gap: 18px; }
+  .uikit-lab__ptable { width: 100%; border-collapse: separate; border-spacing: 0; font-family: var(--uk-font-body); font-size: 14px; }
+  .uikit-lab__ptable th, .uikit-lab__ptable td { padding: 14px 16px; border-bottom: 1px solid var(--uk-rule); text-align: left; vertical-align: top; line-height: 1.4; }
+  .uikit-lab__ptable thead th { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--uk-muted); background: var(--uk-surface); }
+  .uikit-lab__ptable tbody th { font-weight: 600; color: var(--uk-heading); width: 18%; }
+  .uikit-lab__ptable td { color: var(--uk-muted); }
+  .uikit-lab__ptable .is-brand { color: var(--uk-heading); background: rgba(187,143,80,.08); }
+  .uikit-lab__foot { margin-top: 24px; max-width: 900px; }
+  @media (max-width: 989px) {
+    .uikit-lab__numbers { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .uikit-lab__row { grid-template-columns: 48px minmax(0,1fr); }
+    .uikit-lab__thumb { width: 48px; height: 48px; }
+    .uikit-lab__bar { grid-column: 1 / -1; }
+    .uikit-lab__val { grid-column: 1 / -1; text-align: left; display: flex; gap: 10px; align-items: baseline; }
+  }
+</style>
+
+<script>
+(function () {
+  if (customElements.get('lab-results')) return;
+  const fmt = (n, d) => (n === null || n === undefined || isNaN(n)) ? '–' : Number(n).toLocaleString('en-US', { maximumFractionDigits: d === undefined ? 0 : d, minimumFractionDigits: 0 });
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  class LabResults extends HTMLElement {
+    connectedCallback() {
+      try { this.data = JSON.parse(this.querySelector('[data-lab-json]').textContent); } catch (e) { this.data = { products: [] }; }
+      this.products = (this.data.products || []).slice();
+      this.basis = 'serving';
+      this.dv = { proteinG: parseFloat(this.dataset.dvProtein) || 50, vitaminDMcg: parseFloat(this.dataset.dvVitd) || 20, seleniumMcg: parseFloat(this.dataset.dvSelenium) || 55 };
+      this.hgLimit = parseFloat(this.dataset.hgLimit) || 0.1;
+      this.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-lab-basis]'); if (b) { this.basis = b.dataset.labBasis; this.querySelectorAll('[data-lab-basis]').forEach((x) => { const on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', on); }); this.render(); return; }
+        const t = e.target.closest('[data-lab-tab]'); if (t) { this.querySelectorAll('[data-lab-tab]').forEach((x) => { const on = x === t; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on); }); this.querySelectorAll('[data-lab-view]').forEach((v) => { v.hidden = v.dataset.labView !== t.dataset.labTab; }); return; }
+        const p = e.target.closest('[data-lab-panel]'); if (p) { const box = p.closest('.uikit-lab__cert').querySelector('.uikit-lab__embed'); if (box) { box.hidden = !box.hidden; p.textContent = box.hidden ? 'View panel' : 'Hide panel'; } }
+      });
+      this.renderNumbers(); this.render(); this.renderCerts();
+    }
+    vals(p) { return this.basis === 'serving' ? p.perServing : p.per100g; }
+    basisLabel(p) { return this.basis === 'serving' ? `per ${fmt(p.servingOz, 2)} oz serving` : 'per 100 g'; }
+    renderNumbers() {
+      const n = this.products.length, samples = this.products.reduce((a, p) => a + (p.n || 0), 0), nd = this.products.filter((p) => p.microplastics && p.microplastics.status === 'nd').length;
+      const set = (sel, v) => { const el = this.querySelector(sel); if (el) el.textContent = v; };
+      set('[data-lab-n-products]', n); set('[data-lab-n-samples]', fmt(samples)); set('[data-lab-n-mp]', nd);
+      const note = this.querySelector('[data-lab-basis-note]');
+      if (note) note.innerHTML = `Means across samples tested by Edacious, ${esc(this.data._generated || '')}. Mercury from Light Labs where Edacious read below the limit of quantitation. <b>Values vary by sample and season.</b> Every supplier is third-party tested before Seatopia approves them, then randomly audited.`;
+    }
+    mpPill(p) {
+      const m = p.microplastics || {}; const cls = m.status === 'nd' ? 'nd' : m.status === 'tested' ? 'tested' : 'none';
+      const label = m.status === 'nd' ? 'No microplastics detected' : m.status === 'tested' ? 'Microplastics tested' : 'No microplastics certificate on file';
+      return m.url ? `<a class="uikit-lab__mp uikit-lab__mp--${cls}" href="${esc(m.url)}" target="_blank" rel="noopener">${label} · PDF</a>` : `<span class="uikit-lab__mp uikit-lab__mp--${cls}">${label}</span>`;
+    }
+    render() {
+      const rows = this.querySelector('[data-lab-rows]');
+      const sorted = this.products.slice().sort((a, b) => (this.vals(b).epaDhaMg || (this.vals(b).epaMg + this.vals(b).dhaMg) || 0) - (this.vals(a).epaDhaMg || (this.vals(a).epaMg + this.vals(a).dhaMg) || 0));
+      const max = Math.max(1, ...sorted.map((p) => { const v = this.vals(p); return (v.epaMg || 0) + (v.dhaMg || 0) + (v.alaMg || 0); }));
+      if (rows) rows.innerHTML = sorted.map((p) => {
+        const v = this.vals(p); const epaDha = v.epaDhaMg || ((v.epaMg || 0) + (v.dhaMg || 0));
+        const seg = (k, cls, label) => { const w = ((v[k] || 0) / max) * 100; return w > 0 ? `<span class="uikit-lab__seg-bar uikit-lab__seg-bar--${cls}" style="width:${w.toFixed(1)}%" title="${label} ${fmt(v[k])} mg">${w > 9 ? label + ' ' + fmt(v[k]) : ''}</span>` : ''; };
+        const name = p.product ? `<a href="/products/${esc(p.product)}">${esc(p.name)}</a>` : `<a>${esc(p.name)}</a>`;
+        const farm = p.farmPage ? `<a href="/pages/${esc(p.farmPage)}">${esc(p.farm)}</a>` : esc(p.farm);
+        return `<li class="uikit-lab__row">
+          <img class="uikit-lab__thumb" src="${esc(p.image)}" alt="" loading="lazy" width="56" height="56">
+          <div class="uikit-lab__who">${name}<small>${farm} · ${this.basisLabel(p)} · ${p.n} sample${p.n === 1 ? '' : 's'} · ${esc(p.lab)}</small>${this.mpPill(p)}</div>
+          <div class="uikit-lab__bar" role="img" aria-label="EPA ${fmt(v.epaMg)} mg, DHA ${fmt(v.dhaMg)} mg, ALA ${fmt(v.alaMg)} mg">${seg('epaMg', 'epa', 'EPA')}${seg('dhaMg', 'dha', 'DHA')}${seg('alaMg', 'ala', 'ALA')}</div>
+          <div class="uikit-lab__val"><b>${fmt(epaDha)} mg</b><small>EPA+DHA, as tested</small></div>
+        </li>`;
+      }).join('');
+      this.renderTable(sorted);
+    }
+    renderTable(sorted) {
+      const t = this.querySelector('[data-lab-table]'); if (!t) return;
+      const head = `<thead><tr><th>${this.basis === 'serving' ? 'Per serving, as tested' : 'Per 100 g, as tested'}</th>${sorted.map((p) => `<th><div class="uikit-lab__colhead"><img src="${esc(p.image)}" alt="" loading="lazy"><b>${esc(p.name)}</b><small>${esc(p.farm)} · ${this.basis === 'serving' ? fmt(p.servingOz, 2) + ' oz' : '100 g'} · n=${p.n}</small></div></th>`).join('')}</tr></thead>`;
+      const dvCell = (val, dv, unit, d) => val === null || val === undefined ? '<td>–</td>' : `<td><b>${fmt(val, d)} ${unit}</b>${dv ? `<small>${Math.round((val / dv) * 100)}% DV</small>` : ''}</td>`;
+      const group = (label) => `<tr class="uikit-lab__group"><td colspan="${sorted.length + 1}">${label}</td></tr>`;
+      const row = (label, cells) => `<tr><td>${label}</td>${cells.join('')}</tr>`;
+      const rows = [
+        group('Omega-3 fatty acids'),
+        row('EPA', sorted.map((p) => dvCell(this.vals(p).epaMg, 0, 'mg'))),
+        row('DHA', sorted.map((p) => dvCell(this.vals(p).dhaMg, 0, 'mg'))),
+        row('EPA + DHA', sorted.map((p) => { const v = this.vals(p); return dvCell(v.epaDhaMg || (v.epaMg + v.dhaMg), 0, 'mg'); })),
+        row('ALA', sorted.map((p) => dvCell(this.vals(p).alaMg, 0, 'mg'))),
+        row('Total omega-3', sorted.map((p) => dvCell(this.vals(p).omega3Mg, 0, 'mg'))),
+        group('Protein, vitamins and minerals'),
+        row('Protein', sorted.map((p) => dvCell(this.vals(p).proteinG, this.dv.proteinG, 'g', 1))),
+        row('Vitamin D', sorted.map((p) => { const v = this.vals(p).vitaminDMcg; return v === null || v === undefined ? `<td><small>${esc(p.vitaminDNote ? 'not detected' : '–')}</small></td>` : dvCell(v, this.dv.vitaminDMcg, 'mcg', 1); })),
+        row('Selenium', sorted.map((p) => dvCell(this.vals(p).seleniumMcg, this.dv.seleniumMcg, 'mcg', 1))),
+        group('Contaminants'),
+        row('Mercury', sorted.map((p) => { const m = p.mercury || {}; return m.ppm === null || m.ppm === undefined ? `<td class="is-hg"><b>Below LOQ</b><small>limit ${this.hgLimit} ppm</small></td>` : `<td class="is-hg"><b>${fmt(m.ppm, 3)} ppm</b><small>${Math.round((m.ppm / this.hgLimit) * 100)}% of our 0.1 ppm limit</small></td>`; })),
+        row('Microplastics', sorted.map((p) => `<td>${this.mpPill(p)}</td>`)),
+      ];
+      t.innerHTML = head + '<tbody>' + rows.join('') + '</tbody>';
+    }
+    renderCerts() {
+      const box = this.querySelector('[data-lab-certs]'); if (!box) return;
+      box.innerHTML = this.products.map((p) => {
+        const m = p.microplastics || {};
+        const mpLine = m.url
+          ? `<div class="uikit-lab__cert-line"><span><b>Microplastics</b> · ${esc(m.lab || 'EMSL')}${m.lot ? ' · Lot ' + esc(m.lot) : ''}<br>${esc(m.status === 'nd' ? 'No microplastics detected' : (m.result || 'Tested; see the certificate'))}</span><a class="uikit-lab__cert-btn" href="${esc(m.url)}" target="_blank" rel="noopener">Certificate (PDF)</a></div>`
+          : `<div class="uikit-lab__cert-line"><span><b>Microplastics</b><br>No certificate on file for this product.</span></div>`;
+        const panelLine = p.edacious
+          ? `<div class="uikit-lab__cert-line"><span><b>Nutrient panel</b> · Edacious · ${p.n} sample${p.n === 1 ? '' : 's'}<br>135 to 142 analytes, results completed through 2026</span><button type="button" class="uikit-lab__cert-btn" data-lab-panel>View panel</button></div><div class="uikit-lab__embed" hidden><div data-edacious-product='${JSON.stringify({ brand: 'seatopia', product: p.slug, config: p.edacious })}'></div></div>`
+          : (p.product ? `<div class="uikit-lab__cert-line"><span><b>Nutrient panel</b> · Edacious · ${p.n} sample${p.n === 1 ? '' : 's'}<br>Means on this page; full panel on the product page</span><a class="uikit-lab__cert-btn" href="/products/${esc(p.product)}">Product page</a></div>` : `<div class="uikit-lab__cert-line"><span><b>Nutrient panel</b> · Edacious · ${p.n} sample${p.n === 1 ? '' : 's'}</span></div>`);
+        return `<li class="uikit-lab__cert"><div class="uikit-lab__cert-head"><img src="${esc(p.image)}" alt="" loading="lazy"><div><b>${esc(p.name)}</b><small>${esc(p.farm)}${p.farmPage ? ` · <a href="/pages/${esc(p.farmPage)}">farm page</a>` : ''}</small></div></div>${panelLine}${mpLine}</li>`;
+      }).join('');
+    }
+  }
+  customElements.define('lab-results', LabResults);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "UI kit — lab results",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What we found, product by product." },
+    { "type": "richtext", "id": "text", "label": "Intro" },
+    { "type": "checkbox", "id": "show_numbers", "label": "Show the numbers band", "default": true },
+    { "type": "checkbox", "id": "show_chart", "label": "Show the chart", "default": true },
+    { "type": "checkbox", "id": "show_table", "label": "Show the every-analyte table", "default": true },
+    { "type": "checkbox", "id": "show_certificates", "label": "Show the certificates", "default": true },
+    { "type": "text", "id": "pillars_heading", "label": "Pillars table heading", "info": "Shown above the pillar blocks below." },
+    { "type": "richtext", "id": "footnote", "label": "Footnote" }
+  ],
+  "blocks": [
+    { "type": "pillar", "name": "Testing pillar", "settings": [
+      { "type": "text", "id": "pillar", "label": "Pillar", "default": "Mercury" },
+      { "type": "textarea", "id": "others", "label": "Other standards" },
+      { "type": "textarea", "id": "seatopia", "label": "The Seatopia Standard" }
+    ]}
+  ],
+  "presets": [{ "name": "UI kit — lab results" }]
+}
+{% endschema %}
