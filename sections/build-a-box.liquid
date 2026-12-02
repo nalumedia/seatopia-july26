@@ -280,7 +280,7 @@
     .bab__aside { position: sticky; top: 96px; }
   }
   /* cards */
-  .bab__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
+  .bab__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; transform: translateZ(0); } /* own layer: headless Chrome skipped painting the card bodies without it */
   @media screen and (min-width: 750px) { .bab__grid { grid-template-columns: repeat({{ section.settings.columns }}, minmax(0, 1fr)); gap: 28px 20px; } }
   .bab__card { display: grid; gap: 10px; }
   .bab__media { position: relative; display: block; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--uk-surface); }
