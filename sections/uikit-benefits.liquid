@@ -23,7 +23,7 @@
   <div class="uikit-container">
     {%- if section.settings.heading_position == 'above' -%}{{ uk_benefits_head }}{%- endif -%}
 
-    <ul class="uikit-benefits{% if section.settings.ruled %} uikit-benefits--ruled{% endif %} uikit-benefits--{{ section.settings.style | default: 'badges' }} uikit-benefits--align-{{ section.settings.align | default: 'start' }}" style="--uk-cols: {{ section.blocks.size | at_least: 1 | at_most: 4 }}" role="list">
+    <ul class="uikit-benefits{% if section.settings.ruled %} uikit-benefits--ruled{% endif %} uikit-benefits--{{ section.settings.style | default: 'badges' }} uikit-benefits--align-{{ section.settings.align | default: 'start' }} uikit-benefits--cols-{{ section.blocks.size | at_least: 1 | at_most: 4 }}" style="--uk-cols: {{ section.blocks.size | at_least: 1 | at_most: 4 }}" role="list">
       {%- for block in section.blocks -%}
         {%- liquid
           assign item_link = block.settings.link
@@ -85,6 +85,8 @@
   .uikit-benefits--align-center .uikit-benefits__icon--figma { justify-content: center; }
   @media (min-width: 990px) {
     .uikit-benefits--lockup .uikit-benefits__name { font-size: 40px; line-height: 48px; }
+    /* Four columns are ~265px each: a 40px heading breaks mid-phrase, 32px holds two clean lines. */
+    .uikit-benefits--lockup.uikit-benefits--cols-4 .uikit-benefits__name { font-size: 32px; line-height: 1.1; }
   }
   @media (max-width: 989px) {
     .uikit-benefits { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
