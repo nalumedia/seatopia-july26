@@ -401,6 +401,8 @@
       this.inFlight = false;
       this.linesSig = null;
       this.cacheDom();
+      /* the option cards start on one-time in the markup; align them with the cart's mode */
+      this.querySelectorAll('[data-bab-plan-option]').forEach((b) => { const on = b.dataset.babPlanOption === this.plan; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       this.bind();
       this.paint();
     }
