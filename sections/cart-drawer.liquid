@@ -43,6 +43,31 @@
 .cart-drawer .ship-qual__bar span, .cart-drawer .ship-qual__bar--free span { background: var(--uk-gold); }
 .cart-drawer .ship-qual__check { color: var(--uk-gold); }
 .cart-drawer .ship-qual__promo { background: var(--uk-heading); font-family: var(--uk-font-body); }
+/* header subtitle: the box's omega-3 line mirrored from the panel */
+.cart-drawer .drawer__header { flex-wrap: wrap; row-gap: 6px; }
+.cart-drawer .drawer__subtitle { flex-basis: 100%; margin: 0; display: grid; gap: 2px; }
+.cart-drawer .drawer__subtitle[hidden] { display: none; }
+.cart-drawer .drawer__subtitle .cart-omega__line { margin: 0; font-size: 14px; font-weight: 500; color: var(--uk-heading); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.cart-drawer .drawer__subtitle .cart-omega__value { font-family: var(--uk-font-heading); font-weight: 400; font-size: 24px; line-height: 1; letter-spacing: -.02em; color: var(--uk-gold); white-space: nowrap; }
+.cart-drawer .drawer__subtitle .cart-omega__note { margin: 0; font-size: 12px; color: var(--uk-muted); }
+.cart-drawer .drawer__scrollable > .cart-omega { display: none; }
+/* shipping journey bar */
+.cart-drawer .ship-qual__fill { background: var(--uk-gold); }
+.cart-drawer .ship-qual__track { background: var(--uk-rule); }
+.cart-drawer .ship-qual__mark i { border-color: var(--uk-gray-2); }
+.cart-drawer .ship-qual__mark.is-done i { background: var(--uk-gold); border-color: var(--uk-gold); }
+.cart-drawer .ship-qual__mark b { color: var(--uk-heading); }
+.cart-drawer .ship-qual__mark small { color: var(--uk-muted); opacity: 1; }
+/* how you'd like it: the purchase choice sits apart from the box, as a segmented control */
+.cart-drawer .cart-buy { display: grid; gap: 10px; margin-top: 20px; }
+.cart-drawer .cart-buy__label { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--uk-muted); }
+.cart-drawer .cart-buy .plan-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.cart-drawer .cart-buy .plan-toggle__opt { grid-template-columns: 18px 1fr; row-gap: 4px; padding: 14px 16px; border: 1px solid var(--uk-rule); border-radius: 14px; background: var(--uk-white); align-content: start; }
+.cart-drawer .cart-buy .plan-toggle__opt + .plan-toggle__opt { border-top: 1px solid var(--uk-rule); }
+.cart-drawer .cart-buy .plan-toggle__opt.is-active { border-color: var(--uk-heading); box-shadow: 0 0 0 1px var(--uk-heading); background: var(--uk-white); }
+.cart-drawer .cart-buy .plan-toggle__price { grid-column: 2; justify-self: start; font-size: 15px; }
+.cart-drawer .cart-buy .plan-toggle__note { grid-column: 2; }
+.cart-drawer .cart-buy .plan-toggle__more { grid-column: 1 / -1; padding: 4px 4px 0; }
 /* the box: one white card holding the items, each with its published EPA+DHA, and the sum row */
 .cart-drawer .cart-box { background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); padding: 4px 20px 0; }
 .cart-drawer .cart-line__omega { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--uk-gold); }
@@ -182,6 +207,7 @@
             </li>
           {%- endif -%}
         </ul>
+        <p class="drawer__subtitle" data-cart-omega-header hidden></p>
         <button class="button button--secondary button--close drawer__close hidden sm:flex items-center justify-center" type="button" is="hover-button" aria-controls="CartDrawer" aria-expanded="false" aria-label="{{ 'general.accessibility.close' | t | escape }}">
           <span class="btn-fill" data-fill></span>
           <span class="btn-text">
@@ -241,6 +267,8 @@
               </div>
             {%- endif -%}
             <div class="drawer__scrollable relative flex flex-col gap-9 grow shrink{% if cart == empty %} hidden{% endif %}">
+              {%- comment -%} Source for the header subtitle ("My Box · N mg EPA+DHA across N portions"); mirrored by the script below. {%- endcomment -%}
+              {%- render 'cart-omega' -%}
               {%- liquid
                 if section.settings.show_free_shipping_bar and section.settings.free_shipping_minimum_amount != blank
                   assign minimum_amounts = section.settings.free_shipping_minimum_amount | remove: ' '
@@ -380,8 +408,6 @@
     .drawer__footer-top > button span { font-size: 12px; opacity: .7; }
     .drawer__footer-bottom .tax-note { font-size: 12px; opacity: .7; }
   </style>
-  {%- capture plan_state_top -%}{%- render 'cart-plan-state' -%}{%- endcapture -%}
-  {%- render 'cart-plan-gate', state: plan_state_top, part: 'toggle' -%}
   <div class="cart-box">
   <ul class="horizontal-products grid cart-lines" role="list">
 
@@ -802,7 +828,11 @@
  {% render 'rtx-gift' %}
 {%endcomment %}
   </ul>
-  {%- render 'cart-omega' -%}
+  </div>
+  {%- capture plan_state_top -%}{%- render 'cart-plan-state' -%}{%- endcapture -%}
+  <div class="cart-buy">
+    <p class="cart-buy__label">How you'd like it</p>
+    {%- render 'cart-plan-gate', state: plan_state_top, part: 'toggle' -%}
   </div>
 </cart-items>
 
@@ -1059,6 +1089,23 @@
       </div>
     </div>
   </cart-drawer>
+  <script>
+    /* The header is not re-rendered on cart updates (only the MiniCart panel is), so the box's omega-3 line
+       is mirrored from the panel into the header subtitle whenever the panel changes. */
+    (function () {
+      var drawer = document.getElementById('CartDrawer');
+      if (!drawer) return;
+      var sync = function () {
+        var dst = drawer.querySelector('[data-cart-omega-header]');
+        var src = drawer.querySelector('[data-cart-omega]');
+        if (!dst) return;
+        if (src) { dst.innerHTML = src.innerHTML; dst.hidden = false; } else { dst.innerHTML = ''; dst.hidden = true; }
+      };
+      sync();
+      var panel = drawer.querySelector('.drawer__content');
+      if (panel && window.MutationObserver) new MutationObserver(sync).observe(panel, { childList: true, subtree: true });
+    })();
+  </script>
 {%- endif -%}
 
 {% schema %}
