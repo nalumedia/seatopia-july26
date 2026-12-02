@@ -87,9 +87,15 @@ for p in PRODUCTS:
         'proteinG': num(s['protein_g_per_serving']), 'vitaminDMcg': num(s['vitamin_d_mcg_per_serving']), 'seleniumMcg': num(s['selenium_mcg_per_serving']),
     }
     vd_note = s['vitamin_d_mcg_per_serving'] if num(s['vitamin_d_mcg_per_serving']) is None else ''
-    mp = mp_index.get(p['slug']) or mp_index.get(MP_ALIAS.get(p['slug'], '')) or mp_by_farm.get(p['farm'].split(' Alpine')[0].split(' Farm')[0].strip().lower(), {})
-    mp_result = (mp.get('result') or '').strip()
     url = mp_url.get(p['sku'], '')
+    mp = mp_index.get(p['slug']) or mp_index.get(MP_ALIAS.get(p['slug'], '')) or {}
+    # a farm-level certificate only counts for a product the mapping actually points at (never the
+    # Trout Dogs certificate for the trout fillet: different product)
+    if not mp and url:
+        mp = mp_by_farm.get(p['farm'].split(' Alpine')[0].split(' Farm')[0].strip().lower(), {})
+    if not url:
+        mp = {}
+    mp_result = (mp.get('result') or '').strip()
     if mp_result.startswith('ND') or mp_result.startswith('No microplastics detected'):
         mp_status = 'nd'
     elif mp_result:
