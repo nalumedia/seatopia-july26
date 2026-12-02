@@ -28,7 +28,7 @@
       {%- if s.cta_label != blank or s.cta2_label != blank -%}
         <div class="uikit-shero__ctas">
           {%- if s.cta_label != blank -%}<a class="uikit-btn uikit-btn--primary" href="{{ s.cta_link | default: '#' }}">{{ s.cta_label }}</a>{%- endif -%}
-          {%- if s.cta2_label != blank -%}<a class="uikit-btn uikit-btn--ghost" href="{{ s.cta2_link | default: '#' }}">{{ s.cta2_label }}</a>{%- endif -%}
+          {%- if s.cta2_label != blank -%}<a class="uikit-btn uikit-btn--secondary{% if s.panel == 'deep' and s.layout == 'split' %} uikit-btn--on-dark{% endif %}" href="{{ s.cta2_link | default: '#' }}">{{ s.cta2_label }}</a>{%- endif -%}
         </div>
       {%- endif -%}
       {%- if s.note != blank -%}<p class="uikit-body-s uikit-shero__note">{{ s.note }}</p>{%- endif -%}
@@ -57,7 +57,6 @@
   .uikit-shero--panel-deep .uikit-shero__panel { background: var(--uk-deep-deep-blue, #2e4b59); --uk-heading: #fff; --uk-text: rgba(255,255,255,.9); --uk-muted: rgba(255,255,255,.74); color: #fff; }
   .uikit-shero--panel-deep .uikit-shero__heading, .uikit-shero--panel-deep .uikit-shero__text, .uikit-shero--panel-deep .uikit-shero__note { color: #fff; }
   .uikit-shero--panel-deep .uikit-shero__eyebrow { color: var(--uk-gold); }
-  .uikit-shero--panel-deep .uikit-btn--ghost { border-color: rgba(255,255,255,.5); color: #fff; }
   .uikit-shero--panel-sand .uikit-shero__panel { background: var(--uk-surface, #f8f6f3); }
   /* overlay: copy over the image */
   .uikit-shero--overlay { grid-template-columns: minmax(0, 1fr); }
