@@ -397,7 +397,8 @@
         "divider": false,
         "full_width": false,
         "rounded": true
-      }
+      },
+      "disabled": true
     },
     "rich_text_BFR9mU": {
       "type": "rich-text",
@@ -1648,6 +1649,24 @@
         "h2",
         "h3"
       ]
+    },
+    "recipes_latest": {
+      "type": "uikit-recipes",
+      "settings": {
+        "eyebrow": "Recipes",
+        "heading": "Latest from the kitchen",
+        "blog": "seafood-recipes",
+        "limit": 4,
+        "cta_label": "All recipes",
+        "cta_link": "shopify://blogs/seafood-recipes",
+        "class_eyebrow": "Included with every order",
+        "class_heading": "A free cooking class with a member of our culinary team.",
+        "class_text": "Every order comes with a free 1:1 class. Learn how to prepare sushi-grade seafood at home, from the people who cook it every day.",
+        "class_cta_label": "Book your class",
+        "class_cta_link": "shopify://pages/seatopia-member-cooking-classes",
+        "anchor": "recipes",
+        "spacing": "default"
+      }
     }
   },
   "order": [
@@ -1658,6 +1677,7 @@
     "custom_liquid_UB8bMU",
     "how_it_works",
     "featured-product",
+    "recipes_latest",
     "collection-list",
     "rich_text_BFR9mU",
     "blocks_NJcBb9",
