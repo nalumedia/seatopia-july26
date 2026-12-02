@@ -252,7 +252,9 @@
             {%- if mode == 'subscribe' -%}{{ order_total | money }} <s>{{ all_otp_order | money }}</s>{%- elsif mode == 'alc' -%}{{ sub_total | money }}{%- else -%}{{ all_sub_order | money }} <s>{{ all_otp_order | money }}</s>{%- endif -%}
           </span>
           {%- if mode == 'alc' -%}
-            <span class="plan-toggle__note">Plus {{ order_total | minus: sub_total | money }} in one-time add-ons this order.</span>
+            <span class="plan-toggle__note">{% if sub_saves > 0 %}You're saving {{ sub_saves | money }}. {% endif %}Plus {{ order_total | minus: sub_total | money }} in one-time add-ons. Pause, skip or cancel anytime.</span>
+          {%- elsif mode == 'subscribe' -%}
+            <span class="plan-toggle__note">{% if sub_saves > 0 %}You're saving {{ sub_saves | money }}{% if toggle_pct > 0 %} ({{ toggle_pct }}%){% endif %}. {% endif %}{% if freq_days_text != '' %}Every {{ freq_days_text }}, your call. {% endif %}Pause, skip or cancel anytime.{% if settings.member_rewards_active %} Member gifts &amp; rewards.{% endif %}</span>
           {%- elsif mode == 'onetime' and freq_days_text != '' -%}
             <span class="plan-toggle__note">Delivered every {{ freq_days_text }}.</span>
           {%- endif -%}

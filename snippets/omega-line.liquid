@@ -1,0 +1,35 @@
+{%- comment -%}
+  The standard one-line EPA+DHA figure for a product, anywhere outside the UI kit (product cards,
+  collection grids). Reads the shop metafield custom.nutrition_by_sku by the product's first available
+  variant SKU, the same source as the cart drawer, the box builder, recipe cards and the kit's
+  uikit-analytes. Three-part format (claims guide §8.8): figure, "as tested", variance sentence.
+
+  Accepts:
+  - product: {Object} product
+  - variant: {Object} optional variant to read instead of the first available one
+
+  Styles: assets/custom-jtpl.css (.omega-line).
+{%- endcomment -%}
+{%- if product != blank -%}
+  {%- liquid
+    assign ol_v = variant | default: product.selected_or_first_available_variant
+    assign ol_nb = shop.metafields.custom.nutrition_by_sku.value
+    assign ol_rec = blank
+    if ol_nb and ol_v.sku != blank
+      assign ol_rec = ol_nb[ol_v.sku]
+    endif
+  -%}
+  {%- if ol_rec and ol_rec.perServing -%}
+    {%- liquid
+      assign ol_mg = ol_rec.perServing.epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
+      assign ol_oz = ol_rec.servingOz | round: 1 | append: ' oz' | replace: '.0 oz', ' oz'
+    -%}
+    <span class="omega-line"><b>{{ ol_mg }} mg</b> EPA+DHA per {{ ol_oz }} serving, as tested. <small>Values vary by sample and season.</small></span>
+  {%- elsif ol_rec and ol_rec.epaDhaMg -%}
+    {%- liquid
+      assign ol_mg = ol_rec.epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
+      assign ol_port = ol_rec.servings | round
+    -%}
+    <span class="omega-line"><b>{{ ol_mg }} mg</b> EPA+DHA across the box's {{ ol_port }} portions, as tested. <small>Values vary by sample and season.</small></span>
+  {%- endif -%}
+{%- endif -%}

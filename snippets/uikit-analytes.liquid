@@ -9,6 +9,8 @@
 
   Accepts:
   - product: {Object} product
+  - mode: {String} 'full' (default: the panel in brief) or 'omega' (one line beside a product name:
+    "4,026 mg EPA+DHA per 8.5 oz serving, as tested. Values vary by sample and season.")
 {%- endcomment -%}
 {%- if product != blank -%}
   {%- liquid
@@ -19,7 +21,21 @@
       assign an_rec = an_nb[an_v.sku]
     endif
   -%}
-  {%- if an_rec and an_rec.perServing -%}
+  {%- if mode == 'omega' -%}
+    {%- if an_rec and an_rec.perServing -%}
+      {%- liquid
+        assign an_mg = an_rec.perServing.epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
+        assign an_oz = an_rec.servingOz | round: 1 | append: ' oz' | replace: '.0 oz', ' oz'
+      -%}
+      <span class="uikit-analytes-omega"><b>{{ an_mg }} mg</b> EPA+DHA per {{ an_oz }} serving, as tested. <small>Values vary by sample and season.</small></span>
+    {%- elsif an_rec and an_rec.epaDhaMg -%}
+      {%- liquid
+        assign an_mg = an_rec.epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
+        assign an_port = an_rec.servings | round
+      -%}
+      <span class="uikit-analytes-omega"><b>{{ an_mg }} mg</b> EPA+DHA across the box's {{ an_port }} portions, as tested. <small>Values vary by sample and season.</small></span>
+    {%- endif -%}
+  {%- elsif an_rec and an_rec.perServing -%}
     {%- liquid
       assign ps = an_rec.perServing
       assign an_mg = ps.epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
