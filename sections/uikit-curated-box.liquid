@@ -6,7 +6,11 @@
   cart (with the selling plan) and opens the drawer.
 
   Data: variant metafield custom.box_components (JSON [{sku,name,quantity}]) for "What's inside"; shop metafield
-  custom.nutrition_by_sku for the box's EPA+DHA total and portions (the one source every omega surface reads).
+  custom.nutrition_by_sku for the box's EPA+DHA total and portions (the one source every omega surface reads);
+  custom.omega_by_sku (keyed by component SKU) for each component's per-serving EPA+DHA; the section's
+  "Component products" list (the unlisted "(Single)" products that carry the component SKUs) for each
+  component's photo. Tiles under the main image show photo, name, size, count and omega per serving; the
+  per-portion price of the selected box sits beside the contents heading (Ryan, 2026-12-02).
   Claims guide §8.8: the aggregate is "N mg EPA+DHA across the box's N portions, as tested. Values vary by sample
   and season." Blocks carry the style images/descriptions and the size taglines, mirroring curated-boxes-funnel.
 {%- endcomment -%}
@@ -65,6 +69,41 @@
   <div class="uikit-container">
     <curated-box class="uikit-cbox__app" data-min="{{ plan_min_cents }}" data-style-name="{{ style_name | escape }}" data-size-name="{{ size_name | escape }}">
       <script type="application/json" data-cbox-variants>{{ variants_json | strip_newlines }}</script>
+      {%- liquid
+        assign ob = shop.metafields.custom.omega_by_sku.value
+        capture products_json
+          echo '{'
+          for cp in s.component_products
+            for cv in cp.variants
+              if cv.sku != blank and cp.featured_image != blank
+                echo cv.sku | json
+                echo ':{"img":'
+                echo cp.featured_image | image_url: width: 240 | json
+                echo ',"url":'
+                echo cp.url | json
+                echo '},'
+              endif
+            endfor
+          endfor
+          echo '"_":null}'
+        endcapture
+        capture omega_json
+          echo '{'
+          for v in p.variants
+            for c in v.metafields.custom.box_components.value
+              if ob and c.sku != blank and ob[c.sku]
+                echo c.sku | json
+                echo ':'
+                echo ob[c.sku] | json
+                echo ','
+              endif
+            endfor
+          endfor
+          echo '"_":null}'
+        endcapture
+      -%}
+      <script type="application/json" data-cbox-products>{{ products_json | strip_newlines }}</script>
+      <script type="application/json" data-cbox-omega>{{ omega_json | strip_newlines }}</script>
       <div class="uikit-cbox__grid">
         <div class="uikit-cbox__media">
           <div class="uikit-media uikit-cbox__img" style="--uk-ratio: 1;">
@@ -77,8 +116,12 @@
             <span class="uikit-stat uikit-stat--bl" data-cbox-stat hidden><b class="uikit-stat__value" data-cbox-stat-val></b><span class="uikit-stat__label" data-cbox-stat-label></span><small class="uikit-stat__note">Values vary by sample and season.</small></span>
           </div>
           <div class="uikit-cbox__inside">
-            <p class="uikit-overline">{{ s.contents_heading | default: "What's in the box" }}</p>
-            <ul class="uikit-cbox__list" role="list" data-cbox-contents></ul>
+            <div class="uikit-cbox__inside-head">
+              <p class="uikit-overline">{{ s.contents_heading | default: "What's in the box" }}</p>
+              <span class="uikit-cbox__pp" data-cbox-pp></span>
+            </div>
+            <ul class="uikit-cbox__items" role="list" data-cbox-contents></ul>
+            <p class="uikit-cbox__items-note">EPA+DHA per serving, as tested. Values vary by sample and season.</p>
             {%- if s.contents_note != blank -%}<p class="uikit-body-s uikit-muted">{{ s.contents_note }}</p>{%- endif -%}
           </div>
         </div>
@@ -166,6 +209,19 @@
   .uikit-cbox__media { display: grid; gap: 18px; }
   .uikit-cbox__img img[hidden] { display: none; }
   .uikit-cbox__inside { display: grid; gap: 10px; padding: 18px 20px; background: var(--uk-white); border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); }
+  .uikit-cbox__inside-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .uikit-cbox__inside-head .uikit-overline { margin: 0; }
+  .uikit-cbox__pp { font-family: var(--uk-font-body); font-size: 13px; font-weight: 600; color: var(--uk-heading); white-space: nowrap; }
+  .uikit-cbox__pp:empty { display: none; }
+  .uikit-cbox__items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .uikit-cbox__item { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px; border: 1px solid var(--uk-rule); border-radius: 12px; background: var(--uk-surface, #f8f6f3); }
+  .uikit-cbox__item img, .uikit-cbox__thumb-empty { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: var(--uk-rule); display: block; }
+  .uikit-cbox__item-body { display: grid; gap: 1px; min-width: 0; font-family: var(--uk-font-body); }
+  .uikit-cbox__item-body b { font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--uk-heading); }
+  .uikit-cbox__item-body small { font-size: 11px; color: var(--uk-muted); }
+  .uikit-cbox__item-body em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--uk-gold); }
+  .uikit-cbox__items-note { margin: 0; font-family: var(--uk-font-body); font-size: 11px; color: var(--uk-muted); }
+  @media (max-width: 479px) { .uikit-cbox__items { grid-template-columns: 1fr; } }
   .uikit-cbox__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .uikit-cbox__list li { display: flex; justify-content: space-between; gap: 12px; font-family: var(--uk-font-body); font-size: 14px; color: var(--uk-text); padding-bottom: 6px; border-bottom: 1px solid var(--uk-rule); }
   .uikit-cbox__list li:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -231,6 +287,8 @@
   class CuratedBox extends HTMLElement {
     connectedCallback() {
       try { this.variants = JSON.parse(this.querySelector('[data-cbox-variants]').textContent) || []; } catch (e) { this.variants = []; }
+      const parseMap = (sel) => { try { return JSON.parse(this.querySelector(sel).textContent) || {}; } catch (e) { return {}; } };
+      this.products = parseMap('[data-cbox-products]'); this.omega = parseMap('[data-cbox-omega]');
       this.min = parseInt(this.dataset.min || '0', 10);
       const first = this.variants.find((v) => v.available) || this.variants[0] || {};
       this.boxStyle = first.style; this.boxSize = first.size; this.plan = 'subscribe';
@@ -257,7 +315,14 @@
       if (stat) { stat.hidden = !(v.omega > 0); if (v.omega > 0) { this.querySelector('[data-cbox-stat-val]').textContent = mg(v.omega) + ' mg'; this.querySelector('[data-cbox-stat-label]').textContent = `EPA+DHA across the box's ${v.portions} portions, as tested`; } }
       /* contents */
       const list = this.querySelector('[data-cbox-contents]');
-      if (list) list.innerHTML = (v.components || []).map((c) => `<li><span>${esc(shortName(c.name))} <small>· ${esc(String(c.name).match(/\(([^)]*)\)/)?.[1] || '')}</small></span><b>× ${c.quantity}</b></li>`).join('');
+      if (list) list.innerHTML = (v.components || []).map((c) => {
+        const pr = this.products[c.sku] || {}, om = this.omega[c.sku] || {};
+        const size = String(c.name).match(/\(([^)]*)\)/)?.[1] || '';
+        const per = om.epaDhaMg > 0 ? `${mg(om.epaDhaMg)} mg EPA+DHA${om.servingOz ? ` per ${om.servingOz} oz` : ''}` : '';
+        return `<li class="uikit-cbox__item">${pr.img ? `<img src="${esc(pr.img)}" width="56" height="56" loading="lazy" alt="">` : '<span class="uikit-cbox__thumb-empty"></span>'}<span class="uikit-cbox__item-body"><b>${esc(shortName(c.name))}</b><small>${esc(size)}${size ? ' · ' : ''}× ${c.quantity}</small>${per ? `<em>${esc(per)}</em>` : ''}</span></li>`;
+      }).join('');
+      const ppN = parseInt(v.size, 10) || v.portions || 0, ppPrice = this.plan === 'subscribe' ? subPrice : v.price;
+      const pp = this.querySelector('[data-cbox-pp]'); if (pp) pp.textContent = ppN ? `${money(ppPrice / ppN)} per portion` : '';
       /* style cards */
       this.querySelectorAll('[data-cbox-style]').forEach((b) => b.setAttribute('aria-checked', b.dataset.cboxStyle === this.boxStyle ? 'true' : 'false'));
       this.querySelectorAll('[data-cbox-style-meta]').forEach((m) => {
@@ -328,6 +393,7 @@
     { "type": "text", "id": "style_label", "label": "Style step label", "default": "Choose your box" },
     { "type": "text", "id": "size_label", "label": "Size step label", "default": "Choose your size" },
     { "type": "text", "id": "contents_heading", "label": "Contents heading", "default": "What's in the box" },
+    { "type": "product_list", "id": "component_products", "label": "Component products", "limit": 20, "info": "The single-portion products whose variant SKUs match the box components; their photos become the tiles under the main image." },
     { "type": "text", "id": "contents_note", "label": "Contents note" },
     { "type": "text", "id": "ship_note", "label": "Note under the button" }
   ],
