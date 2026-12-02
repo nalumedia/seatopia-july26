@@ -280,6 +280,19 @@
       <p class="plan-gate__error" data-plan-error hidden></p>
     </cart-plan-gate>
   {%- endif -%}
+{%- elsif part == 'savings' -%}
+  {%- comment -%} Footer line above the checkout button: what the subscription saves, or could save. {%- endcomment -%}
+  {%- if sub_total > 0 -%}
+    {%- assign saved = sub_otp_equiv | minus: sub_total -%}
+    {%- if saved > 0 -%}
+      <p class="cart-savings cart-savings--on">You're saving {{ saved | money }}{% if toggle_pct > 0 %} ({{ toggle_pct }}%){% endif %} with your subscription.</p>
+    {%- endif -%}
+  {%- elsif convertible > 0 and sub_if_all >= plan_min -%}
+    {%- assign could = convertible_otp_total | minus: convert_total -%}
+    {%- if could > 0 -%}
+      <button type="button" class="cart-savings cart-savings--off" data-plan-subscribe-all>Subscribe to your cart and save {{ could | money }}</button>
+    {%- endif -%}
+  {%- endif -%}
 {%- else -%}
 
 {%- if state == 'below-min' and show_min -%}
@@ -677,6 +690,8 @@
     });
 
     document.addEventListener('click', (e) => {
+      const sa = e.target.closest('[data-plan-subscribe-all]');
+      if (sa) { const opt = document.querySelector('.plan-toggle [data-plan-all="subscribe"]'); if (opt) opt.click(); return; }
       const el = e.target.closest('[data-plan-line], [data-plan-unsub], [data-plan-unsub-all], [data-plan-add], [data-plan-all]');
       if (!el) return;
       const gate = el.closest('cart-plan-gate');
