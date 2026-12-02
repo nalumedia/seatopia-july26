@@ -51,8 +51,11 @@
   .uikit-shero--centered .uikit-shero__media { display: none; }
   .uikit-shero--centered .uikit-shero__panel { justify-content: center; background: transparent; }
   .uikit-shero--centered .uikit-shero__copy { max-width: 980px; padding: 72px 20px 64px; justify-items: center; text-align: center; gap: 22px; }
-  .uikit .uikit-shero--centered .uikit-shero__heading { font-size: clamp(40px, 5.2vw, 69px); line-height: .95; letter-spacing: -.03em; max-width: 14ch; }
-  .uikit .uikit-shero--centered .uikit-shero__text { max-width: 62ch; font-size: 17px; line-height: 1.45; color: var(--uk-heading); }
+  .uikit.uikit-shero--centered .uikit-shero__heading { font-size: clamp(40px, 5.2vw, 69px); line-height: .95; letter-spacing: -.03em; max-width: 14ch; color: var(--uk-deep-deep-blue, #2e4b59); }
+  .uikit.uikit-shero--centered .uikit-shero__text { max-width: 62ch; font-size: 17px; line-height: 1.45; color: var(--uk-deep-deep-blue, #2e4b59); }
+  /* centered ignores the panel colour: always deep-blue type on white */
+  .uikit-shero--centered.uikit-shero--panel-deep .uikit-shero__panel { background: transparent; --uk-heading: var(--uk-deep-deep-blue, #2e4b59); --uk-text: var(--uk-black-sand, #252525); --uk-muted: var(--uk-gray-1, #6f6f6f); color: var(--uk-black-sand, #252525); }
+  .uikit-shero--centered.uikit-shero--panel-deep .uikit-shero__note { color: var(--uk-muted); }
   .uikit-shero--centered .uikit-shero__ctas { justify-content: center; }
   .uikit-shero--centered .uikit-shero__eyebrow { color: var(--uk-gold); }
   .uikit-shero--centered.uikit-shero--panel-sand { background: var(--uk-surface, #f8f6f3); }
