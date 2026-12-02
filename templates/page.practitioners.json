@@ -29,21 +29,21 @@
           "type": "badge",
           "settings": {
             "icon_name": "mercury",
-            "text": "Our limit is 0.1 ppm methylmercury, a tenth of the FDA action level"
+            "text": "0.1 ppm methylmercury limit, a tenth of the FDA action level"
           }
         },
         "badge_mp": {
           "type": "badge",
           "settings": {
             "icon_name": "microplastics",
-            "text": "Zero microplastics detected"
+            "text": "Tested for microplastics down to 1 micron. None detected."
           }
         },
         "badge_farms": {
           "type": "badge",
           "settings": {
             "icon_name": "waves",
-            "text": "Farms named, panels published"
+            "text": "4,026 mg EPA+DHA per 8.5 oz Ora King, as tested. Values vary by sample and season."
           }
         }
       },
@@ -114,7 +114,10 @@
           "settings": {
             "image": "shopify://shop_images/hyman-uikit-step-box.jpg",
             "title": "Apply in two minutes",
-            "text": "Tell us your credential, your practice and how you see clients. No audience size, no follower count."
+            "text": "Tell us your credential, your practice and how you see clients. No audience size, no follower count.",
+            "stat_value": "2 business days",
+            "stat_label": "Every application verified, then the kit and sample box ship",
+            "stat_note": ""
           }
         },
         "s2": {
@@ -122,7 +125,10 @@
           "settings": {
             "image": "shopify://shop_images/hyman-uikit-step-delivery.jpg",
             "title": "We verify within two business days",
-            "text": "We check the license or certification, then send the kit, ship the sample box, and open your partner portal with your code."
+            "text": "We check the license or certification, then send the kit, ship the sample box, and open your partner portal with your code.",
+            "stat_value": "Edacious + EMSL",
+            "stat_label": "Third-party Certificates of Analysis, in your kit",
+            "stat_note": ""
           }
         },
         "s3": {
@@ -130,7 +136,10 @@
           "settings": {
             "image": "shopify://shop_images/hyman-uikit-step-plate.jpg",
             "title": "Share it the way you work",
-            "text": "In the office: the kit, printed, and a QR code to your link. Telehealth: the same kit as a PDF your clients can forward. Either way, the code is yours."
+            "text": "In the office: the kit, printed, and a QR code to your link. Telehealth: the same kit as a PDF your clients can forward. Either way, the code is yours.",
+            "stat_value": "4,026 mg",
+            "stat_label": "EPA+DHA per 8.5 oz Ora King Salmon, as tested",
+            "stat_note": "Values vary by sample and season."
           }
         }
       },
@@ -157,19 +166,19 @@
           "settings": {
             "name": "Ora King Salmon",
             "detail": "8.5 oz portions",
-            "portion": "6 oz serving",
-            "headline_value": "2,414 mg",
+            "portion": "8.5 oz serving",
+            "headline_value": "4,026 mg",
             "headline_label": "EPA+DHA",
             "embed_product": "",
             "embed_config": "",
             "product": "king-salmon",
             "recipe": "seafood-recipes/king-salmon-poke-bowls",
-            "note": "Means across three samples, Nov 2025 panel. Values vary by sample and season. The Certificate of Analysis is on the product page.",
-            "stat_1": "Protein::33.0 g",
-            "stat_2": "Vitamin D::34.9 mcg",
-            "stat_3": "Selenium::44.8 mcg",
-            "stat_4": "Vitamin E::25.8 mg",
-            "stat_5": "Mercury::Below LOQ"
+            "note": "Means across five samples (Edacious). Values vary by sample and season. The Certificate of Analysis is on the product page.",
+            "stat_1": "Protein::46.8 g",
+            "stat_2": "Vitamin D::42.4 mcg",
+            "stat_3": "Selenium::61.0 mcg",
+            "stat_4": "Mercury::0.017 ppm",
+            "stat_5": ""
           }
         },
         "p_alp": {
@@ -177,19 +186,19 @@
           "settings": {
             "name": "Alpine King Salmon",
             "detail": "2 × 7 oz",
-            "portion": "7 oz portion",
-            "headline_value": "2,315 mg",
+            "portion": "7 oz serving",
+            "headline_value": "2,588 mg",
             "headline_label": "EPA+DHA",
             "embed_product": "mt-cook-king-salmon",
             "embed_config": "5wfy5l",
             "product": "mt-cook-alpine-salmon-7oz-filet",
             "recipe": "seafood-recipes/mt-cook-salmon-roe-poke-bowl-with-orange-butter-rice",
-            "note": "Means across samples tested. Open the lab panel below for the full results.",
-            "stat_1": "Protein::39.1 g",
-            "stat_2": "Vitamin D::41.9 mcg",
-            "stat_3": "Selenium::69.1 mcg",
-            "stat_4": "Vitamin E::13.9 mg",
-            "stat_5": "Mercury::0.033 ppm"
+            "note": "Means across five samples (Edacious). Values vary by sample and season. The Certificate of Analysis is on the product page.",
+            "stat_1": "Protein::36.6 g",
+            "stat_2": "Vitamin D::44.6 mcg",
+            "stat_3": "Selenium::59.2 mcg",
+            "stat_4": "Mercury::0.033 ppm",
+            "stat_5": ""
           }
         },
         "p_atl": {
@@ -197,19 +206,19 @@
           "settings": {
             "name": "Atlantic Salmon",
             "detail": "2 × 6 oz",
-            "portion": "6 oz portion",
-            "headline_value": "1,963 mg",
+            "portion": "6 oz serving",
+            "headline_value": "2,035 mg",
             "headline_label": "EPA+DHA",
             "embed_product": "bakkafrost-atlantic-salmon-fillet",
             "embed_config": "huzutw",
             "product": "atlantic-salmon-2x-6oz-portions",
             "recipe": "seafood-recipes/one-pan-mediterranean-salmon-pasta",
-            "note": "Means across samples tested. Open the lab panel below for the full results.",
-            "stat_1": "Protein::36.7 g",
-            "stat_2": "Vitamin D::13.2 mcg",
-            "stat_3": "Selenium::28.1 mcg",
-            "stat_4": "Potassium::919 mg",
-            "stat_5": "Mercury::0.037 ppm"
+            "note": "Means across nine samples (Edacious). Values vary by sample and season. The Certificate of Analysis is on the product page.",
+            "stat_1": "Protein::35.1 g",
+            "stat_2": "Vitamin D::12.8 mcg",
+            "stat_3": "Selenium::27.2 mcg",
+            "stat_4": "Mercury::0.038 ppm",
+            "stat_5": ""
           }
         },
         "p_stl": {
@@ -217,19 +226,19 @@
           "settings": {
             "name": "Steelhead Sashimi Loin",
             "detail": "2 × 5 oz",
-            "portion": "5 oz portion",
-            "headline_value": "1,067 mg",
+            "portion": "5 oz serving",
+            "headline_value": "1,186 mg",
             "headline_label": "EPA+DHA",
             "embed_product": "caleta-bay-steelhead-trout-loin",
             "embed_config": "8uxc5v",
             "product": "steelhead-sashimi-loin-12oz",
             "recipe": "seafood-recipes/cured-steelhead-loin-lox-bagel",
-            "note": "Means across samples tested. Open the lab panel below for the full results.",
-            "stat_1": "Protein::29.7 g",
-            "stat_2": "Vitamin D::11.3 mcg",
-            "stat_3": "Selenium::27.8 mcg",
-            "stat_4": "Vitamin B12::3.1 mcg",
-            "stat_5": "Mercury::Below LOQ"
+            "note": "Means across six samples (Edacious). Values vary by sample and season. The Certificate of Analysis is on the product page.",
+            "stat_1": "Protein::29.1 g",
+            "stat_2": "Vitamin D::11.8 mcg",
+            "stat_3": "Selenium::24.4 mcg",
+            "stat_4": "Mercury::Below LOQ",
+            "stat_5": ""
           }
         }
       },
@@ -261,7 +270,10 @@
             "quote": "“We are what our food eats.”",
             "disclosure": "Paid partner",
             "link": "shopify://pages/mark-hyman",
-            "link_label": "Why he supports Seatopia"
+            "link_label": "Why he supports Seatopia",
+            "stat_value": "0.1 ppm",
+            "stat_label": "Our methylmercury limit, a tenth of the FDA action level",
+            "stat_note": ""
           }
         },
         "e_means": {
@@ -273,7 +285,10 @@
             "quote": "“Regenerative aquaculture is seafood production that enhances, rather than depletes, the oceans.”",
             "disclosure": "",
             "link": "/pages/casey-means-good-energy",
-            "link_label": "Why she supports Seatopia"
+            "link_label": "Why she supports Seatopia",
+            "stat_value": "1 micron",
+            "stat_label": "Microplastics tested down to 1 micron. No microplastics detected in third-party testing.",
+            "stat_note": ""
           }
         },
         "e_norwitz": {
@@ -285,7 +300,10 @@
             "quote": "“Given how much seafood I eat, quality matters. Seatopia delivers on nutrient density and purity, while proving that exceptional nutrition and regenerative aquaculture can go hand in hand.”",
             "disclosure": "Paid partner",
             "link": "/pages/nick-norwitz-seatopia",
-            "link_label": "Why he supports Seatopia"
+            "link_label": "Why he supports Seatopia",
+            "stat_value": "2,035 mg",
+            "stat_label": "EPA+DHA per 6 oz Atlantic Salmon, as tested",
+            "stat_note": "Values vary by sample and season."
           }
         }
       },
@@ -315,7 +333,10 @@
         "heading_is_quote": false,
         "text": "<p>Functional and integrative medicine clinicians. Registered dietitians and certified nutritionists. Perinatal practitioners: midwives, doulas, lactation consultants. Coaches and trainers. Integrative bodyworkers: chiropractors, acupuncturists, massage therapists.</p><p>Licensed or certified in your field, with clients who ask you what to buy. If you are not sure you qualify, apply and tell us about your practice.</p>",
         "cta_label": "Apply to partner",
-        "cta_link": "#apply"
+        "cta_link": "#apply",
+        "stat_value": "0.1 ppm",
+        "stat_label": "Below every mercury screening value FDA and EPA publish",
+        "stat_note": ""
       }
     },
     "apply": {
@@ -412,15 +433,114 @@
         "q_serving",
         "q_after"
       ]
+    },
+    "reviews": {
+      "type": "uikit-reviews",
+      "blocks": {
+        "r_lori": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "The Best",
+            "quote": "The most delicious fish we have ever had. Every piece is so fresh and perfect!",
+            "name": "Lori O.",
+            "date": "11/16/2026",
+            "product": "white-fish-box",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_tpm": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Honestly best fish I’ve ever had",
+            "quote": "I’ve never been able to cook really good fish at home, and I swear this is some of the best fish I’ve ever had, at home OR in a restaurant. The quality is incredible, it tastes so fresh, and I love that it comes in individually portioned packets.",
+            "name": "T. P. M.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_rosemary": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Scallops - tender and flavorful!",
+            "quote": "I made a fresh mixed veggie/scallop stirfry with shallots, coconut aminos and sesame oil and it was heavenly. The scallops were tender...buttery and delish!",
+            "name": "Rosemary L.",
+            "date": "11/11/2026",
+            "product": "scallop-meat-16oz",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_nathan": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Best tasting",
+            "quote": "The best tasting salmon I have ever had.",
+            "name": "Nathan R.",
+            "date": "11/10/2026",
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_andrea": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "king salmon",
+            "quote": "this was the most delicious salmon, I have had in a long time. thank you!!!",
+            "name": "Andrea B.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_ora": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Incredible Salmon",
+            "quote": "I now prefer to eat salmon at home over any of the best restaurants in NYC! Wow! Delicious…and knowing that it is tested and for microplastics and carefully sourced is what keeps me coming back for more! Thanks you for making this available!",
+            "name": "Anonymous",
+            "date": "11/18/2026",
+            "product": "buy-ora-king-salmon-portion-new-zealand",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "r_lori",
+        "r_tpm",
+        "r_rosemary",
+        "r_nathan",
+        "r_andrea",
+        "r_ora"
+      ],
+      "settings": {
+        "anchor": "reviews",
+        "heading": "What people are saying",
+        "show_rating": true,
+        "all_reviews_link": "/pages/reviews",
+        "all_reviews_label": "Read all reviews"
+      }
     }
   },
   "order": [
     "hero",
+    "endorsements",
+    "reviews",
     "benefits",
     "steps",
     "band",
     "panels",
-    "endorsements",
     "who",
     "apply",
     "faq"

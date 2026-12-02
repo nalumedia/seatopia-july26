@@ -12,6 +12,7 @@
             {%- if block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 373px, 100vw', widths: '400,600,900', alt: '' }}
             {%- endif -%}
+            {%- render 'uikit-stat', value: block.settings.stat_value, label: block.settings.stat_label, note: block.settings.stat_note -%}
           </span>
           <span class="uikit-overline">{{ forloop.index | prepend: '0' }}</span>
           <span class="uikit-label-m uikit-steps__name">{{ block.settings.title }}</span>
@@ -41,6 +42,10 @@
   "blocks": [
     { "type": "step", "name": "Step", "settings": [
       { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "header", "content": "Stat overlay on the photo" },
+      { "type": "text", "id": "stat_value", "label": "Stat number", "info": "e.g. 0.1 ppm. Approved figures only (claims guide)." },
+      { "type": "text", "id": "stat_label", "label": "Stat label", "info": "What the number is." },
+      { "type": "text", "id": "stat_note", "label": "Stat note", "info": "For a lab result: Values vary by sample and season." },
       { "type": "text", "id": "title", "label": "Title" },
       { "type": "textarea", "id": "text", "label": "Text" }
     ]}

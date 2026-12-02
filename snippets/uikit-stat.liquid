@@ -1,0 +1,22 @@
+{%- comment -%}
+  UI kit — quantified stat overlay on a photo (Ryan, 2026-12-01: every photo on the practitioner page
+  carries a quantified USP). Rendered inside a .uikit-media wrapper (or the endorsement card's media),
+  which is positioned, so the pill sits over the image.
+
+  Only approved figures go here (brand/claims-guide.md): programme parameters (0.1 ppm, 1 micron,
+  two business days) and published results in the three-part format, where `note` carries the
+  variance sentence in the same visual unit.
+
+  Accepts:
+  - value: {String} the number, e.g. "0.1 ppm"
+  - label: {String} what it is
+  - note: {String} optional small line, e.g. "Values vary by sample and season."
+  - pos: {String} bl (default) | tl | tr | br
+{%- endcomment -%}
+{%- if value != blank and label != blank -%}
+  <span class="uikit-stat uikit-stat--{{ pos | default: 'bl' }}">
+    <b class="uikit-stat__value">{{ value }}</b>
+    <span class="uikit-stat__label">{{ label }}</span>
+    {%- if note != blank -%}<small class="uikit-stat__note">{{ note }}</small>{%- endif -%}
+  </span>
+{%- endif -%}

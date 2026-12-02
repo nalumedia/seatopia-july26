@@ -21,6 +21,7 @@
       {%- if uk_img != blank -%}
         {{ uk_img | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 590px, 100vw', widths: '400,600,900,1200,1400', alt: uk_img.alt | default: '' }}
       {%- endif -%}
+      {%- render 'uikit-stat', value: section.settings.stat_value, label: section.settings.stat_label, note: section.settings.stat_note -%}
     </div>
 
     <div class="uikit-feature__body">
@@ -73,6 +74,11 @@
   "tag": "section",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "header", "content": "Stat overlay on the photo" },
+    { "type": "text", "id": "stat_value", "label": "Stat number", "info": "e.g. 0.1 ppm. Approved figures only (claims guide)." },
+    { "type": "text", "id": "stat_label", "label": "Stat label", "info": "What the number is." },
+    { "type": "text", "id": "stat_note", "label": "Stat note", "info": "For a lab result: Values vary by sample and season." },
+
     { "type": "article", "id": "article", "label": "Article", "info": "Supplies the image and button link when those are empty." },
     {
       "type": "select", "id": "image_side", "label": "Image side", "default": "left",

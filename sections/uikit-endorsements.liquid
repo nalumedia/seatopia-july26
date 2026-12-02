@@ -51,6 +51,7 @@
             {%- if b.image != blank -%}
               {{ b.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400,600,900', sizes: '(min-width: 750px) 380px, 80vw', alt: b.name | default: '' }}
             {%- endif -%}
+            {%- render 'uikit-stat', value: b.stat_value, label: b.stat_label, note: b.stat_note -%}
           </span>
           {%- if b.name != blank -%}<span class="uikit-label-s uikit-endorse__name">{{ b.name }}</span>{%- endif -%}
           <div class="uikit-endorse__panel">
@@ -161,6 +162,11 @@
       "name": "Endorser",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Photo (portrait)" },
+        { "type": "header", "content": "Stat overlay on the photo" },
+        { "type": "text", "id": "stat_value", "label": "Stat number", "info": "e.g. 0.1 ppm. Approved figures only (claims guide)." },
+        { "type": "text", "id": "stat_label", "label": "Stat label", "info": "What the number is." },
+        { "type": "text", "id": "stat_note", "label": "Stat note", "info": "For a lab result: Values vary by sample and season." },
+
         { "type": "text", "id": "name", "label": "Name" },
         { "type": "text", "id": "role", "label": "Role" },
         { "type": "textarea", "id": "quote", "label": "Quote (approved, verbatim)" },
