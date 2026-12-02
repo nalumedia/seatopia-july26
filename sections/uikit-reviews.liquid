@@ -36,6 +36,7 @@
                 <span class="uikit-reviews__thumb">{{ bp.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80,120,160', sizes: '56px', alt: bp.title }}</span>
                 <span class="uikit-label-s uikit-reviews__product-name">{{ bp.title }}</span>
               </a>
+              {%- if section.settings.show_analytes -%}{%- render 'uikit-analytes', product: bp -%}{%- endif -%}
             {%- endif -%}
             <span class="uikit-reviews__stars" aria-label="{{ b.rating }} out of 5">{%- for i in (1..5) -%}<span aria-hidden="true">{% if i <= b.rating %}★{% else %}☆{% endif %}</span>{%- endfor -%}</span>
             {%- if b.title != blank -%}<h3 class="uikit-reviews__title">{{ b.title }}</h3>{%- endif -%}
@@ -121,6 +122,7 @@
     { "type": "text", "id": "anchor", "label": "Anchor id", "default": "customer-reviews" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "What people are saying" },
     { "type": "checkbox", "id": "show_rating", "label": "Show the Judge.me rating and review count", "default": true },
+    { "type": "checkbox", "id": "show_analytes", "label": "Show the lab panel in brief under each product", "default": false, "info": "Per-serving EPA+DHA, protein, vitamin D, selenium and mercury from the shop nutrition data, as tested." },
     { "type": "url", "id": "all_reviews_link", "label": "All reviews link", "info": "Blank links to the Judge.me store page." },
     { "type": "text", "id": "all_reviews_label", "label": "All reviews link label", "default": "Collected by Judge.me" }
   ],
