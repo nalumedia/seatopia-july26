@@ -265,7 +265,7 @@
       "settings": {
         "collection": "",
         "products": [
-          "mcfarland-springs-rainbow-trout",
+          "trout",
           "steelhead-2x-6oz-filets",
           "salmon-box"
         ],
@@ -571,7 +571,7 @@
             "show_sample_reviews": false,
             "reviews_selection": "custom_products",
             "products": [
-              "mcfarland-springs-rainbow-trout"
+              "trout"
             ],
             "star_rating": "all",
             "max_reviews": 20,
@@ -878,6 +878,8 @@
       ],
       "settings": {
         "product": "seatopia-regenerative-seafood-bundle",
+        "mode": "entry",
+        "funnel_url": "/pages/curated-boxes",
         "style_option_name": "Style",
         "size_option_name": "Size",
         "step_labels": "Seafood,Size,Checkout",
@@ -908,14 +910,14 @@
         "checkout_label": "Checkout",
         "submit_sub_label": "Subscribe",
         "submit_once_label": "Checkout",
-        "show_reviews": false,
-        "mode": "entry",
-        "funnel_url": "/pages/curated-boxes"
+        "show_reviews": false
       }
     },
     "creator_video": {
       "type": "custom-liquid",
       "settings": {
+        "section_id": "miriam-reel",
+        "liquid": "<!-- Miriam's reel, 45 s, transcoded HD-720p rendition. Plays muted on loop with no controls, so no voiceover is published with the page (claims guide 8.13). Frames checked 2026-12-02: no burned-in captions. Turn sound on only after the audio has been reviewed. -->\n<style>\n  .sea-vid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; align-items: center; max-width: 980px; margin: 0 auto; }\n  .sea-vid__frame { border-radius: 20px; overflow: hidden; background: #f3f1ed; aspect-ratio: 9 / 16; }\n  .sea-vid__frame video { display: block; width: 100%; height: 100%; object-fit: cover; }\n  .sea-vid__eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #bb8f50; font-weight: 600; margin: 0 0 8px; }\n  .sea-vid__heading { font-size: clamp(23px, 2.8vw, 30px); line-height: 1.15; font-weight: 600; margin: 0 0 10px; color: #171717; }\n  .sea-vid__cap { font-size: 15px; line-height: 1.55; color: #5c5c5c; margin: 0; max-width: 46ch; }\n  @media (max-width: 749px) { .sea-vid { grid-template-columns: 1fr; gap: 18px; } .sea-vid__frame { max-width: 320px; margin: 0 auto; } }\n</style>\n<div class=\"sea-vid\">\n  <div class=\"sea-vid__frame\">\n    <video autoplay muted loop playsinline preload=\"metadata\" poster=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/Final_Edit_Reel.png?width=800\" width=\"720\" height=\"1280\" aria-label=\"Miriam cooks the trout and cabbage, start to finish\">\n      <source src=\"https://cdn.shopify.com/videos/c/vp/9550810763e94243b16b9aef8b0c95cd/9550810763e94243b16b9aef8b0c95cd.HD-720p-4.5Mbps-103646029.mp4\" type=\"video/mp4\">\n    </video>\n  </div>\n  <div>\n    <p class=\"sea-vid__eyebrow\">Watch it come together</p>\n    <h2 class=\"sea-vid__heading\">Garlic-honey glaze, a hot pan, and a broth that does the rest.</h2>\n    <p class=\"sea-vid__cap\">Miriam makes the trout and cabbage start to finish: the glaze goes on the wedges, the trout gets pressed flat for crisp skin, and everything lands in the miso broth.</p>\n  </div>\n</div>\n",
         "color_text": "",
         "color_background": "",
         "gradient_background": "",
@@ -923,9 +925,7 @@
         "padding_bottom": 24,
         "divider": false,
         "narrow": false,
-        "rounded": false,
-        "section_id": "miriam-reel",
-        "liquid": "<!-- Miriam's reel, 45 s, transcoded HD-720p rendition. Plays muted on loop with no controls, so no voiceover is published with the page (claims guide 8.13). Frames checked 2026-12-02: no burned-in captions. Turn sound on only after the audio has been reviewed. -->\n<style>\n  .sea-vid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; align-items: center; max-width: 980px; margin: 0 auto; }\n  .sea-vid__frame { border-radius: 20px; overflow: hidden; background: #f3f1ed; aspect-ratio: 9 / 16; }\n  .sea-vid__frame video { display: block; width: 100%; height: 100%; object-fit: cover; }\n  .sea-vid__eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #bb8f50; font-weight: 600; margin: 0 0 8px; }\n  .sea-vid__heading { font-size: clamp(23px, 2.8vw, 30px); line-height: 1.15; font-weight: 600; margin: 0 0 10px; color: #171717; }\n  .sea-vid__cap { font-size: 15px; line-height: 1.55; color: #5c5c5c; margin: 0; max-width: 46ch; }\n  @media (max-width: 749px) { .sea-vid { grid-template-columns: 1fr; gap: 18px; } .sea-vid__frame { max-width: 320px; margin: 0 auto; } }\n</style>\n<div class=\"sea-vid\">\n  <div class=\"sea-vid__frame\">\n    <video autoplay muted loop playsinline preload=\"metadata\" poster=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/Final_Edit_Reel.png?width=800\" width=\"720\" height=\"1280\" aria-label=\"Miriam cooks the trout and cabbage, start to finish\">\n      <source src=\"https://cdn.shopify.com/videos/c/vp/9550810763e94243b16b9aef8b0c95cd/9550810763e94243b16b9aef8b0c95cd.HD-720p-4.5Mbps-103646029.mp4\" type=\"video/mp4\">\n    </video>\n  </div>\n  <div>\n    <p class=\"sea-vid__eyebrow\">Watch it come together</p>\n    <h2 class=\"sea-vid__heading\">Garlic-honey glaze, a hot pan, and a broth that does the rest.</h2>\n    <p class=\"sea-vid__cap\">Miriam makes the trout and cabbage start to finish: the glaze goes on the wedges, the trout gets pressed flat for crisp skin, and everything lands in the miso broth.</p>\n  </div>\n</div>\n"
+        "rounded": false
       }
     }
   },

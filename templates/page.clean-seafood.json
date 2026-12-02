@@ -1,20 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "uikit-hero",
-      "settings": {
-        "heading": "What's in your seafood, and what isn't.",
-        "subheading": "Every supplier is third-party tested for nutrition, mercury and microplastics before Seatopia approves them, then randomly audited to ensure consistent compliance with the Seatopia Standard. We publish the panel, product by product, with the certificate behind it.",
-        "chip": "The Seatopia Standard",
-        "cta_label": "See the results",
-        "cta_link": "#lab-results",
-        "cta2_label": "Build your box",
-        "cta2_link": "/collections/build-your-own-box",
-        "note": "Farmed, and we say so. Farms named, panels published.",
-        "image": "shopify://shop_images/omegamaxxing-11-salmon-fillets.jpg",
-        "rating_product": "seatopia-regenerative-seafood-bundle",
-        "partner": "none"
-      },
       "blocks": {
         "badge_hg": {
           "type": "badge",
@@ -50,22 +46,23 @@
         "badge_mp",
         "badge_coa",
         "badge_omega"
-      ]
+      ],
+      "settings": {
+        "heading": "What's in your seafood, and what isn't.",
+        "subheading": "Every supplier is third-party tested for nutrition, mercury and microplastics before Seatopia approves them, then randomly audited to ensure consistent compliance with the Seatopia Standard. We publish the panel, product by product, with the certificate behind it.",
+        "cta_label": "See the results",
+        "cta_link": "#lab-results",
+        "cta2_label": "Build your box",
+        "cta2_link": "/collections/build-your-own-box",
+        "chip": "The Seatopia Standard",
+        "note": "Farmed, and we say so. Farms named, panels published.",
+        "rating_product": "seatopia-regenerative-seafood-bundle",
+        "image": "shopify://shop_images/omegamaxxing-11-salmon-fillets.jpg",
+        "partner": "none"
+      }
     },
     "lab": {
       "type": "uikit-lab-results",
-      "settings": {
-        "anchor": "lab-results",
-        "eyebrow": "Published lab results",
-        "heading": "What we found, product by product.",
-        "text": "<p>Each product we sell is tested on the same packaged product a customer receives, pulled from our own warehouse through the system that fills orders. The nutrient panel is Edacious; microplastics are EMSL, down to 1 micron. Switch between a serving and 100 g, open every analyte, or go straight to the certificates.</p>",
-        "show_numbers": true,
-        "show_chart": true,
-        "show_table": true,
-        "show_certificates": true,
-        "pillars_heading": "The standard, against the others.",
-        "footnote": "<p>Nutrition results describe tested samples; values vary by sample and season. Not on the panel today: PFAS, PCBs, nanoplastics, glyphosate, histamines, pesticides, iodine. These statements have not been evaluated by the Food and Drug Administration. This information is for educational purposes only and is not intended to diagnose, treat, cure or prevent any disease.</p>"
-      },
       "blocks": {
         "p_hg": {
           "type": "pillar",
@@ -132,16 +129,22 @@
         "p_par",
         "p_sash",
         "p_freq"
-      ]
+      ],
+      "settings": {
+        "anchor": "lab-results",
+        "eyebrow": "Published lab results",
+        "heading": "What we found, product by product.",
+        "text": "<p>Each product we sell is tested on the same packaged product a customer receives, pulled from our own warehouse through the system that fills orders. The nutrient panel is Edacious; microplastics are EMSL, down to 1 micron. Switch between a serving and 100 g, open every analyte, or go straight to the certificates.</p>",
+        "show_numbers": true,
+        "show_chart": true,
+        "show_table": true,
+        "show_certificates": true,
+        "pillars_heading": "The standard, against the others.",
+        "footnote": "<p>Nutrition results describe tested samples; values vary by sample and season. Not on the panel today: PFAS, PCBs, nanoplastics, glyphosate, histamines, pesticides, iodine. These statements have not been evaluated by the Food and Drug Administration. This information is for educational purposes only and is not intended to diagnose, treat, cure or prevent any disease.</p>"
+      }
     },
     "what": {
       "type": "uikit-benefits",
-      "settings": {
-        "heading": "What we test for.",
-        "text": "We created the Seatopia Standard to set out what should and should not be in seafood.",
-        "heading_position": "above",
-        "ruled": true
-      },
       "blocks": {
         "b_hg": {
           "type": "benefit",
@@ -181,212 +184,210 @@
         "b_mp",
         "b_fat",
         "b_vit"
-      ]
+      ],
+      "settings": {
+        "heading": "What we test for.",
+        "text": "We created the Seatopia Standard to set out what should and should not be in seafood.",
+        "heading_position": "above",
+        "ruled": true
+      }
     },
     "farms": {
       "type": "uikit-box-grid",
-      "settings": {
-        "anchor": "farms",
-        "heading": "The farms behind the results.",
-        "text": "Where each one is, what it raises and how. Every card opens the farm's own page, with its lab panels.",
-        "show_filters": true,
-        "layout": "grid",
-        "cta_label": ""
-      },
       "blocks": {
         "f_bakkafrost": {
           "type": "box",
           "settings": {
-            "image": "shopify://shop_images/shutterstock_2567944699.jpg",
-            "title": "Bakkafrost",
-            "text": "Faroe Islands. Ocean pens in the cold North Atlantic. No antibiotics since 2004.",
-            "link": "shopify://pages/bakkafrost-atlantic-salmon",
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false,
             "group": "Europe",
             "tag": "Atlantic salmon",
             "tag_gold": false,
-            "show_price": false,
-            "show_buy": false,
-            "show_savings": false
+            "image": "shopify://shop_images/shutterstock_2567944699.jpg",
+            "title": "Bakkafrost",
+            "text": "Faroe Islands. Ocean pens in the cold North Atlantic. No antibiotics since 2004.",
+            "link": "shopify://pages/bakkafrost-atlantic-salmon"
           }
         },
         "f_orakingsalmon": {
           "type": "box",
           "settings": {
-            "image": "shopify://shop_images/ora-king-7-2.jpg",
-            "title": "Ora King",
-            "text": "Marlborough Sounds, New Zealand. Low-density ocean pens and two decades of selective breeding.",
-            "link": "shopify://pages/ora-king-salmon-new-zealand",
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false,
             "group": "Asia Pacific",
             "tag": "King salmon",
             "tag_gold": false,
-            "show_price": false,
-            "show_buy": false,
-            "show_savings": false
+            "image": "shopify://shop_images/ora-king-7-2.jpg",
+            "title": "Ora King",
+            "text": "Marlborough Sounds, New Zealand. Low-density ocean pens and two decades of selective breeding.",
+            "link": "shopify://pages/ora-king-salmon-new-zealand"
           }
         },
         "f_mtcook": {
           "type": "box",
           "settings": {
-            "image": "shopify://shop_images/Mt.CookSalted.jpg",
-            "title": "Mt. Cook Alpine Salmon",
-            "text": "Lake Tekapo, New Zealand. Freshwater king salmon in glacier-fed hydro canals in the Southern Alps.",
-            "link": "shopify://pages/mt-cook-alpine-salmon",
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false,
             "group": "Asia Pacific",
             "tag": "King salmon",
             "tag_gold": false,
-            "show_price": false,
-            "show_buy": false,
-            "show_savings": false
+            "image": "shopify://shop_images/Mt.CookSalted.jpg",
+            "title": "Mt. Cook Alpine Salmon",
+            "text": "Lake Tekapo, New Zealand. Freshwater king salmon in glacier-fed hydro canals in the Southern Alps.",
+            "link": "shopify://pages/mt-cook-alpine-salmon"
           }
         },
         "f_caleta": {
           "type": "box",
           "settings": {
-            "image": "shopify://shop_images/pexels-photo-1684166.jpg",
-            "title": "Caleta Bay",
-            "text": "Puerto Montt, Chile. Ocean pens in Patagonian waters. Our steelhead portions, loins and cold-smoked lox.",
-            "link": "shopify://pages/caleta-bay-steelhead-trout",
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false,
             "group": "Americas",
             "tag": "Steelhead",
             "tag_gold": false,
-            "show_price": false,
-            "show_buy": false,
-            "show_savings": false
+            "image": "shopify://shop_images/pexels-photo-1684166.jpg",
+            "title": "Caleta Bay",
+            "text": "Puerto Montt, Chile. Ocean pens in Patagonian waters. Our steelhead portions, loins and cold-smoked lox.",
+            "link": "shopify://pages/caleta-bay-steelhead-trout"
           }
         },
         "f_esteros": {
           "type": "box",
           "settings": {
-            "image": "shopify://shop_images/osprey-bass-branzino-esteros-lubimar.jpg",
-            "title": "Esteros Lubimar",
-            "text": "Cádiz, Spain. Tidal estuaries that double as wetland habitat, from the Veta La Palma lineage.",
-            "link": "shopify://pages/esteros-lubimar",
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false,
             "group": "Europe",
             "tag": "Branzino and sea bream",
             "tag_gold": false,
-            "show_price": false,
-            "show_buy": false,
-            "show_savings": false
+            "image": "shopify://shop_images/osprey-bass-branzino-esteros-lubimar.jpg",
+            "title": "Esteros Lubimar",
+            "text": "Cádiz, Spain. Tidal estuaries that double as wetland habitat, from the Veta La Palma lineage.",
+            "link": "shopify://pages/esteros-lubimar"
           }
         },
         "f_australis": {
           "type": "box",
           "settings": {
-            "image": "shopify://shop_images/australis-barramundi-filet-6oz-skin-on-portions-176714.jpg",
-            "title": "Australis",
-            "text": "Vân Phong Bay, Vietnam. Low-density ocean pens in tropical water.",
-            "link": "shopify://pages/australis-barramundi",
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false,
             "group": "Asia Pacific",
             "tag": "Barramundi",
             "tag_gold": false,
-            "show_price": false,
-            "show_buy": false,
-            "show_savings": false
+            "image": "shopify://shop_images/australis-barramundi-filet-6oz-skin-on-portions-176714.jpg",
+            "title": "Australis",
+            "text": "Vân Phong Bay, Vietnam. Low-density ocean pens in tropical water.",
+            "link": "shopify://pages/australis-barramundi"
           }
         },
         "f_kingfish": {
           "type": "box",
           "settings": {
-            "image": "shopify://shop_images/sushi-grade-kingfish-hiramasa.jpg",
-            "title": "The Kingfish Company",
-            "text": "Zeeland, Netherlands. A land-based recirculating system on the Dutch coast.",
-            "link": "shopify://pages/the-kingfish-company",
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false,
             "group": "Europe",
             "tag": "Yellowtail",
             "tag_gold": false,
-            "show_price": false,
-            "show_buy": false,
-            "show_savings": false
+            "image": "shopify://shop_images/sushi-grade-kingfish-hiramasa.jpg",
+            "title": "The Kingfish Company",
+            "text": "Zeeland, Netherlands. A land-based recirculating system on the Dutch coast.",
+            "link": "shopify://pages/the-kingfish-company"
           }
         },
         "f_mcfarland": {
           "type": "box",
           "settings": {
-            "image": "shopify://shop_images/McFarland_Susan_river.jpg",
-            "title": "McFarland Springs",
-            "text": "Susanville, California. Spring water at the headwaters of the Susan River, moved through raceways by gravity.",
-            "link": "shopify://pages/mcfarland-springs",
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false,
             "group": "Americas",
             "tag": "Rainbow trout",
             "tag_gold": false,
-            "show_price": false,
-            "show_buy": false,
-            "show_savings": false
+            "image": "shopify://shop_images/McFarland_Susan_river.jpg",
+            "title": "McFarland Springs",
+            "text": "Susanville, California. Spring water at the headwaters of the Susan River, moved through raceways by gravity.",
+            "link": "shopify://pages/mcfarland-springs"
           }
         },
         "f_smoke": {
           "type": "box",
           "settings": {
-            "image": "shopify://shop_images/smoke-in-chimneys-whole-trout-12-16oz-184374.jpg",
-            "title": "Smoke in Chimneys",
-            "text": "Blue Ridge Mountains, Virginia. Spring-fed raceways first built in the 1800s. No pumps, no electricity.",
-            "link": "shopify://pages/smoke-in-chimneys",
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false,
             "group": "Americas",
             "tag": "Rainbow trout",
             "tag_gold": false,
-            "show_price": false,
-            "show_buy": false,
-            "show_savings": false
+            "image": "shopify://shop_images/smoke-in-chimneys-whole-trout-12-16oz-184374.jpg",
+            "title": "Smoke in Chimneys",
+            "text": "Blue Ridge Mountains, Virginia. Spring-fed raceways first built in the 1800s. No pumps, no electricity.",
+            "link": "shopify://pages/smoke-in-chimneys"
           }
         },
         "f_seacorp": {
           "type": "box",
           "settings": {
-            "image": "shopify://shop_images/scallops-800947.png",
-            "title": "Seacorp",
-            "text": "Sechura Bay, Peru. Scallops grown in lantern baskets in a bay farmed for a thousand years.",
-            "link": "shopify://pages/peruvian-scallops-seacorp",
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false,
             "group": "Americas",
             "tag": "Scallops",
             "tag_gold": false,
-            "show_price": false,
-            "show_buy": false,
-            "show_savings": false
+            "image": "shopify://shop_images/scallops-800947.png",
+            "title": "Seacorp",
+            "text": "Sechura Bay, Peru. Scallops grown in lantern baskets in a bay farmed for a thousand years.",
+            "link": "shopify://pages/peruvian-scallops-seacorp"
           }
         },
         "f_tarakan": {
           "type": "box",
           "settings": {
-            "image": "shopify://shop_images/Mangrove_MMA_1.149.1.jpg",
-            "title": "Tarakan",
-            "text": "North Kalimantan, Indonesia. Extensive mangrove ponds on Tarakan island.",
-            "link": "shopify://pages/mangrove-shrimp",
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false,
             "group": "Asia Pacific",
             "tag": "Black tiger shrimp",
             "tag_gold": false,
-            "show_price": false,
-            "show_buy": false,
-            "show_savings": false
+            "image": "shopify://shop_images/Mangrove_MMA_1.149.1.jpg",
+            "title": "Tarakan",
+            "text": "North Kalimantan, Indonesia. Extensive mangrove ponds on Tarakan island.",
+            "link": "shopify://pages/mangrove-shrimp"
           }
         },
         "f_marshallberg": {
           "type": "box",
           "settings": {
-            "image": "shopify://shop_images/marshallberg-classic-osetra-caviar-5878251.jpg",
-            "title": "Marshallberg Farm",
-            "text": "North Carolina. Russian sturgeon raised in a land-based recirculating farm.",
-            "link": "shopify://pages/marshallberg-oserta-caviar",
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false,
             "group": "Americas",
             "tag": "Osetra caviar",
             "tag_gold": false,
-            "show_price": false,
-            "show_buy": false,
-            "show_savings": false
+            "image": "shopify://shop_images/marshallberg-classic-osetra-caviar-5878251.jpg",
+            "title": "Marshallberg Farm",
+            "text": "North Carolina. Russian sturgeon raised in a land-based recirculating farm.",
+            "link": "shopify://pages/marshallberg-oserta-caviar"
           }
         },
         "f_yarra": {
           "type": "box",
           "settings": {
-            "image": "shopify://shop_images/yarra-valley-first-harvest-salmon-roe-30g-tin-928444.jpg",
-            "title": "Yarra Valley",
-            "text": "Victoria, Australia. Freshwater raceways in the Yarra Valley.",
-            "link": "shopify://pages/yarra-valley-caviar",
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false,
             "group": "Asia Pacific",
             "tag": "Salmon roe",
             "tag_gold": false,
-            "show_price": false,
-            "show_buy": false,
-            "show_savings": false
+            "image": "shopify://shop_images/yarra-valley-first-harvest-salmon-roe-30g-tin-928444.jpg",
+            "title": "Yarra Valley",
+            "text": "Victoria, Australia. Freshwater raceways in the Yarra Valley.",
+            "link": "shopify://pages/yarra-valley-caviar"
           }
         }
       },
@@ -404,19 +405,18 @@
         "f_tarakan",
         "f_marshallberg",
         "f_yarra"
-      ]
+      ],
+      "settings": {
+        "heading": "The farms behind the results.",
+        "text": "Where each one is, what it raises and how. Every card opens the farm's own page, with its lab panels.",
+        "cta_label": "",
+        "show_filters": true,
+        "anchor": "farms",
+        "layout": "grid"
+      }
     },
     "shop": {
       "type": "uikit-box-grid",
-      "settings": {
-        "anchor": "shop",
-        "heading": "Taste what the panel describes.",
-        "text": "Lab-tested portions, blast frozen and vacuum sealed. Pick a few and the published EPA+DHA adds up in your box.",
-        "show_filters": false,
-        "layout": "grid",
-        "cta_label": "Build your own box",
-        "cta_link": "/collections/build-your-own-box"
-      },
       "blocks": {
         "s_king": {
           "type": "box",
@@ -466,7 +466,7 @@
         "s_trout": {
           "type": "box",
           "settings": {
-            "product": "mcfarland-springs-rainbow-trout",
+            "product": "trout",
             "show_price": true,
             "show_buy": true,
             "show_savings": false,
@@ -484,12 +484,24 @@
         "s_atl",
         "s_brz",
         "s_trout"
-      ]
+      ],
+      "settings": {
+        "heading": "Taste what the panel describes.",
+        "text": "Lab-tested portions, blast frozen and vacuum sealed. Pick a few and the published EPA+DHA adds up in your box.",
+        "cta_label": "Build your own box",
+        "cta_link": "/collections/build-your-own-box",
+        "show_filters": false,
+        "anchor": "shop",
+        "layout": "grid"
+      }
     },
     "founder": {
       "type": "uikit-feature",
       "settings": {
         "image": "shopify://shop_images/miriamcook.jpg",
+        "stat_value": "1 micron",
+        "stat_label": "Microplastics tested down to 1 micron. None detected.",
+        "stat_note": "",
         "image_side": "left",
         "ratio": "590 / 669",
         "eyebrow": "Why we test",
@@ -499,19 +511,11 @@
         "name": "James Arthur Smith",
         "role": "Seatopia co-founder",
         "cta_label": "Read more from our founder",
-        "cta_link": "/blogs/marine-nutrition/the-seatopia-standard%E2%84%A2-redefining-clean-regenerative-seafood",
-        "stat_value": "1 micron",
-        "stat_label": "Microplastics tested down to 1 micron. None detected.",
-        "stat_note": ""
+        "cta_link": "/blogs/marine-nutrition/the-seatopia-standard%E2%84%A2-redefining-clean-regenerative-seafood"
       }
     },
     "faq": {
       "type": "uikit-faq",
-      "settings": {
-        "heading": "Questions, answered",
-        "faq_schema": false,
-        "footnote": "<p>Nutrition results describe tested samples; values vary by sample and season.</p>"
-      },
       "blocks": {
         "q_often": {
           "type": "question",
@@ -563,7 +567,12 @@
         "q_hg",
         "q_serving",
         "q_not"
-      ]
+      ],
+      "settings": {
+        "heading": "Questions, answered",
+        "footnote": "<p>Nutrition results describe tested samples; values vary by sample and season.</p>",
+        "faq_schema": false
+      }
     }
   },
   "order": [
