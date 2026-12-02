@@ -220,8 +220,10 @@
       if freq_days_arr.size == 1
         assign freq_days_text = freq_days_arr.first | append: ' days'
       elsif freq_days_arr.size > 1
+        # (Shopify Liquid has no pop filter: slice off the last entry instead)
         assign freq_last = freq_days_arr | last
-        assign freq_head = freq_days_arr | pop | join: ', '
+        assign freq_head_n = freq_days_arr.size | minus: 1
+        assign freq_head = freq_days_arr | slice: 0, freq_head_n | join: ', '
         assign freq_days_text = freq_head | append: ' or ' | append: freq_last | append: ' days'
       endif
     -%}

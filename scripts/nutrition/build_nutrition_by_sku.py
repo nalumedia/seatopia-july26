@@ -129,6 +129,16 @@ out = {
     'omega_by_sku': omega,
 }
 OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+
+# Slim payloads for the two shop metafields (custom.nutrition_by_sku, custom.omega_by_sku), the
+# shape every Liquid surface reads: per unit sold EPA+DHA, servings per unit, serving size in oz.
+slim = {'_generated': out['generated'], '_contextCommit': ctx_commit, '_basis': out['basis']}
+for sku, rec in by_sku.items():
+    slim[sku] = {'name': rec['name'], 'servings': rec['servings'], 'servingOz': rec.get('servingOz'),
+                 'epaDhaMg': rec['perUnit']['epaDhaMg']}
+SLIM = OUT.with_name('shop_metafields.json')
+SLIM.write_text(json.dumps({'nutrition_by_sku': slim, 'omega_by_sku': omega}, ensure_ascii=False) + '\n', encoding='utf-8')
+print(f'shop metafield payloads -> {SLIM}')
 print(f'{len(by_sku)} SKUs ({len(omega)} components), context {ctx_commit} -> {OUT}')
 for s in skipped:
     print('  skipped', s)

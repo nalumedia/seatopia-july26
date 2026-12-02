@@ -5,7 +5,7 @@
   recipe > Metafields > Featured product). The figure comes from the shop metafield
   custom.nutrition_by_sku, the one source every omega surface reads (scripts/nutrition), keyed by the
   product's first available variant SKU: EPA+DHA per unit sold ÷ servings per unit = per serving.
-  The serving size is read from the record's name ("Ora King, King Salmon (8.5oz)").
+  The serving size is the record's servingOz (the lab serving, e.g. 2 oz for scallops sold in a 16 oz bag).
 
   Claims guide §8.8: a published result in the three-part format - figure, basis ("as tested"), and
   the variance sentence in the same visual unit. Renders nothing without a product; the figure line
@@ -30,8 +30,8 @@
         assign fp_serv = 1
       endif
       assign fp_mg = fp_rec.epaDhaMg | divided_by: fp_serv | round | times: 100 | money_without_currency | split: '.' | first
-      if fp_rec.name contains '('
-        assign fp_oz = fp_rec.name | split: '(' | last | remove: ')' | replace: 'oz', ' oz' | strip
+      if fp_rec.servingOz
+        assign fp_oz = fp_rec.servingOz | round: 1 | append: ' oz' | replace: '.0 oz', ' oz'
       endif
     endif
   -%}
