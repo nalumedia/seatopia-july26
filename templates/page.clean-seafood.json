@@ -1,820 +1,578 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "main-page": {
-      "type": "main-page",
-      "disabled": true,
+    "hero": {
+      "type": "uikit-hero",
       "settings": {
-        "heading_size": "title-xl tracking-heading",
-        "heading_alignment": "text-left",
-        "heading_tag": "h1",
-        "text_size": "text-base",
-        "padding_top": 72,
-        "padding_bottom": 120,
-        "divider": false,
-        "narrow": true,
-        "rounded": false
-      }
-    },
-    "featured_product_VbWXbk": {
-      "type": "featured-product",
+        "heading": "What's in your seafood, and what isn't.",
+        "subheading": "Every supplier is third-party tested for nutrition, mercury and microplastics before Seatopia approves them, then randomly audited to ensure consistent compliance with the Seatopia Standard. We publish the panel, product by product, with the certificate behind it.",
+        "chip": "The Seatopia Standard",
+        "cta_label": "See the results",
+        "cta_link": "#lab-results",
+        "cta2_label": "Build your box",
+        "cta2_link": "/collections/build-your-own-box",
+        "note": "Farmed, and we say so. Farms named, panels published.",
+        "image": "shopify://shop_images/omegamaxxing-11-salmon-fillets.jpg",
+        "rating_product": "seatopia-regenerative-seafood-bundle",
+        "partner": "none"
+      },
       "blocks": {
-        "title_qatmGe": {
-          "type": "title",
+        "badge_hg": {
+          "type": "badge",
           "settings": {
-            "title_size": "product-title-md",
-            "title_size_mobile": "product-title-md",
-            "show_price": true,
-            "show_rating": true
+            "icon_name": "mercury",
+            "text": "0.1 ppm methylmercury limit, a tenth of the FDA action level"
           }
         },
-        "description_3t6j8r": {
-          "type": "description",
+        "badge_mp": {
+          "type": "badge",
           "settings": {
-            "text_size": "text-base"
+            "icon_name": "microplastics",
+            "text": "Tested for microplastics down to 1 micron. None detected."
           }
         },
-        "variant_picker_rX9AaG": {
-          "type": "variant_picker",
+        "badge_coa": {
+          "type": "badge",
           "settings": {
-            "show_variant_labels": true,
-            "picker_type": "button",
-            "enable_color_swatches": true,
-            "color_swatch_type": "color",
-            "size_chart": ""
+            "icon_name": "fish",
+            "text": "Third-party Certificates of Analysis from Edacious and EMSL"
           }
         },
-        "buy_buttons_9QQWDb": {
-          "type": "buy_buttons",
+        "badge_omega": {
+          "type": "badge",
           "settings": {
-            "show_quantity_selector": true,
+            "icon_name": "waves",
+            "text": "4,026 mg EPA+DHA per 8.5 oz King Salmon, as tested. Values vary by sample and season."
+          }
+        }
+      },
+      "block_order": [
+        "badge_hg",
+        "badge_mp",
+        "badge_coa",
+        "badge_omega"
+      ]
+    },
+    "lab": {
+      "type": "uikit-lab-results",
+      "settings": {
+        "anchor": "lab-results",
+        "eyebrow": "Published lab results",
+        "heading": "What we found, product by product.",
+        "text": "<p>Each product we sell is tested on the same packaged product a customer receives, pulled from our own warehouse through the system that fills orders. The nutrient panel is Edacious; microplastics are EMSL, down to 1 micron. Switch between a serving and 100 g, open every analyte, or go straight to the certificates.</p>",
+        "show_numbers": true,
+        "show_chart": true,
+        "show_table": true,
+        "show_certificates": true,
+        "pillars_heading": "The standard, against the others.",
+        "footnote": "<p>Nutrition results describe tested samples; values vary by sample and season. Not on the panel today: PFAS, PCBs, nanoplastics, glyphosate, histamines, pesticides, iodine. These statements have not been evaluated by the Food and Drug Administration. This information is for educational purposes only and is not intended to diagnose, treat, cure or prevent any disease.</p>"
+      },
+      "blocks": {
+        "p_hg": {
+          "type": "pillar",
+          "settings": {
+            "pillar": "Mercury",
+            "others": "FDA action level 1.0 ppm, plus species guidance (\"best\" and \"good\" choices).",
+            "seatopia": "Tested at onboarding to ≤ 0.1 ppm on samples tested, then random inspection. The FDA action level is 9.9x higher."
+          }
+        },
+        "p_mp": {
+          "type": "pillar",
+          "settings": {
+            "pillar": "Microplastics",
+            "others": "Not addressed.",
+            "seatopia": "Non-detect down to 1 micron (0.001 mm) at onboarding, then random inspection, on the packaged product pulled from our own inventory."
+          }
+        },
+        "p_col": {
+          "type": "pillar",
+          "settings": {
+            "pillar": "Colour and dyes",
+            "others": "Permitted via carbon monoxide, filtered smoke, nitrites, nitrate-rich vegetable extracts and post-harvest colouring agents.",
+            "seatopia": "Colour from feed sources such as astaxanthin only. Any post-harvest synthetic colouring is prohibited."
+          }
+        },
+        "p_nut": {
+          "type": "pillar",
+          "settings": {
+            "pillar": "Nutrient density",
+            "others": "Rarely measured or disclosed.",
+            "seatopia": "Omega-3s, vitamin D, B12, selenium, protein and 90+ further nutrition analytes actively tested. 135 to 142 analytes per sample."
+          }
+        },
+        "p_par": {
+          "type": "pillar",
+          "settings": {
+            "pillar": "Parasite control",
+            "others": "Not disclosed.",
+            "seatopia": "Controlled feed sources and blast freezing. We do not test for parasites."
+          }
+        },
+        "p_sash": {
+          "type": "pillar",
+          "settings": {
+            "pillar": "Sashimi-grade handling",
+            "others": "Undefined and unregulated as a retail term.",
+            "seatopia": "-10 °F blast frozen, vacuum sealed, processed in an accredited facility."
+          }
+        },
+        "p_freq": {
+          "type": "pillar",
+          "settings": {
+            "pillar": "Testing frequency",
+            "others": "Not disclosed or inconsistent.",
+            "seatopia": "Supplier onboarding, then random inspection at least annually."
+          }
+        }
+      },
+      "block_order": [
+        "p_hg",
+        "p_mp",
+        "p_col",
+        "p_nut",
+        "p_par",
+        "p_sash",
+        "p_freq"
+      ]
+    },
+    "what": {
+      "type": "uikit-benefits",
+      "settings": {
+        "heading": "What we test for.",
+        "text": "We created the Seatopia Standard to set out what should and should not be in seafood.",
+        "heading_position": "above",
+        "ruled": true
+      },
+      "blocks": {
+        "b_hg": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "mercury",
+            "title": "Mercury",
+            "text": "At or below 0.1 ppm. The FDA action level is 1.0 ppm. We also test selenium and look at the selenium-to-mercury ratio."
+          }
+        },
+        "b_mp": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "microplastics",
+            "title": "Microplastics",
+            "text": "Down to 1 micron: 0.001 mm, about 1/70th the width of a human hair. Every supplier in the portfolio has been tested by an independent laboratory and no microplastics were detected."
+          }
+        },
+        "b_fat": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "waves",
+            "title": "The complete fatty acid profile",
+            "text": "EPA, DHA and ALA, total omega-3 and the omega 3:6 ratio, so you can use the number in your own nutrition plan."
+          }
+        },
+        "b_vit": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "fish",
+            "title": "Vitamins and minerals",
+            "text": "Vitamin D, selenium, zinc and protein, on a panel of 135 to 142 analytes per sample."
+          }
+        }
+      },
+      "block_order": [
+        "b_hg",
+        "b_mp",
+        "b_fat",
+        "b_vit"
+      ]
+    },
+    "farms": {
+      "type": "uikit-box-grid",
+      "settings": {
+        "anchor": "farms",
+        "heading": "The farms behind the results.",
+        "text": "Where each one is, what it raises and how. Every card opens the farm's own page, with its lab panels.",
+        "show_filters": true,
+        "layout": "grid",
+        "cta_label": ""
+      },
+      "blocks": {
+        "f_bakkafrost": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/shutterstock_2567944699.jpg",
+            "title": "Bakkafrost",
+            "text": "Faroe Islands. Ocean pens in the cold North Atlantic. No antibiotics since 2004.",
+            "link": "shopify://pages/bakkafrost-atlantic-salmon",
+            "group": "Europe",
+            "tag": "Atlantic salmon",
+            "tag_gold": false,
             "show_price": false,
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true,
-            "enable_back_in_stock": false,
-            "show_back_in_stock_name": false,
-            "show_back_in_stock_phone": false
+            "show_buy": false,
+            "show_savings": false
           }
         },
-        "pickup_availability_g6aNwr": {
-          "type": "pickup_availability",
-          "settings": {}
-        },
-        "share_YPkYtn": {
-          "type": "share",
+        "f_orakingsalmon": {
+          "type": "box",
           "settings": {
-            "share_label": "Share",
-            "show_help_desk": true,
-            "help_label": "Need help?",
-            "help_page": ""
+            "image": "shopify://shop_images/ora-king-7-2.jpg",
+            "title": "Ora King",
+            "text": "Marlborough Sounds, New Zealand. Low-density ocean pens and two decades of selective breeding.",
+            "link": "shopify://pages/ora-king-salmon-new-zealand",
+            "group": "Asia Pacific",
+            "tag": "King salmon",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
           }
         },
-        "read_more_UPLh7F": {
-          "type": "read_more",
-          "settings": {}
-        },
-        "spinning_text_UM9kie": {
-          "type": "spinning_text",
+        "f_mtcook": {
+          "type": "box",
           "settings": {
-            "text": "Featured product"
+            "image": "shopify://shop_images/Mt.CookSalted.jpg",
+            "title": "Mt. Cook Alpine Salmon",
+            "text": "Lake Tekapo, New Zealand. Freshwater king salmon in glacier-fed hydro canals in the Southern Alps.",
+            "link": "shopify://pages/mt-cook-alpine-salmon",
+            "group": "Asia Pacific",
+            "tag": "King salmon",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_caleta": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/pexels-photo-1684166.jpg",
+            "title": "Caleta Bay",
+            "text": "Puerto Montt, Chile. Ocean pens in Patagonian waters. Our steelhead portions, loins and cold-smoked lox.",
+            "link": "shopify://pages/caleta-bay-steelhead-trout",
+            "group": "Americas",
+            "tag": "Steelhead",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_esteros": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/osprey-bass-branzino-esteros-lubimar.jpg",
+            "title": "Esteros Lubimar",
+            "text": "Cádiz, Spain. Tidal estuaries that double as wetland habitat, from the Veta La Palma lineage.",
+            "link": "shopify://pages/esteros-lubimar",
+            "group": "Europe",
+            "tag": "Branzino and sea bream",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_australis": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/australis-barramundi-filet-6oz-skin-on-portions-176714.jpg",
+            "title": "Australis",
+            "text": "Vân Phong Bay, Vietnam. Low-density ocean pens in tropical water.",
+            "link": "shopify://pages/australis-barramundi",
+            "group": "Asia Pacific",
+            "tag": "Barramundi",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_kingfish": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/sushi-grade-kingfish-hiramasa.jpg",
+            "title": "The Kingfish Company",
+            "text": "Zeeland, Netherlands. A land-based recirculating system on the Dutch coast.",
+            "link": "shopify://pages/the-kingfish-company",
+            "group": "Europe",
+            "tag": "Yellowtail",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_mcfarland": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/McFarland_Susan_river.jpg",
+            "title": "McFarland Springs",
+            "text": "Susanville, California. Spring water at the headwaters of the Susan River, moved through raceways by gravity.",
+            "link": "shopify://pages/mcfarland-springs",
+            "group": "Americas",
+            "tag": "Rainbow trout",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_smoke": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/smoke-in-chimneys-whole-trout-12-16oz-184374.jpg",
+            "title": "Smoke in Chimneys",
+            "text": "Blue Ridge Mountains, Virginia. Spring-fed raceways first built in the 1800s. No pumps, no electricity.",
+            "link": "shopify://pages/smoke-in-chimneys",
+            "group": "Americas",
+            "tag": "Rainbow trout",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_seacorp": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/scallops-800947.png",
+            "title": "Seacorp",
+            "text": "Sechura Bay, Peru. Scallops grown in lantern baskets in a bay farmed for a thousand years.",
+            "link": "shopify://pages/peruvian-scallops-seacorp",
+            "group": "Americas",
+            "tag": "Scallops",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_tarakan": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/Mangrove_MMA_1.149.1.jpg",
+            "title": "Tarakan",
+            "text": "North Kalimantan, Indonesia. Extensive mangrove ponds on Tarakan island.",
+            "link": "shopify://pages/mangrove-shrimp",
+            "group": "Asia Pacific",
+            "tag": "Black tiger shrimp",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_marshallberg": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/marshallberg-classic-osetra-caviar-5878251.jpg",
+            "title": "Marshallberg Farm",
+            "text": "North Carolina. Russian sturgeon raised in a land-based recirculating farm.",
+            "link": "shopify://pages/marshallberg-oserta-caviar",
+            "group": "Americas",
+            "tag": "Osetra caviar",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_yarra": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/yarra-valley-first-harvest-salmon-roe-30g-tin-928444.jpg",
+            "title": "Yarra Valley",
+            "text": "Victoria, Australia. Freshwater raceways in the Yarra Valley.",
+            "link": "shopify://pages/yarra-valley-caviar",
+            "group": "Asia Pacific",
+            "tag": "Salmon roe",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
           }
         }
       },
       "block_order": [
-        "title_qatmGe",
-        "description_3t6j8r",
-        "variant_picker_rX9AaG",
-        "buy_buttons_9QQWDb",
-        "pickup_availability_g6aNwr",
-        "share_YPkYtn",
-        "read_more_UPLh7F",
-        "spinning_text_UM9kie"
-      ],
-      "disabled": true,
-      "settings": {
-        "section_id": "",
-        "product": "seatopia-regenerative-seafood-bundle",
-        "enable_sticky_info": true,
-        "show_chef_notes": true,
-        "media_size": 66,
-        "gallery_layout": "thumbnail",
-        "thumbnail_position": "beside",
-        "image_ratio": "adapt_first",
-        "image_zoom": "lightbox",
-        "hide_variants": false,
-        "enable_video_autoplay": false,
-        "enable_video_looping": false,
-        "mobile_layout": "partial",
-        "image_ratio_mobile": "adapt_first",
-        "mobile_thumbnail": false,
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "divider": false,
-        "full_width": false,
-        "rounded": false
-      }
+        "f_bakkafrost",
+        "f_orakingsalmon",
+        "f_mtcook",
+        "f_caleta",
+        "f_esteros",
+        "f_australis",
+        "f_kingfish",
+        "f_mcfarland",
+        "f_smoke",
+        "f_seacorp",
+        "f_tarakan",
+        "f_marshallberg",
+        "f_yarra"
+      ]
     },
-    "rich_text_3cTAM6": {
-      "type": "rich-text",
+    "shop": {
+      "type": "uikit-box-grid",
+      "settings": {
+        "anchor": "shop",
+        "heading": "Taste what the panel describes.",
+        "text": "Lab-tested portions, blast frozen and vacuum sealed. Pick a few and the published EPA+DHA adds up in your box.",
+        "show_filters": false,
+        "layout": "grid",
+        "cta_label": "Build your own box",
+        "cta_link": "/collections/build-your-own-box"
+      },
       "blocks": {
-        "heading_Ytka9F": {
-          "type": "heading",
+        "s_king": {
+          "type": "box",
           "settings": {
-            "heading": "Half of the world's seafood comes from farms - only a fraction of a fraction meets the Seatopia Standard™.",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
+            "product": "king-salmon",
+            "show_price": true,
+            "show_buy": true,
+            "show_savings": false,
+            "group": "",
+            "tag": "King salmon",
+            "tag_gold": true,
+            "title": "",
+            "text": "",
+            "link": ""
           }
         },
-        "text_H6Pyhe": {
-          "type": "text",
+        "s_atl": {
+          "type": "box",
           "settings": {
-            "text": "<p>Seatopia is the only seafood company in the world that lab tests to ensure your seafood is omega rich, low mercury, zero microplastics detected in third-party testing. </p><p>We lab test our seafood to ensure that it meets the Seatopia Standard. We believe that testing provides transparency, accountability, and most importantly piece of mind so that you can enjoy delicious seafood at home. </p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "show_price": true,
+            "show_buy": true,
+            "show_savings": false,
+            "group": "",
+            "tag": "Atlantic salmon",
+            "tag_gold": false,
+            "title": "",
+            "text": "",
+            "link": ""
           }
         },
-        "button_BCF3WG": {
-          "type": "button",
-          "disabled": true,
+        "s_brz": {
+          "type": "box",
           "settings": {
-            "button_label": "Button label",
-            "button_link": "",
-            "button_style": "primary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": true
+            "product": "branzino-bundle-2x-6oz-portions",
+            "show_price": true,
+            "show_buy": true,
+            "show_savings": false,
+            "group": "",
+            "tag": "Branzino",
+            "tag_gold": false,
+            "title": "",
+            "text": "",
+            "link": ""
+          }
+        },
+        "s_trout": {
+          "type": "box",
+          "settings": {
+            "product": "mcfarland-springs-rainbow-trout",
+            "show_price": true,
+            "show_buy": true,
+            "show_savings": false,
+            "group": "",
+            "tag": "Rainbow trout",
+            "tag_gold": false,
+            "title": "",
+            "text": "",
+            "link": ""
           }
         }
       },
       "block_order": [
-        "heading_Ytka9F",
-        "text_H6Pyhe",
-        "button_BCF3WG"
-      ],
-      "name": "t:sections.rich-text.presets.name",
-      "settings": {
-        "custom-class": "",
-        "section_id": "",
-        "text_alignment": "center",
-        "text_alignment_mobile": "center",
-        "heading": "",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_width": "small",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "button_label": "",
-        "button_link": "",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 72,
-        "padding_bottom": 100,
-        "divider": false,
-        "narrow": true,
-        "rounded": false
-      }
+        "s_king",
+        "s_atl",
+        "s_brz",
+        "s_trout"
+      ]
     },
-    "multicolumn_with_icons_AWiRnk": {
-      "type": "seatopia-standard",
+    "founder": {
+      "type": "uikit-feature",
       "settings": {
-        "variant": "ribbon",
-        "show_coa": false,
-        "show_ocean": false,
-        "show_header": false,
-        "eyebrow": "",
-        "heading": "",
-        "cta_label": "",
-        "cta_link": "",
-        "color_background": "#cc4c2d",
-        "color_text": "",
-        "color_background_full": "",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
-    },
-    "image_with_text_overlay_3mBgMG": {
-      "type": "image-with-text-overlay",
-      "name": "t:sections.image-with-text-overlay.presets.name",
-      "settings": {
-        "section_id": "",
-        "transparent_header": false,
-        "image": "shopify://shop_images/Screenshot_2026-01-03_at_12.41.26_f82f7f8f-2b3e-4e75-88fa-0c84558aba81.png",
-        "image_height": "650px",
-        "content_width": "small",
-        "content_position": "md:items-end md:justify-start",
-        "text_alignment": "left",
-        "priority_image": false,
-        "image_height_mobile": "auto",
-        "content_position_mobile": "items-end justify-start",
-        "text_alignment_mobile": "left",
-        "color_text": "#ffffff",
-        "color_highlight": "#e0a580",
-        "gradient_highlight": "",
-        "color_button_text": "#171717",
-        "color_button_background": "#ffffff",
-        "color_button_gradient": "",
-        "color_overlay": "#171717",
-        "overlay_opacity": 70,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": true,
-        "rounded": false,
-        "enable_parallax": true,
-        "narrow": false,
-        "parallax_direction": "vertical"
-      }
-    },
-    "rich_text_CbHqUc": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_VtXkcK": {
-          "type": "heading",
-          "settings": {
-            "heading": "Why we test our seafood",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_nhVbUj": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Because nothing else was comprehensive enough. FDA, EPA, BAP, and ASC each cover pieces of safety or sustainability, but none of them cover the whole. </p><p>We built the Seatopia Standard to deliver the full picture: what's in your food, and what isn't.</p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "button_dWA3y9": {
-          "type": "button",
-          "settings": {
-            "button_label": "Read more from our founder",
-            "button_link": "https://seatopia.fish/blogs/marine-nutrition/the-seatopia-standard%E2%84%A2-redefining-clean-regenerative-seafood",
-            "button_style": "primary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": true
-          }
-        }
-      },
-      "block_order": [
-        "heading_VtXkcK",
-        "text_nhVbUj",
-        "button_dWA3y9"
-      ],
-      "name": "t:sections.rich-text.presets.name",
-      "settings": {
-        "custom-class": "",
-        "section_id": "",
-        "text_alignment": "left",
-        "text_alignment_mobile": "left",
-        "heading": "",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_width": "small",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "button_label": "",
-        "button_link": "",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 72,
-        "padding_bottom": 100,
-        "divider": false,
-        "narrow": true,
-        "rounded": false
-      }
-    },
-    "custom_liquid_EC6PGh": {
-      "type": "custom-liquid",
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "section_id": "",
-        "liquid": "<!-- ============================================================\n     THE SEATOPIA STANDARD — COMPARISON TABLE (table only)\n     Paste into a Shopify \"Custom Liquid\" block.\n     Styles are scoped to .ss-standard-table so they won't leak\n     into the rest of the theme.\n     ============================================================ -->\n<section class=\"ss-standard-table\">\n  <style>\n    .ss-standard-table {\n      --ss-navy: #0B2A3D;\n      --ss-teal: #0F5C66;\n      --ss-sea: #E9F1EF;\n      --ss-gold: #BB8F50;\n      --ss-ink: #0B2A3D;\n      --ss-muted: #5B6E70;\n      --ss-line: #D8E2E0;\n      --ss-font-head: 'Crimson Pro', Georgia, serif;\n      --ss-font-body: 'DM Sans', Arial, sans-serif;\n\n      max-width: 1040px;\n      margin: 0 auto;\n      padding: 0 1.25rem;\n      font-family: var(--ss-font-body);\n      color: var(--ss-ink);\n    }\n\n    /* ---------- Desktop table ---------- */\n    .ss-standard-table table {\n      width: 100%;\n      border-collapse: collapse;\n      background: #fff;\n      border: 1px solid var(--ss-line);\n      border-radius: 12px;\n      overflow: hidden;\n    }\n\n    .ss-standard-table thead th {\n      font-family: var(--ss-font-body);\n      font-size: 0.7rem;\n      font-weight: 700;\n      letter-spacing: 0.08em;\n      text-transform: uppercase;\n      text-align: left;\n      color: #fff;\n      background: var(--ss-navy);\n      padding: 1rem 1.25rem;\n    }\n\n    .ss-standard-table thead th:first-child {\n      width: 20%;\n    }\n\n    .ss-standard-table tbody td {\n      padding: 1.1rem 1.25rem;\n      font-size: 0.9rem;\n      line-height: 1.5;\n      border-bottom: 1px solid var(--ss-line);\n      vertical-align: top;\n    }\n\n    .ss-standard-table tbody tr:last-child td {\n      border-bottom: none;\n    }\n\n    .ss-standard-table tbody tr:nth-child(even) {\n      background: var(--ss-sea);\n    }\n\n    .ss-standard-table td.ss-pillar {\n      font-family: var(--ss-font-head);\n      font-weight: 600;\n      font-size: 1rem;\n      color: var(--ss-navy);\n    }\n\n    .ss-standard-table td.ss-standard-col {\n      font-weight: 600;\n      color: var(--ss-teal);\n    }\n\n    .ss-standard-table td.ss-other-col {\n      color: var(--ss-muted);\n    }\n\n    .ss-standard-table__footnote {\n      font-size: 0.78rem;\n      color: var(--ss-muted);\n      text-align: center;\n      margin: 1.25rem auto 0;\n      max-width: 640px;\n      line-height: 1.5;\n    }\n\n    /* ---------- Mobile: stacked cards ---------- */\n    @media (max-width: 700px) {\n      .ss-standard-table table,\n      .ss-standard-table thead {\n        display: none;\n      }\n\n      .ss-standard-table tbody,\n      .ss-standard-table tr,\n      .ss-standard-table td {\n        display: block;\n        width: 100%;\n      }\n\n      .ss-standard-table tr {\n        background: #fff;\n        border: 1px solid var(--ss-line);\n        border-radius: 12px;\n        margin-bottom: 1rem;\n        padding: 1.1rem 1.25rem 1.25rem;\n      }\n\n      .ss-standard-table tbody tr:nth-child(even) {\n        background: #fff; /* cancel desktop striping on mobile */\n      }\n\n      .ss-standard-table td {\n        padding: 0.4rem 0;\n        border-bottom: none !important;\n      }\n\n      .ss-standard-table td.ss-pillar {\n        font-size: 1.1rem;\n        padding-bottom: 0.6rem;\n        border-bottom: 1px solid var(--ss-line) !important;\n        margin-bottom: 0.4rem;\n      }\n\n      .ss-standard-table td[data-label]::before {\n        content: attr(data-label);\n        display: block;\n        font-family: var(--ss-font-body);\n        font-size: 0.68rem;\n        font-weight: 700;\n        letter-spacing: 0.08em;\n        text-transform: uppercase;\n        color: var(--ss-muted);\n        margin-bottom: 0.15rem;\n      }\n    }\n  </style>\n\n  <table>\n    <thead>\n      <tr>\n        <th scope=\"col\">Testing Pillar</th>\n        <th scope=\"col\">Other Standards</th>\n        <th scope=\"col\">The Seatopia Standard</th>\n        <th scope=\"col\">What It Means</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td class=\"ss-pillar\">Mercury</td>\n        <td class=\"ss-other-col\" data-label=\"Other Standards\">FDA action level: ≤1.0 ppm</td>\n        <td class=\"ss-standard-col\" data-label=\"The Seatopia Standard\">Every supplier tested to ≤0.1 ppm</td>\n        <td data-label=\"What It Means\">Nearly 10x stricter than the FDA's legal limit</td>\n      </tr>\n      <tr>\n        <td class=\"ss-pillar\">Microplastics</td>\n        <td class=\"ss-other-col\" data-label=\"Other Standards\">Not addressed</td>\n        <td class=\"ss-standard-col\" data-label=\"The Seatopia Standard\">Non-detect down to 1 micron (0.001mm)</td>\n        <td data-label=\"What It Means\">Product is spot-sampled from our warehouses, in packaging, at the end of the supply chain</td>\n      </tr>\n      <tr>\n        <td class=\"ss-pillar\">Artificial Colors &amp; Dyes</td>\n        <td class=\"ss-other-col\" data-label=\"Other Standards\">Permitted via CO or smoke treatment</td>\n        <td class=\"ss-standard-col\" data-label=\"The Seatopia Standard\">None used in feed or post-harvest</td>\n        <td data-label=\"What It Means\">Color comes only from Astaxanthin in the feed, not fillet treatments or dying</td>\n      </tr>\n      <tr>\n        <td class=\"ss-pillar\">Nutrient Density</td>\n        <td class=\"ss-other-col\" data-label=\"Other Standards\">Rarely measured or disclosed</td>\n        <td class=\"ss-standard-col\" data-label=\"The Seatopia Standard\">Tested for omega-3s, vitamin D, selenium, protein</td>\n        <td data-label=\"What It Means\">Nutrition claims backed by lab data, not estimates</td>\n      </tr>\n      <tr>\n        <td class=\"ss-pillar\">Parasite Control</td>\n        <td class=\"ss-other-col\" data-label=\"Other Standards\">Not disclosed</td>\n        <td class=\"ss-standard-col\" data-label=\"The Seatopia Standard\">Controlled feed sourcing + temperature protocols</td>\n        <td data-label=\"What It Means\">Minimized risk of parasites and bacteria</td>\n      </tr>\n      <tr>\n        <td class=\"ss-pillar\">Testing Frequency</td>\n        <td class=\"ss-other-col\" data-label=\"Other Standards\">Not disclosed / inconsistent</td>\n        <td class=\"ss-standard-col\" data-label=\"The Seatopia Standard\">Tested at onboarding, then random inspection annually per farm</td>\n        <td data-label=\"What It Means\">Ongoing compliance, not a one-time check</td>\n      </tr>\n    </tbody>\n  </table>\n\n  <p class=\"ss-standard-table__footnote\">\n    Results based on third-party Certificates of Analysis. Nutrient values may vary by lot. This information is for educational purposes only and has not been evaluated by the FDA.\n  </p>\n</section>",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 32,
-        "padding_bottom": 32,
-        "divider": false,
-        "narrow": false,
-        "rounded": false
-      }
-    },
-    "multicolumn_FgUVWi": {
-      "type": "seatopia-standard",
-      "settings": {
-        "variant": "full",
-        "show_coa": false,
-        "show_ocean": false,
-        "show_header": true,
-        "eyebrow": "",
-        "heading": "Our testing commitment to you",
-        "cta_label": "",
-        "cta_link": "",
-        "color_background": "#cc4c2d",
-        "color_text": "",
-        "color_background_full": "",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
-    },
-    "rich_text_KJWGht": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_9kcya8": {
-          "type": "heading",
-          "disabled": true,
-          "settings": {
-            "heading": "Rich text",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_E4M486": {
-          "type": "text",
-          "settings": {
-            "text": "<p><em>Nutrient values are based on independent lab analyses (Light Labs COAs) and may vary by lot. These statements have not been evaluated by the Food and Drug Administration. This information is for educational purposes only and is not intended to diagnose, treat, cure, or prevent any disease. Please consult your healthcare provider for personalized guidance, especially during pregnancy.</em></p>",
-            "text_size": "subtext-sm",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "button_YheHe3": {
-          "type": "button",
-          "disabled": true,
-          "settings": {
-            "button_label": "Button label",
-            "button_link": "",
-            "button_style": "primary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": true
-          }
-        }
-      },
-      "block_order": [
-        "heading_9kcya8",
-        "text_E4M486",
-        "button_YheHe3"
-      ],
-      "name": "t:sections.rich-text.presets.name",
-      "settings": {
-        "custom-class": "",
-        "section_id": "",
-        "text_alignment": "center",
-        "text_alignment_mobile": "left",
-        "heading": "",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_width": "small",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "button_label": "",
-        "button_link": "",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 20,
-        "padding_bottom": 20,
-        "divider": false,
-        "narrow": true,
-        "rounded": false
-      }
-    },
-    "image_with_text_overlay_7CN6iR": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "heading_WGpNrE": {
-          "type": "heading",
-          "settings": {
-            "heading": "\"We believe that seafood is the original super food and are on a mission to provide lab tested seafood to everyone.\"",
-            "heading_size": "title-md",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_FQRFQn": {
-          "type": "text",
-          "settings": {
-            "text": "<p>– James Arthur Smith, Seatopia Co-Founder</p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        }
-      },
-      "block_order": [
-        "heading_WGpNrE",
-        "text_FQRFQn"
-      ],
-      "name": "t:sections.image-with-text-overlay.presets.name",
-      "settings": {
-        "section_id": "",
-        "transparent_header": false,
         "image": "shopify://shop_images/miriamcook.jpg",
-        "image_height": "650px",
-        "content_width": "small",
-        "content_position": "md:items-center md:justify-center",
-        "text_alignment": "center",
-        "priority_image": false,
-        "image_height_mobile": "auto",
-        "content_position_mobile": "items-end justify-start",
-        "text_alignment_mobile": "left",
-        "color_text": "#ffffff",
-        "color_highlight": "#e0a580",
-        "gradient_highlight": "",
-        "color_button_text": "#171717",
-        "color_button_background": "#ffffff",
-        "color_button_gradient": "",
-        "color_overlay": "#171717",
-        "overlay_opacity": 40,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": true,
-        "rounded": false,
-        "enable_parallax": true,
-        "narrow": false,
-        "parallax_direction": "vertical"
+        "image_side": "left",
+        "ratio": "590 / 669",
+        "eyebrow": "Why we test",
+        "heading": "Because we deserve to know both what's in our food and what's not.",
+        "heading_is_quote": false,
+        "text": "<p>Lab testing is how we identify partners as committed as we are to raising and delivering seafood that meets the Seatopia Standard. Nothing else was comprehensive enough: the FDA, EPA, BAP and ASC each cover pieces of safety or sustainability and are good starting points, but none of them delivered the end-to-end picture we were looking for.</p><p>We set stricter standards than others where our experts told us there is reliable evidence that it affects human and planetary health, and we added standards for things that umbrella terms like \"sustainable\" and \"safe\" quietly skip. Publishing transparent lab results lets us replace vague health claims with actual numbers.</p>",
+        "name": "James Arthur Smith",
+        "role": "Seatopia co-founder",
+        "cta_label": "Read more from our founder",
+        "cta_link": "/blogs/marine-nutrition/the-seatopia-standard%E2%84%A2-redefining-clean-regenerative-seafood",
+        "stat_value": "1 micron",
+        "stat_label": "Microplastics tested down to 1 micron. None detected.",
+        "stat_note": ""
       }
     },
-    "rich_text_zbtNUi": {
-      "type": "rich-text",
+    "faq": {
+      "type": "uikit-faq",
+      "settings": {
+        "heading": "Questions, answered",
+        "faq_schema": false,
+        "footnote": "<p>Nutrition results describe tested samples; values vary by sample and season.</p>"
+      },
       "blocks": {
-        "heading_iHqDnA": {
-          "type": "heading",
+        "q_often": {
+          "type": "question",
           "settings": {
-            "heading": "Recent Lab Testing Results",
-            "heading_size": "title-md",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
+            "question": "How often do you test?",
+            "answer": "<p>All new species from new farms are tested before joining the Seatopia portfolio. For example, branzino is a species we buy from Esteros Lubimar, a farm. We then test multiple samples from all suppliers at random to make sure they stay compliant with the standard.</p><p>Testing random samples is the best way for us to keep products compliant today. As testing costs come down we will increase both the frequency and the number of analytes.</p>"
           }
         },
-        "text_3tDr8y": {
-          "type": "text",
-          "disabled": true,
+        "q_method": {
+          "type": "question",
           "settings": {
-            "text": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
+            "question": "How is the microplastics test done?",
+            "answer": "<p>Wet-peroxide tissue digestion, 500 µm sieve split, filtration on a 1 µm-rated membrane, counting by transmitted-polarised and dark-field microscopy, with polymer confirmation by Raman or FT-IR spectroscopy.</p>"
           }
         },
-        "button_4gGU9b": {
-          "type": "button",
-          "disabled": true,
+        "q_free": {
+          "type": "question",
           "settings": {
-            "button_label": "Button label",
-            "button_link": "",
-            "button_style": "primary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": true
+            "question": "Is it microplastic free?",
+            "answer": "<p><strong>We do not claim to be “microplastic free.”</strong> As with mercury, particles could exist below what a test can detect, and some scientists think nanoparticles may be everywhere on earth.</p><p>What we can say is that samples from every farm in the Seatopia portfolio have been tested and no microplastics were detected, which means no particles showed up down to 1 micron: a thousandth of a millimetre. We ship samples straight from our warehouse to the lab, so it is the same fish that gets shipped to you, already cut, blast frozen and vacuum sealed in its packaging.</p><p>Our fish is vacuum-sealed for freshness and safety, and the best available science suggests microplastics come more from what is inside the fish than from what it is wrapped in. Microplastics usually enter a fish through the food chain, when it eats contaminated prey or feed. That is why we lab test the edible portion of the fish itself. If a sample does not pass our microplastic threshold, we do not sell that fish.</p>"
+          }
+        },
+        "q_hg": {
+          "type": "question",
+          "settings": {
+            "question": "Mercury safe, or mercury free?",
+            "answer": "<p>Most fish naturally contain trace amounts of mercury, and it is close to impossible to find seafood that is genuinely “mercury free.” Mercury can sit below what a test can detect, so “mercury free” may not be true even when a result reads zero.</p><p>That is why we talk about mercury <strong>safe</strong> instead, and why we define it: our standard is 0.1 ppm methylmercury or below, a tenth of the FDA's 1.0 ppm action level. Every supplier is tested against that standard before we approve them, then audited at random to make sure they stay compliant.</p><p>We also test selenium and look at the selenium-to-mercury ratio, because selenium in fish binds mercury so that less of it is absorbed.</p><p>FDA and EPA recommend 2 to 3 servings a week, 4 oz each, from their “Best Choices” list for people who are pregnant or breastfeeding. Salmon is on that list.</p>"
+          }
+        },
+        "q_serving": {
+          "type": "question",
+          "settings": {
+            "question": "What counts as a serving?",
+            "answer": "<p>We consider one portion to be 4 to 6 ounces of cooked fish, which matches the FDA's definition of a serving of seafood. That is the guideline behind how much fish by weight goes into a box described in servings. Some of our fish, such as king salmon, come in larger pieces of 7.5 to 8.5 oz, so a single piece can be two nutritional servings.</p><p>Many of our members work with a nutritionist or practitioner, or use an app, to decide what they should be eating for protein, fats or specific nutrients. The right amount and frequency for you is personal, and our job is to give you the data that makes the decision easy.</p>"
+          }
+        },
+        "q_not": {
+          "type": "question",
+          "settings": {
+            "question": "What don't you test for yet?",
+            "answer": "<p>We want to test for PCBs, PFAS, histamines and pesticides, and they are on our testing roadmap. Every Seatopia purchase helps us pay for more comprehensive testing and more frequent testing.</p>"
           }
         }
       },
       "block_order": [
-        "heading_iHqDnA",
-        "text_3tDr8y",
-        "button_4gGU9b"
-      ],
-      "disabled": true,
-      "settings": {
-        "custom-class": "",
-        "section_id": "",
-        "text_alignment": "center",
-        "text_alignment_mobile": "center",
-        "heading": "",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_width": "small",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "button_label": "",
-        "button_link": "",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 80,
-        "padding_bottom": 40,
-        "divider": false,
-        "narrow": true,
-        "rounded": false
-      }
-    },
-    "rich_text_a6tHkk": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_KLTDcz": {
-          "type": "heading",
-          "disabled": true,
-          "settings": {
-            "heading": "Rich text",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_cAgEjh": {
-          "type": "text",
-          "settings": {
-            "text": "<p>We work closely with <a href=\"https://www.lightlabs.com/\" target=\"_blank\" title=\"https://www.lightlabs.com/\">Light Labs</a> to ensure our products meet the Seatopia Standard. Below is an example product analysis from their third party testing.  Select from the dropdown to view the most recent Certificate of Analysis test results.</p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "button_zR9n9B": {
-          "type": "button",
-          "disabled": true,
-          "settings": {
-            "button_label": "Button label",
-            "button_link": "",
-            "button_style": "primary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": true
-          }
-        }
-      },
-      "block_order": [
-        "heading_KLTDcz",
-        "text_cAgEjh",
-        "button_zR9n9B"
-      ],
-      "disabled": true,
-      "settings": {
-        "custom-class": "",
-        "section_id": "",
-        "text_alignment": "center",
-        "text_alignment_mobile": "center",
-        "heading": "",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_width": "small",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "button_label": "",
-        "button_link": "",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 32,
-        "padding_bottom": 0,
-        "divider": false,
-        "narrow": true,
-        "rounded": false
-      }
-    },
-    "image_with_text_overlay_JLqkGy": {
-      "type": "image-with-text-overlay",
-      "disabled": true,
-      "name": "t:sections.image-with-text-overlay.presets.name",
-      "settings": {
-        "section_id": "",
-        "transparent_header": false,
-        "image": "shopify://shop_images/slicedsalmon.png",
-        "image_height": "650px",
-        "content_width": "small",
-        "content_position": "md:items-end md:justify-start",
-        "text_alignment": "left",
-        "priority_image": false,
-        "image_height_mobile": "auto",
-        "content_position_mobile": "items-end justify-start",
-        "text_alignment_mobile": "left",
-        "color_text": "#ffffff",
-        "color_highlight": "#e0a580",
-        "gradient_highlight": "",
-        "color_button_text": "#171717",
-        "color_button_background": "#ffffff",
-        "color_button_gradient": "",
-        "color_overlay": "#171717",
-        "overlay_opacity": 70,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": true,
-        "rounded": false,
-        "enable_parallax": true,
-        "narrow": false,
-        "parallax_direction": "vertical"
-      }
-    },
-    "omega_map_bKz7ke": {
-      "type": "omega-map",
-      "name": "Omega-3 Map",
-      "settings": {
-        "heading": "Recent Lab Results",
-        "subheading": "Compare marine omega-3 density across our regenerative seafood, standardized to a 6 oz serving."
-      }
-    },
-    "custom_liquid_rxUeUr": {
-      "type": "custom-liquid",
-      "disabled": true,
-      "name": "Legacy Mercury Microplastics",
-      "settings": {
-        "section_id": "",
-        "liquid": "<style>\n  :root {\n    --primary: #1a73e8; /* Customize to match your theme */\n    --background: #ffffff;\n    --border: #e1e1e1;\n    --hover: #f9f9f9;\n    --text: #333333;\n  }\n\n  .tab-container {\n    margin-top: 2rem;\n    font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif;\n    color: var(--text);\n  }\n\n  .tabs {\n    display: flex;\n    flex-wrap: wrap;\n    margin-bottom: 1rem;\n    border-bottom: 1px solid var(--border);\n  }\n\n  .tab {\n    padding: 0.75rem 1.25rem;\n    background: var(--background);\n    border: 1px solid var(--border);\n    border-bottom: none;\n    border-radius: 0.5rem 0.5rem 0 0;\n    margin-right: 0.5rem;\n    cursor: pointer;\n    font-weight: 500;\n    transition: background 0.3s;\n  }\n\n  .tab:hover {\n    background: var(--hover);\n  }\n\n  .tab.active {\n    background: var(--background);\n    color: var(--primary);\n    font-weight: 600;\n    box-shadow: 0 -2px 0 0 var(--primary) inset;\n  }\n\n  .tab-content {\n    border: 1px solid var(--border);\n    border-radius: 0 0 0.5rem 0.5rem;\n    background: var(--background);\n    box-shadow: 0 2px 6px rgba(0,0,0,0.04);\n    padding: 1rem;\n    display: none;\n  }\n\n  .tab-content.active {\n    display: block;\n  }\n\n  .results-table {\n    width: 100%;\n    border-collapse: collapse;\n  }\n\n  .results-table th, .results-table td {\n    padding: 0.75rem 1rem;\n    border-bottom: 1px solid var(--border);\n    text-align: left;\n  }\n\n  .results-table th {\n    background: var(--hover);\n    font-weight: 600;\n  }\n\n  .results-table a {\n    color: var(--primary);\n    text-decoration: none;\n  }\n\n  .results-table a:hover {\n    text-decoration: underline;\n  }\n</style>\n\n\n<div class=\"tab-container\" id=\"test-results\">\n  <div class=\"tabs\">\n    <div class=\"tab active\" data-tab=\"mercury\">Mercury</div>\n    <div class=\"tab\" data-tab=\"microplastics\">Microplastics</div>\n    <div class=\"tab\" data-tab=\"other\">Other</div>\n  </div>\n\n  <div class=\"tab-content active\" id=\"mercury\">\n    <table class=\"results-table\">\n      <tr><th>Date</th><th>Source</th><th>Result</th><th>Link</th></tr>\n      <tr>\n  <td>8/22/23</td>\n  <td>Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish</td>\n  <td>Mercury (ICP-MS) - 0.035 ppm</td>\n  <td><a href=\"https://drive.google.com/file/d/1o_7FAVqRKf0dB1P0RQXfZRGi1MzLw6uN/view?usp=drive_link\" target=\"_blank\">🔗 View</a></td>\n</tr>\n<tr>\n  <td>8/22/23</td>\n  <td>Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish</td>\n  <td>Mercury (ICP-MS) - 0.035 ppm</td>\n  <td><a href=\"https://drive.google.com/file/d/1o_7FAVqRKf0dB1P0RQXfZRGi1MzLw6uN/view?usp=drive_link\" target=\"_blank\">🔗 View</a></td>\n</tr>\n<tr>\n  <td>6/6/23</td>\n  <td>Australis, Barramundi</td>\n  <td>Mercury (ICP-MS) - 0.036 ppm</td>\n  <td><a href=\"https://drive.google.com/file/d/17AjXURE8TmZ-KUNNKOTMFLAGc10Ec6sg/view?usp=drive_link\" target=\"_blank\">🔗 View</a></td>\n</tr>\n<tr>\n  <td>6/6/23</td>\n  <td>Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish</td>\n  <td>Mercury (ICP-MS) - 0.036 ppm</td>\n  <td><a href=\"https://drive.google.com/file/d/1sBxznMXavShzUHhtwy028DVpSitoXv-l/view?usp=drive_link\" target=\"_blank\">🔗 View</a></td>\n</tr>\n<tr>\n  <td>1/30/24</td>\n  <td>Bakkafrost, Atlantic Salmon</td>\n  <td>Mercury (ICP-MS) - 0.039 ppm</td>\n  <td><a href=\"https://drive.google.com/file/d/1_lDHLzF89hZP-dchhrboFc6zlmX6R56E/view?usp=drive_link\" target=\"_blank\">🔗 View</a></td>\n</tr>\n<tr>\n  <td>6/6/23</td>\n  <td>Cleanseas, Yellowtail, Hiramasa, or Kingfish</td>\n  <td>Mercury (ICP-MS) - 0.039 ppm</td>\n  <td><a href=\"https://drive.google.com/file/d/17glKMPhvhWsNTRpZyS9D0aamO0sMmv3d/view?usp=drive_link\" target=\"_blank\">🔗 View</a></td>\n</tr>\n<tr>\n  <td>4/15/24</td>\n  <td>Bakkafrost, Atlantic Salmon</td>\n  <td>Mercury (ICP-MS) - 0.04 ppm</td>\n  <td><a href=\"https://drive.google.com/file/d/18_a6QdPmNRCzgAPSb4LU0wRq_Qe-MRt6/view?usp=drive_link\" target=\"_blank\">🔗 View</a></td>\n</tr>\n<tr>\n  <td>8/22/23</td>\n  <td>Ora King, King Salmon or Chinook Salmon</td>\n  <td>Mercury (ICP-MS) - 0.019 ppm</td>\n  <td><a href=\"https://drive.google.com/file/d/18zl4dXmppM1rfKW0kzUEb59_pqXk4MYj/view?usp=drive_link\" target=\"_blank\">🔗 View</a></td>\n</tr>\n<tr>\n  <td>8/22/23</td>\n  <td>Ora King, King Salmon or Chinook Salmon</td>\n  <td>Mercury (ICP-MS) - 0.012 ppm</td>\n  <td><a href=\"https://drive.google.com/file/d/1j0gPTNKHFDy8-JvTTCXxTI_TQfp04TUK/view?usp=drive_link\" target=\"_blank\">🔗 View</a></td>\n</tr>\n<tr>\n  <td>11/30/23</td>\n  <td>Australis, Barramundi</td>\n  <td>Mercury (ICP-MS) - 0.069 ppm</td>\n  <td><a href=\"https://drive.google.com/file/d/170tnD9dTRkWr8zdTS2Y50nOvRBQGdnio/view?usp=drive_link\" target=\"_blank\">🔗 View</a></td>\n</tr>\n<tr>\n  <td>6/6/23</td>\n  <td>Open Blue, Cobia</td>\n  <td>Mercury (ICP-MS) - 0.157 ppm</td>\n  <td><a href=\"https://drive.google.com/file/d/1z9mFfsQabvdW0aywH5WcJ1DXIjB8-CEr/view?usp=drive_link\" target=\"_blank\">🔗 View</a></td>\n</tr>\n    </table>\n  </div>\n\n  <div class=\"tab-content\" id=\"microplastics\">\n    <table class=\"results-table\">\n      <tr><th>Date</th><th>Source</th><th>Result</th><th>Link</th></tr>\n      <tr>\n  <td>3/4/24</td>\n  <td>Ora King, King Salmon or Chinook Salmon</td>\n  <td>Microplastics  - None Detected</td>\n  <td><a href=\"https://drive.google.com/file/d/1Gqu9IIhYVkdvtvDqBs3O7ZpqF3UJ_PsB/view?usp=sharing\" target=\"_blank\">🔗 View</a></td>\n</tr>\n<tr>\n  <td>3/4/24</td>\n  <td>Seacorp, Peruvian Scallop</td>\n  <td>Microplastics  - None Detected</td>\n  <td><a href=\"https://drive.google.com/file/d/1JNKSQIeC_GxDkj_fSz3nIjcTau0Oi9iG/view?usp=sharing\" target=\"_blank\">🔗 View</a></td>\n</tr>\n    </table>\n  </div>\n\n  <div class=\"tab-content\" id=\"other\">\n    <table class=\"results-table\">\n      <tr><th>Date</th><th>Source</th><th>Result</th><th>Link</th></tr>\n      <tr>\n  <td>08/29/24</td>\n  <td>Big Glory Bay, King Salmon or Chinook Salmon</td>\n  <td>-</td>\n  <td><a href=\"https://drive.google.com/file/d/1tZTv_YCg6TWaRa5SKegz9YG134bG9jHH/view?usp=sharing\" target=\"_blank\">🔗 View</a></td>\n</tr>\n    </table>\n  </div>\n</div>\n\n<script>\n  document.querySelectorAll('.tab').forEach(tab => {\n    tab.addEventListener('click', function () {\n      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));\n      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));\n      this.classList.add('active');\n      document.getElementById(this.getAttribute('data-tab')).classList.add('active');\n    });\n  });\n</script>",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 0,
-        "padding_bottom": 72,
-        "divider": false,
-        "narrow": false,
-        "rounded": false
-      }
-    },
-    "rich_text_cKhFRh": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_EDLM6U": {
-          "type": "heading",
-          "settings": {
-            "heading": "Archival Certificate of Analysis",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_iimjw4": {
-          "type": "text",
-          "settings": {
-            "text": "<p>08/29/24 | Taprobane, White Shrimp | -<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1-RYhPQQpKIwbIVvtXFG-UBSwl45gAr0s/view?usp=sharing\">🔗 Link to Test Results</a></p><p>08/29/24 | Australis, Barramundi | -<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1gteUVah7iRfEJVi8BjI14XVQFx3Fu93D/view?usp=sharin\">🔗 Link to Test Results</a></p><p>08/29/24 | Gumusdoga, Branzino or European Seabass | -<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1IVL2oI4hPmYgT_yd05Kg58gw9j8iRULi/view?usp=sharing\">🔗 Link to Test Results</a></p><p>08/29/24 | Cleanseas, Yellowtail, Hiramasa, or Kingfish | Microplastics - None Detected<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1kbCCFPxM7tPMtpJnQFI9RZh73yi0wIjK/view?usp=sharing\">🔗 Link to Test Results</a></p><p>08/29/24 | Unknown, Rainbow Trout | -<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1qzDsPzIkvAID9gy001Hue4_jQ61yFiUa/view?usp=sharing\">🔗 Link to Test Results</a></p><p>08/29/24 | Mt Cook, King Salmon or Chinook Salmon | -<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1rAHW8g_tXFcqmRwcJvBRJmIzdPEKJFWu/view?usp=sharing\">🔗 Link to Test Results</a></p><p>08/29/24 | Big Glory Bay, King Salmon or Chinook Salmon | -<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1tZTv_YCg6TWaRa5SKegz9YG134bG9jHH/view?usp=sharing\">🔗 Link to Test Results</a></p><p>1/30/24 | Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish | Mercury (ICP-MS) - 0.027 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1_IHVhEkXvoJbcJBz3UOJA8_8DX84t5pm/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish | Mercury (ICP-MS) - 0.027 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1_IHVhEkXvoJbcJBz3UOJA8_8DX84t5pm/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.039 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1_lDHLzF89hZP-dchhrboFc6zlmX6R56E/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.039 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1_lDHLzF89hZP-dchhrboFc6zlmX6R56E/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Hudson Valley Fisheries, Steelhead | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/17bpYua1CAsXnDg7vAMj4RwMwPn_Vwg-8/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Hudson Valley Fisheries, Steelhead | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/17bpYua1CAsXnDg7vAMj4RwMwPn_Vwg-8/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Big Glory Bay, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.014 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/181Pa2n0BXt3PgLY-bYsogyssyhQggMY-/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Big Glory Bay, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.014 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/181Pa2n0BXt3PgLY-bYsogyssyhQggMY-/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Hudson Valley Fisheries, Steelhead | Mercury (ICP-MS) - 0.011 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1iREYAzrZZ1SKuhhSZHhJo1r2Eyqb4fA8/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Gumusdoga, Branzino or European Seabass | Mercury (ICP-MS) - 0.018 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1n2AWf9DSodVSJr3MXwLNkj3OvL-Ygbzo/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Gumusdoga, Branzino or European Seabass | Mercury (ICP-MS) - 0.018 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1n2AWf9DSodVSJr3MXwLNkj3OvL-Ygbzo/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.039 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1PeNhN2OZSivv6lOqup_sQEMQlbIU_x7B/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.039 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1PeNhN2OZSivv6lOqup_sQEMQlbIU_x7B/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.021 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1Q49jWNOwQfKrSzsrl_bsSsEBP7Vj9KSM/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.021 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1Q49jWNOwQfKrSzsrl_bsSsEBP7Vj9KSM/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Unknown, Unknown | Mercury (ICP-MS) - 0.027 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1Vi-mkqxgRfJX9N_EPGK0agAlQB0H486O/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>1/30/24 | Unknown, Unknown | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1Vi-mkqxgRfJX9N_EPGK0agAlQB0H486O/view?usp=drive_link\"> 🔗 Link to Test Results</a>1/30/24 | Hudson Valley Fisheries, Steelhead | Mercury (ICP-MS) - 0.011 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1zXoRVDZTzVkJIi2qagESzdS6pWwYfvCo/view?usp=sharing\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Seacorp, Atlantic Salmon | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/11K19sgbkz0P4e7Ogb-aJdr3DQQhAdqIN/view?usp=sharing\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/11K19sgbkz0P4e7Ogb-aJdr3DQQhAdqIN/view?usp=sharing\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/11K19sgbkz0P4e7Ogb-aJdr3DQQhAdqIN/view?usp=sharing\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/11K19sgbkz0P4e7Ogb-aJdr3DQQhAdqIN/view?usp=sharing\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Australis, Barramundi | Mercury (ICP-MS) - 0.069 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/170tnD9dTRkWr8zdTS2Y50nOvRBQGdnio/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Australis, Barramundi | Mercury (ICP-MS) - 0.069 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/170tnD9dTRkWr8zdTS2Y50nOvRBQGdnio/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.025 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1kUFrU_e_BkYnVhRG9t8CPYbzykuEHKwH/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.025 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1kUFrU_e_BkYnVhRG9t8CPYbzykuEHKwH/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Big Glory Bay, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.016 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1L7b7Vylewzjv7xD5f9sa42xaZsisrtZ8/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Big Glory Bay, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.016 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1L7b7Vylewzjv7xD5f9sa42xaZsisrtZ8/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish | Mercury (ICP-MS) - 0.03 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1LnNaqWh40i_b-kYVd6hSJaDWnguT_1XX/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish | Mercury (ICP-MS) - 0.03 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1LnNaqWh40i_b-kYVd6hSJaDWnguT_1XX/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Hudson Valley Fisheries, Steelhead | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1UnDc4zeS776CFkluwwXepaUKcosPbe9x/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Hudson Valley Fisheries, Steelhead | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1UnDc4zeS776CFkluwwXepaUKcosPbe9x/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.045 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1wQSYuqihYHYdUX7_t832yuOY1FPOX1pw/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.045 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1wQSYuqihYHYdUX7_t832yuOY1FPOX1pw/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.14 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1ZumE3E-gKNhWlemhFZGCvoT5vcQ3Felx/view?usp=sharing\"> 🔗 Link to Test Results</a></p><p>11/30/23 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.014 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1ZumE3E-gKNhWlemhFZGCvoT5vcQ3Felx/view?usp=sharing\"> 🔗 Link to Test Results</a></p><p>3/4/24 | Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish | Microplastics - None Detected<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/17ST97nz1f6jqJD2cqfYQDKkEI27Bd8XK/view?usp=sharing\">🔗 Link to Test Results</a></p><p>3/4/24 | Ora King, King Salmon or Chinook Salmon | Microplastics - None Detected<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1Gqu9IIhYVkdvtvDqBs3O7ZpqF3UJ_PsB/view?usp=sharing\">🔗 Link to Test Results</a></p><p>3/4/24 | Seacorp, Peruvian Scallop | Microplastics - None Detected<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1JNKSQIeC_GxDkj_fSz3nIjcTau0Oi9iG/view?usp=sharing\">🔗 Link to Test Results</a></p><p>3/4/24 | Bakkafrost, Atlantic Salmon | Microplastics - None Detected<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1oIKYEIzX-81oajUOYNOiRQpDRqH0rOgk/view?usp=sharing\">🔗 Link to Test Results</a></p><p>3/4/24 | Unknown, Unknown | Microplastics - None Detected<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1y-Ew6uVPovXdfxBcgsIPHQNpF4O5Ca0i/view?usp=sharing\">🔗 Link to Test Results</a></p><p>3/4/24 | Hudson Valley Fisheries, Steelhead | Microplastics - None Detected<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1zXoRVDZTzVkJIi2qagESzdS6pWwYfvCo/view?usp=sharing\">🔗 Link to Test Results</a></p><p>4/15/24 | Yarra Valley, Salmon (Roe) | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/10D6Dw7UM6bESkA7kXo0mjXJN3SWBk1IE/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Yarra Valley, Salmon (Roe) | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/10D6Dw7UM6bESkA7kXo0mjXJN3SWBk1IE/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Ecos Shrimp Group, Shrimp | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/11ileLHCPfKtpJcn7PmWEvTs-hxCTYjmn/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Ecos Shrimp Group, Shrimp | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/11ileLHCPfKtpJcn7PmWEvTs-hxCTYjmn/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Caleta Bay, Steelhead | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/11QOUlXCSoad0A7IeomVjuv3HJCcFpihB/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Caleta Bay, Steelhead | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/11QOUlXCSoad0A7IeomVjuv3HJCcFpihB/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Gumusdoga, Branzino or European Seabass | Mercury (ICP-MS) - 0.022 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/16Lv-U5lIlokZ0YaZ11PUncAhsehErbso/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Gumusdoga, Branzino or European Seabass | Mercury (ICP-MS) - 0.022 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/16Lv-U5lIlokZ0YaZ11PUncAhsehErbso/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.04 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/18_a6QdPmNRCzgAPSb4LU0wRq_Qe-MRt6/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.04 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/18_a6QdPmNRCzgAPSb4LU0wRq_Qe-MRt6/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Australis, Barramundi | Mercury (ICP-MS) - 0.059 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1awzV7LUkHdG842D6UYYGpCgwICBaJ8a1/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Australis, Barramundi | Mercury (ICP-MS) - 0.059 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1awzV7LUkHdG842D6UYYGpCgwICBaJ8a1/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Hudson Valley Fisheries, Steelhead | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1g9mLm14pDQcdvTvlxpPicqBWvUa1NLyG/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Hudson Valley Fisheries, Steelhead | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1g9mLm14pDQcdvTvlxpPicqBWvUa1NLyG/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1HV67IAVvDWxsWRJ7Dkf_tBkAJpuYMGxf/view?usp=sharing\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1HV67IAVvDWxsWRJ7Dkf_tBkAJpuYMGxf/view?usp=sharing\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.047 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1jLXg3TvemjKhdoYEMicSuZPWgXBrd2Qw/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.047 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1jLXg3TvemjKhdoYEMicSuZPWgXBrd2Qw/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.022 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1Kogh5OXq1Rx7uCBBe6cQYkwGWMjXZ-0A/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.022 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1Kogh5OXq1Rx7uCBBe6cQYkwGWMjXZ-0A/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.024 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1N6rEkw5Ygz7lF6qUMWyBHbKGLEhkyJ2x/view?usp=drive_link\"> 🔗 Link to Test Results</a>4</p><p>/15/24 | Ora King, Salmon (Roe) | Mercury (ICP-MS) - 0.024 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1N6rEkw5Ygz7lF6qUMWyBHbKGLEhkyJ2x/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1NuHOMxLqeHSqOlFIO5n0dPYQ4R0l69bP/view?usp=sharing\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1NuHOMxLqeHSqOlFIO5n0dPYQ4R0l69bP/view?usp=sharing\"> 🔗 Link to Test Results</a></p><p>4/15/24 | Yarra Valley, Salmon (Roe) | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1pMdw_iAYM0RILO5PrTmG7FAJYlWl_hGZ/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1_0JP-3WTIf5TWRnkvFNy5AtNZ8K3U712/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1_0JP-3WTIf5TWRnkvFNy5AtNZ8K3U712/view?usp=drive_link\"> 🔗 Link to Test Results</a>6/6/23 | Australis, Barramundi | Mercury (ICP-MS) - 0.02 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1_taPTVH5uhxuAovjAkOEEsxFeUJ8E84q/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Open Blue, Cobia | Mercury (ICP-MS) - 0.17 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/10o6fB2JtZzOY5_kM7Qvkuj14Wjdt8bAb/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Open Blue, Cobia | Mercury (ICP-MS) - 0.17 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/10o6fB2JtZzOY5_kM7Qvkuj14Wjdt8bAb/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish | Mercury (ICP-MS) - 0.068 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/12PEbmlNHwliTm3lYXzpixcL46kzw4HyL/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish | Mercury (ICP-MS) - 0.027 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/12PEbmlNHwliTm3lYXzpixcL46kzw4HyL/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Australis, Barramundi | Mercury (ICP-MS) - 0.036 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/17AjXURE8TmZ-KUNNKOTMFLAGc10Ec6sg/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Cleanseas, Yellowtail, Hiramasa, or Kingfish | Mercury (ICP-MS) - 0.039 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/17glKMPhvhWsNTRpZyS9D0aamO0sMmv3d/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Australis, Barramundi | Mercury (ICP-MS) - 0.05 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/19sKcIFkTPCaeMIssdLHA8DAqcocgdVaV/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.012 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1Ftlbhe6ziK19Ti3_dArcB58iFlz4lwzX/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.012 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1Ftlbhe6ziK19Ti3_dArcB58iFlz4lwzX/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Open Blue, Cobia | Mercury (ICP-MS) - 0.158 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1gcVkO4DqTd1XPJI8aCKW3wT4N9oPPy_a/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Open Blue, Cobia | Mercury (ICP-MS) - 0.158 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1gcVkO4DqTd1XPJI8aCKW3wT4N9oPPy_a/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1H47yUXv5CE1sEN01V0znybpqbfKTq3o2/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1H47yUXv5CE1sEN01V0znybpqbfKTq3o2/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Cleanseas, Yellowtail, Hiramasa, or Kingfish | Mercury (ICP-MS) - 0.068 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1hblf9MCC8OYAy3-UevREl1pCIl7rnS8a/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.041 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1HBTn5JEMy8-KjKZ1Ag_uFoXQTUOMSiND/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.043 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1iZf71odzDAniEo67D2LRbipY3i0lTSxB/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Open Blue, Cobia | Mercury (ICP-MS) - 0.162 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1JoZAEiviieugSyjyBMssiENSa9kVbe4V/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Open Blue, Cobia | Mercury (ICP-MS) - 0.162 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1JoZAEiviieugSyjyBMssiENSa9kVbe4V/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1kLeL2yCqa6DnyCse2YwJqLtvHjgxWO-n/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1kLeL2yCqa6DnyCse2YwJqLtvHjgxWO-n/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Seacorp, Peruvian Scallop | Special-Chemistry-Proj -<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1kLeL2yCqa6DnyCse2YwJqLtvHjgxWO-n/view?usp=drive_link\">🔗 Link to Test Results</a></p><p>6/6/23 | Gumusdoga, Branzino or European Seabass | Mercury (ICP-MS) - 0.025 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1kyKfPu7QTccBw6pXMaPe39GFJnQMN_st/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Open Blue, Cobia | Mercury (ICP-MS) - 0.165 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1lDppezmmqKID9a0LxV1FMQncVxBJbub1/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Open Blue, Cobia | Mercury (ICP-MS) - 0.165 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1lDppezmmqKID9a0LxV1FMQncVxBJbub1/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish | Mercury (ICP-MS) - 0.036 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1sBxznMXavShzUHhtwy028DVpSitoXv-l/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish | Mercury (ICP-MS) - 0.036 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1sBxznMXavShzUHhtwy028DVpSitoXv-l/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1UE15WlCWxFXcUYZl15ZbmRHMpC9YfqLY/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Seacorp, Peruvian Scallop | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1UE15WlCWxFXcUYZl15ZbmRHMpC9YfqLY/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Open Blue, Cobia | Mercury (ICP-MS) - 0.157 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1z9mFfsQabvdW0aywH5WcJ1DXIjB8-CEr/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Open Blue, Cobia | Mercury (ICP-MS) - 0.157 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1z9mFfsQabvdW0aywH5WcJ1DXIjB8-CEr/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>6/6/23 | Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish | Mercury (ICP-MS) - 0.039 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1Zejd-_Xiq7BE1xlCocX_2oMNByihEkCy/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Ecos Shrimp Group, Shrimp | Mercury (ICP-MS) - 0.013 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/11tlxrBucvRxQC1qMJkPsdQmBjGtjh-0n/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Laughing Bird, Shrimp | Mercury (ICP-MS) - 0.013 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/11tlxrBucvRxQC1qMJkPsdQmBjGtjh-0n/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.019 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/18zl4dXmppM1rfKW0kzUEb59_pqXk4MYj/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.019 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/18zl4dXmppM1rfKW0kzUEb59_pqXk4MYj/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.046 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1i_1SYPqu1OGGkrVdRyXHWAkypCcduknA/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Bakkafrost, Atlantic Salmon | Mercury (ICP-MS) - 0.046 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1i_1SYPqu1OGGkrVdRyXHWAkypCcduknA/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.012 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1j0gPTNKHFDy8-JvTTCXxTI_TQfp04TUK/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.012 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1j0gPTNKHFDy8-JvTTCXxTI_TQfp04TUK/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish | Mercury (ICP-MS) - 0.035 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1o_7FAVqRKf0dB1P0RQXfZRGi1MzLw6uN/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Kingfish Zeeland, Yellowtail, Hiramasa, or Kingfish | Mercury (ICP-MS) - 0.035 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1o_7FAVqRKf0dB1P0RQXfZRGi1MzLw6uN/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.013 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1VS97hzBn6fXn51uiaR4Ne10EwrqauGZV/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.013 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1VS97hzBn6fXn51uiaR4Ne10EwrqauGZV/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Unknown, Unknown | Mercury (ICP-MS) - 0.046 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1wBummyxIqrmUW1XqZyTm0POx72ekLJMZ/view?usp=sharing\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Unknown, Unknown | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1wBummyxIqrmUW1XqZyTm0POx72ekLJMZ/view?usp=sharing\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1zRk7g8Y9Nxd3SHvroCBmRp42_3a4usYk/view?usp=drive_link\"> 🔗 Link to Test Results</a></p><p>8/22/23 | Ora King, King Salmon or Chinook Salmon | Mercury (ICP-MS) - 0.01 ppm<a href=\"https://web.archive.org/web/20250215172322/https://drive.google.com/file/d/1zRk7g8Y9Nxd3SHvroCBmRp42_3a4usYk/view?usp=drive_link\"> 🔗 Link to Test Results</a></p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "button_RxpJ3U": {
-          "type": "button",
-          "disabled": true,
-          "settings": {
-            "button_label": "Button label",
-            "button_link": "",
-            "button_style": "primary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": true
-          }
-        }
-      },
-      "block_order": [
-        "heading_EDLM6U",
-        "text_iimjw4",
-        "button_RxpJ3U"
-      ],
-      "disabled": true,
-      "name": "COA Archive",
-      "settings": {
-        "custom-class": "",
-        "section_id": "",
-        "text_alignment": "left",
-        "text_alignment_mobile": "left",
-        "heading": "",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_width": "small",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "button_label": "",
-        "button_link": "",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 72,
-        "padding_bottom": 100,
-        "divider": false,
-        "narrow": true,
-        "rounded": false
-      }
+        "q_often",
+        "q_method",
+        "q_free",
+        "q_hg",
+        "q_serving",
+        "q_not"
+      ]
     }
   },
   "order": [
-    "main-page",
-    "featured_product_VbWXbk",
-    "rich_text_3cTAM6",
-    "multicolumn_with_icons_AWiRnk",
-    "image_with_text_overlay_3mBgMG",
-    "rich_text_CbHqUc",
-    "custom_liquid_EC6PGh",
-    "multicolumn_FgUVWi",
-    "rich_text_KJWGht",
-    "image_with_text_overlay_7CN6iR",
-    "rich_text_zbtNUi",
-    "rich_text_a6tHkk",
-    "image_with_text_overlay_JLqkGy",
-    "omega_map_bKz7ke",
-    "custom_liquid_rxUeUr",
-    "rich_text_cKhFRh"
+    "hero",
+    "lab",
+    "what",
+    "farms",
+    "shop",
+    "founder",
+    "faq"
   ]
 }
