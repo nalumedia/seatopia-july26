@@ -71,13 +71,21 @@
       <script type="application/json" data-cbox-variants>{{ variants_json | strip_newlines }}</script>
       {%- liquid
         assign ob = shop.metafields.custom.omega_by_sku.value
+        comment
+          One entry per variant of every listed product. Unlisted "(Single)" products only resolve when they are
+          published to the online store, so the list also carries the published packs of the same fish; the JS
+          matches a component by exact SKU first, then by species code (third SKU segment) plus size.
+        endcomment
         capture products_json
-          echo '{'
+          echo '['
           for cp in s.component_products
             for cv in cp.variants
               if cv.sku != blank and cp.featured_image != blank
+                echo '{"sku":'
                 echo cv.sku | json
-                echo ':{"img":'
+                echo ',"title":'
+                echo cp.title | json
+                echo ',"img":'
                 echo cp.featured_image | image_url: width: 240 | json
                 echo ',"url":'
                 echo cp.url | json
@@ -85,7 +93,7 @@
               endif
             endfor
           endfor
-          echo '"_":null}'
+          echo 'null]'
         endcapture
         capture omega_json
           echo '{'
@@ -287,8 +295,8 @@
   class CuratedBox extends HTMLElement {
     connectedCallback() {
       try { this.variants = JSON.parse(this.querySelector('[data-cbox-variants]').textContent) || []; } catch (e) { this.variants = []; }
-      const parseMap = (sel) => { try { return JSON.parse(this.querySelector(sel).textContent) || {}; } catch (e) { return {}; } };
-      this.products = parseMap('[data-cbox-products]'); this.omega = parseMap('[data-cbox-omega]');
+      const parseJson = (sel, d) => { try { return JSON.parse(this.querySelector(sel).textContent) || d; } catch (e) { return d; } };
+      this.productList = (parseJson('[data-cbox-products]', []) || []).filter(Boolean); this.omega = parseJson('[data-cbox-omega]', {});
       this.min = parseInt(this.dataset.min || '0', 10);
       const first = this.variants.find((v) => v.available) || this.variants[0] || {};
       this.boxStyle = first.style; this.boxSize = first.size; this.plan = 'subscribe';
@@ -303,6 +311,16 @@
       this.render();
     }
     current() { return this.variants.find((v) => v.style === this.boxStyle && v.size === this.boxSize) || null; }
+    /* Photo for a component: exact SKU, else same species code (SF-XXX-ATS-...) and the same size in the title, else same species. */
+    productFor(sku, size) {
+      const list = this.productList; if (!list.length) return {};
+      const exact = list.find((p) => p.sku === sku); if (exact) return exact;
+      const code = String(sku).split('-')[2] || ''; if (!code) return {};
+      const same = list.filter((p) => String(p.sku).split('-')[2] === code); if (!same.length) return {};
+      const sz = String(size).replace(/\s+/g, '').toLowerCase();
+      const has = (p) => (String(p.title) + ' ' + String(p.url)).replace(/\s+/g, '').toLowerCase().includes(sz);
+      return (sz && same.find(has)) || same[0];
+    }
     bySize(size) { return this.variants.find((v) => v.style === this.boxStyle && v.size === size); }
     render() {
       const v = this.current(); if (!v) return;
@@ -316,8 +334,9 @@
       /* contents */
       const list = this.querySelector('[data-cbox-contents]');
       if (list) list.innerHTML = (v.components || []).map((c) => {
-        const pr = this.products[c.sku] || {}, om = this.omega[c.sku] || {};
+        const om = this.omega[c.sku] || {};
         const size = String(c.name).match(/\(([^)]*)\)/)?.[1] || '';
+        const pr = this.productFor(c.sku, size);
         const per = om.epaDhaMg > 0 ? `${mg(om.epaDhaMg)} mg EPA+DHA${om.servingOz ? ` per ${om.servingOz} oz` : ''}` : '';
         return `<li class="uikit-cbox__item">${pr.img ? `<img src="${esc(pr.img)}" width="56" height="56" loading="lazy" alt="">` : '<span class="uikit-cbox__thumb-empty"></span>'}<span class="uikit-cbox__item-body"><b>${esc(shortName(c.name))}</b><small>${esc(size)}${size ? ' · ' : ''}× ${c.quantity}</small>${per ? `<em>${esc(per)}</em>` : ''}</span></li>`;
       }).join('');
