@@ -64,6 +64,8 @@
 
       {%- render 'recipe-creator-byline', article: article, blog: blog -%}
 
+      {%- render 'recipe-featured-product', article: article -%}
+
       {%- if show_excerpt -%}
         <div class="article-card__bottom rte leading-normal">
           {%- liquid

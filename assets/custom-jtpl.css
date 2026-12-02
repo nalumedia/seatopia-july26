@@ -1408,6 +1408,20 @@ a.recipe-byline__name:hover {
 }
     
 
+/* "Made with {product}" + published EPA+DHA on recipe cards - snippets/recipe-featured-product.liquid */
+.recipe-product { display: flex; align-items: center; gap: 12px; margin: 0; line-height: 1.3; }
+.recipe-product__img { flex: none; }
+.recipe-product__img img { display: block; width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: #f3f1ed; }
+.recipe-product__body { display: grid; gap: 3px; min-width: 0; }
+.recipe-product__made { margin: 0; font-size: 14px; }
+.recipe-product__made a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #bb8f50; }
+.recipe-product__made a:hover { color: #bb8f50; }
+.recipe-product__omega { margin: 0; font-size: 13px; opacity: .85; }
+.recipe-product__omega strong { font-weight: 600; color: #bb8f50; }
+.recipe-product__note { opacity: .7; }
+.blog-collage .article-card:nth-child(1):not(.without-image) .recipe-product__omega strong { color: #e4c48a; }
+.blog-collage .article-card:nth-child(1):not(.without-image) .recipe-product__made a { text-decoration-color: #e4c48a; }
+
 /* "Featured in the … guide" on recipe cards - snippets/recipe-guide-feature.liquid */
 .recipe-guide-feature { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; line-height: 1.4; color: #5c5c5c; }
 .recipe-guide-feature svg { flex: none; color: #bb8f50; }

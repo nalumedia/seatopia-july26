@@ -1,0 +1,49 @@
+{%- comment -%}
+  "Made with {product}" unit on recipe cards, with the product's published EPA+DHA figure (Ryan, 2026-12-01).
+
+  Reads the article metafield custom.featured_product (product reference; Content > Blog posts > the
+  recipe > Metafields > Featured product). The figure comes from the shop metafield
+  custom.nutrition_by_sku, the one source every omega surface reads (scripts/nutrition), keyed by the
+  product's first available variant SKU: EPA+DHA per unit sold ÷ servings per unit = per serving.
+  The serving size is read from the record's name ("Ora King, King Salmon (8.5oz)").
+
+  Claims guide §8.8: a published result in the three-part format - figure, basis ("as tested"), and
+  the variance sentence in the same visual unit. Renders nothing without a product; the figure line
+  is left out when the SKU has no lab record.
+
+  Accepts:
+  - article: {Object} Article Liquid object
+
+  Styles live in assets/custom-jtpl.css (.recipe-product).
+{%- endcomment -%}
+{%- assign fp = article.metafields.custom.featured_product.value -%}
+{%- if fp != blank and fp.title != blank -%}
+  {%- liquid
+    assign fp_v = fp.selected_or_first_available_variant
+    assign fp_nb = shop.metafields.custom.nutrition_by_sku.value
+    assign fp_mg = ''
+    assign fp_oz = ''
+    if fp_nb and fp_v.sku != blank and fp_nb[fp_v.sku].epaDhaMg
+      assign fp_rec = fp_nb[fp_v.sku]
+      assign fp_serv = fp_rec.servings | default: 1
+      if fp_serv < 1
+        assign fp_serv = 1
+      endif
+      assign fp_mg = fp_rec.epaDhaMg | divided_by: fp_serv | round | times: 100 | money_without_currency | split: '.' | first
+      if fp_rec.name contains '('
+        assign fp_oz = fp_rec.name | split: '(' | last | remove: ')' | replace: 'oz', ' oz' | strip
+      endif
+    endif
+  -%}
+  <div class="recipe-product">
+    {%- if fp.featured_image -%}
+      <a class="recipe-product__img" href="{{ fp.url }}" tabindex="-1" aria-hidden="true">{{ fp.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 44, height: 44, alt: '' }}</a>
+    {%- endif -%}
+    <div class="recipe-product__body">
+      <p class="recipe-product__made">Made with <a href="{{ fp.url }}">{{ fp.title | escape }}</a></p>
+      {%- if fp_mg != '' -%}
+        <p class="recipe-product__omega"><strong>{{ fp_mg }} mg</strong> EPA+DHA{% if fp_oz != '' %} per {{ fp_oz }} serving{% else %} per serving{% endif %}, as tested. <span class="recipe-product__note">Values vary by sample and season.</span></p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

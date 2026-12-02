@@ -215,7 +215,7 @@
           endif
         endfor
       endfor
-      assign freq_days_arr = freq_days_all | remove_first: ',' | split: ','
+      assign freq_days_arr = freq_days_all | remove_first: ',' | split: ',' | uniq
       assign freq_days_text = ''
       if freq_days_arr.size == 1
         assign freq_days_text = freq_days_arr.first | append: ' days'
