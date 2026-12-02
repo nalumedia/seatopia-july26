@@ -270,20 +270,7 @@
               <span class="plan-toggle__select plan-toggle__select--single">{{ freq_name_list.first | default: plan_terms | escape }}</span>
             {%- endif -%}
           </label>
-          {%- comment -%}
-            Benefits: the product page's subscribe copy (snippets/rtx-pdp.liquid), with two
-            claims-guide changes. "Clean seafood" -> "seafood you can trust" (bare "clean" is an
-            unqualified benefit claim, 8.2; "Seafood you can trust" is green, 4.A). The member
-            gifts line shows only while the member rewards campaign switch is on (rule 11:
-            never promote an offer that is not live).
-          {%- endcomment -%}
-          <ul class="plan-toggle__perks">
-            {%- if settings.member_rewards_active -%}
-              <li>Free member gifts, rewards &amp; access to exclusive products 🎁</li>
-            {%- endif -%}
-            <li>Make seafood you can trust a regular part of how you eat</li>
-            <li>Easily manage your subscription in your member portal. Pause, skip, or cancel anytime.</li>
-          </ul>
+          {%- comment -%} The benefits now live in the .plan-toggle__why strip under both options (2026-12-01). {%- endcomment -%}
         </div>
       {%- else -%}
         <div class="plan-toggle__opt is-locked" aria-disabled="true">
