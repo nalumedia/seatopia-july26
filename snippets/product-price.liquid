@@ -99,7 +99,11 @@
   {%- endfor -%}
 
   <span class="price__regular whitespace-nowrap ---test-price---">
-    {%- if selling_price  and product.title != 'Welcome to Seatopia Bundle'-%}
+    {%- comment -%}
+      The box builder (skip_to_price) adds the one-time variant to the cart, so its cards show the one-time price;
+      the subscription price would not match the builder's total or the cart.
+    {%- endcomment -%}
+    {%- if selling_price and product.title != 'Welcome to Seatopia Bundle' and skip_to_price != true -%}
       {%- if settings.currency_code_enabled -%}
        {% if target == product and product.price_varies %}<span class="cprice__regular whitespace-nowrap"><small>From </small></span>{% endif %}{{ selling_price | money_with_currency }}
       {%- else -%}
