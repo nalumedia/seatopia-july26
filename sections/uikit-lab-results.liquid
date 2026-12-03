@@ -206,7 +206,7 @@
     mpPill(p) {
       const m = p.microplastics || {}; const cls = m.status === 'nd' ? 'nd' : m.status === 'tested' ? 'tested' : 'none';
       const label = m.status === 'nd' ? 'No microplastics detected' : m.status === 'tested' ? 'Microplastics tested' : 'No microplastics certificate on file';
-      return m.url ? `<a class="uikit-lab__mp uikit-lab__mp--${cls}" href="${esc(m.url)}" target="_blank" rel="noopener">${label} · PDF</a>` : `<span class="uikit-lab__mp uikit-lab__mp--${cls}">${label}</span>`;
+      return m.url ? `<a class="uikit-lab__mp uikit-lab__mp--${cls}" href="${esc(m.url)}" target="_blank" rel="noopener">${label} · Certificate of Analysis (COA)</a>` : `<span class="uikit-lab__mp uikit-lab__mp--${cls}">${label}</span>`;
     }
     render() {
       const rows = this.querySelector('[data-lab-rows]');
@@ -254,7 +254,7 @@
       box.innerHTML = this.products.map((p) => {
         const m = p.microplastics || {};
         const mpLine = m.url
-          ? `<div class="uikit-lab__cert-line"><span><b>Microplastics</b> · ${esc(m.lab || 'EMSL')}${m.lot ? ' · Lot ' + esc(m.lot) : ''}<br>${esc(m.status === 'nd' ? 'No microplastics detected' : (m.result || 'Tested; see the certificate'))}</span><a class="uikit-lab__cert-btn" href="${esc(m.url)}" target="_blank" rel="noopener">Certificate (PDF)</a></div>`
+          ? `<div class="uikit-lab__cert-line"><span><b>Microplastics</b> · ${esc(m.lab || 'EMSL')}${m.lot ? ' · Lot ' + esc(m.lot) : ''}<br>${esc(m.status === 'nd' ? 'No microplastics detected' : (m.result || 'Tested; see the certificate'))}</span><a class="uikit-lab__cert-btn" href="${esc(m.url)}" target="_blank" rel="noopener">Certificate of Analysis (COA)</a></div>`
           : `<div class="uikit-lab__cert-line"><span><b>Microplastics</b><br>No certificate on file for this product.</span></div>`;
         const panelLine = p.edacious
           ? `<div class="uikit-lab__cert-line"><span><b>Nutrient panel</b> · Edacious · ${p.n} sample${p.n === 1 ? '' : 's'}<br>135 to 142 analytes, results completed through 2026</span><button type="button" class="uikit-lab__cert-btn" data-lab-panel>View panel</button></div><div class="uikit-lab__embed" hidden><div data-edacious-product='${JSON.stringify({ brand: 'seatopia', product: p.slug, config: p.edacious })}'></div></div>`
