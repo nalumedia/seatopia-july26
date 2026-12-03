@@ -70,7 +70,9 @@
       "type": "web-gallery",
       "settings": {
         "height": 300,
-        "tone": "white"
+        "tone": "white",
+        "marquee": true,
+        "marquee_speed": 60
       },
       "blocks": {
         "g1": {
