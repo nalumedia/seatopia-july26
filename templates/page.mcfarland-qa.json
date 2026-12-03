@@ -413,6 +413,172 @@
         "parallax_direction": "vertical",
         "list_tag": "newsletter,mcfarland-page"
       }
+    },
+    "compare": {
+      "type": "uikit-omega-compare",
+      "settings": {
+        "eyebrow": "Across the Seatopia portfolio",
+        "heading": "How McFarland stacks up.",
+        "text": "<p>Every product we sell is third-party lab tested, and every result is published. Here is EPA+DHA on one basis, 6 oz, for McFarland's trout and the rest of the portfolio.</p>",
+        "per_oz": 6,
+        "footnote": "<p>Per 6 oz, calculated from each product's mean across Edacious samples, as tested. Values vary by sample and season. Serving sizes differ by product; the 6 oz basis is for comparison only.</p>",
+        "show_references": false,
+        "anchor": "compare"
+      },
+      "blocks": {
+        "p1": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-MCF-RBT-BLK-001",
+            "label": "Rainbow Trout Hot Dogs",
+            "detail": "McFarland Springs",
+            "highlight": true
+          }
+        },
+        "p2": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-MCF-RBT-SHP-001",
+            "label": "Trout Fillets",
+            "detail": "McFarland Springs",
+            "highlight": true
+          }
+        },
+        "p3": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-OKS-KGS-SHP-001",
+            "label": "King Salmon",
+            "detail": "Ora King",
+            "highlight": false
+          }
+        },
+        "p4": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-MCA-KGS-SHP-001",
+            "label": "Alpine King Salmon",
+            "detail": "Mt. Cook",
+            "highlight": false
+          }
+        },
+        "p5": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-BAK-ATS-SHP-002",
+            "label": "Atlantic Salmon",
+            "detail": "Bakkafrost",
+            "highlight": false
+          }
+        },
+        "p6": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-CLB-STT-SHP-009",
+            "label": "Steelhead",
+            "detail": "Caleta Bay",
+            "highlight": false
+          }
+        },
+        "p7": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-EST-BRE-SHP-001",
+            "label": "Sea Bream",
+            "detail": "Esteros Lubimar",
+            "highlight": false
+          }
+        },
+        "p8": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-EST-BRZ-SHP-001",
+            "label": "Branzino",
+            "detail": "Esteros Lubimar",
+            "highlight": false
+          }
+        },
+        "p9": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-KFC-YLT-SHP-001",
+            "label": "Yellowtail",
+            "detail": "The Kingfish Company",
+            "highlight": false
+          }
+        },
+        "p10": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-SIC-RBT-BLK-005",
+            "label": "Smoked Trout Fillets",
+            "detail": "Smoke in Chimneys",
+            "highlight": false
+          }
+        },
+        "p11": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-AUS-BRM-SHP-001",
+            "label": "Barramundi",
+            "detail": "Australis",
+            "highlight": false
+          }
+        },
+        "p12": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-SEC-SCL-SHP-009",
+            "label": "Scallops",
+            "detail": "Seacorp",
+            "highlight": false
+          }
+        },
+        "p13": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-TAR-BTS-SHP-001",
+            "label": "Black Tiger Shrimp",
+            "detail": "Tarakan",
+            "highlight": false
+          }
+        },
+        "r_beef": {
+          "type": "reference",
+          "settings": {
+            "label": "Grass-fed beef",
+            "detail": "Ground, raw",
+            "value_mg": 2,
+            "source": "USDA FoodData Central, FDC 168608 (beef, grass-fed, ground, raw): 1 mg EPA and 0 mg DHA per 100 g."
+          }
+        },
+        "r_egg": {
+          "type": "reference",
+          "settings": {
+            "label": "Egg",
+            "detail": "One large egg, not omega-3 enriched",
+            "value_mg": 29,
+            "source": "USDA FoodData Central, FDC 171287 (egg, whole, raw, fresh): 58 mg DHA per 100 g, per 50 g egg. Per egg, not per 6 oz."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "r_beef",
+        "r_egg"
+      ]
     }
   },
   "order": [
@@ -423,6 +589,7 @@
     "fish",
     "shop",
     "panels",
+    "compare",
     "recipes",
     "faq",
     "map",
