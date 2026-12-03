@@ -4,9 +4,9 @@
       "type": "custom-liquid",
       "settings": {
         "section_id": "lp-hero",
-        "liquid": "{%- comment -%} T-004 · QMN LP challenger C hero. Template-only: kit classes, no section change. {%- endcomment -%}\n{%- render 'uikit-fonts' -%}\n{{ 'uikit.css' | asset_url | stylesheet_tag }}\n{%- liquid\n  assign jm_count = shop.metafields.judgeme.all_reviews_count | plus: 0\n  assign jm_rating = shop.metafields.judgeme.all_reviews_rating | plus: 0.0\n  assign jm_count_fmt = jm_count | times: 100 | money_without_currency | split: '.' | first\n  assign hero_img = images['hyman-uikit-hand-roll-hero.jpg']\n\n  comment\n    Price per portion across the Build Your Box collection: a variant titled \"N-Pack\" holds N portions.\n    The builder adds one-time items, so the headline is the lowest one-time price per portion; the note beneath\n    carries the lowest Subscribe and Save plan price (first selling plan allocation), which the cart can switch to.\n    Condiments and single jars have no \"-Pack\" title, so they are skipped; so are unavailable and zero-priced variants.\n  endcomment\n  assign pp_min = 0\n  assign pp_sub_min = 0\n  for p in collections['build-your-own-box'].products\n    for v in p.variants\n      if v.available != true or v.price <= 0\n        continue\n      endif\n      unless v.title contains '-Pack'\n        continue\n      endunless\n      assign n = v.title | split: '-Pack' | first | plus: 0\n      if n <= 0\n        continue\n      endif\n      assign pp = v.price | divided_by: n\n      if pp_min == 0 or pp < pp_min\n        assign pp_min = pp\n      endif\n      assign spa = v.selling_plan_allocations | first\n      if spa and spa.price > 0\n        assign pps = spa.price | divided_by: n\n        if pp_sub_min == 0 or pps < pp_sub_min\n          assign pp_sub_min = pps\n        endif\n      endif\n    endfor\n  endfor\n  assign pp_head = pp_min\n  if pp_head > 0\n    assign pp_label = pp_head | money\n    assign cta_label = 'Build Your Box - From ' | append: pp_label | append: ' / Portion'\n  else\n    assign cta_label = 'Build Your Box'\n  endif\n-%}\n<div class=\"uikit lpc-hero\">\n  <div class=\"lpc-hero__copy\">\n    <h1 class=\"uikit-h1 lpc-hero__h1\">Sashimi-grade seafood, third-party lab tested and delivered.</h1>\n    <p class=\"uikit-body-m lpc-hero__sub\">Every supplier is third-party tested for nutrition, mercury and microplastics, and every result is published.</p>\n    <ul class=\"lpc-hero__chips\" role=\"list\">\n      <li class=\"uikit-label-s lpc-hero__chip\">Nutrition tested and published</li>\n      <li class=\"uikit-label-s lpc-hero__chip\">Tested to &le; 0.1 ppm mercury</li>\n      <li class=\"uikit-label-s lpc-hero__chip\">Sashimi-grade</li>\n    </ul>\n    {%- if jm_count > 0 -%}\n      <p class=\"uikit-body-s lpc-hero__rating\"><span class=\"lpc-hero__stars\" aria-hidden=\"true\">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>{{ jm_rating | round: 2 }}</b> from {{ jm_count_fmt }} reviews</p>\n    {%- endif -%}\n    <div class=\"lpc-hero__ctas\">\n      <a class=\"uikit-btn uikit-btn--primary lpc-hero__cta\" href=\"#lp-bundle\" data-lpc-cta>{{ cta_label }}</a>\n      {%- if pp_sub_min > 0 and pp_sub_min < pp_min -%}\n        <p class=\"uikit-body-s lpc-hero__note\">Subscribe &amp; Save in your cart: from {{ pp_sub_min | money }} / portion.</p>\n      {%- endif -%}\n      <a class=\"uikit-body-s lpc-hero__alt\" href=\"/pages/curated-boxes\">or start with a curated box</a>\n    </div>\n  </div>\n  {%- if hero_img -%}\n    <div class=\"uikit-media lpc-hero__media\">\n      {{ hero_img | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 50vw, 100vw', widths: '480,720,960,1200,1600', alt: 'A salmon and avocado hand roll, held in one hand over a wooden board' }}\n    </div>\n  {%- endif -%}\n</div>\n\n{%- comment -%} Slim bar: mobile and tablet only, appears once the hero button has scrolled out of view. {%- endcomment -%}\n<div class=\"uikit lpc-bar\" data-lpc-bar aria-hidden=\"true\">\n  <span class=\"uikit-body-s lpc-bar__text\">{% if pp_head > 0 %}From <b>{{ pp_label }}</b> / portion{% else %}Lab-tested seafood, delivered{% endif %}</span>\n  <a class=\"uikit-btn uikit-btn--primary uikit-btn--s lpc-bar__btn\" href=\"#lp-bundle\">Build your box</a>\n</div>\n\n<style>\n  /* Minimal header on this landing page: logo, nav and cart only. No \"Try it now\" pill, sign-in line or call-to-order line. */\n  .header__cta, .header__utility, .header__phone { display: none !important; }\n\n  .lpc-hero { display: grid; gap: 28px; padding: 20px 0 36px; }\n  .lpc-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }\n  .uikit .lpc-hero__h1 { margin: 0; max-width: 14ch; font-size: clamp(38px, 10vw, 44px); }\n  .uikit .lpc-hero__sub { margin: 0; max-width: 34ch; color: var(--uk-heading); }\n  .lpc-hero__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }\n  .uikit .lpc-hero__chip { display: inline-flex; align-items: center; min-height: 32px; padding: 6px 12px; border: 1px solid var(--uk-gold); border-radius: var(--uk-radius-pill); color: var(--uk-heading); font-size: 13px; }\n  .uikit .lpc-hero__rating { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--uk-heading); }\n  .lpc-hero__stars { color: var(--uk-gold); letter-spacing: 2px; }\n  .lpc-hero__ctas { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }\n  .uikit .lpc-hero__cta { width: 100%; max-width: 420px; }\n  .uikit .lpc-hero__note { margin: 0; color: var(--uk-muted); font-size: 13px; }\n  .uikit .lpc-hero__alt { color: var(--uk-heading); text-decoration: underline; text-underline-offset: 3px; }\n  .lpc-hero__media { aspect-ratio: 3 / 2; height: auto; }\n  @media (min-width: 990px) {\n    .lpc-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 56px; padding: 48px 0 64px; }\n    .uikit .lpc-hero__h1 { font-size: clamp(44px, 4.4vw, 60px); max-width: 16ch; }\n    .uikit .lpc-hero__sub { max-width: 44ch; }\n    .uikit .lpc-hero__chip { font-size: 14px; }\n    .lpc-hero__media { aspect-ratio: 4 / 3; }\n  }\n\n  .lpc-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid var(--uk-rule); box-shadow: 0 -8px 24px rgba(46,75,89,.10); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transform: translateY(110%); transition: transform .3s ease; }\n  .lpc-bar.is-on { transform: none; }\n  .uikit .lpc-bar__text { margin: 0; color: var(--uk-heading); }\n  .uikit .lpc-bar__btn { min-width: 0; padding-inline: 20px; white-space: nowrap; }\n  @media (min-width: 990px) { .lpc-bar { display: none; } }\n  @media (prefers-reduced-motion: reduce) { .lpc-bar { transition: none; } }\n  html { scroll-behavior: smooth; }\n</style>\n<script>\n  (function () {\n    var cta = document.querySelector('[data-lpc-cta]'), bar = document.querySelector('[data-lpc-bar]');\n    if (!cta || !bar || !('IntersectionObserver' in window)) return;\n    var heroGone = false, bundleDone = false, bundle = null;\n    function sync() {\n      var on = heroGone && !bundleDone && window.innerWidth < 990;\n      bar.classList.toggle('is-on', on);\n      bar.setAttribute('aria-hidden', on ? 'false' : 'true');\n    }\n    new IntersectionObserver(function (es) {\n      es.forEach(function (e) { heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; });\n      sync();\n    }, { threshold: 0 }).observe(cta);\n    function watchBundle() {\n      bundle = document.getElementById('lp-bundle');\n      if (!bundle) return;\n      /* Hide the bar once the bundle's own sidebar (its Add to cart) is on screen, so the two never stack. */\n      var side = bundle.querySelector('.product-bundle__sidebar');\n      if (!side) return;\n      new IntersectionObserver(function (es) {\n        es.forEach(function (e) { bundleDone = e.isIntersecting; });\n        sync();\n      }, { threshold: 0.2 }).observe(side);\n    }\n    /* The bundle section is parsed after this script, so wait for the document before looking for it. */\n    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchBundle); else watchBundle();\n    window.addEventListener('resize', sync);\n  })();\n</script>",
+        "liquid": "{%- comment -%} T-004 · QMN LP challenger C hero. Template-only: kit classes, no section change. {%- endcomment -%}\n{%- render 'uikit-fonts' -%}\n{{ 'uikit.css' | asset_url | stylesheet_tag }}\n{%- liquid\n  assign jm_count = shop.metafields.judgeme.all_reviews_count | plus: 0\n  assign jm_rating = shop.metafields.judgeme.all_reviews_rating | plus: 0.0\n  assign jm_count_fmt = jm_count | times: 100 | money_without_currency | split: '.' | first\n  assign hero_img = images['hyman-uikit-hand-roll-hero.jpg']\n\n  comment\n    Price per portion across the Build Your Box collection: a variant titled \"N-Pack\" holds N portions.\n    The headline is the lowest Subscribe and Save price per portion (first selling plan allocation), which the\n    builder's Subscribe & Save toggle gives; it falls back to the lowest one-time price when no plan price exists.\n    Same collection as the build-a-box section below (bab_c).\n    Condiments and single jars have no \"-Pack\" title, so they are skipped; so are unavailable and zero-priced variants.\n  endcomment\n  assign pp_min = 0\n  assign pp_sub_min = 0\n  for p in collections['build-your-own-box-copy'].products\n    for v in p.variants\n      if v.available != true or v.price <= 0\n        continue\n      endif\n      unless v.title contains '-Pack'\n        continue\n      endunless\n      assign n = v.title | split: '-Pack' | first | plus: 0\n      if n <= 0\n        continue\n      endif\n      assign pp = v.price | divided_by: n\n      if pp_min == 0 or pp < pp_min\n        assign pp_min = pp\n      endif\n      assign spa = v.selling_plan_allocations | first\n      if spa and spa.price > 0\n        assign pps = spa.price | divided_by: n\n        if pp_sub_min == 0 or pps < pp_sub_min\n          assign pp_sub_min = pps\n        endif\n      endif\n    endfor\n  endfor\n  assign pp_head = pp_min\n  if pp_sub_min > 0 and pp_sub_min < pp_min\n    assign pp_head = pp_sub_min\n  endif\n  assign bab_anchor = '#shopify-section-' | append: section.id | replace: '__hero_c', '__bab_c'\n  if pp_head > 0\n    assign pp_label = pp_head | money\n    assign cta_label = 'Build Your Box - From ' | append: pp_label | append: ' / Portion'\n  else\n    assign cta_label = 'Build Your Box'\n  endif\n-%}\n<div class=\"uikit lpc-hero\">\n  <div class=\"lpc-hero__copy\">\n    <h1 class=\"uikit-h1 lpc-hero__h1\">Sashimi-grade seafood, third-party lab tested and delivered.</h1>\n    <p class=\"uikit-body-m lpc-hero__sub\">Every supplier is third-party tested for nutrition, mercury and microplastics, and every result is published.</p>\n    <ul class=\"lpc-hero__chips\" role=\"list\">\n      <li class=\"uikit-label-s lpc-hero__chip\">Nutrition tested and published</li>\n      <li class=\"uikit-label-s lpc-hero__chip\">Tested to &le; 0.1 ppm mercury</li>\n      <li class=\"uikit-label-s lpc-hero__chip\">Sashimi-grade</li>\n    </ul>\n    {%- if jm_count > 0 -%}\n      <p class=\"uikit-body-s lpc-hero__rating\"><span class=\"lpc-hero__stars\" aria-hidden=\"true\">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>{{ jm_rating | round: 2 }}</b> from {{ jm_count_fmt }} reviews</p>\n    {%- endif -%}\n    <div class=\"lpc-hero__ctas\">\n      <a class=\"uikit-btn uikit-btn--primary lpc-hero__cta\" href=\"{{ bab_anchor }}\" data-lpc-cta>{{ cta_label }}</a>\n      <a class=\"uikit-body-s lpc-hero__alt\" href=\"/pages/curated-boxes\">or start with a curated box</a>\n    </div>\n  </div>\n  {%- if hero_img -%}\n    <div class=\"uikit-media lpc-hero__media\">\n      {{ hero_img | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 50vw, 100vw', widths: '480,720,960,1200,1600', alt: 'A salmon and avocado hand roll, held in one hand over a wooden board' }}\n    </div>\n  {%- endif -%}\n</div>\n\n{%- comment -%} Slim bar: mobile and tablet only, appears once the hero button has scrolled out of view. {%- endcomment -%}\n<div class=\"uikit lpc-bar\" data-lpc-bar aria-hidden=\"true\">\n  <span class=\"uikit-body-s lpc-bar__text\">{% if pp_head > 0 %}From <b>{{ pp_label }}</b> / portion{% else %}Lab-tested seafood, delivered{% endif %}</span>\n  <a class=\"uikit-btn uikit-btn--primary uikit-btn--s lpc-bar__btn\" href=\"{{ bab_anchor }}\">Build your box</a>\n</div>\n\n<style>\n  /* Minimal header on this landing page: logo, nav and cart only. No \"Try it now\" pill, sign-in line or call-to-order line. */\n  .header__cta, .header__utility, .header__phone { display: none !important; }\n\n  .lpc-hero { display: grid; gap: 28px; padding: 20px 0 36px; }\n  .lpc-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }\n  .uikit .lpc-hero__h1 { margin: 0; max-width: 14ch; font-size: clamp(38px, 10vw, 44px); }\n  .uikit .lpc-hero__sub { margin: 0; max-width: 34ch; color: var(--uk-heading); }\n  .lpc-hero__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }\n  .uikit .lpc-hero__chip { display: inline-flex; align-items: center; min-height: 32px; padding: 6px 12px; border: 1px solid var(--uk-gold); border-radius: var(--uk-radius-pill); color: var(--uk-heading); font-size: 13px; }\n  .uikit .lpc-hero__rating { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--uk-heading); }\n  .lpc-hero__stars { color: var(--uk-gold); letter-spacing: 2px; }\n  .lpc-hero__ctas { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }\n  .uikit .lpc-hero__cta { width: 100%; max-width: 420px; }\n  .uikit .lpc-hero__alt { color: var(--uk-heading); text-decoration: underline; text-underline-offset: 3px; }\n  .lpc-hero__media { aspect-ratio: 3 / 2; height: auto; }\n  @media (min-width: 990px) {\n    .lpc-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 56px; padding: 48px 0 64px; }\n    .uikit .lpc-hero__h1 { font-size: clamp(44px, 4.4vw, 60px); max-width: 16ch; }\n    .uikit .lpc-hero__sub { max-width: 44ch; }\n    .uikit .lpc-hero__chip { font-size: 14px; }\n    .lpc-hero__media { aspect-ratio: 4 / 3; }\n  }\n\n  .lpc-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid var(--uk-rule); box-shadow: 0 -8px 24px rgba(46,75,89,.10); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transform: translateY(110%); transition: transform .3s ease; }\n  .lpc-bar.is-on { transform: none; }\n  .uikit .lpc-bar__text { margin: 0; color: var(--uk-heading); }\n  .uikit .lpc-bar__btn { min-width: 0; padding-inline: 20px; white-space: nowrap; }\n  @media (min-width: 990px) { .lpc-bar { display: none; } }\n  @media (prefers-reduced-motion: reduce) { .lpc-bar { transition: none; } }\n  html { scroll-behavior: smooth; }\n</style>\n<script>\n  (function () {\n    var cta = document.querySelector('[data-lpc-cta]'), bar = document.querySelector('[data-lpc-bar]');\n    if (!cta || !bar || !('IntersectionObserver' in window)) return;\n    var heroGone = false, bundleDone = false, bundle = null;\n    function sync() {\n      var on = heroGone && !bundleDone && window.innerWidth < 990;\n      bar.classList.toggle('is-on', on);\n      bar.setAttribute('aria-hidden', on ? 'false' : 'true');\n    }\n    new IntersectionObserver(function (es) {\n      es.forEach(function (e) { heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; });\n      sync();\n    }, { threshold: 0 }).observe(cta);\n    function watchBundle() {\n      bundle = document.querySelector('[id$=\"__bab_c\"]');\n      if (!bundle) return;\n      /* Hide the bar once the bundle's own sidebar (its Add to cart) is on screen, so the two never stack. */\n      var side = bundle.querySelector('.bab__aside');\n      if (!side) return;\n      new IntersectionObserver(function (es) {\n        es.forEach(function (e) { bundleDone = e.isIntersecting; });\n        sync();\n      }, { threshold: 0.2 }).observe(side);\n    }\n    /* The bundle section is parsed after this script, so wait for the document before looking for it. */\n    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchBundle); else watchBundle();\n    window.addEventListener('resize', sync);\n  })();\n</script>",
         "color_text": "",
-        "color_background": "",
+        "color_background": "#f8f6f3",
         "gradient_background": "",
         "color_button_text": "",
         "color_button_background": "",
@@ -76,66 +76,31 @@
         "b_oc"
       ]
     },
-    "proof_link_c": {
-      "type": "custom-liquid",
+    "bab_c": {
+      "type": "build-a-box",
       "settings": {
-        "section_id": "",
-        "liquid": "{%- comment -%} T-004 · proof link under the benefits band. {%- endcomment -%}\n<p class=\"lpc-proof\">\n  <a class=\"lpc-proof__link\" href=\"/pages/why-clean-seafood-matters\">See the lab results (COA)\n    <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 8h12M14 8l-4.667-4.667M14 8l-4.667 4.667\"/></svg>\n  </a>\n  <span class=\"lpc-proof__src\">Third-party Certificates of Analysis from Edacious and EMSL.</span>\n</p>\n<style>\n  .lpc-proof { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; margin: 0; padding: 0; text-align: center; font-family: \"DM Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 14px; line-height: 1.4; color: #2e4b59; }\n  .lpc-proof__link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #2e4b59; text-decoration: underline; text-underline-offset: 3px; }\n  .lpc-proof__src { color: #6f6f6f; }\n</style>",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 0,
-        "padding_bottom": 28,
-        "divider": false,
-        "narrow": false,
-        "rounded": false
-      }
-    },
-    "product_bundle_Ug7NE9": {
-      "type": "product-bundle",
-      "custom_css": [],
-      "settings": {
-        "section_id": "lp-bundle",
-        "collection": "build-your-own-box",
+        "collection": "build-your-own-box-copy",
         "products": [],
-        "product_limit": 12,
+        "sku_allowlist": "",
         "columns": 3,
-        "columns_mobile": "1",
-        "minimum_quantity": 4,
-        "maximum_quantity": 12,
-        "prevent_duplicate_products": false,
-        "allow_quantity_change": true,
-        "quantity_increment": "1",
-        "quantity_minimum": "1",
-        "quantity_maximum": "",
-        "show_variant_labels": true,
-        "picker_type": "button",
-        "enable_color_swatches": true,
-        "color_swatch_type": "color",
-        "heading": "Build Your Box",
-        "heading_size": "lg:text-3xl text-2xl",
-        "heading_alignment": "text-left",
+        "free_shipping_amount": 500,
+        "checkout_label": "Check out",
+        "fine_print": "Taxes and shipping calculated at checkout.",
+        "show_subscribe": true,
+        "subscribe_discount": 10,
+        "heading": "Build Your Own Box",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
         "heading_tag": "h2",
         "subheading": "",
-        "description": "<p>Add 3 or more items to unlock flat rate shipping and a FREE Chef 1:1 Class with your order.</p>",
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
+        "description": "<p>Choose any combination of your favorite seafood. The published EPA+DHA adds up as you build.</p>",
         "color_text": "",
         "color_background": "",
         "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "#ffffff",
-        "color_button_background": "#1c2427",
-        "color_button_gradient": "",
-        "padding_top": 40,
-        "padding_bottom": 40,
+        "padding_top": 120,
+        "padding_bottom": 92,
         "divider": false,
-        "full_width": false,
-        "rounded": false
+        "full_width": false
       }
     },
     "endorsements_c": {
@@ -290,14 +255,32 @@
         "all_reviews_link": "/pages/reviews",
         "all_reviews_label": "Read all reviews"
       }
+    },
+    "recipes_c": {
+      "type": "uikit-recipes",
+      "settings": {
+        "eyebrow": "Recipes",
+        "heading": "Latest from the kitchen",
+        "blog": "seafood-recipes",
+        "limit": 4,
+        "cta_label": "All recipes",
+        "cta_link": "shopify://blogs/seafood-recipes",
+        "class_eyebrow": "Included with every order",
+        "class_heading": "A free cooking class with a member of our culinary team.",
+        "class_text": "Every order comes with a free 1:1 class. Learn how to prepare sushi-grade seafood at home, from the people who cook it every day.",
+        "class_cta_label": "Book your class",
+        "class_cta_link": "shopify://pages/seatopia-member-cooking-classes",
+        "anchor": "recipes",
+        "spacing": "default"
+      }
     }
   },
   "order": [
     "hero_c",
     "benefits_c",
-    "proof_link_c",
-    "product_bundle_Ug7NE9",
+    "bab_c",
     "endorsements_c",
-    "reviews_c"
+    "reviews_c",
+    "recipes_c"
   ]
 }
