@@ -1,0 +1,194 @@
+{%- comment -%}
+  UI kit — farm locator. A brand-styled Google map (sand land, sea-blue water, slate borders, no road
+  clutter) with a pulsing gold pin. When it scrolls into view it zooms from the world down to the farm,
+  and three pills jump between world, region and farm. Reuses the store's Google Maps key.
+{%- endcomment -%}
+{%- assign uk_id = 'uk-farm-map-' | append: section.id -%}
+<div class="uikit uikit-section">
+  <div class="uikit-container uikit-farm-map" id="{{ section.settings.anchor | default: uk_id }}">
+    <div class="uikit-farm-map__body">
+      {%- if section.settings.eyebrow != blank -%}<p class="uikit-overline">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="uikit-h3 uikit-farm-map__heading">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="uikit-body-m uikit-prose uikit-farm-map__text">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.coords_label != blank -%}<p class="uikit-label-s uikit-farm-map__coords">{{ section.settings.coords_label }}</p>{%- endif -%}
+      <div class="uikit-farm-map__pills" role="group" aria-label="Map zoom">
+        <button type="button" class="uikit-farm-map__pill" data-level="0">{{ section.settings.level_1 }}</button>
+        <button type="button" class="uikit-farm-map__pill" data-level="1">{{ section.settings.level_2 }}</button>
+        <button type="button" class="uikit-farm-map__pill is-active" data-level="2">{{ section.settings.level_3 }}</button>
+      </div>
+    </div>
+    <div class="uikit-farm-map__frame">
+      <div class="uikit-farm-map__map" id="{{ uk_id }}"
+        data-lat="{{ section.settings.lat }}" data-lng="{{ section.settings.lng }}"
+        data-key="{{ section.settings.api_key }}" data-pin="{{ section.settings.pin_label | escape }}"
+        data-zooms="{{ section.settings.zoom_world }},{{ section.settings.zoom_region }},{{ section.settings.zoom_farm }}"
+        role="img" aria-label="{{ section.settings.pin_label | escape }} on a map"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .uikit-farm-map { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: center; }
+  .uikit-farm-map__body { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding-inline: 50px 20px; }
+  .uikit-farm-map__heading { margin: 0; }
+  .uikit-farm-map__text { color: var(--uk-heading); }
+  .uikit-farm-map__coords { margin: 0; color: var(--uk-gold); letter-spacing: .12em; text-transform: uppercase; }
+  .uikit-farm-map__pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .uikit .uikit-farm-map__pill { font: 500 14px/1 var(--uk-font-body); color: var(--uk-heading); background: var(--uk-white); border: 1px solid var(--uk-gray-3); border-radius: var(--uk-radius-pill); padding: 11px 16px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .uikit .uikit-farm-map__pill:hover { border-color: var(--uk-deep-blue); }
+  .uikit .uikit-farm-map__pill.is-active { background: var(--uk-deep-deep-blue); border-color: var(--uk-deep-deep-blue); color: var(--uk-white); }
+  .uikit-farm-map__frame { position: relative; border-radius: var(--uk-radius-media); overflow: hidden; background: #cfe0e6; aspect-ratio: 7 / 5; isolation: isolate; }
+  .uikit-farm-map__map { position: absolute; inset: 0; }
+  .uikit-farm-map__map .gm-style a[href^="https://maps.google.com"] img { opacity: .6; }
+  /* Pin: gold dot with a pulse ring and a label chip. */
+  .uk-fm-pin { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
+  .uk-fm-pin__dot { position: relative; display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--uk-gold); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(28,36,39,.35); }
+  .uk-fm-pin__dot::before, .uk-fm-pin__dot::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--uk-gold); animation: uk-fm-pulse 2.4s ease-out infinite; }
+  .uk-fm-pin__dot::after { animation-delay: 1.2s; }
+  .uk-fm-pin__label { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); white-space: nowrap; font: 600 13px/1 var(--uk-font-body); color: var(--uk-deep-deep-blue); background: #fff; padding: 8px 12px; border-radius: var(--uk-radius-pill); box-shadow: 0 4px 14px rgba(28,36,39,.16); }
+  @keyframes uk-fm-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(3.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .uk-fm-pin__dot::before, .uk-fm-pin__dot::after { animation: none; opacity: 0; } }
+  @media (max-width: 989px) {
+    .uikit-farm-map { grid-template-columns: 1fr; gap: 24px; }
+    .uikit-farm-map__body { padding-inline: 0; }
+    .uikit-farm-map__frame { aspect-ratio: 4 / 5; border-radius: var(--uk-radius-card); }
+  }
+</style>
+
+<script>
+  (function () {
+    var el = document.getElementById({{ uk_id | json }});
+    if (!el || el.dataset.ready) return;
+    el.dataset.ready = '1';
+    var root = el.closest('.uikit-farm-map');
+    var pills = root.querySelectorAll('.uikit-farm-map__pill');
+    var pos = { lat: parseFloat(el.dataset.lat), lng: parseFloat(el.dataset.lng) };
+    var zooms = el.dataset.zooms.split(',').map(Number);
+    if (window.matchMedia('(max-width: 989px)').matches) zooms[0] = Math.max(1, zooms[0] - 1);
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var STYLE = [
+      { elementType: 'geometry', stylers: [{ color: '#f1ece3' }] },
+      { elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+      { elementType: 'labels.text.fill', stylers: [{ color: '#6f6f6f' }] },
+      { elementType: 'labels.text.stroke', stylers: [{ color: '#f8f6f3' }, { weight: 3 }] },
+      { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#cfe0e6' }] },
+      { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#335566' }] },
+      { featureType: 'landscape.natural', elementType: 'geometry', stylers: [{ color: '#efe9df' }] },
+      { featureType: 'landscape.natural.terrain', elementType: 'geometry', stylers: [{ color: '#e8e0d2' }] },
+      { featureType: 'administrative.country', elementType: 'geometry.stroke', stylers: [{ color: '#335566' }, { weight: 0.9 }] },
+      { featureType: 'administrative.province', elementType: 'geometry.stroke', stylers: [{ color: '#9fb2bb' }, { weight: 0.8 }] },
+      { featureType: 'administrative.country', elementType: 'labels.text.fill', stylers: [{ color: '#2e4b59' }] },
+      { featureType: 'administrative.province', elementType: 'labels.text.fill', stylers: [{ color: '#335566' }] },
+      { featureType: 'administrative.locality', elementType: 'labels.text.fill', stylers: [{ color: '#2e4b59' }] },
+      { featureType: 'administrative.neighborhood', stylers: [{ visibility: 'off' }] },
+      { featureType: 'administrative.land_parcel', stylers: [{ visibility: 'off' }] },
+      { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+      { featureType: 'poi.park', elementType: 'geometry', stylers: [{ visibility: 'on' }, { color: '#e2e5d3' }] },
+      { featureType: 'road', elementType: 'labels', stylers: [{ visibility: 'off' }] },
+      { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#e4dccd' }] },
+      { featureType: 'road.local', stylers: [{ visibility: 'off' }] },
+      { featureType: 'transit', stylers: [{ visibility: 'off' }] }
+    ];
+
+    function setActive(i) { pills.forEach(function (p) { p.classList.toggle('is-active', +p.dataset.level === i); }); }
+
+    function build() {
+      var map = new google.maps.Map(el, {
+        center: pos, zoom: zooms[0], styles: STYLE, backgroundColor: '#cfe0e6',
+        disableDefaultUI: true, zoomControl: true, gestureHandling: 'cooperative',
+        keyboardShortcuts: false, clickableIcons: false, minZoom: 1
+      });
+
+      function Pin() {}
+      Pin.prototype = new google.maps.OverlayView();
+      Pin.prototype.onAdd = function () {
+        this.div = document.createElement('div');
+        this.div.className = 'uk-fm-pin';
+        this.div.innerHTML = '<span class="uk-fm-pin__label"></span><span class="uk-fm-pin__dot"></span>';
+        this.div.firstChild.textContent = el.dataset.pin;
+        this.getPanes().overlayMouseTarget.appendChild(this.div);
+      };
+      Pin.prototype.draw = function () {
+        var p = this.getProjection().fromLatLngToDivPixel(new google.maps.LatLng(pos));
+        this.div.style.left = p.x + 'px'; this.div.style.top = p.y + 'px';
+      };
+      Pin.prototype.onRemove = function () { this.div.remove(); };
+      new Pin().setMap(map);
+
+      var timer;
+      function zoomTo(target, level) {
+        clearInterval(timer);
+        setActive(level);
+        map.panTo(pos);
+        if (reduce) { map.setZoom(target); return; }
+        timer = setInterval(function () {
+          var z = map.getZoom();
+          if (z === target) return clearInterval(timer);
+          map.setZoom(z + (target > z ? 1 : -1));
+        }, 380);
+      }
+      pills.forEach(function (p) {
+        p.addEventListener('click', function () { var i = +p.dataset.level; zoomTo(zooms[i], i); });
+      });
+      setActive(0);
+
+      // The tour: world → region → farm, once, when the map comes into view.
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        setTimeout(function () {
+          zoomTo(zooms[1], 1);
+          setTimeout(function () { zoomTo(zooms[2], 2); }, (zooms[1] - zooms[0]) * 380 + 1400);
+        }, 700);
+      }, { threshold: 0.5 });
+      io.observe(el);
+    }
+
+    function load() {
+      if (window.google && google.maps && google.maps.Map) return build();
+      window.__ukFarmMapQ = window.__ukFarmMapQ || [];
+      window.__ukFarmMapQ.push(build);
+      if (window.__ukFarmMapLoading) return;
+      window.__ukFarmMapLoading = true;
+      window.__ukFarmMapReady = function () { (window.__ukFarmMapQ || []).forEach(function (f) { f(); }); };
+      var s = document.createElement('script');
+      s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(el.dataset.key) + '&callback=__ukFarmMapReady';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+
+    // Load the Maps script only as the section approaches the viewport.
+    var near = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      near.disconnect();
+      load();
+    }, { rootMargin: '600px 0px' });
+    near.observe(el);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "UI kit — farm map",
+  "tag": "section",
+  "class": "uikit-farm-map-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Where it is" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Where the farm is." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "coords_label", "label": "Coordinates label", "info": "e.g. 40.41° N · 120.71° W" },
+    { "type": "text", "id": "pin_label", "label": "Pin label", "default": "The farm" },
+    { "type": "text", "id": "lat", "label": "Latitude", "default": "40.411748" },
+    { "type": "text", "id": "lng", "label": "Longitude", "default": "-120.710523" },
+    { "type": "text", "id": "api_key", "label": "Google Maps API key" },
+    { "type": "range", "id": "zoom_world", "label": "World zoom", "min": 1, "max": 5, "step": 1, "default": 2 },
+    { "type": "range", "id": "zoom_region", "label": "Region zoom", "min": 3, "max": 9, "step": 1, "default": 6 },
+    { "type": "range", "id": "zoom_farm", "label": "Farm zoom", "min": 8, "max": 16, "step": 1, "default": 11 },
+    { "type": "text", "id": "level_1", "label": "World button", "default": "The world" },
+    { "type": "text", "id": "level_2", "label": "Region button", "default": "The region" },
+    { "type": "text", "id": "level_3", "label": "Farm button", "default": "The farm" },
+    { "type": "text", "id": "anchor", "label": "Anchor ID" }
+  ],
+  "presets": [{ "name": "UI kit — farm map" }]
+}
+{% endschema %}
