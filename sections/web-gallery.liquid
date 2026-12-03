@@ -3,7 +3,26 @@
   260px tall, 8px apart, on 24px of paper. Scrolls sideways on small screens.
 {%- endcomment -%}
 {{ 'web-kit.css' | asset_url | stylesheet_tag }}
-<div class="wk wk-section--{{ section.settings.tone }} wk-gallery-wrap">
+<div class="wk wk-section--{{ section.settings.tone }} wk-gallery-wrap{% if section.settings.marquee %} wk-gallery-wrap--marquee{% endif %}">
+  {%- if section.settings.marquee -%}
+    {%- comment -%} Two identical runs side by side; the track slides one run's width, so the loop is seamless. {%- endcomment -%}
+    <div class="wk-gallery-marquee" style="--wk-gallery-h: {{ section.settings.height }}px; --wk-marquee-s: {{ section.settings.marquee_speed }}s;">
+      <div class="wk-gallery-marquee__track">
+        {%- for run in (1..2) -%}
+          <ul class="wk-gallery wk-gallery--run" role="list"{% if run == 2 %} aria-hidden="true"{% endif %}>
+            {%- for block in section.blocks -%}
+              <li class="wk-media wk-gallery__item" {% if run == 1 %}{{ block.shopify_attributes }}{% endif %}>
+                {%- if block.settings.image != blank -%}
+                  {%- capture alt -%}{% if run == 1 %}{{ block.settings.image.alt | default: '' }}{% endif %}{%- endcapture -%}
+                  {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 60vw', widths: '300,400,600,800', alt: alt }}
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- else -%}
   <ul class="wk-gallery" role="list" style="--wk-gallery-h: {{ section.settings.height }}px;">
     {%- for block in section.blocks -%}
       <li class="wk-media wk-gallery__item" {{ block.shopify_attributes }}>
@@ -13,6 +32,7 @@
       </li>
     {%- endfor -%}
   </ul>
+  {%- endif -%}
 </div>
 
 <style>
@@ -25,6 +45,24 @@
     .wk-gallery::-webkit-scrollbar { display: none; }
     .wk-gallery__item { flex: 0 0 42vw; height: 180px; scroll-snap-align: start; }
   }
+  /* Marquee: photos drift left to right in a continuous loop; pauses on hover, still for reduced motion. */
+  .wk-gallery-wrap--marquee { padding: 24px 0; overflow: hidden; }
+  .wk-gallery-marquee { overflow: hidden; }
+  .wk-gallery-marquee__track { display: flex; width: max-content; animation: wk-marquee-ltr var(--wk-marquee-s, 60s) linear infinite; }
+  .wk-gallery-marquee:hover .wk-gallery-marquee__track { animation-play-state: paused; }
+  .wk-gallery--run { flex: 0 0 auto; padding-right: 8px; }
+  .wk-gallery--run .wk-gallery__item { flex: 0 0 auto; width: calc(var(--wk-gallery-h, 260px) * 1.0); height: var(--wk-gallery-h, 260px); }
+  @keyframes wk-marquee-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @media (max-width: 989px) {
+    .wk-gallery-wrap--marquee { padding: 16px 0; }
+    .wk-gallery-wrap--marquee .wk-gallery--run { overflow: visible; padding-inline: 0 8px; scroll-snap-type: none; }
+    .wk-gallery--run .wk-gallery__item { width: 180px; height: 180px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wk-gallery-marquee { overflow-x: auto; }
+    .wk-gallery-marquee__track { animation: none; transform: none; }
+    .wk-gallery-marquee__track > .wk-gallery--run + .wk-gallery--run { display: none; }
+  }
 </style>
 
 {% schema %}
@@ -33,7 +71,9 @@
   "tag": "section",
   "settings": [
     { "type": "range", "id": "height", "label": "Height", "min": 160, "max": 400, "step": 20, "unit": "px", "default": 260 },
-    { "type": "select", "id": "tone", "label": "Background", "default": "paper", "options": [ { "value": "paper", "label": "Paper" }, { "value": "sand", "label": "Sand" }, { "value": "white", "label": "White" } ] }
+    { "type": "select", "id": "tone", "label": "Background", "default": "paper", "options": [ { "value": "paper", "label": "Paper" }, { "value": "sand", "label": "Sand" }, { "value": "white", "label": "White" } ] },
+    { "type": "checkbox", "id": "marquee", "label": "Scroll continuously, left to right", "default": false },
+    { "type": "range", "id": "marquee_speed", "label": "Seconds per loop", "min": 20, "max": 120, "step": 5, "unit": "s", "default": 60 }
   ],
   "blocks": [
     { "type": "image", "name": "Photo", "limit": 8, "settings": [ { "type": "image_picker", "id": "image", "label": "Image" } ] }
