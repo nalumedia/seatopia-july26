@@ -16,6 +16,32 @@
       }
     }
   {% endif -%}
+
+  /* Phones: full-width copy on a darker scrim, the content sets the height (so the heading never clips),
+     and the email field and Join button share one row. Overrides the custom-jtpl.css offsets. */
+  @media screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} .newsletter-banner { height: auto; }
+    #shopify-section-{{ section.id }} .newsletter-banner .banner__media { position: absolute; inset: 0; }
+    #shopify-section-{{ section.id }} .newsletter-banner .banner__content { position: relative; height: auto; }
+    #shopify-section-{{ section.id }} .banner__content > .page-width { padding: 40px 20px; height: auto; }
+    #shopify-section-{{ section.id }} .banner .banner__content .banner__box { width: 100%; max-width: none; margin: 0; padding-block: 0; }
+    #shopify-section-{{ section.id }} .banner__overlay {
+      opacity: 1 !important;
+      background: linear-gradient(180deg, rgba(23,23,23,.5) 0%, rgba(23,23,23,.74) 45%, rgba(23,23,23,.88) 100%) !important;
+    }
+    #shopify-section-{{ section.id }} .banner__title,
+    #shopify-section-{{ section.id }} .banner__box .rte { text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+    #shopify-section-{{ section.id }} .banner__box .newsletter-form { max-width: none; }
+    #shopify-section-{{ section.id }} .banner__box .newsletter-form .field { display: flex; align-items: center; gap: 8px; }
+    #shopify-section-{{ section.id }} .banner__box .newsletter-form .field .input { flex: 1 1 auto; min-width: 0; height: 48px; }
+    #shopify-section-{{ section.id }} .banner__box .newsletter-form .label.is-floating { height: 48px; padding-bottom: 0; display: flex; align-items: center; }
+    #shopify-section-{{ section.id }} .banner__box .newsletter-form .self-submit-button {
+      position: static; flex: 0 0 auto; transform: none; width: auto; height: 48px;
+    }
+    #shopify-section-{{ section.id }} .banner__box .newsletter-form button.button.button--primary {
+      position: static; right: auto; width: auto; min-width: 96px; height: 48px; padding: 0 24px; margin: 0; transform: none !important;
+    }
+  }
 </style>
 
 <div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}"{% if section.settings.transparent_header %} allow-transparent-header{% endif %}{% if section.settings.transparent_footer %} allow-transparent-footer{% endif %}>
