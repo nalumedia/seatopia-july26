@@ -1,0 +1,440 @@
+{
+  "sections": {
+    "hero": {
+      "type": "uikit-hero",
+      "blocks": {
+        "b_hg": {
+          "type": "badge",
+          "settings": {
+            "icon_name": "mercury",
+            "text": "Low mercury, tested to a tenth of the FDA action level"
+          }
+        },
+        "b_lab": {
+          "type": "badge",
+          "settings": {
+            "icon_name": "fish",
+            "text": "Third-party lab tested, results published"
+          }
+        },
+        "b_mp": {
+          "type": "badge",
+          "settings": {
+            "icon_name": "microplastics",
+            "text": "Trout Dogs: zero microplastics detected in third-party testing"
+          }
+        },
+        "b_land": {
+          "type": "badge",
+          "settings": {
+            "icon_name": "waves",
+            "text": "Land-based: the trout and the river never meet"
+          }
+        }
+      },
+      "block_order": [
+        "b_hg",
+        "b_lab",
+        "b_mp",
+        "b_land"
+      ],
+      "settings": {
+        "heading": "Trout raised on spring water.",
+        "subheading": "McFarland Springs is a family farm at the headwaters of the Susan River in California, raising Eagle Lake rainbow trout on land since 1984.",
+        "cta_label": "Shop McFarland trout",
+        "cta_link": "#shop",
+        "cta2_label": "See the lab results",
+        "cta2_link": "#lab-panels",
+        "chip": "",
+        "note": "",
+        "image": "shopify://shop_images/DJI_20260604190740_0783_D.jpg",
+        "rating_product": "trout",
+        "quote": "",
+        "quote_name": "",
+        "partner": "none"
+      }
+    },
+    "water": {
+      "type": "uikit-feature",
+      "settings": {
+        "image": "shopify://shop_images/DJI_20260604190830_0785_D.jpg",
+        "image_side": "left",
+        "ratio": "4 / 3",
+        "eyebrow": "The water",
+        "heading": "The spring comes first.",
+        "heading_is_quote": false,
+        "text": "<p>A natural spring surfaces on the farm at the headwaters of the Susan River. Before it reaches a single fish, it generates the farm's own electricity. Then it runs through the raceways and flows on to the meadow below, where it waters the sagebrush and grasses.</p><p>The farm is land-based, a closed system: the trout and the river never meet.</p>"
+      }
+    },
+    "gallery": {
+      "type": "web-gallery",
+      "settings": {
+        "height": 300,
+        "tone": "white"
+      },
+      "blocks": {
+        "g1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC02414.jpg"
+          }
+        },
+        "g2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC02450.jpg"
+          }
+        },
+        "g3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC02186.jpg"
+          }
+        },
+        "g4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC02098.jpg"
+          }
+        },
+        "g5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC01565.jpg"
+          }
+        },
+        "g6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC02823.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6"
+      ]
+    },
+    "family": {
+      "type": "uikit-feature",
+      "settings": {
+        "image": "shopify://shop_images/DSC01721.jpg",
+        "image_side": "right",
+        "ratio": "4 / 3",
+        "eyebrow": "The family",
+        "heading": "Four decades on one spring.",
+        "heading_is_quote": false,
+        "text": "<p>Biologist David McFarland founded the farm in 1984, and it is still a family farm today. The family raises Eagle Lake rainbow trout (<em>Oncorhynchus mykiss</em>), a strain native to California, in raceways fed by the spring.</p>"
+      }
+    },
+    "fish": {
+      "type": "uikit-feature",
+      "settings": {
+        "image": "shopify://shop_images/DSC01999.jpg",
+        "image_side": "left",
+        "ratio": "4 / 3",
+        "eyebrow": "The fish",
+        "heading": "Sweet, mild and fine-flaked.",
+        "heading_is_quote": false,
+        "text": "<p>Eagle Lake rainbow trout cooks fast and forgives a lot. The skin is thin and crisps in minutes in a hot pan, and the flesh takes lemon, brown butter, dill or a quick pan sauce. Our fillets arrive as 6 oz skin-on portions, blast-frozen and vacuum sealed.</p><p>The same trout goes into our Rainbow Trout Hot Dogs.</p>",
+        "cta_label": "Shop trout fillets",
+        "cta_link": "shopify://products/trout"
+      }
+    },
+    "shop": {
+      "type": "uikit-box-grid",
+      "settings": {
+        "layout": "grid",
+        "show_filters": false,
+        "anchor": "shop",
+        "heading": "Bring McFarland home",
+        "text": "Two ways to eat McFarland Springs trout, each lab tested and published below.",
+        "cta_label": "Build your own box",
+        "cta_link": "/collections/build-your-own-box",
+        "default_group": ""
+      },
+      "blocks": {
+        "fillet": {
+          "type": "box",
+          "settings": {
+            "product": "trout",
+            "show_price": true,
+            "show_buy": true,
+            "title": "Trout Fillets",
+            "image": "shopify://shop_images/DSC01508.jpg",
+            "text": "Skin-on 6 oz fillets, one fillet per serving."
+          }
+        },
+        "dogs": {
+          "type": "box",
+          "settings": {
+            "product": "mcfarland-springs-trout-hot-dogs",
+            "show_price": true,
+            "show_buy": true,
+            "title": "Rainbow Trout Hot Dogs",
+            "text": "McFarland trout in a hot dog. Zero microplastics detected in third-party testing."
+          }
+        }
+      },
+      "block_order": [
+        "fillet",
+        "dogs"
+      ]
+    },
+    "panels": {
+      "type": "uikit-panels",
+      "settings": {
+        "eyebrow": "The Seatopia Standard",
+        "anchor": "lab-panels",
+        "heading": "McFarland trout, by the numbers",
+        "text": "<p>Every supplier is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard. Here is what the labs measured in both McFarland products.</p>",
+        "footnote": "<p>Our limit is 0.1 ppm methylmercury, a tenth of the FDA action level. LOQ is the lowest level the lab can measure. Nutrition results describe tested samples; values vary by sample and season. <a href=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/Seatopia___McFarland_Springs___Rainbow_Trout_McFarland_Springs_Trout_Dogs_-_-_COA.pdf?v=1783790934\" target=\"_blank\" rel=\"noopener\">Trout Dogs microplastics Certificate of Analysis (COA)</a>.</p>"
+      },
+      "blocks": {
+        "p_trout": {
+          "type": "panel",
+          "settings": {
+            "name": "Trout Fillets",
+            "detail": "6 oz, skin-on",
+            "portion": "6 oz fillet",
+            "headline_value": "1,499 mg",
+            "headline_label": "EPA+DHA",
+            "stat_1": "Protein::37.4 g",
+            "stat_2": "Vitamin D::27.5 mcg",
+            "stat_3": "Selenium::44.5 mcg",
+            "stat_4": "Omega 6:3 ratio::0.62",
+            "stat_5": "Mercury::Below LOQ",
+            "note": "Means across Edacious samples tested November 2025 to November 2026: 424 mg EPA and 1,075 mg DHA per fillet. Lead, cadmium and inorganic arsenic also came back below LOQ.",
+            "recipe": "seafood-recipes/white-bean-potato-salad-with-rainbow-trout-and-aromatics",
+            "product": "trout"
+          }
+        },
+        "p_dogs": {
+          "type": "panel",
+          "settings": {
+            "name": "Rainbow Trout Hot Dogs",
+            "detail": "3.2 oz serving",
+            "portion": "3.2 oz serving",
+            "headline_value": "1,850 mg",
+            "headline_label": "EPA+DHA",
+            "stat_1": "Protein::15.7 g",
+            "stat_2": "Vitamin D::26.2 mcg",
+            "stat_3": "Selenium::17.2 mcg",
+            "stat_4": "Mercury::Below LOQ",
+            "stat_5": "Microplastics::None detected",
+            "note": "Means across Edacious samples: 502 mg EPA and 1,348 mg DHA per 3.2 oz. Values vary by sample and season. EMSL found zero microplastics in third-party testing (LOQ 0.1612 particles/g).",
+            "embed_product": "mcfarland-springs-trout-dogs",
+            "embed_config": "fgohuj",
+            "recipe": "seafood-recipes/trout-dogs-two-ways",
+            "product": "mcfarland-springs-trout-hot-dogs"
+          }
+        }
+      },
+      "block_order": [
+        "p_trout",
+        "p_dogs"
+      ]
+    },
+    "recipes": {
+      "type": "uikit-offers",
+      "settings": {
+        "eyebrow": "Trout recipes",
+        "heading": "What to make with it tonight.",
+        "tight": true
+      },
+      "blocks": {
+        "r1": {
+          "type": "offer",
+          "settings": {
+            "image_article": "seafood-recipes/white-bean-potato-salad-with-rainbow-trout-and-aromatics",
+            "title": "White bean and potato salad with rainbow trout",
+            "text": "<p>Crisp-skinned trout over a warm salad with aromatics.</p>",
+            "cta_label": "Get the recipe",
+            "cta_link": "/blogs/seafood-recipes/white-bean-potato-salad-with-rainbow-trout-and-aromatics"
+          }
+        },
+        "r2": {
+          "type": "offer",
+          "settings": {
+            "image_article": "seafood-recipes/trout-dogs-two-ways",
+            "title": "Chef Mariah's Trout Dogs, two ways",
+            "text": "<p>Two ways to dress a Rainbow Trout Hot Dog.</p>",
+            "cta_label": "Get the recipe",
+            "cta_link": "/blogs/seafood-recipes/trout-dogs-two-ways"
+          }
+        },
+        "r3": {
+          "type": "offer",
+          "settings": {
+            "image_article": "seafood-recipes/trout-hash-with-kefir-crema-salmon-roe",
+            "title": "Trout hash with kefir crema and salmon roe",
+            "text": "<p>A brunch skillet that comes together in one pan.</p>",
+            "cta_label": "Get the recipe",
+            "cta_link": "/blogs/seafood-recipes/trout-hash-with-kefir-crema-salmon-roe"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    },
+    "faq": {
+      "type": "uikit-faq",
+      "settings": {
+        "heading": "McFarland questions, answered",
+        "faq_schema": true,
+        "footnote": "<p>Nutrition results describe tested samples; values vary by sample and season.</p>"
+      },
+      "blocks": {
+        "q_what": {
+          "type": "question",
+          "settings": {
+            "question": "What is Eagle Lake rainbow trout?",
+            "answer": "<p>Eagle Lake rainbow trout is a strain of rainbow trout (<em>Oncorhynchus mykiss</em>) native to California. McFarland Springs has raised it on land since 1984.</p>"
+          }
+        },
+        "q_land": {
+          "type": "question",
+          "settings": {
+            "question": "What does land-based mean at McFarland?",
+            "answer": "<p>The trout live in raceways on the farm, fed by the spring that surfaces there. It is a closed system, so the fish and the Susan River never meet. After the raceways, the water flows on to the meadow below.</p>"
+          }
+        },
+        "q_test": {
+          "type": "question",
+          "settings": {
+            "question": "How often do you test?",
+            "answer": "<p>All new species from new farms are tested before joining the Seatopia portfolio. For example, branzino is a species we buy from Esteros Lubimar, a farm. We then test multiple samples from all suppliers at random to make sure they stay compliant with the standard.</p><p>Testing random samples is the best way for us to keep products compliant today. As testing costs come down we will increase both the frequency and the number of analytes.</p>"
+          }
+        },
+        "q_mercury": {
+          "type": "question",
+          "settings": {
+            "question": "Is your seafood mercury free?",
+            "answer": "<p>Most fish naturally contain trace amounts of mercury, and it is close to impossible to find seafood that is genuinely “mercury free.” Mercury can sit below what a test can detect, so “mercury free” may not be true even when a result reads zero.</p><p>That is why we talk about mercury <strong>safe</strong> instead, and why we define it: our standard is 0.1 ppm methylmercury or below, a tenth of the FDA’s 1.0 ppm action level. Every supplier is tested against that standard before we approve them, then audited at random to make sure they stay compliant.</p><p>We also test selenium and look at the selenium-to-mercury ratio, because selenium in fish binds mercury so that less of it is absorbed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_what",
+        "q_land",
+        "q_test",
+        "q_mercury"
+      ]
+    },
+    "map": {
+      "type": "map",
+      "settings": {
+        "transparent_header": false,
+        "map_address": "40.411748, -120.710523",
+        "map_api_key": "AIzaSyB_I3DlYvmrlYUbo8fKz9ABuxCbZN5PCLY",
+        "map_zoom": 12,
+        "map_style": "silver",
+        "image_height": "650px",
+        "content_position": "md:items-end md:justify-start",
+        "text_alignment": "left",
+        "content_position_mobile": "image_first",
+        "image_height_mobile": "400px",
+        "text_alignment_mobile": "left",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter-banner",
+      "blocks": {
+        "h_news": {
+          "type": "heading",
+          "settings": {
+            "heading": "From the Seatopia kitchen, by email",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "t_news": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Recipes, cooking temperatures and new harvests from the Seatopia kitchen &mdash; plus first word when a species comes back in season.</p>",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_font": "body",
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "f_news": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "h_news",
+        "t_news",
+        "f_news"
+      ],
+      "name": "t:sections.newsletter-banner.presets.name",
+      "settings": {
+        "transparent_header": false,
+        "transparent_footer": false,
+        "image": "shopify://shop_images/Final_Edit_Blog.png",
+        "image_height": "650px",
+        "content_width": "medium",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-start",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_highlight": "#e0a580",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical",
+        "list_tag": "newsletter,mcfarland-page"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "water",
+    "gallery",
+    "family",
+    "fish",
+    "shop",
+    "panels",
+    "recipes",
+    "faq",
+    "map",
+    "newsletter"
+  ]
+}
