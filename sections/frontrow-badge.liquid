@@ -1,0 +1,38 @@
+{%- comment -%}
+  FrontrowMD Clinicians' Choice badge (T-009). A thin band that renders snippets/frontrow-badge, so the
+  badge can be moved in the theme editor. The snippet itself gates on page.handle == 'pro'; on any other
+  page this section collapses to nothing.
+{%- endcomment -%}
+{%- if request.page_type == 'page' and page.handle == 'pro' -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+<div class="uikit frontrow-band" style="--fr-pt: {{ section.settings.padding_top }}px; --fr-pb: {{ section.settings.padding_bottom }}px; --fr-max: {{ section.settings.max_width }}px;">
+  <div class="uikit-container frontrow-band__inner frontrow-band__inner--{{ section.settings.align }}">
+    {%- render 'frontrow-badge' -%}
+  </div>
+</div>
+<style>
+  .frontrow-band { padding: var(--fr-pt) 0 var(--fr-pb); }
+  .frontrow-band__inner { display: flex; }
+  .frontrow-band__inner--center { justify-content: center; }
+  .frontrow-band__inner #frontrow-badge { width: 100%; max-width: var(--fr-max); }
+</style>
+{%- else -%}
+  {%- render 'frontrow-badge' -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FrontrowMD badge",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "align", "label": "Alignment", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "center", "label": "Center" }
+    ], "default": "left" },
+    { "type": "range", "id": "max_width", "label": "Max width", "min": 280, "max": 800, "step": 20, "unit": "px", "default": 560 },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 8 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 8 }
+  ],
+  "presets": [{ "name": "FrontrowMD badge" }]
+}
+{% endschema %}
