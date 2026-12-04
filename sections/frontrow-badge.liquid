@@ -1,20 +1,42 @@
 {%- comment -%}
-  FrontrowMD Clinicians' Choice badge (T-009). A thin band that renders snippets/frontrow-badge, so the
-  badge can be moved in the theme editor. The snippet itself gates on page.handle == 'pro'; on any other
-  page this section collapses to nothing.
+  FrontrowMD Clinicians' Choice badge (T-009). Renders snippets/frontrow-badge in a centred card so the
+  badge reads as a deliberate trust mark, not a loose iframe. FrontrowMD's own copy, fonts and design are
+  untouched (their terms); we only frame it. The snippet gates where it may load (homepage, /pages/pro,
+  /pages/why-clean-seafood-matters); anywhere else this section renders nothing visible.
 {%- endcomment -%}
-{%- if request.page_type == 'page' and page.handle == 'pro' -%}
+{%- liquid
+  assign fr_allowed = false
+  if request.page_type == 'index'
+    assign fr_allowed = true
+  elsif request.page_type == 'page'
+    if page.handle == 'pro' or page.handle == 'why-clean-seafood-matters'
+      assign fr_allowed = true
+    endif
+  endif
+-%}
+{%- if fr_allowed -%}
 {{ 'uikit.css' | asset_url | stylesheet_tag }}
-<div class="uikit frontrow-band" style="--fr-pt: {{ section.settings.padding_top }}px; --fr-pb: {{ section.settings.padding_bottom }}px; --fr-max: {{ section.settings.max_width }}px;">
+<div class="uikit frontrow-band frontrow-band--bg-{{ section.settings.background }}{% if section.settings.pull_up %} frontrow-band--pull{% endif %}" style="--fr-pt: {{ section.settings.padding_top }}px; --fr-pb: {{ section.settings.padding_bottom }}px;">
   <div class="uikit-container frontrow-band__inner frontrow-band__inner--{{ section.settings.align }}">
-    {%- render 'frontrow-badge' -%}
+    <div class="frontrow-card frontrow-card--{{ section.settings.style }}">
+      {%- render 'frontrow-badge' -%}
+    </div>
   </div>
 </div>
 <style>
-  .frontrow-band { padding: var(--fr-pt) 0 var(--fr-pb); }
+  .frontrow-band { padding: var(--fr-pt) 0 var(--fr-pb); position: relative; }
+  .frontrow-band--bg-white { background: #fff; }
+  .frontrow-band--bg-sand { background: var(--uk-surface, #f8f6f3); }
+  .frontrow-band--pull { margin-top: calc(var(--uk-section-y) * -0.6); }
   .frontrow-band__inner { display: flex; }
   .frontrow-band__inner--center { justify-content: center; }
-  .frontrow-band__inner #frontrow-badge { width: 100%; max-width: var(--fr-max); }
+  .frontrow-card { width: 100%; max-width: 480px; }
+  .frontrow-card--card { background: #fff; border: 1px solid var(--uk-rule, #e9e9e9); border-radius: var(--uk-radius-card, 16px); padding: 18px 24px 14px; box-shadow: 0 12px 32px rgba(46, 75, 89, .08); }
+  .frontrow-card #frontrow-badge { width: 100%; }
+  @media (max-width: 749px) {
+    .frontrow-card { max-width: 400px; margin-inline: 12px; }
+    .frontrow-card--card { padding: 16px 18px 12px; }
+  }
 </style>
 {%- else -%}
   {%- render 'frontrow-badge' -%}
@@ -28,10 +50,19 @@
     { "type": "select", "id": "align", "label": "Alignment", "options": [
       { "value": "left", "label": "Left" },
       { "value": "center", "label": "Center" }
-    ], "default": "left" },
-    { "type": "range", "id": "max_width", "label": "Max width", "min": 280, "max": 800, "step": 20, "unit": "px", "default": 560 },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 8 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 8 }
+    ], "default": "center" },
+    { "type": "select", "id": "style", "label": "Style", "options": [
+      { "value": "card", "label": "Card" },
+      { "value": "plain", "label": "Plain" }
+    ], "default": "card" },
+    { "type": "select", "id": "background", "label": "Band background", "options": [
+      { "value": "none", "label": "None (page background)" },
+      { "value": "white", "label": "White" },
+      { "value": "sand", "label": "Sand" }
+    ], "default": "none" },
+    { "type": "checkbox", "id": "pull_up", "label": "Pull up into the section above", "default": false, "info": "Closes the gap left by the previous section's bottom padding." },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 }
   ],
   "presets": [{ "name": "FrontrowMD badge" }]
 }
