@@ -12,7 +12,7 @@
 
 <div class="uikit uikit-section"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
   <div class="uikit-container">
-    <div class="uikit-boxgrid__head{% if scroll %} uikit-boxgrid__head--scroll{% endif %}">
+    <div class="uikit-boxgrid__head{% if scroll %} uikit-boxgrid__head--scroll{% elsif section.blocks.size < 3 %} uikit-boxgrid__head--center{% endif %}">
       <div class="uikit-boxgrid__headtext">
         {%- if section.settings.heading != blank -%}<h2 class="uikit-h2">{{ section.settings.heading }}</h2>{%- endif -%}
         {%- if section.settings.text != blank -%}<p class="uikit-body-m uikit-muted uikit-boxgrid__intro">{{ section.settings.text }}</p>{%- endif -%}
@@ -50,7 +50,7 @@
       </div>
     {%- endif -%}
 
-    <ul class="uikit-boxgrid{% if scroll %} uikit-boxgrid--scroll{% endif %}" role="list" data-uk-track data-uk-default-group="{{ section.settings.default_group | handleize }}">
+    <ul class="uikit-boxgrid{% if scroll %} uikit-boxgrid--scroll{% elsif section.blocks.size < 3 %} uikit-boxgrid--few{% endif %}" style="--uk-n: {{ section.blocks.size }};" role="list" data-uk-track data-uk-default-group="{{ section.settings.default_group | handleize }}">
       {%- for block in section.blocks -%}
         {%- liquid
           assign bp = block.settings.product
@@ -98,6 +98,7 @@
               {%- endif -%}
             </span>
             <span class="uikit-body-s uikit-muted">{{ block.settings.text }}</span>
+            {%- if section.settings.show_omega and bp != blank -%}{%- render 'omega-line', product: bp -%}{%- endif -%}
             {%- if block.settings.savings_text != blank -%}
               <span class="uikit-label-s uikit-boxgrid__save">{{ block.settings.savings_text }}</span>
             {%- elsif b_save != '' and block.settings.show_buy == false -%}
@@ -128,6 +129,11 @@
   .uikit-boxgrid__arrow:hover { border-color: var(--uk-heading); }
   .uikit-boxgrid__arrow[disabled] { opacity: .35; cursor: default; }
   .uikit-boxgrid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .uikit-boxgrid--few { grid-template-columns: repeat(var(--uk-n), minmax(0, calc((100% - 56px) / 3))); justify-content: center; }
+  .uikit-boxgrid .omega-line { margin-top: 0; }
+  @media (min-width: 990px) {
+    .uikit-boxgrid__head--center, .uikit-boxgrid__head--center .uikit-boxgrid__headtext { align-items: center; text-align: center; }
+  }
   .uikit-boxgrid--scroll { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 56px) / 3); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding-bottom: 6px; }
   .uikit-boxgrid--scroll::-webkit-scrollbar { display: none; }
   .uikit-boxgrid--scroll .uikit-boxgrid__item { scroll-snap-align: start; }
@@ -149,7 +155,7 @@
   .uikit-boxgrid__filter { padding: 10px 20px; border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-pill); background: var(--uk-white); color: var(--uk-heading); font: inherit; cursor: pointer; }
   .uikit-boxgrid__filter[aria-pressed="true"] { background: var(--uk-heading); border-color: var(--uk-heading); color: var(--uk-white); }
   @media (max-width: 989px) {
-    .uikit-boxgrid { grid-template-columns: 1fr; gap: 32px; }
+    .uikit-boxgrid, .uikit-boxgrid--few { grid-template-columns: 1fr; gap: 32px; }
     .uikit-boxgrid--scroll { grid-template-columns: none; grid-auto-columns: 72%; gap: 16px; }
     .uikit-boxgrid__head--scroll { flex-direction: column; align-items: flex-start; }
     .uikit-boxgrid__arrows { display: none; }
@@ -217,6 +223,7 @@
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Build Your Box" },
     { "type": "url", "id": "cta_link", "label": "Button link" },
     { "type": "checkbox", "id": "show_filters", "label": "Filter buttons by group", "default": false },
+    { "type": "checkbox", "id": "show_omega", "label": "Show EPA+DHA line", "default": false, "info": "The standard omega line from the nutrition data (snippets/omega-line). Box products show an across-the-box figure: check that wording with Clark before turning it on for boxes." },
     { "type": "text", "id": "default_group", "label": "Group shown first", "info": "A group name; the matching filter is pressed on load. Blank shows all." },
     { "type": "text", "id": "anchor", "label": "Anchor ID", "info": "Letters, numbers and hyphens. Link to it with #your-id." },
     {
