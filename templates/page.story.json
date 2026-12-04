@@ -1,542 +1,102 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "disabled": true,
+    "hero": {
+      "type": "uikit-split-hero",
       "settings": {
-        "heading_size": "title-xl tracking-heading",
-        "heading_alignment": "text-left",
-        "heading_tag": "h1",
-        "text_size": "text-base",
-        "padding_top": 72,
-        "padding_bottom": 120,
-        "divider": false,
-        "narrow": true,
-        "rounded": false
-      }
-    },
-    "image_with_text_overlay_fkLRG4": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "heading_njpMWK": {
-          "type": "heading",
-          "settings": {
-            "heading": "“We must plant the sea and herd its animals using the sea as farmers instead of hunters. That is what civilization is all about - farming replacing hunting”",
-            "heading_size": "title-md",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_qrk3W3": {
-          "type": "text",
-          "settings": {
-            "text": "<p>– Jacques-Yves Cousteau</p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_NwKrCA": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Better-for-you seafood from ocean-positive farms.</p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        }
-      },
-      "block_order": [
-        "heading_njpMWK",
-        "text_qrk3W3",
-        "text_NwKrCA"
-      ],
-      "settings": {
-        "transparent_header": true,
+        "layout": "split",
+        "image_side": "left",
+        "panel": "deep",
+        "min_height": 640,
         "image": "shopify://shop_images/CPRINTS--17.jpg",
-        "image_height": "100vh",
-        "content_width": "medium",
-        "content_position": "md:items-center md:justify-center",
-        "text_alignment": "center",
         "image_mobile": "shopify://shop_images/shutterstock_2567944699.jpg",
-        "image_height_mobile": "auto",
-        "content_position_mobile": "items-end justify-start",
-        "text_alignment_mobile": "left",
-        "color_text": "#ffffff",
-        "color_highlight": "#e0a580",
-        "gradient_highlight": "",
-        "color_button_text": "#171717",
-        "color_button_background": "#ffffff",
-        "color_button_gradient": "",
-        "color_overlay": "#171717",
-        "overlay_opacity": 27,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": true,
-        "rounded": false,
-        "enable_parallax": false,
-        "narrow": false,
-        "parallax_direction": "vertical"
+        "heading": "“We must plant the sea and herd its animals using the sea as farmers instead of hunters. That is what civilization is all about - farming replacing hunting”",
+        "text": "<p>– Jacques-Yves Cousteau</p><p>Better-for-you seafood from ocean-positive farms.</p>"
       }
     },
-    "rich-text-1": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_thjNYk": {
-          "type": "heading",
-          "settings": {
-            "heading": "50,000+",
-            "heading_size": "title-sm",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text-1": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Seatopians voting with their forks</p>",
-            "text_size": "subtext-sm",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "heading_kUVMX3": {
-          "type": "heading",
-          "settings": {
-            "heading": "25,000+",
-            "heading_size": "title-sm",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text-2": {
-          "type": "text",
-          "settings": {
-            "text": "<p>kelp trees planted</p>",
-            "text_size": "subtext-sm",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "heading_rRk6Ae": {
-          "type": "heading",
-          "settings": {
-            "heading": "16,000+",
-            "heading_size": "title-sm",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_tTV4C6": {
-          "type": "text",
-          "settings": {
-            "text": "<p>mangrove trees planted</p>",
-            "text_size": "subtext-sm",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "heading_ytREUy": {
-          "type": "heading",
-          "settings": {
-            "heading": "10+",
-            "heading_size": "title-sm",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_WEnEr9": {
-          "type": "text",
-          "settings": {
-            "text": "<p>farm partners advancing Aquaculture 3.0</p>",
-            "text_size": "subtext-sm",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "heading_ptnFeD": {
-          "type": "heading",
-          "settings": {
-            "heading": "≤ 0.1 PPM mercury",
-            "heading_size": "title-sm",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_yVUndA": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Low mercury standard; <strong>0</strong> microplastics detected</p>",
-            "text_size": "subtext-sm",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        }
-      },
-      "block_order": [
-        "heading_thjNYk",
-        "text-1",
-        "heading_kUVMX3",
-        "text-2",
-        "heading_rRk6Ae",
-        "text_tTV4C6",
-        "heading_ytREUy",
-        "text_WEnEr9",
-        "heading_ptnFeD",
-        "text_yVUndA"
-      ],
+    "change": {
+      "type": "uikit-text-band",
       "settings": {
-        "custom-class": "",
-        "text_alignment": "left",
-        "text_alignment_mobile": "left",
         "heading": "The change we believe in",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_width": "large",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "<p><strong>Slogans don’t move markets—measurable health does.</strong> When seafood is transparently <strong>better for you</strong>, demand moves—and supply follows. By aggregating that demand through our direct-to-home model, we fund ocean-positive farms proving what’s possible: low-impact feeds, thriving multi-trophic systems, and seafood that tests low mercury (≤ 0.1 ppm) with zero microplastics detected. </p><p><strong>Health first. Regeneration as the outcome.</strong></p>",
-        "button_label": "Shop Lab-Tested Seafood",
-        "button_link": "shopify://collections/build-your-own-box",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "text",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "linear-gradient(90deg, rgba(123, 84, 84, 1), rgba(196, 207, 165, 1) 100%)",
-        "color_button_text": "#ffffff",
-        "color_button_background": "#171717",
-        "color_button_gradient": "",
-        "padding_top": 92,
-        "padding_bottom": 100,
-        "divider": false,
-        "narrow": false,
-        "rounded": false
+        "text": "<p><strong>Slogans don’t move markets—measurable health does.</strong> When seafood is transparently <strong>better for you</strong>, demand moves—and supply follows. By aggregating that demand through our direct-to-home model, we fund ocean-positive farms proving what’s possible: low-impact feeds, thriving multi-trophic systems, and seafood that tests low mercury (≤ 0.1 ppm) with zero microplastics detected. </p><p><strong>Health first. Regeneration as the outcome.</strong></p>",
+        "cta_label": "Shop Lab-Tested Seafood",
+        "cta_link": "shopify://collections/build-your-own-box"
       }
     },
-    "collage_grid_kLBkLw": {
-      "type": "collage-grid",
+    "stats": {
+      "type": "uikit-benefits",
       "blocks": {
-        "image_NhM3Lr": {
-          "type": "image",
+        "s1": {
+          "type": "benefit",
           "settings": {
-            "column_size": 5,
-            "row_size": 2,
-            "subheading": "",
-            "heading": "",
-            "link": "",
-            "invert_subheading_heading": false,
-            "content_position": "md:items-end md:justify-start",
-            "text_alignment": "left",
-            "content_position_mobile": "items-end justify-start",
-            "text_alignment_mobile": "left",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "color_text": "#ffffff",
-            "color_highlight": "",
-            "gradient_highlight": "",
-            "color_overlay": "#171717",
-            "overlay_opacity": 10,
-            "color_text_hover": "",
-            "color_highlight_hover": "",
-            "gradient_highlight_hover": "",
-            "color_overlay_hover": "",
-            "overlay_opacity_hover": 10
+            "icon_name": "none",
+            "title": "50,000+",
+            "text": "Seatopians voting with their forks"
           }
         },
-        "image_9zWg8w": {
-          "type": "image",
+        "s2": {
+          "type": "benefit",
           "settings": {
-            "column_size": 5,
-            "row_size": 2,
-            "subheading": "",
-            "heading": "",
-            "link": "",
-            "invert_subheading_heading": false,
-            "content_position": "md:items-end md:justify-start",
-            "text_alignment": "left",
-            "content_position_mobile": "items-end justify-start",
-            "text_alignment_mobile": "left",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "color_text": "#ffffff",
-            "color_highlight": "",
-            "gradient_highlight": "",
-            "color_overlay": "#171717",
-            "overlay_opacity": 10,
-            "color_text_hover": "",
-            "color_highlight_hover": "",
-            "gradient_highlight_hover": "",
-            "color_overlay_hover": "",
-            "overlay_opacity_hover": 10
+            "icon_name": "none",
+            "title": "25,000+",
+            "text": "kelp trees planted"
           }
         },
-        "image_Fe3Fye": {
-          "type": "image",
+        "s3": {
+          "type": "benefit",
           "settings": {
-            "column_size": 5,
-            "row_size": 2,
-            "subheading": "",
-            "heading": "",
-            "link": "",
-            "invert_subheading_heading": false,
-            "content_position": "md:items-end md:justify-start",
-            "text_alignment": "left",
-            "content_position_mobile": "items-end justify-start",
-            "text_alignment_mobile": "left",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "color_text": "#ffffff",
-            "color_highlight": "",
-            "gradient_highlight": "",
-            "color_overlay": "#171717",
-            "overlay_opacity": 10,
-            "color_text_hover": "",
-            "color_highlight_hover": "",
-            "gradient_highlight_hover": "",
-            "color_overlay_hover": "",
-            "overlay_opacity_hover": 10
+            "icon_name": "none",
+            "title": "16,000+",
+            "text": "mangrove trees planted"
           }
         },
-        "image_WwiBVA": {
-          "type": "image",
+        "s4": {
+          "type": "benefit",
           "settings": {
-            "column_size": 5,
-            "row_size": 2,
-            "subheading": "",
-            "heading": "",
-            "link": "",
-            "invert_subheading_heading": false,
-            "content_position": "md:items-end md:justify-start",
-            "text_alignment": "left",
-            "content_position_mobile": "items-end justify-start",
-            "text_alignment_mobile": "left",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "color_text": "#ffffff",
-            "color_highlight": "",
-            "gradient_highlight": "",
-            "color_overlay": "#171717",
-            "overlay_opacity": 10,
-            "color_text_hover": "",
-            "color_highlight_hover": "",
-            "gradient_highlight_hover": "",
-            "color_overlay_hover": "",
-            "overlay_opacity_hover": 10
+            "icon_name": "none",
+            "title": "10+",
+            "text": "farm partners advancing Aquaculture 3.0"
           }
         }
       },
       "block_order": [
-        "image_NhM3Lr",
-        "image_9zWg8w",
-        "image_Fe3Fye",
-        "image_WwiBVA"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ],
-      "disabled": true,
       "settings": {
-        "row_height": 300,
-        "row_height_mobile": 150,
-        "heading": "Multimedia collage",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "<p>Share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
-        "button_label": "",
-        "button_link": "",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "divider": false,
-        "full_width": false,
-        "rounded": false,
-        "enable_parallax": true
+        "heading": "",
+        "text": "",
+        "heading_position": "above",
+        "ruled": true,
+        "style": "lockup",
+        "align": "center",
+        "spacing": "tight",
+        "animate": false
       }
     },
-    "image_with_text_ALD4FQ": {
-      "type": "image-with-text",
-      "blocks": {
-        "text_H3pNdd": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Our Story</p>",
-            "text_size": "subtext-sm",
-            "text_max_size": 12,
-            "text_font": "heading",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "subheading_xz3KDd": {
-          "type": "subheading",
-          "disabled": true,
-          "settings": {
-            "subheading": "Our Story",
-            "subheading_size": "subtitle-sm",
-            "secondary_color": false
-          }
-        },
-        "heading_gpKpPw": {
-          "type": "heading",
-          "settings": {
-            "heading": "Hi, We are James & Daniella",
-            "heading_size": "title-md",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_Jyk6mT": {
-          "type": "text",
-          "settings": {
-            "text": "<p>They called it ‘Earth,’ but they were wrong. More than 70% of this planet is covered in water. The ocean is not just where life began—it’s what makes life possible. Seatopia exists to restore the balance between land and sea, because when we protect the ocean, we protect everything. Seatopia isn’t just a seafood brand—it’s a vision for a better world.<br/><br/>Let’s dive in.</p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        }
-      },
-      "block_order": [
-        "text_H3pNdd",
-        "subheading_xz3KDd",
-        "heading_gpKpPw",
-        "text_Jyk6mT"
-      ],
+    "founders": {
+      "type": "uikit-feature",
       "settings": {
-        "custom_class": "",
         "image": "shopify://shop_images/JamesAndDaniella_SeatopiaFounders_a331fcf8-d002-4e52-a70d-912d0c108723.jpg",
-        "image_height": "650px",
-        "image_width": "large",
-        "layout": "image_first",
-        "text_alignment": "left",
-        "content_position": "align-self-center",
-        "image_height_mobile": "auto",
-        "text_alignment_mobile": "left",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_background_2": "#fafafa",
-        "gradient_background_2": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 40,
-        "padding_bottom": 40,
-        "divider": false,
-        "full_width": false,
-        "rounded": true,
-        "enable_parallax": false,
-        "parallax_direction": "vertical"
+        "image_side": "left",
+        "ratio": "590 / 669",
+        "heading": "Hi, We are James & Daniella",
+        "eyebrow": "Our Story",
+        "text": "<p>They called it ‘Earth,’ but they were wrong. More than 70% of this planet is covered in water. The ocean is not just where life began—it’s what makes life possible. Seatopia exists to restore the balance between land and sea, because when we protect the ocean, we protect everything. Seatopia isn’t just a seafood brand—it’s a vision for a better world.<br/><br/>Let’s dive in.</p>"
       }
     },
-    "image_with_text_gfBdzz": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_nm6y94": {
-          "type": "heading",
-          "settings": {
-            "heading": "Seafood was the original superfood, fueling human evolution and brain development.",
-            "heading_size": "title-md",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_8kXjNe": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Throughout humankind's evolutionary history, seafood nourished our bodies, brains, and communities. Early humans thrived in coastal environments, consuming marine-based omega-3s that shaped cognitive function and longevity. But not all modern seafood is created equal. </p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        }
-      },
-      "block_order": [
-        "heading_nm6y94",
-        "text_8kXjNe"
-      ],
+    "superfood": {
+      "type": "uikit-feature",
       "settings": {
-        "custom_class": "",
         "image": "shopify://shop_images/CPRINTS--13.jpg",
-        "image_height": "650px",
-        "image_width": "medium",
-        "layout": "text_first",
-        "text_alignment": "left",
-        "content_position": "align-self-center",
-        "image_height_mobile": "auto",
-        "text_alignment_mobile": "left",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_background_2": "#fafafa",
-        "gradient_background_2": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 40,
-        "padding_bottom": 40,
-        "divider": false,
-        "full_width": false,
-        "rounded": true,
-        "enable_parallax": false,
-        "parallax_direction": "vertical"
+        "image_side": "right",
+        "ratio": "590 / 669",
+        "heading": "Seafood was the original superfood, fueling human evolution and brain development.",
+        "text": "<p>Throughout humankind's evolutionary history, seafood nourished our bodies, brains, and communities. Early humans thrived in coastal environments, consuming marine-based omega-3s that shaped cognitive function and longevity. But not all modern seafood is created equal. </p>"
       }
     },
-    "multicolumn_T94fgg": {
+    "standard": {
       "type": "seatopia-standard",
       "settings": {
         "variant": "full",
@@ -550,401 +110,404 @@
         "padding_bottom": 72
       }
     },
-    "rich_text_Hbj8g8": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_Qywjac": {
-          "type": "heading",
-          "settings": {
-            "heading": "Certificate of Analysis Lab Tests",
-            "heading_size": "title-sm",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_jFNqnG": {
-          "type": "text",
-          "settings": {
-            "text": "<p>See our latest Certificate of Analysis (COAs)  and learn more about the lab testing procedures used to quantify the Seatopia Standard™ for every product. </p>",
-            "text_size": "subtext-sm",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "button_NXTkTk": {
-          "type": "button",
-          "settings": {
-            "button_label": "See our latest COAs",
-            "button_link": "https://seatopia.fish/pages/why-clean-seafood-matters",
-            "button_style": "secondary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": true
-          }
-        }
-      },
-      "block_order": [
-        "heading_Qywjac",
-        "text_jFNqnG",
-        "button_NXTkTk"
-      ],
-      "name": "t:sections.rich-text.presets.name",
+    "coa": {
+      "type": "uikit-text-band",
       "settings": {
-        "custom-class": "",
-        "text_alignment": "left",
-        "text_alignment_mobile": "left",
-        "heading": "",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_width": "small",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "button_label": "",
-        "button_link": "",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 72,
-        "padding_bottom": 100,
-        "divider": false,
-        "narrow": true,
-        "rounded": false
+        "heading": "Certificate of Analysis Lab Tests",
+        "text": "<p>See our latest Certificate of Analysis (COAs)  and learn more about the lab testing procedures used to quantify the Seatopia Standard™ for every product. </p>",
+        "cta_label": "See our latest COAs",
+        "cta_link": "https://seatopia.fish/pages/why-clean-seafood-matters",
+        "tight": true
       }
     },
-    "image_with_text_bVTJzJ": {
-      "type": "image-with-text",
-      "blocks": {
-        "text_QQzQQK": {
-          "type": "text",
-          "settings": {
-            "text": "<p>I am a surfer, sailor, and once-upon-a-time aquarium scrubber. I spent years sailing across the ocean,  traveling to marine protected areas and vetting artisan aquaculture farms, building relationships, and importing the best seafood from around the world. <br/><br/>Think of these artisan farms as the good guys of the seafood industry. They are small-scale, and the fish are raised in low-density, antibiotic-free conditions, and fed innovative nutrients like micro-algae-based oils.<br/><br/>First, I created monthly CSA boxes for people willing to vote with their forks. People who wanted clean seafood sourced with the best standards. People who were keen to receive deliveries only on the full moon. (Ah, the good old days.)<br/><br/>From the start, we established a level of trust with our members that few brands ever achieve. We went the extra mile to test for mercury and microplastics, ensuring ≤ 0.1 PPM of mercury and zero microplastics detected in our seafood. Our members knew that no matter the trends, we would always make decisions with their health and our planet in mind. <br/></p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          },
-          "disabled": true
-        }
-      },
-      "block_order": [
-        "text_QQzQQK"
-      ],
+    "farms": {
+      "type": "uikit-box-grid",
       "settings": {
-        "custom_class": "",
-        "image": "shopify://shop_images/product-headphones-image-text-01.webp_2.png",
-        "image_height": "650px",
-        "image_width": "medium",
-        "layout": "image_first",
-        "text_alignment": "left",
-        "content_position": "align-self-center",
-        "image_height_mobile": "auto",
-        "text_alignment_mobile": "left",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_background_2": "#fafafa",
-        "gradient_background_2": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 40,
-        "padding_bottom": 40,
-        "divider": false,
-        "full_width": false,
-        "rounded": true,
-        "enable_parallax": false,
-        "parallax_direction": "vertical"
-      }
-    },
-    "image_with_text_YBKykb": {
-      "type": "image-with-text",
-      "blocks": {
-        "text_WAArWt": {
-          "type": "text",
-          "settings": {
-            "text": "<p>As demand grew, so did Seatopia. <br/><br/>A surprising amount of vegans became customers. We would never have guessed vegans would love us, but many of them (“seagans”) make a dietary exception due to our rigorous testing and polyculture practices. <br/><br/><br/>People often think of gourmet seafood as a delicacy reserved for expensive restaurants. We’re out to change this culture by offering Michelin-quality seafood at home, wherever that may be. <br/><br/>We believe seafood should be a simple pleasure, not a guilty one and are on a mission to revolutionize seafood production by fostering regenerative aquaculture practices that restore marine ecosystems and deliver clean, nutrient-rich seafood to consumers worldwide. We welcome you to join us. <br/></p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "button_tKc7FX": {
-          "type": "button",
-          "settings": {
-            "button_label": "Build your box",
-            "button_link": "shopify://collections/build-your-own-box",
-            "button_style": "primary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": true
-          }
-        }
+        "anchor": "farms",
+        "heading": "Meet the farms.",
+        "text": "Where each one is, what it raises and how. Every card opens the farm's own page, with its lab panels.",
+        "show_filters": true,
+        "layout": "grid",
+        "cta_label": ""
       },
-      "block_order": [
-        "text_WAArWt",
-        "button_tKc7FX"
-      ],
-      "settings": {
-        "custom_class": "",
-        "image": "shopify://shop_images/mothers-day-salmon-brunch-box-118323.jpg",
-        "image_height": "650px",
-        "image_width": "small",
-        "layout": "text_first",
-        "text_alignment": "left",
-        "content_position": "align-self-center",
-        "image_height_mobile": "auto",
-        "text_alignment_mobile": "left",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_background_2": "#fafafa",
-        "gradient_background_2": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 40,
-        "padding_bottom": 40,
-        "divider": false,
-        "full_width": false,
-        "rounded": true,
-        "enable_parallax": false,
-        "parallax_direction": "vertical"
-      }
-    },
-    "index_new_testimonials_HXtmUW": {
-      "type": "index-new-testimonials",
       "blocks": {
-        "review_DQbtRq": {
-          "type": "review",
-          "disabled": true,
+        "f_bakkafrost": {
+          "type": "box",
           "settings": {
-            "image": "shopify://shop_images/Background_7_a87cc151-07cc-43b2-ab16-17a58aabbda1.png",
-            "image_url": "shopify://blogs/seatopia-collective-community/how-to-host-a-sushi-dinner-party-a-celebration-of-food-friends-amp-ritual",
-            "title": "Dr Casey Means",
-            "job": "Doctor & Chef",
-            "Start_number": "5",
-            "text": "<p>“Regenerative aquaculture is seafood production that enhances, rather than depletes the oceans.”</p>",
-            "block_background": "#ffffff",
-            "block_text_color": "#171717"
+            "image": "shopify://shop_images/shutterstock_2567944699.jpg",
+            "title": "Bakkafrost",
+            "text": "Faroe Islands. Ocean pens in the cold North Atlantic. No antibiotics since 2004.",
+            "link": "shopify://pages/bakkafrost-atlantic-salmon",
+            "group": "Europe",
+            "tag": "Atlantic salmon",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
           }
         },
-        "review_fjJptb": {
-          "type": "review",
+        "f_orakingsalmon": {
+          "type": "box",
           "settings": {
-            "image": "shopify://shop_images/Background_8.png",
-            "image_url": "shopify://blogs/seatopia-collective-community/how-to-host-a-sushi-dinner-party-a-celebration-of-food-friends-amp-ritual",
-            "title": "Goop",
-            "job": "",
-            "Start_number": "5",
-            "text": "<p>“Gwyneth Paltrow turned us on to Seatopia’s mercury and microplastic lab-tested clean seafood!”</p>",
-            "block_background": "#ffffff",
-            "block_text_color": "#171717"
+            "image": "shopify://shop_images/ora-king-7-2.jpg",
+            "title": "Ora King",
+            "text": "Marlborough Sounds, New Zealand. Low-density ocean pens and two decades of selective breeding.",
+            "link": "shopify://pages/ora-king-salmon-new-zealand",
+            "group": "Asia Pacific",
+            "tag": "King salmon",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
           }
         },
-        "review_CNdb4X": {
-          "type": "review",
+        "f_mtcook": {
+          "type": "box",
           "settings": {
-            "image": "shopify://shop_images/Background_9.png",
-            "image_url": "shopify://blogs/seatopia-collective-community/how-to-host-a-sushi-dinner-party-a-celebration-of-food-friends-amp-ritual",
-            "title": "Ben Greenfield",
-            "job": "Health Expert",
-            "Start_number": "5",
-            "text": "<p>“Wild-Caught isn’t necessarily better. With Seatopia we always have guilt-free, gourmet seafood.”</p>",
-            "block_background": "#ffffff",
-            "block_text_color": "#171717"
+            "image": "shopify://shop_images/Mt.CookSalted.jpg",
+            "title": "Mt. Cook Alpine Salmon",
+            "text": "Lake Tekapo, New Zealand. Freshwater king salmon in glacier-fed hydro canals in the Southern Alps.",
+            "link": "shopify://pages/mt-cook-alpine-salmon",
+            "group": "Asia Pacific",
+            "tag": "King salmon",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
           }
         },
-        "review_mkRYqw": {
-          "type": "review",
-          "disabled": true,
+        "f_caleta": {
+          "type": "box",
           "settings": {
-            "image": "shopify://shop_images/Background_8.png",
-            "image_url": "shopify://blogs/seatopia-collective-community/how-to-host-a-sushi-dinner-party-a-celebration-of-food-friends-amp-ritual",
-            "title": "Mark Hyman",
-            "job": "Neurscientist",
-            "Start_number": "5",
-            "text": "<p>“What are what foods we eat. This is the best seafood box on earth. Get it now before it’s too late.”</p>",
-            "block_background": "#ffffff",
-            "block_text_color": "#171717"
-          }
-        }
-      },
-      "block_order": [
-        "review_DQbtRq",
-        "review_fjJptb",
-        "review_CNdb4X",
-        "review_mkRYqw"
-      ],
-      "custom_css": [],
-      "settings": {
-        "custom_class": "ourstory-testimonial",
-        "banner_img": "shopify://shop_images/26a30af98a5bb4ae3ee41b50ecb5737a59b2c86b_1.png",
-        "title": "Join 100,000+ members transforming their health",
-        "sub_title": "<p>Seatopia customers are experts in healthy eating. </p>",
-        "section_cont_position": "center",
-        "padding_top": 120,
-        "padding_bottom": 120,
-        "section_background": "",
-        "text_color": "#ffffff",
-        "star_color": "#f59e0b",
-        "rounded": true
-      }
-    },
-    "collage_xqmqgE": {
-      "type": "collage",
-      "blocks": {
-        "image_wXW6qV": {
-          "type": "image",
-          "settings": {
-            "subheading": "Spain",
-            "heading": "Esteros Lubimar Farm",
-            "link": "shopify://pages/esteros-lubimar",
-            "invert_subheading_heading": false,
-            "image": "shopify://shop_images/esteros-lubimar_1512x_fdbb6d38-fbb2-486e-af29-6e2f6974839a.webp",
-            "image_ratio": "square",
-            "content_position": "md:items-end md:justify-center",
-            "text_alignment": "center",
-            "image_ratio_mobile": "square",
-            "content_position_mobile": "items-end justify-center",
-            "text_alignment_mobile": "center",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "color_text": "#ffffff",
-            "color_highlight": "",
-            "gradient_highlight": "",
-            "color_overlay": "#171717",
-            "overlay_opacity": 41
-          }
-        },
-        "image_Efn3CT": {
-          "type": "image",
-          "settings": {
-            "subheading": "Chile",
-            "heading": "Caleta Bay",
+            "image": "shopify://shop_images/pexels-photo-1684166.jpg",
+            "title": "Caleta Bay",
+            "text": "Puerto Montt, Chile. Ocean pens in Patagonian waters. Our steelhead portions, loins and cold-smoked lox.",
             "link": "shopify://pages/caleta-bay-steelhead-trout",
-            "invert_subheading_heading": false,
-            "image": "shopify://shop_images/Screenshot_2025-05-15_at_2.53.59_PM.png",
-            "image_ratio": "portrait",
-            "content_position": "md:items-end md:justify-start",
-            "text_alignment": "left",
-            "image_ratio_mobile": "portrait",
-            "content_position_mobile": "items-end justify-start",
-            "text_alignment_mobile": "left",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "color_text": "#ffffff",
-            "color_highlight": "",
-            "gradient_highlight": "",
-            "color_overlay": "#171717",
-            "overlay_opacity": 10
+            "group": "Americas",
+            "tag": "Steelhead",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
           }
         },
-        "image_nAfNcb": {
-          "type": "image",
+        "f_esteros": {
+          "type": "box",
           "settings": {
-            "subheading": "PERU",
-            "heading": "Seacorp",
+            "image": "shopify://shop_images/osprey-bass-branzino-esteros-lubimar.jpg",
+            "title": "Esteros Lubimar",
+            "text": "Cádiz, Spain. Tidal estuaries that double as wetland habitat, from the Veta La Palma lineage.",
+            "link": "shopify://pages/esteros-lubimar",
+            "group": "Europe",
+            "tag": "Branzino and sea bream",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_australis": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/australis-barramundi-filet-6oz-skin-on-portions-176714.jpg",
+            "title": "Australis",
+            "text": "Vân Phong Bay, Vietnam. Low-density ocean pens in tropical water.",
+            "link": "shopify://pages/australis-barramundi",
+            "group": "Asia Pacific",
+            "tag": "Barramundi",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_kingfish": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/sushi-grade-kingfish-hiramasa.jpg",
+            "title": "The Kingfish Company",
+            "text": "Zeeland, Netherlands. A land-based recirculating system on the Dutch coast.",
+            "link": "shopify://pages/the-kingfish-company",
+            "group": "Europe",
+            "tag": "Yellowtail",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_mcfarland": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/McFarland_Susan_river.jpg",
+            "title": "McFarland Springs",
+            "text": "Susanville, California. Spring water at the headwaters of the Susan River, moved through raceways by gravity.",
+            "link": "shopify://pages/mcfarland-springs",
+            "group": "Americas",
+            "tag": "Rainbow trout",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_smoke": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/smoke-in-chimneys-whole-trout-12-16oz-184374.jpg",
+            "title": "Smoke in Chimneys",
+            "text": "Blue Ridge Mountains, Virginia. Spring-fed raceways first built in the 1800s. No pumps, no electricity.",
+            "link": "shopify://pages/smoke-in-chimneys",
+            "group": "Americas",
+            "tag": "Rainbow trout",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_seacorp": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/scallops-800947.png",
+            "title": "Seacorp",
+            "text": "Sechura Bay, Peru. Scallops grown in lantern baskets in a bay farmed for a thousand years.",
             "link": "shopify://pages/peruvian-scallops-seacorp",
-            "invert_subheading_heading": false,
-            "image": "shopify://shop_images/Screenshot_2025-05-15_at_2.55.14_PM.png",
-            "image_ratio": "portrait",
-            "content_position": "md:items-start md:justify-end",
-            "text_alignment": "right",
-            "image_ratio_mobile": "portrait",
-            "content_position_mobile": "items-end justify-start",
-            "text_alignment_mobile": "left",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "color_text": "#ffffff",
-            "color_highlight": "",
-            "gradient_highlight": "",
-            "color_overlay": "#171717",
-            "overlay_opacity": 10
+            "group": "Americas",
+            "tag": "Scallops",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
           }
         },
-        "image_PD3Hh4": {
-          "type": "image",
+        "f_tarakan": {
+          "type": "box",
           "settings": {
-            "subheading": "Indonesia",
-            "heading": "Tarakan Mangrove Shrimp",
-            "link": "https://seatopia.fish/pages/mangrove-shrimp",
-            "invert_subheading_heading": false,
             "image": "shopify://shop_images/Mangrove_MMA_1.149.1.jpg",
-            "image_ratio": "landscape",
-            "content_position": "md:items-end md:justify-start",
-            "text_alignment": "right",
-            "image_ratio_mobile": "portrait",
-            "content_position_mobile": "items-end justify-start",
-            "text_alignment_mobile": "left",
-            "highlighted_text": "text",
-            "highlighted_scribble": "circle",
-            "color_text": "#ffffff",
-            "color_highlight": "#fde047",
-            "gradient_highlight": "",
-            "color_overlay": "#171717",
-            "overlay_opacity": 91
+            "title": "Tarakan",
+            "text": "North Kalimantan, Indonesia. Extensive mangrove ponds on Tarakan island.",
+            "link": "shopify://pages/mangrove-shrimp",
+            "group": "Asia Pacific",
+            "tag": "Black tiger shrimp",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_marshallberg": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/marshallberg-classic-osetra-caviar-5878251.jpg",
+            "title": "Marshallberg Farm",
+            "text": "North Carolina. Russian sturgeon raised in a land-based recirculating farm.",
+            "link": "shopify://pages/marshallberg-oserta-caviar",
+            "group": "Americas",
+            "tag": "Osetra caviar",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
+          }
+        },
+        "f_yarra": {
+          "type": "box",
+          "settings": {
+            "image": "shopify://shop_images/yarra-valley-first-harvest-salmon-roe-30g-tin-928444.jpg",
+            "title": "Yarra Valley",
+            "text": "Victoria, Australia. Freshwater raceways in the Yarra Valley.",
+            "link": "shopify://pages/yarra-valley-caviar",
+            "group": "Asia Pacific",
+            "tag": "Salmon roe",
+            "tag_gold": false,
+            "show_price": false,
+            "show_buy": false,
+            "show_savings": false
           }
         }
       },
       "block_order": [
-        "image_wXW6qV",
-        "image_Efn3CT",
-        "image_nAfNcb",
-        "image_PD3Hh4"
-      ],
+        "f_bakkafrost",
+        "f_orakingsalmon",
+        "f_mtcook",
+        "f_caleta",
+        "f_esteros",
+        "f_australis",
+        "f_kingfish",
+        "f_mcfarland",
+        "f_smoke",
+        "f_seacorp",
+        "f_tarakan",
+        "f_marshallberg",
+        "f_yarra"
+      ]
+    },
+    "growth": {
+      "type": "uikit-feature",
       "settings": {
-        "heading": "We work with artisan aquaculture farms around the world, and we publish the full panel for every product.",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "<p><a href=\"https://www.youtube.com/watch?v=Ck-qTntBXCU&t=49s\" target=\"_blank\" title=\"https://www.youtube.com/watch?v=Ck-qTntBXCU&t=49s\">Why farmed fish?</a></p>",
-        "button_label": "Learn About The Farms",
-        "button_link": "shopify://pages/esteros-lubimar",
-        "button_external": true,
-        "button_icon": true,
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "#ffffff",
-        "color_button_background": "#171717",
-        "color_button_gradient": "",
-        "padding_top": 76,
-        "padding_bottom": 72,
-        "divider": false,
-        "full_width": false,
-        "rounded": true,
-        "enable_parallax": false
+        "image": "shopify://shop_images/mothers-day-salmon-brunch-box-118323.jpg",
+        "image_side": "left",
+        "ratio": "4 / 3",
+        "text": "<p>As demand grew, so did Seatopia. <br/><br/>A surprising amount of vegans became customers. We would never have guessed vegans would love us, but many of them (“seagans”) make a dietary exception due to our rigorous testing and polyculture practices. <br/><br/><br/>People often think of gourmet seafood as a delicacy reserved for expensive restaurants. We’re out to change this culture by offering Michelin-quality seafood at home, wherever that may be. <br/><br/>We believe seafood should be a simple pleasure, not a guilty one and are on a mission to revolutionize seafood production by fostering regenerative aquaculture practices that restore marine ecosystems and deliver clean, nutrient-rich seafood to consumers worldwide. We welcome you to join us. <br/></p>",
+        "cta_label": "Build your box",
+        "cta_link": "shopify://collections/build-your-own-box"
       }
     },
-    "video_column_with_text_aGBNJm": {
+    "endorsements": {
+      "type": "uikit-endorsements",
+      "blocks": {
+        "e_hyman": {
+          "type": "endorser",
+          "settings": {
+            "image": "shopify://shop_images/05212021_Mark_Hyman9087-Edit.jpg",
+            "name": "Dr. Mark Hyman, MD",
+            "role": "Functional medicine physician",
+            "quote": "“We are what our food eats.”",
+            "disclosure": "Paid partner",
+            "link": "shopify://pages/mark-hyman",
+            "link_label": "Why he supports Seatopia"
+          }
+        },
+        "e_means": {
+          "type": "endorser",
+          "settings": {
+            "image": "shopify://shop_images/DrCaseyMeans-Seatopia-33.jpg",
+            "name": "Dr. Casey Means, MD",
+            "role": "Physician and author",
+            "quote": "“Regenerative aquaculture is seafood production that enhances, rather than depletes, the oceans.”",
+            "disclosure": "",
+            "link": "/pages/casey-means-good-energy",
+            "link_label": "Why she supports Seatopia"
+          }
+        },
+        "e_norwitz": {
+          "type": "endorser",
+          "settings": {
+            "image": "shopify://shop_images/Nick_1.webp",
+            "name": "Dr. Nick Norwitz, MD PhD",
+            "role": "Physician and researcher",
+            "quote": "“Given how much seafood I eat, quality matters. Seatopia delivers on nutrient density and purity, while proving that exceptional nutrition and regenerative aquaculture can go hand in hand.”",
+            "disclosure": "Paid partner",
+            "link": "/pages/nick-norwitz-seatopia",
+            "link_label": "Why he supports Seatopia"
+          }
+        }
+      },
+      "block_order": [
+        "e_hyman",
+        "e_means",
+        "e_norwitz"
+      ],
+      "settings": {
+        "anchor": "endorsements",
+        "tone": "deep",
+        "show_rating": true,
+        "eyebrow": "",
+        "heading": "Trusted by doctors and thousands of subscribers",
+        "cta_label": "Read the reviews",
+        "cta_link": "/pages/reviews"
+      }
+    },
+    "reviews": {
+      "type": "uikit-reviews",
+      "blocks": {
+        "r_lori": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "The Best",
+            "quote": "The most delicious fish we have ever had. Every piece is so fresh and perfect!",
+            "name": "Lori O.",
+            "date": "11/16/2026",
+            "product": "white-fish-box",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_tpm": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Honestly best fish I’ve ever had",
+            "quote": "I’ve never been able to cook really good fish at home, and I swear this is some of the best fish I’ve ever had, at home OR in a restaurant. The quality is incredible, it tastes so fresh, and I love that it comes in individually portioned packets.",
+            "name": "T. P. M.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_rosemary": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Scallops - tender and flavorful!",
+            "quote": "I made a fresh mixed veggie/scallop stirfry with shallots, coconut aminos and sesame oil and it was heavenly. The scallops were tender...buttery and delish!",
+            "name": "Rosemary L.",
+            "date": "11/11/2026",
+            "product": "scallop-meat-16oz",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_nathan": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Best tasting",
+            "quote": "The best tasting salmon I have ever had.",
+            "name": "Nathan R.",
+            "date": "11/10/2026",
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_andrea": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "king salmon",
+            "quote": "this was the most delicious salmon, I have had in a long time. thank you!!!",
+            "name": "Andrea B.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_ora": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Incredible Salmon",
+            "quote": "I now prefer to eat salmon at home over any of the best restaurants in NYC! Wow! Delicious…and knowing that it is tested and for microplastics and carefully sourced is what keeps me coming back for more! Thanks you for making this available!",
+            "name": "Anonymous",
+            "date": "11/18/2026",
+            "product": "buy-ora-king-salmon-portion-new-zealand",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "r_lori",
+        "r_tpm",
+        "r_rosemary",
+        "r_nathan",
+        "r_andrea",
+        "r_ora"
+      ],
+      "settings": {
+        "anchor": "customer-reviews",
+        "heading": "What people are saying",
+        "show_rating": true,
+        "all_reviews_link": "/pages/reviews",
+        "all_reviews_label": "Read all reviews"
+      }
+    },
+    "social": {
       "type": "video-column-with-text",
       "blocks": {
         "column_UWjEjE": {
@@ -1035,70 +598,65 @@
         "rounded": true
       }
     },
-    "blog_posts_dEtWYQ": {
-      "type": "blog-posts",
+    "blog": {
+      "type": "uikit-recipes",
       "settings": {
-        "blog": "regenerative-aquaculture",
-        "post_limit": 9,
-        "columns": 3,
-        "carousel_on_desktop": true,
-        "show_view_all": false,
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "image_ratio": "landscape",
-        "show_tags": false,
-        "show_date": true,
-        "show_comments": true,
-        "show_author": false,
-        "show_excerpt": true,
+        "eyebrow": "",
         "heading": "There is more to our story.",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "<p>Read blog posts Blog posts from aquaculture blog.</p>",
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "#ffffff",
-        "color_button_background": "#1c2427",
-        "color_button_gradient": "",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "divider": false,
-        "full_width": false,
-        "rounded": false
+        "blog": "regenerative-aquaculture",
+        "limit": 4,
+        "cta_label": "",
+        "cta_link": "",
+        "class_eyebrow": "",
+        "class_heading": "",
+        "class_text": "",
+        "class_cta_label": "",
+        "class_cta_link": "",
+        "anchor": "blog",
+        "spacing": "default"
       }
     },
-    "empty_space_4hFntF": {
-      "type": "empty-space",
+    "stats_mercury": {
+      "type": "uikit-benefits",
+      "blocks": {
+        "s5": {
+          "type": "benefit",
+          "settings": {
+            "icon_name": "none",
+            "title": "≤ 0.1 PPM mercury",
+            "text": "Low mercury standard; 0 microplastics detected"
+          }
+        }
+      },
+      "block_order": [
+        "s5"
+      ],
       "settings": {
-        "desktop_height": 60,
-        "mobile_height": 32,
-        "color_background": "",
-        "gradient_background": ""
+        "heading": "",
+        "text": "",
+        "heading_position": "above",
+        "ruled": true,
+        "style": "lockup",
+        "align": "center",
+        "spacing": "tight",
+        "animate": false
       }
     }
   },
   "order": [
-    "main",
-    "image_with_text_overlay_fkLRG4",
-    "rich-text-1",
-    "collage_grid_kLBkLw",
-    "image_with_text_ALD4FQ",
-    "image_with_text_gfBdzz",
-    "multicolumn_T94fgg",
-    "rich_text_Hbj8g8",
-    "image_with_text_bVTJzJ",
-    "image_with_text_YBKykb",
-    "index_new_testimonials_HXtmUW",
-    "collage_xqmqgE",
-    "video_column_with_text_aGBNJm",
-    "blog_posts_dEtWYQ",
-    "empty_space_4hFntF"
+    "hero",
+    "change",
+    "stats",
+    "stats_mercury",
+    "founders",
+    "superfood",
+    "standard",
+    "coa",
+    "farms",
+    "growth",
+    "endorsements",
+    "reviews",
+    "social",
+    "blog"
   ]
 }

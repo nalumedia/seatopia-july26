@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "member_rewards_banner": {
@@ -165,8 +156,8 @@
         "color_text": "",
         "color_background": "",
         "gradient_background": "",
-        "padding_top": 72,
-        "padding_bottom": 72,
+        "padding_top": 56,
+        "padding_bottom": 24,
         "divider": false,
         "full_width": false
       }
@@ -245,7 +236,8 @@
         "divider": false,
         "narrow": true,
         "rounded": false
-      }
+      },
+      "disabled": true
     },
     "main-collection": {
       "type": "main-collection",
@@ -307,7 +299,8 @@
         "divider": false,
         "full_width": false,
         "rounded": true
-      }
+      },
+      "disabled": true
     },
     "images-with-text-overlay": {
       "type": "images-with-text-overlay",
@@ -437,7 +430,8 @@
         "mobile_height": 32,
         "color_background": "",
         "gradient_background": ""
-      }
+      },
+      "disabled": true
     },
     "rich_text_Exb8XA": {
       "type": "rich-text",
@@ -513,7 +507,8 @@
         "divider": false,
         "narrow": true,
         "rounded": false
-      }
+      },
+      "disabled": true
     },
     "faq_FEA9Ab": {
       "type": "faq",
@@ -591,7 +586,8 @@
         "divider": false,
         "narrow": true,
         "rounded": false
-      }
+      },
+      "disabled": true
     },
     "blog_posts_fhpxkV": {
       "type": "blog-posts",
@@ -631,6 +627,69 @@
         "divider": false,
         "full_width": false,
         "rounded": false
+      },
+      "disabled": true
+    },
+    "recipes_latest": {
+      "type": "uikit-recipes",
+      "settings": {
+        "eyebrow": "Recipes",
+        "heading": "Latest from the kitchen",
+        "blog": "seafood-recipes",
+        "limit": 4,
+        "cta_label": "All recipes",
+        "cta_link": "shopify://blogs/seafood-recipes",
+        "class_eyebrow": "Included with every order",
+        "class_heading": "A free cooking class with a member of our culinary team.",
+        "class_text": "Every order comes with a free 1:1 class. Learn how to prepare sushi-grade seafood at home, from the people who cook it every day.",
+        "class_cta_label": "Book your class",
+        "class_cta_link": "shopify://pages/seatopia-member-cooking-classes",
+        "anchor": "recipes",
+        "spacing": "tight"
+      }
+    },
+    "faq_kit": {
+      "type": "uikit-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is Seatopia seafood fresh or frozen?",
+            "answer": "<p>Frozen. Every portion is blast-frozen to -10°F at harvest and vacuum sealed, and every box ships with a frozen delivery guarantee.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Do I have to be home for delivery?",
+            "answer": "<p>No. Your seafood ships in an insulated box with dry ice, and you'll get a notification when it's delivered.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "What are the portion sizes?",
+            "answer": "<p>Portions are individually sealed so they can be enjoyed over time. Portion sizes are listed on each product.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How long does seafood last in the freezer?",
+            "answer": "<p>Frozen seafood keeps for months, but quality depends on the species. Our seafood is blast-frozen and vacuum sealed. For the best flavor and texture, enjoy:</p><ul><li>Fatty fish (salmon, steelhead, kingfish) within <strong>2–3 months</strong></li><li>Lean white fish (barramundi, branzino, bream) within <strong>6–8 months</strong></li><li>Shellfish (shrimp, scallops) within <strong>3–6 months</strong></li><li>Smoked seafood within <strong>1–2 months</strong></li></ul><p>Keep your freezer at <strong>0°F or below</strong> and avoid thawing and refreezing.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "heading": "Questions, answered",
+        "footnote": "",
+        "faq_schema": false
       }
     }
   },
@@ -639,6 +698,8 @@
     "member_rewards_banner",
     "images_with_text_overlay_g7QdYf",
     "product_bundle_9AE9HP",
+    "recipes_latest",
+    "faq_kit",
     "rich_text_H8FWhQ",
     "main-collection",
     "images-with-text-overlay",
