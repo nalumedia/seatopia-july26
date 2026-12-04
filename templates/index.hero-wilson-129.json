@@ -9,106 +9,6 @@
  */
 {
   "sections": {
-    "slideshow": {
-      "type": "slideshow",
-      "blocks": {
-        "slide-1": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Screenshot_2025-05-12_at_4.08.51_PM.png",
-            "image_mobile": "shopify://shop_images/Screenshot_2025-05-12_at_4.08.51_PM.png",
-            "heading": "Lab-Tested Seafood               Delivered to Your Door",
-            "heading_size": "title-md",
-            "heading_tag": "h2",
-            "button_label": "Get Started",
-            "button_link": "shopify://collections/build-your-own-box",
-            "button_style": "primary",
-            "button_external": false,
-            "button_icon": false
-          }
-        },
-        "slide-2": {
-          "type": "image",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/Frame_1577707548_865acc9c-5330-4ab5-abfb-ff829ce484b3.png",
-            "heading": "Lab-Tested Seafood                Delivered to Your Door",
-            "heading_size": "title-md",
-            "heading_tag": "h2",
-            "button_label": "Shop Boxes",
-            "button_link": "shopify://collections/add-ons-1",
-            "button_style": "primary",
-            "button_external": false,
-            "button_icon": false
-          }
-        },
-        "image_TrMNBh": {
-          "type": "image",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/DSC06513_1be0410f-7a1b-4bab-b0cf-a10ed5d3f18d.jpg",
-            "heading": "Lab-Tested Seafood                 Delivered to Your Door",
-            "heading_size": "title-md",
-            "heading_tag": "h2",
-            "button_label": "Shop More",
-            "button_link": "shopify://collections",
-            "button_style": "primary",
-            "button_external": false,
-            "button_icon": false
-          }
-        },
-        "slide-3": {
-          "type": "video",
-          "disabled": true,
-          "settings": {
-            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-            "description": "",
-            "video_url_mobile": "",
-            "heading": "VIDEO SLIDE",
-            "heading_size": "title-md",
-            "heading_tag": "h2",
-            "button_label": "Shop Now",
-            "button_link": "",
-            "button_style": "primary",
-            "button_external": false,
-            "button_icon": false
-          }
-        }
-      },
-      "block_order": [
-        "slide-1",
-        "slide-2",
-        "image_TrMNBh",
-        "slide-3"
-      ],
-      "disabled": true,
-      "custom_css": [
-        "@media only screen and (min-width: 768px) {.slideshow:not(.slideshow--hero) .banner {max-width: 100vw; width: 100%; } .absolute.bottom-0.left-0.w-full.pointer-events-none {margin: 0 auto; padding-inline: unset; }}"
-      ],
-      "settings": {
-        "autoplay": false,
-        "autoplay_speed": 7,
-        "show_navigation": true,
-        "image_height": "700px",
-        "content_width": "small",
-        "image_height_mobile": "400px",
-        "color_text": "#ffffff",
-        "color_background": "#ffffff",
-        "gradient_background": "",
-        "color_button_text": "#1c2427",
-        "color_button_background": "#ffffff",
-        "color_button_gradient": "",
-        "color_overlay": "#000000",
-        "overlay_opacity": 10,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": true,
-        "rounded": false,
-        "enable_parallax": false,
-        "parallax_direction": "vertical"
-      }
-    },
     "image_with_text_overlay_k6LEdr": {
       "type": "image-with-text-overlay",
       "blocks": {
@@ -1765,7 +1665,6 @@
     }
   },
   "order": [
-    "slideshow",
     "hero_a",
     "frontrow_badge",
     "image_with_text_overlay_k6LEdr",
