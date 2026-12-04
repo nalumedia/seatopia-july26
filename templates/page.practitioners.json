@@ -541,10 +541,20 @@
         "all_reviews_label": "Read all reviews",
         "show_analytes": true
       }
+    },
+    "frontrow_badge": {
+      "type": "frontrow-badge",
+      "settings": {
+        "align": "left",
+        "max_width": 560,
+        "padding_top": 8,
+        "padding_bottom": 8
+      }
     }
   },
   "order": [
     "hero",
+    "frontrow_badge",
     "endorsements",
     "reviews",
     "benefits",
