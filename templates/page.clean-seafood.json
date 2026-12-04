@@ -573,10 +573,22 @@
         "footnote": "<p>Nutrition results describe tested samples; values vary by sample and season.</p>",
         "faq_schema": false
       }
+    },
+    "frontrow_badge": {
+      "type": "frontrow-badge",
+      "settings": {
+        "align": "center",
+        "style": "card",
+        "background": "none",
+        "pull_up": true,
+        "padding_top": 0,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
     "hero",
+    "frontrow_badge",
     "lab",
     "what",
     "farms",

@@ -1751,11 +1751,23 @@
         "anchor": "recipes",
         "spacing": "default"
       }
+    },
+    "frontrow_badge": {
+      "type": "frontrow-badge",
+      "settings": {
+        "align": "center",
+        "style": "card",
+        "background": "white",
+        "pull_up": false,
+        "padding_top": 0,
+        "padding_bottom": 48
+      }
     }
   },
   "order": [
     "slideshow",
     "hero_a",
+    "frontrow_badge",
     "image_with_text_overlay_k6LEdr",
     "multicolumn_with_icons_WdipEA",
     "1788968720a7a5a6cb",
