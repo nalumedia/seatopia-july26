@@ -1,0 +1,27 @@
+{% comment %} FrontrowMD — Clinicians Choice Banner Badge (on image) {% endcomment %}
+{%- comment -%}
+  T-013. FrontrowMD's sticker script does not find product images: it pins each #frontrow-sticker iframe
+  to the top-left of its parent element (top 20px, sized to 90% of the parent's width). So render this
+  once, directly inside the positioned box it should sit on.
+  Surfaces: product pages (over the main-product image slider, via product-media-gallery) and one banner above the
+  grid on /collections/all-seafood (sections/frontrow-sticker.liquid). Nowhere else, so it never meets the
+  T-009 quant badge (homepage, /pages/pro, /pages/why-clean-seafood-matters).
+  product_id is FrontrowMD's catalogue id (6158 = Seatopia), not a Shopify id.
+{%- endcomment -%}
+{%- liquid
+  assign fr_sticker = false
+  if request.page_type == 'collection' and collection.handle == 'all-seafood'
+    assign fr_sticker = true
+  elsif request.page_type == 'product' and product.gift_card? == false and product.template_suffix != 'omegaquant-test'
+    assign fr_sticker = true
+  endif
+-%}
+{%- if fr_sticker -%}
+  <script async type="text/javascript" src="https://app.thefrontrowhealth.com/api/widgets/script?presentation_type=sticker&product_id=6158"></script>
+  <iframe data-state="max" class="iframe-frontrow-sticker" id="frontrow-sticker" title="FrontrowMD Clinicians' Choice Banner" frameborder="0" src="https://app.thefrontrowhealth.com/api/widgets?presentation_type=sticker&product_id=6158"></iframe>
+  <style>
+    #frontrow-sticker{ position:absolute; z-index:3; border-radius: 0 !important;}
+    {%- comment -%} Not a typo: the script builds its modal iframes with classes "iframe frontrow …"; this keeps them hidden and full-screen until opened. {%- endcomment -%}
+    .iframe.frontrow{display:none;position:fixed;left:0;top:0;z-index:99999997;right:0;bottom:0;width:100%;height:100%;overflow:hidden}
+  </style>
+{%- endif -%}

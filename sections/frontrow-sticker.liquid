@@ -1,0 +1,25 @@
+{%- comment -%}
+  FrontrowMD Clinicians' Choice banner (sticker), one instance above the product grid. T-013.
+  Renders only on /collections/all-seafood; on every other collection that shares templates/collection.json
+  it outputs nothing. The slot is the sticker's positioned parent (the script pins it top 20px, left 0).
+{%- endcomment -%}
+{%- if request.page_type == 'collection' and collection.handle == 'all-seafood' -%}
+  <div class="page-width frontrow-sticker-band">
+    <div class="frontrow-sticker-slot">
+      {%- render 'frontrow-sticker' -%}
+    </div>
+  </div>
+  <style>
+    .frontrow-sticker-slot { position: relative; max-width: 437px; height: 98px; margin: 0 auto; }
+    @media (max-width: 749px) { .frontrow-sticker-slot { height: 84px; } }
+  </style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FrontrowMD banner",
+  "tag": "section",
+  "settings": [],
+  "presets": [{ "name": "FrontrowMD banner" }]
+}
+{% endschema %}

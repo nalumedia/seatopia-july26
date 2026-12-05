@@ -39,6 +39,24 @@
   data-animate="fade-up"
   data-immediate
 >
+  {%- comment -%}
+    T-013: FrontrowMD banner on the product page's own gallery only (not quick view or featured-product).
+    The script pins the sticker top-left of its parent and scales it to 90% of the parent's width, so this
+    zero-height slot is sized to the main image: the large sticky preview from 1280px (scroll layout grid
+    1fr .55fr, gap 1.25rem), the first of two columns at 1024-1279, and inset from the zoom button on phones.
+  {%- endcomment -%}
+  {%- assign fr_gallery_owner = section_id | split: '__' | last -%}
+  {%- if fr_gallery_owner == 'main-product' -%}
+    <div class="fr-pdp-slot{% if gallery_layout == 'scroll' and media_count > 1 %} fr-pdp-slot--scroll{% endif %}">
+      {%- render 'frontrow-sticker' -%}
+    </div>
+    <style>
+      .fr-pdp-slot{position:absolute;top:0;left:0;width:100%;height:0;z-index:3}
+      @media (max-width:767px){.fr-pdp-slot{width:calc(100% - 48px)}}
+      @media (min-width:1024px){.fr-pdp-slot--scroll{width:calc((100% - 1rem) / 2)}}
+      @media (min-width:1280px){.fr-pdp-slot--scroll{width:calc((100% - 1.25rem) / 1.55)}}
+    </style>
+  {%- endif -%}
   {%- if gallery_layout == 'scroll' -%}
     {%- if featured_media != null -%}
       {%- liquid
