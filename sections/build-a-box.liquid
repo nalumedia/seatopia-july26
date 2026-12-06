@@ -198,7 +198,23 @@
         </div>
 
         {%- comment -%} ── my box ── {%- endcomment -%}
-        <aside class="bab__aside">
+        {%- liquid
+          # T-021: optional promo card under the box, on only where a template enables it, inside optional YYYY-MM-DD dates (shop timezone).
+          assign show_promo = false
+          if section.settings.promo_enabled
+            assign show_promo = true
+            assign promo_today = 'now' | date: '%Y%m%d' | plus: 0
+            assign promo_start = section.settings.promo_start | strip | remove: '-' | plus: 0
+            assign promo_end = section.settings.promo_end | strip | remove: '-' | plus: 0
+            if section.settings.promo_start != blank and promo_today < promo_start
+              assign show_promo = false
+            endif
+            if section.settings.promo_end != blank and promo_today > promo_end
+              assign show_promo = false
+            endif
+          endif
+        -%}
+        <aside class="bab__aside{% if show_promo %} bab__aside--promo{% endif %}">
           <div class="bab__box">
             <div class="bab__head">
               <p class="bab__title"><span data-bab-title-empty>Build My Box</span><span data-bab-title-full hidden>My Box</span></p>
@@ -256,6 +272,43 @@
               <p class="bab__fine">{{ section.settings.fine_print | default: 'Taxes and shipping calculated at checkout.' }}</p>
             </div>
           </div>
+          {%- if show_promo -%}
+            {%- liquid
+              assign promo_img = section.settings.promo_image | default: images['holiday-guide-hero.jpg']
+              assign promo_alt = section.settings.promo_image.alt
+              if section.settings.promo_image == blank
+                assign promo_alt = 'Cured holiday fish ham, scored and studded with cloves, with pomegranate and a Christmas-tree garnish'
+              endif
+              assign promo_url = section.settings.promo_link | default: '/pages/holiday-seafood-guide'
+            -%}
+            <a class="bab__promo" id="BabPromo-{{ section.id }}" href="{{ promo_url }}" data-promo="holiday-guide" data-promo-location="build_your_box_sidebar">
+              {%- if promo_img != blank -%}
+                <span class="bab__promo-media">
+                  {{- promo_img | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 990px) 400px, 100vw', alt: promo_alt -}}
+                </span>
+              {%- endif -%}
+              <span class="bab__promo-body">
+                {%- if section.settings.promo_heading != blank -%}<span class="bab__promo-title">{{ section.settings.promo_heading | escape }}</span>{%- endif -%}
+                {%- if section.settings.promo_text != blank -%}<span class="bab__promo-text">{{ section.settings.promo_text | escape }}</span>{%- endif -%}
+                <span class="bab__promo-btn">{{ section.settings.promo_button | default: 'Shop the Holiday Guide' | escape }}</span>
+              </span>
+            </a>
+            <script>
+              (function () {
+                var card = document.getElementById('BabPromo-{{ section.id }}');
+                if (!card || card.dataset.promoBound) return;
+                card.dataset.promoBound = '1';
+                card.addEventListener('click', function () {
+                  window.dataLayer = window.dataLayer || [];
+                  window.dataLayer.push({
+                    event: 'holiday_guide_promo_click',
+                    promo_location: 'build_your_box_sidebar',
+                    promo_destination: card.getAttribute('href')
+                  });
+                });
+              })();
+            </script>
+          {%- endif -%}
         </aside>
       </div>
     </build-a-box>
@@ -278,7 +331,23 @@
   @media screen and (min-width: 990px) {
     .bab__layout { grid-template-columns: minmax(0, 1fr) 400px; gap: 36px; }
     .bab__aside { position: sticky; top: 96px; }
+    /* T-021: with the promo, only the box (and its checkout button) sticks; the promo scrolls in normal flow under it. */
+    .bab__aside--promo { position: static; align-self: stretch; align-content: start; }
+    .bab__aside--promo .bab__box { position: sticky; top: 96px; z-index: 2; }
   }
+  /* holiday guide promo (T-021) */
+  .bab__aside--promo { display: grid; gap: 14px; }
+  .bab__promo { display: block; border: 1px solid var(--uk-rule); border-radius: 16px; background: var(--uk-surface); overflow: hidden; color: inherit; text-decoration: none; }
+  .bab__promo:focus-visible { outline: 2px solid var(--uk-heading); outline-offset: 3px; }
+  .bab__promo-media { display: block; height: 150px; background: var(--uk-rule); }
+  .bab__promo-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bab__promo-body { display: grid; gap: 6px; padding: 14px 20px 18px; }
+  .bab__promo-title { font-family: var(--uk-font-heading); font-weight: 400; font-size: 23px; line-height: 1.1; letter-spacing: -.01em; color: var(--uk-heading); }
+  .bab__promo-text { font-size: 13px; line-height: 1.4; color: var(--uk-muted); }
+  .bab__promo-btn { justify-self: start; margin-top: 6px; padding: 10px 18px; border-radius: 999px; background: var(--uk-gold); color: #fff; font-size: 14px; font-weight: 600; }
+  .bab__promo:hover .bab__promo-btn { background: var(--uk-deep); }
+  @media screen and (min-width: 990px) and (max-height: 860px) { .bab__promo-media { height: 96px; } }
+  @media screen and (min-width: 990px) and (max-height: 760px) { .bab__promo-media { display: none; } }
   /* cards */
   .bab__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; transform: translateZ(0); } /* own layer: headless Chrome skipped painting the card bodies without it */
   @media screen and (min-width: 750px) { .bab__grid { grid-template-columns: repeat({{ section.settings.columns }}, minmax(0, 1fr)); gap: 28px 20px; } }
@@ -681,6 +750,15 @@
     { "type": "header", "content": "Subscription" },
     { "type": "checkbox", "id": "show_subscribe", "label": "Offer Subscribe & Save", "default": true },
     { "type": "range", "id": "subscribe_discount", "label": "Subscription discount (%)", "min": 0, "max": 30, "step": 1, "default": 10, "info": "Display only; the price comes from the selling plan." },
+    { "type": "header", "content": "Holiday guide promo" },
+    { "type": "checkbox", "id": "promo_enabled", "label": "Show promo under the box", "default": false },
+    { "type": "text", "id": "promo_start", "label": "Start date", "placeholder": "YYYY-MM-DD", "info": "Optional. Shown from this day (shop timezone)." },
+    { "type": "text", "id": "promo_end", "label": "End date", "placeholder": "YYYY-MM-DD", "info": "Optional. Hidden after this day (shop timezone)." },
+    { "type": "image_picker", "id": "promo_image", "label": "Image", "info": "Shown cropped about 150px tall. Defaults to the holiday guide hero." },
+    { "type": "text", "id": "promo_heading", "label": "Headline", "default": "The holiday season, on ocean time" },
+    { "type": "text", "id": "promo_text", "label": "Line", "default": "Menus, thaw plans, and the fish to buy — from the next gathering to New Year's Eve." },
+    { "type": "text", "id": "promo_button", "label": "Button label", "default": "Shop the Holiday Guide" },
+    { "type": "url", "id": "promo_link", "label": "Link", "info": "Defaults to /pages/holiday-seafood-guide." },
     { "type": "header", "content": "Heading" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Build your own box" },
     { "type": "select", "id": "heading_size", "label": "Heading size", "default": "title-md", "options": [
