@@ -1,0 +1,209 @@
+{%- comment -%}
+  T-020. Shop All category tile row: centred H1, then a horizontally scrolling row of 4:5 photo tiles with a
+  label under each. Each block points at a collection (collection picker, optional URL override).
+  Image fallback: block image > collection image > first product image > neutral placeholder.
+  A tile whose collection has no products on the storefront is not rendered.
+  Click behaviour (section setting): open the collection page (default), or apply the Category filter in place
+  through the page's facet form (falls back to the link when that filter value is not on the page).
+{%- endcomment -%}
+{%- liquid
+  assign ct_id = 'CollectionTiles-' | append: section.id
+  assign ct_filter_param = section.settings.filter_param | strip
+-%}
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  #{{ ct_id }} .ct-head { text-align: center; margin-bottom: var(--sp-6, 1.5rem); }
+  #{{ ct_id }} .ct-sub { margin-top: .5rem; }
+  #{{ ct_id }} .ct-wrap { position: relative; }
+  #{{ ct_id }} .ct-track {
+    display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
+    margin: 0; padding: 0 0 4px; list-style: none;
+  }
+  #{{ ct_id }} .ct-track::-webkit-scrollbar { display: none; }
+  #{{ ct_id }} .ct-item { flex: 0 0 calc((100% - 2 * 12px) / 2.3); scroll-snap-align: start; }
+  #{{ ct_id }} .ct-tile { display: block; color: inherit; text-decoration: none; border-radius: var(--rounded-block, 0); }
+  #{{ ct_id }} .ct-tile:focus-visible { outline: 2px solid rgb(var(--color-foreground)); outline-offset: 3px; }
+  #{{ ct_id }} .ct-media {
+    position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--rounded-block, 0);
+    background: rgb(var(--color-foreground) / .06);
+  }
+  #{{ ct_id }} .ct-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  #{{ ct_id }} .ct-tile:hover .ct-media img { transform: scale(1.03); }
+  #{{ ct_id }} .ct-label { display: block; margin-top: .75rem; font-weight: 500; }
+  #{{ ct_id }} .ct-arrow {
+    display: none; position: absolute; top: 0; z-index: 2; width: 44px; height: 44px; margin-top: calc(var(--ct-media-h, 200px) / 2 - 22px);
+    align-items: center; justify-content: center; border: 0; border-radius: 50%; cursor: pointer;
+    background: rgb(var(--color-background)); color: rgb(var(--color-foreground)); box-shadow: 0 2px 10px rgb(0 0 0 / .15);
+  }
+  #{{ ct_id }} .ct-arrow:focus-visible { outline: 2px solid rgb(var(--color-foreground)); outline-offset: 2px; }
+  #{{ ct_id }} .ct-arrow[hidden] { display: none !important; }
+  #{{ ct_id }} .ct-prev { left: -12px; }
+  #{{ ct_id }} .ct-next { right: -12px; }
+  #{{ ct_id }} .ct-prev svg { transform: rotate(180deg); }
+  @media (min-width: 768px) {
+    #{{ ct_id }} .ct-track { gap: 16px; }
+    #{{ ct_id }} .ct-item { flex-basis: clamp(220px, calc((100% - 4 * 16px) / 4.5), 320px); }
+    #{{ ct_id }} .ct-arrow { display: flex; }
+  }
+</style>
+
+<div class="section section--padding">
+  <div class="page-width" id="{{ ct_id }}">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="ct-head">
+        {%- if section.settings.heading != blank -%}
+          <{{ section.settings.heading_tag }} class="heading leading-none {{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</{{ section.settings.heading_tag }}>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <div class="ct-sub rte">{{ section.settings.subheading }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <collection-tiles class="ct-wrap block" data-mode="{{ section.settings.click_behavior }}" data-param="{{ ct_filter_param | escape }}">
+      <button type="button" class="ct-arrow ct-prev" aria-label="Scroll categories left" aria-controls="{{ ct_id }}-track" hidden>
+        {%- render 'icon', icon: 'arrow-right', size: 'sm' -%}
+      </button>
+      <ul class="ct-track" id="{{ ct_id }}-track" role="list">
+        {%- assign ct_index = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign c = block.settings.collection
+            if c != blank and c.products_count == 0
+              continue
+            endif
+            assign href = block.settings.link | default: c.url
+            if href == blank
+              continue
+            endif
+            assign label = block.settings.label | default: c.title
+            assign img = block.settings.image | default: c.image
+            if img == blank and c != blank
+              assign img = c.products.first.featured_image
+            endif
+            assign ct_index = ct_index | plus: 1
+            if ct_index <= 2
+              assign loading = 'eager'
+            else
+              assign loading = 'lazy'
+            endif
+            assign category_value = block.settings.filter_value | default: label
+          -%}
+          <li class="ct-item" {{ block.shopify_attributes }}>
+            <a class="ct-tile" href="{{ href }}" data-value="{{ category_value | escape }}"{% unless section.settings.show_labels %} aria-label="{{ label | escape }}"{% endunless %}>
+              <div class="ct-media">
+                {%- if img != blank -%}
+                  {{- img | image_url: width: 800 | image_tag:
+                    widths: '240, 320, 400, 480, 640, 800',
+                    sizes: '(min-width: 768px) 320px, 44vw',
+                    loading: loading,
+                    alt: label
+                  -}}
+                {%- endif -%}
+              </div>
+              {%- if section.settings.show_labels -%}
+                <span class="ct-label text-base-xl">{{ label | escape }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <button type="button" class="ct-arrow ct-next" aria-label="Scroll categories right" aria-controls="{{ ct_id }}-track">
+        {%- render 'icon', icon: 'arrow-right', size: 'sm' -%}
+      </button>
+    </collection-tiles>
+  </div>
+</div>
+
+<script>
+  if (!customElements.get('collection-tiles')) {
+    customElements.define('collection-tiles', class extends HTMLElement {
+      connectedCallback() {
+        this.track = this.querySelector('.ct-track');
+        this.prev = this.querySelector('.ct-prev');
+        this.next = this.querySelector('.ct-next');
+        if (!this.track) return;
+        const step = (dir) => this.track.scrollBy({ left: dir * this.track.clientWidth * 0.8, behavior: 'smooth' });
+        this.prev.addEventListener('click', () => step(-1));
+        this.next.addEventListener('click', () => step(1));
+        this.update = this.update.bind(this);
+        this.track.addEventListener('scroll', this.update, { passive: true });
+        new ResizeObserver(this.update).observe(this.track);
+        this.update();
+        if (this.dataset.mode === 'filter') this.track.addEventListener('click', (e) => this.applyFilter(e));
+      }
+      update() {
+        const t = this.track;
+        const media = t.querySelector('.ct-media');
+        if (media) this.style.setProperty('--ct-media-h', media.offsetHeight + 'px');
+        const max = t.scrollWidth - t.clientWidth;
+        this.prev.hidden = t.scrollLeft <= 4;
+        this.next.hidden = max <= 4 || t.scrollLeft >= max - 4;
+      }
+      applyFilter(e) {
+        const tile = e.target.closest('.ct-tile');
+        const param = this.dataset.param;
+        if (!tile || !param) return;
+        const inputs = [...document.querySelectorAll('#FacetFiltersContainer input, #FacetDrawer input')].filter((i) => i.name === param);
+        const input = inputs.find((i) => i.value === tile.dataset.value);
+        if (!input) return; /* filter not on the page: follow the link */
+        e.preventDefault();
+        inputs.forEach((i) => { if (i.form === input.form) i.checked = i === input; });
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Collection tiles",
+  "tag": "section",
+  "class": "section-collection-tiles",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop All Seafood" },
+    {
+      "type": "select", "id": "heading_tag", "label": "Heading tag", "default": "h1",
+      "options": [ { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" } ]
+    },
+    {
+      "type": "select", "id": "heading_size", "label": "Heading size", "default": "title-lg",
+      "options": [ { "value": "title-md", "label": "Medium" }, { "value": "title-lg", "label": "Large" } ]
+    },
+    { "type": "richtext", "id": "subheading", "label": "Subheading" },
+    { "type": "checkbox", "id": "show_labels", "label": "Show tile labels", "default": true },
+    {
+      "type": "select", "id": "click_behavior", "label": "Tile click", "default": "link",
+      "options": [
+        { "value": "link", "label": "Open collection page" },
+        { "value": "filter", "label": "Apply Category filter in place" }
+      ]
+    },
+    {
+      "type": "text", "id": "filter_param", "label": "Category filter parameter",
+      "default": "filter.p.m.custom.seafood_category",
+      "info": "Used only when tile click applies the filter in place. The filter must be added in Search & Discovery."
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 8 }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "info": "Defaults to the collection title. Also used as the image alt text." },
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "The tile is hidden while this collection has no products on the storefront." },
+        { "type": "url", "id": "link", "label": "Link override", "info": "Optional. Defaults to the collection page." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "4:5, at least 1200 x 1500 px. Defaults to the collection image, then its first product image." },
+        { "type": "text", "id": "filter_value", "label": "Category filter value", "info": "Used only for in-place filtering. Defaults to the label." }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Collection tiles" } ]
+}
+{% endschema %}

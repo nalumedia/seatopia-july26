@@ -42,7 +42,11 @@ class FacetForm extends HTMLFormElement {
   updateURLHash(url) {
     const clonedUrl = new URL(url);
     clonedUrl.searchParams.delete('section_id');
-    history.replaceState({}, '', clonedUrl.toString());
+    // T-020: push (not replace) so Back/Forward step through filter states; see the popstate handler below.
+    if (clonedUrl.toString() !== window.location.href) {
+      history.pushState({ facets: true }, '', clonedUrl.toString());
+    }
+    FacetForm.lastSearch = window.location.search;
   }
 
   beforeRenderSection() {
@@ -83,12 +87,12 @@ class FacetForm extends HTMLFormElement {
     document.dispatchEvent(new CustomEvent('collection:reloaded'));
   }
 
-  renderSection(url, event) {
+  renderSection(url, event, fromHistory = false) {
     this.cachedMap.has(url)
       ? this.renderSectionFromCache(url, event)
       : this.renderSectionFromFetch(url, event);
 
-    if (this.hasAttribute('data-history')) this.updateURLHash(url);
+    if (!fromHistory && this.hasAttribute('data-history')) this.updateURLHash(url);
 
     this.dirty = false;
   }
@@ -204,6 +208,19 @@ class FacetForm extends HTMLFormElement {
   }
 }
 customElements.define('facet-form', FacetForm, { extends: 'form' });
+
+// T-020: Back/Forward re-render the grid, filters, chips and count for the URL's filter state.
+// Only reacts when the query string changed (ignores #hash navigation).
+FacetForm.lastSearch = window.location.search;
+window.addEventListener('popstate', () => {
+  if (window.location.search === FacetForm.lastSearch) return;
+  FacetForm.lastSearch = window.location.search;
+  const form = document.querySelector('form[is="facet-form"][data-history]');
+  if (!form) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set('section_id', theme.utils.sectionId(form));
+  form.renderSection(url.toString(), undefined, true);
+});
 
 class FacetCount extends HTMLElement {
   constructor() {

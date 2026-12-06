@@ -10,6 +10,8 @@
   - enable_color_swatches: {Boolean}
   - subcollections: {Boolean}
   - section_id: {String}
+  - open_count: {Number} with collapsed, how many filter groups start open (default 0)
+  - hidden_filters: {String} filter param names to leave out, e.g. 'filter.p.m.custom.seafood_category'
 
   Usage:
   {% render 'facets', results: collection, collapsed: true, enable_color_swatches: true %}
@@ -49,7 +51,22 @@
     {%- endif -%}
 
     {%- if enable_filtering -%}
+      {%- assign facet_open_count = open_count | default: 0 -%}
+      {%- assign facet_group = 0 -%}
       {%- for filter in results.filters -%}
+        {%- if hidden_filters != blank and hidden_filters contains filter.param_name -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign filter_open = true
+          if collapsed
+            assign filter_open = false
+            if filter.type == 'list' or filter.type == 'price_range'
+              assign facet_group = facet_group | plus: 1
+              if facet_group <= facet_open_count or filter.active_values.size > 0
+                assign filter_open = true
+              endif
+            endif
+          endif
+        -%}
         {%- assign filter_id = context | append: '-' | append: filter.param_name -%}
         {%- if filter.type == 'boolean' or filter.param_name == 'filter.v.availability' -%}
           <div class="details" data-filter data-index="{{ filter_id }}">
@@ -97,7 +114,7 @@
                 endif
               -%}
 
-              <details class="details{% unless collapsed %} active{% endunless %}" is="accordion-details"{% unless collapsed %} open{% endunless %} data-filter data-index="{{ filter_id }}">
+              <details class="details{% if filter_open %} active{% endif %}" is="accordion-details"{% if filter_open %} open{% endif %} data-filter data-index="{{ filter_id }}">
                 <summary class="details__summary flex items-center justify-between gap-2 cursor-pointer">
                   <span class="text-base-xl font-medium">
                     {{- filter.label | escape -}}
@@ -199,7 +216,7 @@
                 assign lower_bound_progress = min_value | divided_by: range_max | times: 100.0
                 assign higher_bound_progress = max_value | divided_by: range_max | times: 100.0
               -%}
-              <details class="details{% unless collapsed %} active{% endunless %}" is="accordion-details"{% unless collapsed %} open{% endunless %} data-filter data-index="{{ filter_id }}">
+              <details class="details{% if filter_open %} active{% endif %}" is="accordion-details"{% if filter_open %} open{% endif %} data-filter data-index="{{ filter_id }}">
                 <summary class="details__summary flex items-center justify-between gap-2 cursor-pointer">
                   <span class="text-base-xl font-medium">{{ filter.label | escape }}</span>
                   {%- render 'icon', icon: 'chevron-up' -%}
