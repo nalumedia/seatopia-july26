@@ -1,0 +1,26 @@
+{%- comment -%}
+  Mobile sticky product bar for page templates (T-027): the temperature guide and any other guide page.
+  Article pages get the same bar from layout/theme.liquid via the article's custom.featured_product.
+  Renders nothing when no product is picked. See snippets/recipe-sticky-product.liquid.
+{%- endcomment -%}
+{%- render 'recipe-sticky-product', product: section.settings.product -%}
+
+{% schema %}
+{
+  "name": "Sticky product bar",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Phones only. The bar shows the smallest pack and its price, appears after the hero and hides near buy buttons and the footer."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sticky product bar"
+    }
+  ]
+}
+{% endschema %}

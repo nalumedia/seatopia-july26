@@ -1,0 +1,184 @@
+{%- comment -%}
+  Mobile sticky "get the fish for this recipe" bar (T-027, 2026-12-06).
+
+  Shows the page's featured product (image, name, smallest pack and its price, Add) in a slim bar at the
+  bottom of the screen on phones (< 750px), so a buy action is on screen while people read a recipe.
+  - Appears once the reader has scrolled past the hero; sits above the theme's mobile dock.
+  - Hides while an inline buy form (any /cart/add form on the page), the footer or the cookie/consent
+    banner is on screen, and for the rest of the session once dismissed.
+  - Add puts the cheapest available variant in the cart (one-time) and opens the existing cart drawer,
+    re-rendered through the theme's cartUpdate event, so the $125 minimum messaging and Subscribe & Save
+    stay in the drawer. No third-party script, no new data: name + pack + price only.
+
+  Product: the `product` param, else the article metafield custom.featured_product (the same product the
+  recipe card's "Made with" line uses, snippets/recipe-featured-product.liquid). Renders nothing without one.
+
+  Rendered by layout/theme.liquid on article pages and by sections/recipe-sticky-product.liquid on page
+  templates (the temperature guide).
+
+  Accepts:
+  - product: {Object} optional product; overrides the article metafield
+  - article: {Object} optional article
+{%- endcomment -%}
+{%- liquid
+  assign rsp_product = product
+  if rsp_product == blank and article != blank
+    assign rsp_product = article.metafields.custom.featured_product.value
+  endif
+  assign rsp_variant = blank
+  if rsp_product != blank and rsp_product.available
+    for v in rsp_product.variants
+      if v.available
+        if rsp_variant == blank or v.price < rsp_variant.price
+          assign rsp_variant = v
+        endif
+      endif
+    endfor
+  endif
+-%}
+{%- if rsp_variant != blank -%}
+  <div class="rsp" id="RecipeStickyProduct" role="region" aria-label="Get the fish for this recipe" data-variant="{{ rsp_variant.id }}" hidden>
+    <a class="rsp__img" href="{{ rsp_product.url }}" tabindex="-1" aria-hidden="true">
+      {%- if rsp_product.featured_image -%}
+        {{ rsp_product.featured_image | image_url: width: 112 | image_tag: loading: 'lazy', width: 44, height: 44, alt: '' }}
+      {%- endif -%}
+    </a>
+    <a class="rsp__body" href="{{ rsp_product.url }}">
+      <span class="rsp__name">{{ rsp_product.title | escape }}</span>
+      <span class="rsp__meta">{% unless rsp_variant.title == 'Default Title' %}{{ rsp_variant.title | escape }} &middot; {% endunless %}{{ rsp_variant.price | money_without_trailing_zeros }}</span>
+    </a>
+    <button type="button" class="rsp__add" data-rsp-add>Add</button>
+    <button type="button" class="rsp__close" data-rsp-close aria-label="Dismiss">&times;</button>
+  </div>
+
+  <style>
+    /* Position changes (dock offset, show/hide) go through transform only: a change to bottom would count as
+       a layout shift every time the mobile dock slides in on scroll. */
+    .rsp { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 24;
+      display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 8px; border-radius: 16px;
+      background: #fff; border: 1px solid #e9e9e9; box-shadow: 0 8px 24px rgba(17, 24, 39, 0.14);
+      transform: translateY(calc(100% + 24px)); transition: transform .25s ease; }
+    .rsp.is-on { transform: translateY(calc(-1 * var(--rsp-dock, 0px))); }
+    .rsp[hidden] { display: none !important; }
+    .rsp__img { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: #f8f6f3; }
+    .rsp__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .rsp__body { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; color: inherit; text-decoration: none; }
+    .rsp__name { font-size: 14px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rsp__meta { font-size: 13px; line-height: 1.25; opacity: .7; }
+    .rsp__add { flex: 0 0 auto; min-width: 72px; height: 40px; padding: 0 18px; border: 0; border-radius: 999px;
+      background: #bb8f50; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .rsp__add[disabled] { opacity: .6; }
+    .rsp__close { flex: 0 0 28px; width: 28px; height: 28px; margin-left: -4px; border: 0; background: none;
+      color: inherit; opacity: .5; font-size: 20px; line-height: 1; cursor: pointer; }
+    @media (min-width: 750px) { .rsp { display: none !important; } }
+    html.rsp-on #gorgias-chat-container #chat-button { transform: translateY(calc(-1 * var(--rsp-h, 0px))); transition: transform .25s ease; }
+  </style>
+
+  <script>
+    (() => {
+      const bar = document.getElementById('RecipeStickyProduct');
+      if (!bar || window.matchMedia('(min-width: 750px)').matches) return;
+      const KEY = 'rsp-dismissed';
+      try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+      bar.hidden = false;
+
+      /* Buy modules and the footer: the bar steps aside while any of them is on screen. It watches the
+         SECTION that holds each /cart/add form, not the form: product-card carousels re-render their cards
+         after load, and the theme's footer wrappers have no box of their own, so neither can be observed. */
+      const blockers = new Set();
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? blockers.add(e.target) : blockers.delete(e.target)));
+        update();
+      });
+      const watch = () => {
+        const targets = new Set(document.querySelectorAll('.shopify-section-group-footer-group'));
+        document.querySelectorAll('main form[action$="/cart/add"]').forEach((f) => {
+          if (!bar.contains(f)) targets.add(f.closest('.shopify-section') || f);
+        });
+        targets.forEach((el) => io.observe(el));
+      };
+
+      /* The hero: the first template section with real height, capped at 1.2 screens so a page whose first
+         section is the whole article (the temperature guide) still shows the bar while it is read. */
+      const heroBottom = () => {
+        const s = [...document.querySelectorAll('main .shopify-section')].find((el) => el.offsetHeight > 80);
+        if (!s) return 0;
+        const r = s.getBoundingClientRect();
+        return Math.min(r.bottom, r.top + window.innerHeight * 1.2);
+      };
+      const consentOpen = () => {
+        const c = document.getElementById('shopify-pc__banner');
+        return !!(c && c.offsetParent !== null);
+      };
+
+      let raf = 0;
+      function update() {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const dock = document.querySelector('mobile-dock');
+          let dockH = 0;
+          if (dock) {
+            const r = dock.getBoundingClientRect();
+            if (r.height && r.top < window.innerHeight && getComputedStyle(dock).visibility !== 'hidden') dockH = window.innerHeight - r.top;
+          }
+          bar.style.setProperty('--rsp-dock', dockH + 'px');
+          const on = heroBottom() < 0 && blockers.size === 0 && !consentOpen();
+          bar.classList.toggle('is-on', on);
+          document.documentElement.classList.toggle('rsp-on', on);
+          /* Lift the Gorgias chat button just clear of the bar's resting top edge. offsetTop ignores the
+             transform, so this reads the button's own position, not where a previous lift moved it. */
+          let lift = 0;
+          const g = document.querySelector('#gorgias-chat-container #chat-button');
+          if (on && g && g.offsetHeight) {
+            const barTop = window.innerHeight - 8 - dockH - bar.offsetHeight;
+            lift = Math.max(0, g.offsetTop + g.offsetHeight - barTop + 8);
+          }
+          document.documentElement.style.setProperty('--rsp-h', lift + 'px');
+        });
+      }
+      /* Again once scrolling settles: the mobile dock animates in and out after the scroll event. */
+      let settle = 0;
+      const onScroll = () => { update(); clearTimeout(settle); settle = setTimeout(update, 350); };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      /* As a template section (the temperature guide) this script runs before the footer group is parsed. */
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+      update();
+
+      bar.querySelector('[data-rsp-close]').addEventListener('click', () => {
+        try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+        bar.classList.remove('is-on');
+        document.documentElement.classList.remove('rsp-on');
+        setTimeout(() => { bar.hidden = true; }, 260);
+      });
+
+      /* Add: same path as the drawer's own buttons (snippets/cart-plan-gate.liquid). */
+      const add = bar.querySelector('[data-rsp-add]');
+      add.addEventListener('click', async () => {
+        const drawer = document.querySelector('cart-drawer');
+        const sid = drawer && drawer.getAttribute('data-section-id');
+        const root = ((window.theme && theme.routes && theme.routes.root_url) || '/').replace(/\/?$/, '/');
+        add.disabled = true;
+        try {
+          const body = { items: [{ id: Number(bar.dataset.variant), quantity: 1 }] };
+          if (sid) { body.sections = [sid]; body.sections_url = window.location.pathname; }
+          const res = await fetch(root + 'cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+          const j = await res.json();
+          if (!res.ok || j.status) throw new Error(j.description || 'add failed');
+          const cart = await (await fetch(root + 'cart.js', { headers: { Accept: 'application/json' } })).json();
+          document.querySelectorAll('cart-count').forEach((el) => { el.innerText = cart.item_count; el.hidden = cart.item_count === 0; });
+          if (sid && j.sections && window.theme && theme.pubsub && theme.pubsub.PUB_SUB_EVENTS) {
+            theme.pubsub.publish(theme.pubsub.PUB_SUB_EVENTS.cartUpdate, { source: 'recipe-sticky', cart: { sections: j.sections, item_count: cart.item_count } });
+          } else {
+            document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { open: true } }));
+          }
+          if (drawer && typeof drawer.show === 'function') drawer.show(); else window.location.href = root + 'cart';
+        } catch (e) {
+          window.location.href = root + 'cart';
+        } finally {
+          add.disabled = false;
+        }
+      });
+    })();
+  </script>
+{%- endif -%}

@@ -599,6 +599,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 <!-- end free caviar -->
+{%- comment -%} T-027: mobile sticky "get the fish" bar on recipe articles that have a featured product. {%- endcomment -%}
+{%- if request.page_type == 'article' -%}{%- render 'recipe-sticky-product', article: article -%}{%- endif -%}
 {% render 'inf-footer-scripts' %}
   {%- comment -%} Product card quick add: pack chips set the card form's variant (snippets/product-card-quick-add.liquid) {%- endcomment -%}
   <script>

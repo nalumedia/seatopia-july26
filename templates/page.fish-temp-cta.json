@@ -1,5 +1,11 @@
 {
   "sections": {
+    "sticky_product": {
+      "type": "recipe-sticky-product",
+      "settings": {
+        "product": "atlantic-salmon-2x-6oz-portions"
+      }
+    },
     "guide_styles": {
       "type": "custom-liquid",
       "settings": {
@@ -189,6 +195,7 @@
     "thermometer",
     "boxes",
     "browse",
-    "faq_schema"
+    "faq_schema",
+    "sticky_product"
   ]
 }
