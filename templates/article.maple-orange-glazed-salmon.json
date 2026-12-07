@@ -11,6 +11,9 @@
   "sections": {
     "main-article-banner": {
       "type": "main-article-banner",
+      "custom_css": [
+        ".media img {object-position: 50% 68%;}"
+      ],
       "blocks": {
         "spacing": {
           "type": "spacing",
