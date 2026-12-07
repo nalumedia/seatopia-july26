@@ -7,14 +7,21 @@
   threshold, with both milestones marked, so the whole journey is visible (Ryan, 2026-12-01). The dots sit on the
   track and the labels in their own row beneath it, so neither covers the bar (Ryan, 2026-12-01, pass 2).
 
+  The free overnight shipping threshold is the global theme setting settings.free_shipping_threshold
+  (Theme settings > Cart, default 500), one number for the drawer and the /cart page. It used to come in
+  as free_min from the drawer's section-group setting, which a bare ?section_id=cart-drawer render does
+  not see (schema defaults: bar off), so that render showed no $500 milestone (T-026, 2026-12-06).
+  Rendered by sections/cart-drawer.liquid and, through snippets/free-shipping-bar.liquid, by the /cart
+  page. The drawer still passes free_min; it is ignored.
+
   Accepts:
-  - free_min: {Number} free-shipping threshold in dollars (the drawer's free_shipping_minimum_amount), optional
   - promo_label: {String} optional seasonal callout rendered as a pill above the bar (the drawer's
     free_shipping_promo_label), e.g. the BFCM 2026 "free shipping over $200" line. Blank hides it.
 {%- endcomment -%}
 {%- liquid
   assign plan_min = settings.threshold_amount | default: '125' | strip | times: 100
   assign free_min_cents = 0
+  assign free_min = settings.free_shipping_threshold | strip
   if free_min != blank
     assign free_min_cents = free_min | times: 100
   endif
@@ -74,9 +81,9 @@
       {%- when 'flat' -%}
         <p class="ship-qual__line">Add <strong>{{ gap | money }}</strong> to reach the {{ plan_min | money_without_trailing_zeros }} minimum.</p>
       {%- when 'free' -%}
-        <p class="ship-qual__line">Add <strong>{{ free_gap | money }}</strong> for free shipping.</p>
+        <p class="ship-qual__line">Add <strong>{{ free_gap | money }}</strong> for FREE overnight shipping.</p>
       {%- else -%}
-        <p class="ship-qual__line"><span class="ship-qual__check" aria-hidden="true">&#10003;</span>{% if free_min_cents > 0 %} Free shipping unlocked.{% else %} You qualify for flat-rate shipping.{% endif %}</p>
+        <p class="ship-qual__line"><span class="ship-qual__check" aria-hidden="true">&#10003;</span>{% if free_min_cents > 0 %} FREE overnight shipping unlocked.{% else %} You qualify for flat-rate shipping.{% endif %}</p>
     {%- endcase -%}
     <div class="ship-qual__track" role="img" aria-label="{{ order_total | money }} of {{ bar_max | money_without_trailing_zeros }}">
       <span class="ship-qual__fill" style="width: {{ bar_pct | round: 1 }}%"></span>
@@ -88,7 +95,7 @@
     <div class="ship-qual__marks" aria-hidden="true">
       <span class="ship-qual__mark{% if order_total >= plan_min %} is-done{% endif %}" style="left: {{ flat_pos | round: 1 }}%"><b>{{ plan_min | money_without_trailing_zeros }}</b><small>Flat-rate shipping</small></span>
       {%- if free_min_cents > plan_min -%}
-        <span class="ship-qual__mark ship-qual__mark--end{% if order_total >= free_min_cents %} is-done{% endif %}"><b>{{ free_min_cents | money_without_trailing_zeros }}</b><small>Free shipping</small></span>
+        <span class="ship-qual__mark ship-qual__mark--end{% if order_total >= free_min_cents %} is-done{% endif %}"><b>{{ free_min_cents | money_without_trailing_zeros }}</b><small>Free overnight</small></span>
       {%- endif -%}
     </div>
   </div>

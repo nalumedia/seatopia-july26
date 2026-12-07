@@ -1168,6 +1168,13 @@
     },
     {
       "type": "text",
+      "id": "free_shipping_threshold",
+      "label": "Free overnight shipping threshold",
+      "default": "500",
+      "info": "Dollars. Drives the free overnight shipping milestone in the cart drawer and on the cart page. Must match the free rate in the shipping profile. Leave blank to hide the milestone."
+    },
+    {
+      "type": "text",
       "id": "threshold_message",
       "default":"Please spend above minimum amount",
       "label":"Message"
