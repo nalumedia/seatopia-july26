@@ -50,7 +50,8 @@
           filter_count: filter_count,
           section_id: section.id,
           open_count: section.settings.filter_open_count,
-          hidden_filters: section.settings.filter_hidden
+          hidden_filters: section.settings.filter_hidden,
+          first_filter: section.settings.filter_first
         -%}
       {%- endif -%}
 
@@ -67,7 +68,8 @@
                 filter_count: filter_count
                 section_id: section.id,
                 open_count: section.settings.filter_open_count,
-                hidden_filters: section.settings.filter_hidden
+                hidden_filters: section.settings.filter_hidden,
+          first_filter: section.settings.filter_first
               -%}
             {%- elsif filter_type == 'sidebar' -%}
               <div class="facet-wrapper">
@@ -175,7 +177,8 @@
                 enable_color_swatches: section.settings.filter_color_swatches,
                 section_id: section.id,
                 open_count: section.settings.filter_open_count,
-                hidden_filters: section.settings.filter_hidden
+                hidden_filters: section.settings.filter_hidden,
+          first_filter: section.settings.filter_first
               -%}
             </sticky-element>
           </div>
@@ -393,6 +396,12 @@
       "id": "filter_hidden",
       "label": "Hide these filters",
       "info": "T-020. Filter parameter names to leave out on this template, comma separated, e.g. filter.p.m.custom.seafood_category"
+    },
+    {
+      "type": "text",
+      "id": "filter_first",
+      "label": "Show this filter first",
+      "info": "Filter parameter name to move to the top of the list, e.g. filter.p.m.custom.seafood_species. Other filters keep the Search & Discovery order."
     },
     {
       "type": "select",

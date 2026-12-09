@@ -12,6 +12,7 @@
   - section_id: {String}
   - open_count: {Number} with collapsed, how many filter groups start open (default 0)
   - hidden_filters: {String} filter param names to leave out, e.g. 'filter.p.m.custom.seafood_category'
+  - first_filter: {String} one filter param name to list first, e.g. 'filter.p.m.custom.seafood_species'
 
   Usage:
   {% render 'facets', results: collection, collapsed: true, enable_color_swatches: true %}
@@ -53,7 +54,18 @@
     {%- if enable_filtering -%}
       {%- assign facet_open_count = open_count | default: 0 -%}
       {%- assign facet_group = 0 -%}
-      {%- for filter in results.filters -%}
+      {%- liquid
+        assign ordered_filters = results.filters
+        assign first_filter_name = first_filter | strip
+        if first_filter_name != blank
+          assign lead_filters = results.filters | where: 'param_name', first_filter_name
+          if lead_filters.size > 0
+            assign rest_filters = results.filters | reject: 'param_name', first_filter_name
+            assign ordered_filters = lead_filters | concat: rest_filters
+          endif
+        endif
+      -%}
+      {%- for filter in ordered_filters -%}
         {%- if hidden_filters != blank and hidden_filters contains filter.param_name -%}{%- continue -%}{%- endif -%}
         {%- liquid
           assign filter_open = true
