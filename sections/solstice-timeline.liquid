@@ -1,0 +1,65 @@
+{%- comment -%} Winter Solstice hub (T-050): Host Timeline. Real text in an ordered list: "When" is the label, "What to do" the body. {%- endcomment -%}
+{{ 'solstice-hub.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+
+<section class="sol sol--{{ s.tone }} sol-section"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %} aria-labelledby="SolHead-{{ section.id }}">
+  <div class="sol-wrap">
+    <div class="sol-tl__layout{% if s.image != blank %} sol-tl__layout--img{% endif %}">
+      <div>
+        <div class="sol-head">
+          {%- if s.overline != blank -%}<span class="sol-overline">{{ s.overline }}</span>{%- endif -%}
+          <h2 id="SolHead-{{ section.id }}">{{ s.heading }}</h2>
+          {%- if s.intro != blank -%}<div class="sol-rte sol-muted">{{ s.intro }}</div>{%- endif -%}
+        </div>
+        <ol class="sol-tl">
+          {%- for block in section.blocks -%}
+            <li class="sol-tl__row" {{ block.shopify_attributes }}>
+              <span class="sol-tl__when">{{ block.settings.when }}</span>
+              <p class="sol-tl__what">{{ block.settings.what }}</p>
+            </li>
+          {%- endfor -%}
+        </ol>
+        {%- if s.note != blank -%}<div class="sol-rte sol-tl__note">{{ s.note }}</div>{%- endif -%}
+      </div>
+      {%- if s.image != blank -%}
+        <figure class="sol-media sol-tl__fig" style="aspect-ratio: {{ s.image.aspect_ratio }};">
+          {%- render 'solstice-image', image: s.image, sizes: '(min-width: 990px) 400px, calc(100vw - 40px)' -%}
+        </figure>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Solstice — timeline",
+  "tag": "div",
+  "class": "section-solstice-timeline",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id (optional)" },
+    {
+      "type": "select", "id": "tone", "label": "Background", "default": "night",
+      "options": [
+        { "value": "night", "label": "Night (blue-black)" },
+        { "value": "pine", "label": "Evergreen" },
+        { "value": "linen", "label": "Linen" }
+      ]
+    },
+    { "type": "text", "id": "overline", "label": "Overline" },
+    { "type": "text", "id": "heading", "label": "Heading (H2)", "default": "Host Timeline" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "richtext", "id": "note", "label": "Closing note" },
+    { "type": "image_picker", "id": "image", "label": "Side image (optional)" }
+  ],
+  "blocks": [
+    {
+      "type": "row", "name": "Timeline row",
+      "settings": [
+        { "type": "text", "id": "when", "label": "When", "default": "When" },
+        { "type": "textarea", "id": "what", "label": "What to do" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Solstice — timeline" }]
+}
+{% endschema %}

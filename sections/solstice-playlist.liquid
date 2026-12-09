@@ -1,0 +1,46 @@
+{%- comment -%} Winter Solstice hub (T-050): The Playlist. A plain link out to Spotify (new tab, rel noopener). No iframe, no third-party script. {%- endcomment -%}
+{{ 'solstice-hub.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+
+<section class="sol sol--{{ s.tone }} sol-section"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %} aria-labelledby="SolHead-{{ section.id }}">
+  <div class="sol-wrap">
+    <div class="sol-narrow sol-playlist">
+      <svg class="sol-playlist__glyph" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="20.5"/><circle cx="22" cy="22" r="13" opacity=".55"/><circle cx="22" cy="22" r="3.2" fill="currentColor"/></svg>
+      {%- if s.overline != blank -%}<span class="sol-overline">{{ s.overline }}</span>{%- endif -%}
+      <h2 id="SolHead-{{ section.id }}">{{ s.heading }}</h2>
+      {%- if s.body != blank -%}<div class="sol-rte">{{ s.body }}</div>{%- endif -%}
+      {%- if s.button_label != blank and s.button_url != blank -%}
+        <div class="sol-btns">
+          <a class="sol-btn sol-btn--primary" href="{{ s.button_url }}" target="_blank" rel="noopener noreferrer">
+            {{ s.button_label }}<span aria-hidden="true">&nbsp;↗</span><span class="sol-vh"> (opens Spotify in a new tab)</span>
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Solstice — playlist",
+  "tag": "div",
+  "class": "section-solstice-playlist",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id (optional)" },
+    {
+      "type": "select", "id": "tone", "label": "Background", "default": "pine",
+      "options": [
+        { "value": "night", "label": "Night (blue-black)" },
+        { "value": "pine", "label": "Evergreen" },
+        { "value": "linen", "label": "Linen" }
+      ]
+    },
+    { "type": "text", "id": "overline", "label": "Overline" },
+    { "type": "text", "id": "heading", "label": "Heading (H2)", "default": "The Playlist" },
+    { "type": "richtext", "id": "body", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_url", "label": "Playlist link" }
+  ],
+  "presets": [{ "name": "Solstice — playlist" }]
+}
+{% endschema %}

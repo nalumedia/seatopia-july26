@@ -1,0 +1,82 @@
+{%- comment -%}
+  Winter Solstice hub (T-050): text + image. Used for the Introduction, Your Role as Host and Meet Chef Miriam.
+  "Held paragraph" is its own setting so a claims ruling is one edit (see the T-050 QA note).
+{%- endcomment -%}
+{{ 'solstice-hub.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign layout = s.image_layout
+  if s.image == blank
+    assign layout = 'none'
+  endif
+-%}
+
+<section class="sol sol--{{ s.tone }} sol-section sol-story"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %} aria-labelledby="SolHead-{{ section.id }}">
+  <div class="sol-wrap">
+    <div class="sol-story__grid{% if layout == 'left' or layout == 'right' %} sol-story__grid--{{ layout }}{% endif %}">
+      {%- if layout == 'left' or layout == 'right' -%}
+        <figure class="sol-media sol-story__fig" style="aspect-ratio: {{ s.image.aspect_ratio }};">
+          {%- render 'solstice-image', image: s.image, sizes: '(min-width: 990px) 520px, (min-width: 750px) 520px, calc(100vw - 40px)' -%}
+        </figure>
+      {%- endif -%}
+      <div class="sol-story__text{% if layout == 'below' or layout == 'none' %} sol-narrow{% endif %}">
+        <div>
+          {%- if s.overline != blank -%}<span class="sol-overline">{{ s.overline }}</span>{%- endif -%}
+          <h2 id="SolHead-{{ section.id }}">{{ s.heading }}</h2>
+        </div>
+        {%- if s.body != blank -%}<div class="sol-rte">{{ s.body }}</div>{%- endif -%}
+        {%- if s.held_body != blank -%}<div class="sol-rte" data-solstice-held="claims">{{ s.held_body }}</div>{%- endif -%}
+        {%- if s.body_after != blank -%}<div class="sol-rte">{{ s.body_after }}</div>{%- endif -%}
+      </div>
+    </div>
+    {%- if s.pull_quote != blank -%}
+      <figure class="sol-quote sol-narrow">
+        <blockquote><p>{{ s.pull_quote }}</p></blockquote>
+      </figure>
+    {%- endif -%}
+  </div>
+  {%- if layout == 'below' -%}
+    <div class="sol-story__full">
+      <div class="sol-wrap">
+        <figure class="sol-media" style="aspect-ratio: {{ s.image.aspect_ratio }};">
+          {%- render 'solstice-image', image: s.image, sizes: '(min-width: 1440px) 1360px, (min-width: 750px) calc(100vw - 80px), calc(100vw - 40px)' -%}
+        </figure>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Solstice — story",
+  "tag": "div",
+  "class": "section-solstice-story",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id (optional)" },
+    {
+      "type": "select", "id": "tone", "label": "Background", "default": "night",
+      "options": [
+        { "value": "night", "label": "Night (blue-black)" },
+        { "value": "pine", "label": "Evergreen" },
+        { "value": "linen", "label": "Linen" }
+      ]
+    },
+    { "type": "text", "id": "overline", "label": "Overline" },
+    { "type": "text", "id": "heading", "label": "Heading (H2)", "default": "Heading" },
+    { "type": "richtext", "id": "body", "label": "Text" },
+    { "type": "richtext", "id": "held_body", "label": "Held paragraph (claims to rule on)", "info": "HOLD FOR RYAN/CLARK: Introduction paragraph 4 (regenerative farms, sugar kelp drawing down carbon, give back more than they take). Verbatim from the doc until ruled." },
+    { "type": "richtext", "id": "body_after", "label": "Text after the held paragraph" },
+    { "type": "text", "id": "pull_quote", "label": "Pull quote" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "select", "id": "image_layout", "label": "Image placement", "default": "below",
+      "options": [
+        { "value": "below", "label": "Full width, after the text" },
+        { "value": "left", "label": "Beside the text, left" },
+        { "value": "right", "label": "Beside the text, right" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Solstice — story" }]
+}
+{% endschema %}

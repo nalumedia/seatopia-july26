@@ -1,0 +1,20 @@
+{%- comment -%}
+  Winter Solstice hub (T-050): one responsive image from Shopify Files.
+  Accepts:
+  - image: image object (required)
+  - sizes: sizes attribute (default 100vw)
+  - eager: true for the hero only (eager + fetchpriority high); everything else is lazy
+  - class: optional class on the <img>
+  Width and height come from the file itself (image_tag), alt from the file's alt text.
+{%- endcomment -%}
+{%- if image != blank -%}
+  {%- liquid
+    assign sol_sizes = sizes | default: '100vw'
+    assign sol_alt = image.alt
+  -%}
+  {%- if eager -%}
+    {{ image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '400,800,1200,1600,2400', sizes: sol_sizes, alt: sol_alt, class: class }}
+  {%- else -%}
+    {{ image | image_url: width: 2400 | image_tag: loading: 'lazy', decoding: 'async', widths: '400,800,1200,1600,2400', sizes: sol_sizes, alt: sol_alt, class: class }}
+  {%- endif -%}
+{%- endif -%}

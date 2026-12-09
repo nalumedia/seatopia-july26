@@ -1,0 +1,113 @@
+{%- comment -%}
+  Winter Solstice hub (T-050): The Tasting Menu. Seven dish cards in menu order.
+  - Recipe link is one URL setting per dish (placeholders until the recipe pages are live).
+  - Shop links come from product settings: link text and price are read live from the product.
+  - Two images: swipe on touch, cross-fade on hover. Never auto-advances.
+{%- endcomment -%}
+{{ 'solstice-hub.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+
+<section class="sol sol--{{ s.tone }} sol-section"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %} aria-labelledby="SolHead-{{ section.id }}">
+  <div class="sol-wrap">
+    <div class="sol-menu__intro">
+      <div>
+        {%- if s.overline != blank -%}<span class="sol-overline">{{ s.overline }}</span>{%- endif -%}
+        <h2 id="SolHead-{{ section.id }}">{{ s.heading }}</h2>
+        {%- if s.intro != blank -%}<div class="sol-rte" style="margin-top: 22px;">{{ s.intro }}</div>{%- endif -%}
+      </div>
+      {%- if s.keepsake != blank -%}
+        <figure class="sol-media sol-menu__keep" style="aspect-ratio: {{ s.keepsake.aspect_ratio }};">
+          {%- render 'solstice-image', image: s.keepsake, sizes: '(min-width: 990px) 360px, min(360px, calc(100vw - 40px))' -%}
+        </figure>
+      {%- endif -%}
+    </div>
+
+    <ol class="sol-dishes">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign img_count = 0
+          if b.image != blank
+            assign img_count = img_count | plus: 1
+          endif
+          if b.image_2 != blank
+            assign img_count = img_count | plus: 1
+          endif
+        -%}
+        <li class="sol-dish" {{ block.shopify_attributes }}>
+          {%- if img_count > 0 -%}
+            <div class="sol-dish__fig">
+              <div class="sol-dish__gallery{% if img_count == 1 %} sol-dish__gallery--single{% endif %}"{% if img_count > 1 %} tabindex="0" role="group" aria-label="{{ b.name | escape }}: {{ img_count }} photos, swipe for more"{% endif %}>
+                {%- if b.image != blank -%}
+                  <figure class="sol-media sol-media--cover">{%- render 'solstice-image', image: b.image, sizes: '(min-width: 1200px) 520px, (min-width: 750px) 44vw, 86vw' -%}</figure>
+                {%- endif -%}
+                {%- if b.image_2 != blank -%}
+                  <figure class="sol-media sol-media--cover">{%- render 'solstice-image', image: b.image_2, sizes: '(min-width: 1200px) 520px, (min-width: 750px) 44vw, 86vw' -%}</figure>
+                {%- endif -%}
+              </div>
+              {%- if img_count > 1 -%}<p class="sol-dish__hint" aria-hidden="true">Swipe for another photo →</p>{%- endif -%}
+            </div>
+          {%- endif -%}
+          <div class="sol-dish__text">
+            <span class="sol-dish__label">{{ b.course }}</span>
+            <h3>{{ b.name }}</h3>
+            {%- if b.excerpt != blank -%}<p class="sol-dish__excerpt">{{ b.excerpt }}</p>{%- endif -%}
+            <div class="sol-dish__links">
+              {%- if b.recipe_url != blank -%}
+                <a class="sol-link" href="{{ b.recipe_url }}" aria-label="Get the recipe: {{ b.name | escape }}">Get the recipe <span class="sol-link__arrow" aria-hidden="true">→</span></a>
+              {%- endif -%}
+              {%- for p in (1..2) -%}
+                {%- if forloop.first -%}{%- assign prod = b.product -%}{%- else -%}{%- assign prod = b.product_2 -%}{%- endif -%}
+                {%- if prod != blank -%}
+                  <a class="sol-link sol-link--shop" href="{{ prod.url }}"><span>Shop {{ prod.title }} <span class="sol-dish__price">&middot;&nbsp;{% if prod.price_varies %}from&nbsp;{% endif %}{{ prod.price_min | money }}</span></span></a>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+
+    {%- if s.allergens != blank -%}<div class="sol-rte sol-allergens">{{ s.allergens }}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Solstice — menu",
+  "tag": "div",
+  "class": "section-solstice-menu",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "menu" },
+    {
+      "type": "select", "id": "tone", "label": "Background", "default": "night",
+      "options": [
+        { "value": "night", "label": "Night (blue-black)" },
+        { "value": "pine", "label": "Evergreen" },
+        { "value": "linen", "label": "Linen" }
+      ]
+    },
+    { "type": "text", "id": "overline", "label": "Overline" },
+    { "type": "text", "id": "heading", "label": "Heading (H2)", "default": "Winter Solstice Tasting Menu" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "image_picker", "id": "keepsake", "label": "Keepsake image beside the intro" },
+    { "type": "richtext", "id": "allergens", "label": "Allergens (under the cards)" }
+  ],
+  "blocks": [
+    {
+      "type": "dish", "name": "Dish",
+      "settings": [
+        { "type": "text", "id": "course", "label": "Course label", "default": "Course" },
+        { "type": "text", "id": "name", "label": "Dish name (H3)", "default": "Dish" },
+        { "type": "textarea", "id": "excerpt", "label": "Excerpt", "info": "Verbatim first sentence of the recipe intro." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "image_picker", "id": "image_2", "label": "Second image (hover / swipe)" },
+        { "type": "url", "id": "recipe_url", "label": "Recipe link", "info": "Do not ship until this recipe page is live." },
+        { "type": "product", "id": "product", "label": "Shop link product" },
+        { "type": "product", "id": "product_2", "label": "Second shop link product" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Solstice — menu" }]
+}
+{% endschema %}

@@ -1,0 +1,81 @@
+{%- comment -%}
+  Winter Solstice hub (T-050): Shop the menu. Image band + the theme's standard product card
+  (live price, quick add through the normal cart drawer and its $125 minimum messaging).
+  The card grid sits outside the .sol wrapper so the hub's heading styles never touch the cards.
+  No offers, discounts, dates or delivery promises here.
+{%- endcomment -%}
+{{ 'solstice-hub.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+
+<div class="section-solstice-shop__inner"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %}>
+  <div class="sol sol-shop__band" style="--sol-focal-m: {{ s.focal_mobile | default: '60% 62%' }}; --sol-focal-d: {{ s.focal_desktop | default: '50% 66%' }};">
+    {%- if s.image != blank -%}
+      <figure class="sol-hero__media">
+        {%- render 'solstice-image', image: s.image, sizes: '100vw' -%}
+      </figure>
+    {%- endif -%}
+    <div class="sol-hero__body sol-wrap">
+      {%- if s.overline != blank -%}<span class="sol-overline">{{ s.overline }}</span>{%- endif -%}
+      <h2 id="SolHead-{{ section.id }}">{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<div class="sol-rte" style="margin-top: 16px; max-width: 560px;">{{ s.text }}</div>{%- endif -%}
+    </div>
+  </div>
+
+  <div class="sol-shop__panel">
+    <div class="page-width">
+      <div class="product-grid card-grid card-grid--3 mobile:card-grid--2 grid">
+        {%- for product in s.products -%}
+          {%- render 'product-card',
+            product: product,
+            product_id: product.id,
+            section_id: section.id,
+            lazy_load: true,
+            image_ratio: settings.product_image_ratio,
+            image_fill: settings.product_image_fill,
+            show_secondary_image: settings.product_secondary_image,
+            show_vendor: settings.product_vendor,
+            show_rating: settings.product_rating,
+            show_color_swatches: settings.product_color_swatches,
+            show_countdown: settings.product_countdown,
+            show_quick_add: settings.product_quick_add,
+            show_quick_view: settings.product_quick_view,
+            show_save_amount: settings.product_save_amount,
+            save_type: settings.product_save_type,
+            show_icon_list: settings.product_icon_list
+          -%}
+        {%- endfor -%}
+      </div>
+      {%- if s.more_label != blank and s.more_url != blank -%}
+        <p class="sol-shop__more"><a class="sol-shop__more-link" href="{{ s.more_url }}">{{ s.more_label }} <span aria-hidden="true">→</span></a></p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  #shopify-section-{{ section.id }} .sol-shop__panel { background: #f4ede1; padding: 48px 0 72px; }
+  @media (min-width: 750px) { #shopify-section-{{ section.id }} .sol-shop__panel { padding: 64px 0 112px; } }
+  #shopify-section-{{ section.id }} .sol-shop__more { margin: 40px 0 0; text-align: center; }
+  #shopify-section-{{ section.id }} .sol-shop__more-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 16px; font-weight: 600; color: #2a2622; text-decoration: underline; text-decoration-color: #8e2436; text-underline-offset: 5px; }
+</style>
+
+{% schema %}
+{
+  "name": "Solstice — shop",
+  "tag": "div",
+  "class": "section-solstice-shop",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "shop" },
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "text", "id": "focal_mobile", "label": "Mobile focal point (x% y%)", "default": "60% 62%" },
+    { "type": "text", "id": "focal_desktop", "label": "Desktop focal point (x% y%)", "default": "50% 66%" },
+    { "type": "text", "id": "overline", "label": "Overline" },
+    { "type": "text", "id": "heading", "label": "Heading (H2)", "default": "Shop the menu" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 8 },
+    { "type": "text", "id": "more_label", "label": "Link label" },
+    { "type": "url", "id": "more_url", "label": "Link" }
+  ],
+  "presets": [{ "name": "Solstice — shop" }]
+}
+{% endschema %}
