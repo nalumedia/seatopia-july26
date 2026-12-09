@@ -15656,6 +15656,24 @@ html.js .product__feed .drawer__header::before {
 }
 /* Tighter card text: the description sat 22px below the title (custom-jtpl.css) */
 .product-card .product-card__content .product-card__oneline { margin-top: 8px; }
+/* Card tiles, 2026-12-09 (Ryan: "the portions overlap"). On a ~200px card the chips wrapped, the 12 dropped to its
+   own row and its "Best value" tag sat on top of the 4; the price beside the title squeezed the omega line to five lines.
+   - Title and price share a row only when both fit; otherwise the price drops under the title.
+   - Chips stay on one row and share the width; narrow cards use the short tags (-4.6%), and the best-value chip
+     keeps a gold edge so the cue survives without the words. Scoped to .card-qa (web-product.liquid reuses the chip class). */
+@media screen and (min-width: 1024px) {
+  .product-card__details { flex-wrap: wrap; column-gap: 12px; row-gap: 4px; }
+  .product-card__details > .grow { flex: 1 1 9rem; min-width: 0; }
+  .product-card__details > .price { flex: 0 0 auto; }
+}
+.card-qa { container-type: inline-size; }
+.card-qa .card-qa__packs { flex-wrap: nowrap; gap: 6px; }
+.card-qa .card-qa__pack { flex: 1 1 0; min-width: 0; max-width: 64px; padding: 0 4px; }
+.card-qa .card-qa__pack.is-best:not(.is-active) { border-color: #c9a46a; }
+@container (max-width: 250px) {
+  .card-qa__tag-long { display: none; }
+  .card-qa__tag-short { display: inline; }
+}
 @media (max-width: 749px) {
   .card-qa__packs { gap: 4px; }
   .card-qa__pack { min-width: 30px; height: 32px; padding: 0 5px; font-size: 13px; }

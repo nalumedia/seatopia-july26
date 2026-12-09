@@ -1432,4 +1432,4 @@ a.recipe-byline__name:hover {
 .omega-line { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; color: #6f6f6f; font-weight: 400; text-transform: none; letter-spacing: 0; }
 .omega-line b { font-weight: 600; color: #bb8f50; }
 .omega-line small { font-size: 11px; opacity: .85; }
-.product-card .omega-line { max-width: 34ch; }
+.product-card .omega-line { margin-top: 6px; } /* full card width under the title/price row (2026-12-09) */

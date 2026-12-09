@@ -326,8 +326,6 @@ endif
               <span class="sr-only">{{ 'general.accessibility.vendor' | t }}</span>
               <span class="product-card__vendor-under">{{ product.vendor | escape }}</span>
             {%- endif -%}
-            {%- comment -%} The standard EPA+DHA line (Ryan, 2026-12-01: the omega display is the same everywhere). {%- endcomment -%}
-            {%- render 'omega-line', product: product -%}
           </div>
         <!-- end product one line -->
 
@@ -395,6 +393,8 @@ endif
           <div class="text-sm font-medium leading-tight">{{ 'products.volume_pricing.note' | t }}</div>
         {%- endif -%}
       </div>
+      {%- comment -%} The standard EPA+DHA line (Ryan, 2026-12-01: the omega display is the same everywhere). Full card width under the title/price row (2026-12-09: beside the price it was squeezed to five lines). {%- endcomment -%}
+      {%- render 'omega-line', product: product -%}
 
   {% if product.metafields.custom.oneline %}
               <p class="product-card__oneline text-sm text-opacity mt-1">
