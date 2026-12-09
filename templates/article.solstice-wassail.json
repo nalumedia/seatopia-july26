@@ -1,0 +1,404 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-article-banner": {
+      "type": "main-article-banner",
+      "custom_css": [
+        ".media img {object-position: 50% 50%;}"
+      ],
+      "blocks": {
+        "spacing": {
+          "type": "spacing",
+          "settings": {
+            "height": 68,
+            "height_mobile": 0
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "title-lg tracking-heading",
+            "show_tags": true,
+            "show_date": false,
+            "show_comments": false,
+            "show_author": true
+          }
+        }
+      },
+      "block_order": [
+        "spacing",
+        "title"
+      ],
+      "settings": {
+        "transparent_header": true,
+        "show_image": true,
+        "image": "shopify://shop_images/solstice-wassail-mulled-pot.jpg",
+        "image_height": "750px",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-center",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_overlay": "#000000",
+        "overlay_opacity": 40,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": true,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    },
+    "collab_card": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_id": "recipe-collab",
+        "liquid": "<style>\n  .sea-collab {\n    --ink: #171717;\n    --muted: #5c5c5c;\n    --line: #e5e2dc;\n    --wash: #faf8f4;\n    --gold: #bb8f50;\n    border: 1px solid var(--line);\n    border-radius: 18px;\n    background: var(--wash);\n    padding: 24px 28px;\n    display: flex;\n    align-items: center;\n    gap: 20px;\n    flex-wrap: wrap;\n    color: var(--ink);\n  }\n  .sea-collab__avatar {\n    flex: 0 0 auto;\n    width: 68px;\n    height: 68px;\n    border-radius: 50%;\n    overflow: hidden;\n    border: 2px solid #fff;\n    box-shadow: 0 0 0 2px var(--gold);\n    background: #eee;\n  }\n  .sea-collab__badge::before {\n    content: \"\\00b7\";\n    margin: 0 .5em 0 0;\n  }\n  .sea-collab__avatar img {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    object-position: 50% 30%;\n    display: block;\n  }\n  .sea-collab__body {\n    flex: 1 1 260px;\n    min-width: 0;\n  }\n  .sea-collab__eyebrow {\n    font-size: 11px;\n    letter-spacing: .14em;\n    text-transform: uppercase;\n    color: var(--gold);\n    font-weight: 600;\n    margin: 0 0 5px;\n  }\n  .sea-collab__name {\n    font-size: 21px;\n    font-weight: 600;\n    line-height: 1.2;\n    margin: 0 0 4px;\n  }\n  .sea-collab__role {\n    font-size: 15px;\n    color: var(--muted);\n    line-height: 1.45;\n    margin: 0;\n  }\n  .sea-collab__cred {\n    font-size: 13px;\n    color: var(--muted);\n    line-height: 1.5;\n    margin: 10px 0 0;\n    padding-top: 10px;\n    border-top: 1px solid var(--line);\n  }\n  .sea-collab__follow {\n    flex: 0 0 auto;\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    padding: 11px 20px;\n    border: 1px solid var(--ink);\n    border-radius: 999px;\n    font-size: 15px;\n    font-weight: 600;\n    text-decoration: none;\n    color: var(--ink);\n    background: #fff;\n    transition: background .18s ease, color .18s ease;\n  }\n  .sea-collab__follow:hover {\n    background: var(--ink);\n    color: #fff;\n  }\n  .sea-collab__follow svg {\n    width: 18px;\n    height: 18px;\n  }\n  @media (max-width: 749px) {\n    .sea-collab {\n      padding: 20px;\n      gap: 16px;\n    }\n    .sea-collab__follow {\n      width: 100%;\n      justify-content: center;\n    }\n    .sea-collab__name {\n      font-size: 19px;\n    }\n  }\n</style>\n\n<div class=\"sea-collab\">\n  <div class=\"sea-collab__avatar\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/miriam-thom-headshot.jpg?width=200\" alt=\"Miriam Thom\" width=\"136\" height=\"136\" loading=\"lazy\" decoding=\"async\">\n  </div>\n\n  <div class=\"sea-collab__body\">\n    <p class=\"sea-collab__eyebrow\">\n      <span>From the Seatopia kitchen</span>\n      <span class=\"sea-collab__badge\">In-house</span>\n    </p>\n    <p class=\"sea-collab__name\">Recipe by Miriam Thom</p>\n    <p class=\"sea-collab__role\">Culinary Education at Seatopia &mdash; she develops the recipes that ship with the boxes and teaches the <a href=\"/pages/seatopia-member-cooking-classes\" title=\"Seatopia Member Cooking Classes\">member cooking classes</a></p>\n    <p class=\"sea-collab__cred\">Winter Solstice menu &middot; Drink by the fire</p>\n  </div>\n\n  <a class=\"sea-collab__follow\" href=\"https://www.instagram.com/miriamthom\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\"></rect>\n      <circle cx=\"12\" cy=\"12\" r=\"4\"></circle>\n      <circle cx=\"17.5\" cy=\"6.5\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"></circle>\n    </svg>\n    <span>Follow</span>\n  </a>\n</div>",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "padding_top": 28,
+        "padding_bottom": 8,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
+    "recipe": {
+      "type": "solstice-recipe",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/solstice-wassail-ingredients.jpg",
+            "alt": "Bowls of wassail ingredients laid out on a counter: cranberries, citrus, rosehips, cinnamon sticks, elderberries and spices",
+            "caption": "",
+            "position": ""
+          }
+        },
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "heading": "For the roasted fruit",
+            "before": "",
+            "items": "<ul><li>5 small apples, halved and cored</li><li>2 tbsp maple syrup</li><li>About 40 whole cloves</li></ul>",
+            "after": ""
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "heading": "For the wassail",
+            "before": "",
+            "items": "<ul><li>1 gallon fresh unfiltered apple cider</li><li>3 oranges: 1 studded with 12 whole cloves, 1 sliced into wheels, 1 peeled into wide strips and juiced</li><li>3 satsumas or mandarins, halved</li><li>1 lemon, juiced</li><li>1 cup fresh cranberries</li><li>⅓ cup maple syrup, or to taste</li><li>3-inch piece of ginger, thinly sliced</li><li>3 bay leaves</li><li>2 rosemary sprigs</li></ul>",
+            "after": ""
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "heading": "For the spice sachet",
+            "before": "",
+            "items": "<ul><li>4 cinnamon sticks</li><li>1 tbsp juniper berries, lightly crushed</li><li>1 tbsp allspice berries</li><li>8 cardamom pods, cracked</li><li>1 tsp black peppercorns</li><li>2 tbsp dried rosehips</li><li>2 tbsp dried elderberries</li><li>Cheesecloth and twine</li></ul>",
+            "after": ""
+          }
+        },
+        "group_4": {
+          "type": "group",
+          "settings": {
+            "heading": "To serve",
+            "before": "",
+            "items": "<ul><li>A handful of dried chrysanthemum flowers or calendula petals</li><li>About 30 dried citrus wheels (10 to steep, 10 to float, 10 for the mugs), a mix of orange, blood orange and lemon (see notes)</li><li>10 rosemary sprigs, for the mugs</li><li>Bourbon or brandy (optional, 1½ oz per mug). We used Redwood Empire, from California.</li></ul>",
+            "after": ""
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Roast the fruit.",
+            "text": "<p>Heat the oven to 400°F. Press about 4 cloves into the cut face of each apple half, in a ring around the core. Brush with the maple syrup and roast cut-side up for 25–30 minutes, until soft and caramelized at the edges.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Toast the spices.",
+            "text": "<p>In a large dry pot (at least 6 quarts), toast the cinnamon, juniper, allspice, cardamom and peppercorns over medium heat for 1–2 minutes, until fragrant. Tie them in cheesecloth with the rosehips and elderberries.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Steep.",
+            "text": "<p>Add the cider, spice sachet, clove-studded orange, orange peel, satsumas, ginger, bay and 10 dried citrus wheels to the pot. The dried citrus adds a deep, marmalade-like flavor. Bring to a bare simmer, then turn to low and steep for 45 minutes. Don't let it boil, or the cider turns cloudy and the spices go bitter.</p>"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Finish.",
+            "text": "<p>Add the cranberries and cook until they start to pop, about 10 minutes. Stir in the orange juice, lemon juice and maple syrup, then taste and adjust. Add the rosemary for the last 10 minutes only; it turns bitter if it steeps too long.</p>"
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Serve.",
+            "text": "<p>Remove the sachet and bay leaves. Float the roasted apples cut-side up, so the cloves show, with the fresh orange wheels and 10 dried citrus wheels. Just before guests arrive, float the chrysanthemums on top, where they'll open in the heat, and scatter the calendula like gold confetti. Keep it on the lowest heat, or move it to a slow cooker on warm. Ladle into mugs and garnish each with a rosemary sprig, a dried citrus wheel and a flower. Set out the bourbon for guests to add themselves.</p>"
+          }
+        },
+        "note_1": {
+          "type": "note",
+          "settings": {
+            "title": "Elderberries:",
+            "text": "<p>Use dried elderberries only, and let them steep for the full time. Raw or undercooked elderberries can make people sick.</p>"
+          }
+        },
+        "note_2": {
+          "type": "note",
+          "settings": {
+            "title": "Flowers:",
+            "text": "<p>Chrysanthemum and calendula are both in the daisy family, so let guests with a ragweed allergy know. Buy food-grade dried flowers. Chrysanthemum is sold as tea, often labeled gong ju or tai ju.</p>"
+          }
+        },
+        "note_3": {
+          "type": "note",
+          "settings": {
+            "title": "Rosehips:",
+            "text": "<p>They add gentle tartness and a rosy color. For a deeper red, swap in 2 hibiscus tea bags.</p>"
+          }
+        },
+        "note_4": {
+          "type": "note",
+          "settings": {
+            "title": "Forest version:",
+            "text": "<p>Add a few small sprigs of fir, spruce or juniper with the rosemary in step 4. Use only trees you can identify with certainty, and never yew, which is poisonous.</p>"
+          }
+        },
+        "note_5": {
+          "type": "note",
+          "settings": {
+            "title": "Dried citrus wheels:",
+            "text": "<p>Slice about 4–5 oranges, blood oranges and lemons ⅛ inch thick and pat dry. Lay them on a rack set over a baking sheet. Dry at 200°F for 2½–3 hours, flipping halfway, until crisp and translucent. They keep in a jar for weeks and make a lovely decoration all season.</p>"
+          }
+        },
+        "note_6": {
+          "type": "note",
+          "settings": {
+            "title": "Make ahead:",
+            "text": "<p>Steep the base (steps 2–3) up to a day ahead, strain and refrigerate. On the day, reheat gently, then do steps 4–5.</p>"
+          }
+        },
+        "menu_1": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Amuse-bouche by the fire",
+            "title": "Kabocha Cornbread with Whipped Goat Cheese, Toasted Almond, Meyer Lemon and Osetra Caviar",
+            "url": "/blogs/seafood-recipes/kabocha-cornbread-goat-cheese-osetra-caviar"
+          }
+        },
+        "menu_2": {
+          "type": "menu_link",
+          "settings": {
+            "course": "First course",
+            "title": "Sea Bream Crudo with Oro Blanco, Fresno Pepper, Fennel Fronds and Finger Lime",
+            "url": "/blogs/seafood-recipes/sea-bream-crudo-oro-blanco-finger-lime"
+          }
+        },
+        "menu_3": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Second course",
+            "title": "Saffron-Butter Shrimp Scampi on a Bed of Charred Radicchio",
+            "url": "/blogs/seafood-recipes/saffron-butter-shrimp-scampi-charred-radicchio"
+          }
+        },
+        "menu_4": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Third course",
+            "title": "Braided Miso-Braised Leeks with Scallops, Dates and Pangrattato",
+            "url": "/blogs/seafood-recipes/braided-miso-leeks-scallops-dates-pangrattato"
+          }
+        },
+        "menu_5": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Fourth course",
+            "title": "Pistachio-Crusted Atlantic Salmon with Pomegranate Relish",
+            "url": "/blogs/seafood-recipes/pistachio-crusted-atlantic-salmon-pomegranate-relish"
+          }
+        },
+        "menu_6": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Dessert",
+            "title": "Red Wine Poached Pears with Shaved Cacao and Cardamom Cream",
+            "url": "/blogs/seafood-recipes/red-wine-poached-pears-cardamom-cream"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "group_1",
+        "group_2",
+        "group_3",
+        "group_4",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "note_1",
+        "note_2",
+        "note_3",
+        "note_4",
+        "note_5",
+        "note_6",
+        "menu_1",
+        "menu_2",
+        "menu_3",
+        "menu_4",
+        "menu_5",
+        "menu_6"
+      ],
+      "settings": {
+        "section_id": "recipe",
+        "intro": "<p>This is how the evening starts. As it steeps, the house floods with clove, rosehip and winter berries. It tastes like winter. Don't feel bound by the ingredients: use what you can find, because even the simplest version is delicious. If you live near juniper, fir or pine, try the forest version in the notes.</p><p>It's alcohol-free, with bourbon or brandy on the side for anyone who wants it.</p>",
+        "meta": "<p><strong>Serves:</strong> 10 (about 1¼ cups each, with refills) &middot; <strong>Prep:</strong> 20 min &middot; <strong>Cook:</strong> 1 hr</p>",
+        "ingredients_heading": "Ingredients",
+        "method_heading": "Method",
+        "notes_heading": "Notes",
+        "menu_heading": "The rest of the solstice menu",
+        "emit_schema": true,
+        "author_name": "Miriam Thom",
+        "recipe_yield": "10 servings",
+        "prep_time": "PT20M",
+        "cook_time": "PT1H",
+        "recipe_category": "Drink",
+        "padding_top": 32,
+        "padding_bottom": 40
+      }
+    },
+    "blog-posts": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "seafood-recipes",
+        "post_limit": 8,
+        "columns": 3,
+        "carousel_on_desktop": true,
+        "show_view_all": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "image_ratio": "landscape",
+        "show_tags": false,
+        "show_date": false,
+        "show_comments": false,
+        "show_author": false,
+        "show_excerpt": false,
+        "heading": "More seafood to cook this week",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Recipes from our kitchen and from the people who cook with us.</p>",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
+    },
+    "newsletter_banner": {
+      "type": "newsletter-banner",
+      "blocks": {
+        "h_news": {
+          "type": "heading",
+          "settings": {
+            "heading": "Be the first to know",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "t_news": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Get on the list for more seasonal seafood, cooking temperatures and recipes from our kitchen, straight to your inbox.</p>",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_font": "body",
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "f_news": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "h_news",
+        "t_news",
+        "f_news"
+      ],
+      "name": "t:sections.newsletter-banner.presets.name",
+      "settings": {
+        "transparent_header": false,
+        "transparent_footer": false,
+        "image": "shopify://shop_images/IMG_4676.heic",
+        "image_height": "650px",
+        "content_width": "medium",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-start",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_highlight": "#e0a580",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    }
+  },
+  "order": [
+    "main-article-banner",
+    "collab_card",
+    "recipe",
+    "blog-posts",
+    "newsletter_banner"
+  ]
+}

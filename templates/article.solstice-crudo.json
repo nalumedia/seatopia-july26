@@ -1,0 +1,432 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-article-banner": {
+      "type": "main-article-banner",
+      "custom_css": [
+        ".media img {object-position: 50% 55%;}"
+      ],
+      "blocks": {
+        "spacing": {
+          "type": "spacing",
+          "settings": {
+            "height": 68,
+            "height_mobile": 0
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "title-lg tracking-heading",
+            "show_tags": true,
+            "show_date": false,
+            "show_comments": false,
+            "show_author": true
+          }
+        }
+      },
+      "block_order": [
+        "spacing",
+        "title"
+      ],
+      "settings": {
+        "transparent_header": true,
+        "show_image": true,
+        "image": "shopify://shop_images/solstice-sea-bream-crudo-platter.jpg",
+        "image_height": "750px",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-center",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_overlay": "#000000",
+        "overlay_opacity": 40,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": true,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    },
+    "collab_card": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_id": "recipe-collab",
+        "liquid": "<style>\n  .sea-collab {\n    --ink: #171717;\n    --muted: #5c5c5c;\n    --line: #e5e2dc;\n    --wash: #faf8f4;\n    --gold: #bb8f50;\n    border: 1px solid var(--line);\n    border-radius: 18px;\n    background: var(--wash);\n    padding: 24px 28px;\n    display: flex;\n    align-items: center;\n    gap: 20px;\n    flex-wrap: wrap;\n    color: var(--ink);\n  }\n  .sea-collab__avatar {\n    flex: 0 0 auto;\n    width: 68px;\n    height: 68px;\n    border-radius: 50%;\n    overflow: hidden;\n    border: 2px solid #fff;\n    box-shadow: 0 0 0 2px var(--gold);\n    background: #eee;\n  }\n  .sea-collab__badge::before {\n    content: \"\\00b7\";\n    margin: 0 .5em 0 0;\n  }\n  .sea-collab__avatar img {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    object-position: 50% 30%;\n    display: block;\n  }\n  .sea-collab__body {\n    flex: 1 1 260px;\n    min-width: 0;\n  }\n  .sea-collab__eyebrow {\n    font-size: 11px;\n    letter-spacing: .14em;\n    text-transform: uppercase;\n    color: var(--gold);\n    font-weight: 600;\n    margin: 0 0 5px;\n  }\n  .sea-collab__name {\n    font-size: 21px;\n    font-weight: 600;\n    line-height: 1.2;\n    margin: 0 0 4px;\n  }\n  .sea-collab__role {\n    font-size: 15px;\n    color: var(--muted);\n    line-height: 1.45;\n    margin: 0;\n  }\n  .sea-collab__cred {\n    font-size: 13px;\n    color: var(--muted);\n    line-height: 1.5;\n    margin: 10px 0 0;\n    padding-top: 10px;\n    border-top: 1px solid var(--line);\n  }\n  .sea-collab__follow {\n    flex: 0 0 auto;\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    padding: 11px 20px;\n    border: 1px solid var(--ink);\n    border-radius: 999px;\n    font-size: 15px;\n    font-weight: 600;\n    text-decoration: none;\n    color: var(--ink);\n    background: #fff;\n    transition: background .18s ease, color .18s ease;\n  }\n  .sea-collab__follow:hover {\n    background: var(--ink);\n    color: #fff;\n  }\n  .sea-collab__follow svg {\n    width: 18px;\n    height: 18px;\n  }\n  @media (max-width: 749px) {\n    .sea-collab {\n      padding: 20px;\n      gap: 16px;\n    }\n    .sea-collab__follow {\n      width: 100%;\n      justify-content: center;\n    }\n    .sea-collab__name {\n      font-size: 19px;\n    }\n  }\n</style>\n\n<div class=\"sea-collab\">\n  <div class=\"sea-collab__avatar\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/miriam-thom-headshot.jpg?width=200\" alt=\"Miriam Thom\" width=\"136\" height=\"136\" loading=\"lazy\" decoding=\"async\">\n  </div>\n\n  <div class=\"sea-collab__body\">\n    <p class=\"sea-collab__eyebrow\">\n      <span>From the Seatopia kitchen</span>\n      <span class=\"sea-collab__badge\">In-house</span>\n    </p>\n    <p class=\"sea-collab__name\">Recipe by Miriam Thom</p>\n    <p class=\"sea-collab__role\">Culinary Education at Seatopia &mdash; she develops the recipes that ship with the boxes and teaches the <a href=\"/pages/seatopia-member-cooking-classes\" title=\"Seatopia Member Cooking Classes\">member cooking classes</a></p>\n    <p class=\"sea-collab__cred\">Winter Solstice menu &middot; First course</p>\n  </div>\n\n  <a class=\"sea-collab__follow\" href=\"https://www.instagram.com/miriamthom\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\"></rect>\n      <circle cx=\"12\" cy=\"12\" r=\"4\"></circle>\n      <circle cx=\"17.5\" cy=\"6.5\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"></circle>\n    </svg>\n    <span>Follow</span>\n  </a>\n</div>",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "padding_top": 28,
+        "padding_bottom": 8,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
+    "recipe": {
+      "type": "solstice-recipe",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/solstice-sea-bream-crudo-table.jpg",
+            "alt": "Guest at the candlelit solstice table with a plate of sea bream crudo topped with Fresno pepper and citrus",
+            "caption": "",
+            "position": ""
+          }
+        },
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "heading": "For the crudo",
+            "before": "",
+            "items": "<ul><li>4 Seatopia sea bream fillets (6 oz each, 1½ lb total), skinned and pin bones removed</li><li>Flaky sea salt</li></ul>",
+            "after": ""
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "heading": "For the citrus dressing",
+            "before": "",
+            "items": "<ul><li>1 Oro Blanco grapefruit</li><li>4 tbsp fruity extra-virgin olive oil</li><li>1½ tbsp fresh satsuma juice</li><li>1½ tsp fresh lemon juice</li><li>1 small shallot, very finely minced</li><li>Pinch each of kosher salt and sugar</li></ul>",
+            "after": ""
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "heading": "To finish",
+            "before": "",
+            "items": "<ul><li>3–4 finger limes</li><li>1–2 Fresno peppers (seeds removed for less heat)</li><li>1 small handful of fennel fronds</li><li>½ small fennel bulb, shaved paper-thin (optional, for crunch)</li><li>More olive oil</li></ul>",
+            "after": ""
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Chill everything.",
+            "text": "<p>Thaw the bream in the fridge overnight. Put the serving platter in the fridge or freezer. Before slicing, freeze the fish for 15–20 minutes so it firms up and slices cleanly.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Make the citrus dressing.",
+            "text": "<p>Cut the peel and pith from the grapefruit, cut out the segments, and slice each segment into small pieces. Combine with the olive oil, satsuma juice, lemon juice, shallot, salt and sugar. Let it sit for at least 10 minutes.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Slice the bream.",
+            "text": "<p>Use your sharpest, longest knife. Cut on a slight bias into slices about ⅛ inch thick, in one long stroke each. Lay them overlapping on the cold platter. Cover and refrigerate for up to 2 hours.</p>"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Prep the garnishes.",
+            "text": "<p>Halve the finger limes crosswise and squeeze out the pearls. Slice the Fresnos into paper-thin rings. Pick the fennel fronds into small sprigs. Keep any fennel shavings in ice water, then pat dry.</p>"
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Dress just before serving.",
+            "text": "<p>Season the fish lightly with flaky salt. Spoon the dressing over it and tuck in the shaved fennel. Scatter the Fresno rings, dot with finger lime pearls, add the fronds and drizzle with olive oil.</p>"
+          }
+        },
+        "note_1": {
+          "type": "note",
+          "settings": {
+            "title": "Raw fish:",
+            "text": "<p>Our sea bream is sashimi-grade: blast-frozen to -10°F at harvest and vacuum sealed. If you substitute, buy fish sold for eating raw. Eating raw or undercooked meat, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness, especially with certain medical conditions. Consult your doctor if you think you may be sensitive.</p>"
+          }
+        },
+        "note_2": {
+          "type": "note",
+          "settings": {
+            "title": "Dress at the last minute:",
+            "text": "<p>Citrus starts to \"cook\" the fish, like ceviche. Dressing it right before serving keeps the slices silky and translucent.</p>"
+          }
+        },
+        "note_3": {
+          "type": "note",
+          "settings": {
+            "title": "No finger limes?",
+            "text": "<p>Use a little finely grated lime zest.</p>"
+          }
+        },
+        "note_4": {
+          "type": "note",
+          "settings": {
+            "title": "Skin option:",
+            "text": "<p>Leave the skin on one fillet and torch it before slicing, aburi style, for a smoky contrast.</p>"
+          }
+        },
+        "note_5": {
+          "type": "note",
+          "settings": {
+            "title": "Make ahead:",
+            "text": "<p>Make the dressing up to 4 hours ahead and slice the fish up to 2 hours ahead. Dress and garnish at the last minute.</p>"
+          }
+        },
+        "note_6": {
+          "type": "note",
+          "settings": {
+            "title": "Thawing:",
+            "text": "<p>For vacuum-packed fish, remove it from the packaging while still frozen, wrap in paper towels, then thaw it in the refrigerator.</p>"
+          }
+        },
+        "menu_1": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Drink by the fire",
+            "title": "Solstice Mulled Wassail",
+            "url": "/blogs/seafood-recipes/solstice-mulled-wassail"
+          }
+        },
+        "menu_2": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Amuse-bouche by the fire",
+            "title": "Kabocha Cornbread with Whipped Goat Cheese, Toasted Almond, Meyer Lemon and Osetra Caviar",
+            "url": "/blogs/seafood-recipes/kabocha-cornbread-goat-cheese-osetra-caviar"
+          }
+        },
+        "menu_3": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Second course",
+            "title": "Saffron-Butter Shrimp Scampi on a Bed of Charred Radicchio",
+            "url": "/blogs/seafood-recipes/saffron-butter-shrimp-scampi-charred-radicchio"
+          }
+        },
+        "menu_4": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Third course",
+            "title": "Braided Miso-Braised Leeks with Scallops, Dates and Pangrattato",
+            "url": "/blogs/seafood-recipes/braided-miso-leeks-scallops-dates-pangrattato"
+          }
+        },
+        "menu_5": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Fourth course",
+            "title": "Pistachio-Crusted Atlantic Salmon with Pomegranate Relish",
+            "url": "/blogs/seafood-recipes/pistachio-crusted-atlantic-salmon-pomegranate-relish"
+          }
+        },
+        "menu_6": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Dessert",
+            "title": "Red Wine Poached Pears with Shaved Cacao and Cardamom Cream",
+            "url": "/blogs/seafood-recipes/red-wine-poached-pears-cardamom-cream"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "group_1",
+        "group_2",
+        "group_3",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "note_1",
+        "note_2",
+        "note_3",
+        "note_4",
+        "note_5",
+        "note_6",
+        "menu_1",
+        "menu_2",
+        "menu_3",
+        "menu_4",
+        "menu_5",
+        "menu_6"
+      ],
+      "settings": {
+        "section_id": "recipe",
+        "intro": "<p>The guest to my right had never had crudo before, and this blew him away. It's raw, but the Fresno heat makes it right for winter. Grapefruit, finger lime and fennel fronds place you squarely in the season, and the bright citrus dressing cleanses the palate between courses.</p>",
+        "meta": "<p><strong>Serves:</strong> 10 as part of the menu &middot; <strong>Prep:</strong> 30 min &middot; <strong>Cook:</strong> none</p>",
+        "ingredients_heading": "Ingredients",
+        "method_heading": "Method",
+        "notes_heading": "Notes",
+        "menu_heading": "The rest of the solstice menu",
+        "emit_schema": true,
+        "author_name": "Miriam Thom",
+        "recipe_yield": "10 servings",
+        "prep_time": "PT30M",
+        "cook_time": "",
+        "recipe_category": "Appetizer",
+        "padding_top": 32,
+        "padding_bottom": 40
+      }
+    },
+    "shop_the_plate": {
+      "type": "featured-collection",
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "collection": "",
+        "products": [
+          "bream-6oz-filets"
+        ],
+        "product_limit": 2,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Shop this recipe",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Four 6 oz fillets of our Bream, two 2-packs, are the only thing from the freezer.</p>",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "blog-posts": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "seafood-recipes",
+        "post_limit": 8,
+        "columns": 3,
+        "carousel_on_desktop": true,
+        "show_view_all": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "image_ratio": "landscape",
+        "show_tags": false,
+        "show_date": false,
+        "show_comments": false,
+        "show_author": false,
+        "show_excerpt": false,
+        "heading": "More seafood to cook this week",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Recipes from our kitchen and from the people who cook with us.</p>",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
+    },
+    "newsletter_banner": {
+      "type": "newsletter-banner",
+      "blocks": {
+        "h_news": {
+          "type": "heading",
+          "settings": {
+            "heading": "Be the first to know",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "t_news": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Get on the list for more seasonal seafood, cooking temperatures and recipes from our kitchen, straight to your inbox.</p>",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_font": "body",
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "f_news": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "h_news",
+        "t_news",
+        "f_news"
+      ],
+      "name": "t:sections.newsletter-banner.presets.name",
+      "settings": {
+        "transparent_header": false,
+        "transparent_footer": false,
+        "image": "shopify://shop_images/IMG_4676.heic",
+        "image_height": "650px",
+        "content_width": "medium",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-start",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_highlight": "#e0a580",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    }
+  },
+  "order": [
+    "main-article-banner",
+    "collab_card",
+    "recipe",
+    "shop_the_plate",
+    "blog-posts",
+    "newsletter_banner"
+  ]
+}

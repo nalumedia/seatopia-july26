@@ -1,0 +1,419 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-article-banner": {
+      "type": "main-article-banner",
+      "custom_css": [
+        ".media img {object-position: 50% 50%;}"
+      ],
+      "blocks": {
+        "spacing": {
+          "type": "spacing",
+          "settings": {
+            "height": 68,
+            "height_mobile": 0
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "title-lg tracking-heading",
+            "show_tags": true,
+            "show_date": false,
+            "show_comments": false,
+            "show_author": true
+          }
+        }
+      },
+      "block_order": [
+        "spacing",
+        "title"
+      ],
+      "settings": {
+        "transparent_header": true,
+        "show_image": true,
+        "image": "shopify://shop_images/solstice-miso-braised-leeks-braising.jpg",
+        "image_height": "750px",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-center",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_overlay": "#000000",
+        "overlay_opacity": 40,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": true,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    },
+    "collab_card": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_id": "recipe-collab",
+        "liquid": "<style>\n  .sea-collab {\n    --ink: #171717;\n    --muted: #5c5c5c;\n    --line: #e5e2dc;\n    --wash: #faf8f4;\n    --gold: #bb8f50;\n    border: 1px solid var(--line);\n    border-radius: 18px;\n    background: var(--wash);\n    padding: 24px 28px;\n    display: flex;\n    align-items: center;\n    gap: 20px;\n    flex-wrap: wrap;\n    color: var(--ink);\n  }\n  .sea-collab__avatar {\n    flex: 0 0 auto;\n    width: 68px;\n    height: 68px;\n    border-radius: 50%;\n    overflow: hidden;\n    border: 2px solid #fff;\n    box-shadow: 0 0 0 2px var(--gold);\n    background: #eee;\n  }\n  .sea-collab__badge::before {\n    content: \"\\00b7\";\n    margin: 0 .5em 0 0;\n  }\n  .sea-collab__avatar img {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    object-position: 50% 30%;\n    display: block;\n  }\n  .sea-collab__body {\n    flex: 1 1 260px;\n    min-width: 0;\n  }\n  .sea-collab__eyebrow {\n    font-size: 11px;\n    letter-spacing: .14em;\n    text-transform: uppercase;\n    color: var(--gold);\n    font-weight: 600;\n    margin: 0 0 5px;\n  }\n  .sea-collab__name {\n    font-size: 21px;\n    font-weight: 600;\n    line-height: 1.2;\n    margin: 0 0 4px;\n  }\n  .sea-collab__role {\n    font-size: 15px;\n    color: var(--muted);\n    line-height: 1.45;\n    margin: 0;\n  }\n  .sea-collab__cred {\n    font-size: 13px;\n    color: var(--muted);\n    line-height: 1.5;\n    margin: 10px 0 0;\n    padding-top: 10px;\n    border-top: 1px solid var(--line);\n  }\n  .sea-collab__follow {\n    flex: 0 0 auto;\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    padding: 11px 20px;\n    border: 1px solid var(--ink);\n    border-radius: 999px;\n    font-size: 15px;\n    font-weight: 600;\n    text-decoration: none;\n    color: var(--ink);\n    background: #fff;\n    transition: background .18s ease, color .18s ease;\n  }\n  .sea-collab__follow:hover {\n    background: var(--ink);\n    color: #fff;\n  }\n  .sea-collab__follow svg {\n    width: 18px;\n    height: 18px;\n  }\n  @media (max-width: 749px) {\n    .sea-collab {\n      padding: 20px;\n      gap: 16px;\n    }\n    .sea-collab__follow {\n      width: 100%;\n      justify-content: center;\n    }\n    .sea-collab__name {\n      font-size: 19px;\n    }\n  }\n</style>\n\n<div class=\"sea-collab\">\n  <div class=\"sea-collab__avatar\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/miriam-thom-headshot.jpg?width=200\" alt=\"Miriam Thom\" width=\"136\" height=\"136\" loading=\"lazy\" decoding=\"async\">\n  </div>\n\n  <div class=\"sea-collab__body\">\n    <p class=\"sea-collab__eyebrow\">\n      <span>From the Seatopia kitchen</span>\n      <span class=\"sea-collab__badge\">In-house</span>\n    </p>\n    <p class=\"sea-collab__name\">Recipe by Miriam Thom</p>\n    <p class=\"sea-collab__role\">Culinary Education at Seatopia &mdash; she develops the recipes that ship with the boxes and teaches the <a href=\"/pages/seatopia-member-cooking-classes\" title=\"Seatopia Member Cooking Classes\">member cooking classes</a></p>\n    <p class=\"sea-collab__cred\">Winter Solstice menu &middot; Third course</p>\n  </div>\n\n  <a class=\"sea-collab__follow\" href=\"https://www.instagram.com/miriamthom\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\"></rect>\n      <circle cx=\"12\" cy=\"12\" r=\"4\"></circle>\n      <circle cx=\"17.5\" cy=\"6.5\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"></circle>\n    </svg>\n    <span>Follow</span>\n  </a>\n</div>",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "padding_top": 28,
+        "padding_bottom": 8,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
+    "recipe": {
+      "type": "solstice-recipe",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/solstice-miso-braised-leeks-braided.jpg",
+            "alt": "Braided leeks in a baking tray, ready to be browned and braised in miso",
+            "caption": "",
+            "position": ""
+          }
+        },
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "heading": "For the leeks",
+            "before": "",
+            "items": "<ul><li>10 medium leeks</li><li>6 tbsp butter, for browning</li><li>1 cup dry white wine</li><li>2 tsp white miso</li><li>About 3 cups water</li><li>3 bay leaves and 6 thyme sprigs</li><li>Kosher salt</li></ul>",
+            "after": ""
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "heading": "For the sauce",
+            "before": "",
+            "items": "<ul><li>1 shallot, finely minced</li><li>½ cup Deglet Noor dates, pitted and quartered</li><li>1 tbsp pomegranate molasses</li><li>4 tbsp cold butter, cubed</li><li>1 lemon (juice here, zest for the pangrattato)</li><li>1 lb Seatopia half-shell scallops, thawed, lifted off the shells, patted dry and quartered</li></ul>",
+            "after": ""
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "heading": "For the lemon pangrattato",
+            "before": "",
+            "items": "<ul><li>1 cup coarse fresh breadcrumbs</li><li>3 tbsp olive oil</li><li>1 garlic clove, smashed</li><li>Zest of the lemon above</li><li>½ cup chopped flat-leaf parsley</li></ul>",
+            "after": ""
+          }
+        },
+        "group_4": {
+          "type": "group",
+          "settings": {
+            "heading": "To finish",
+            "before": "",
+            "items": "<ul><li>4 tins (30 g each) of Seatopia salmon roe, about 4 oz</li><li>Dill and flaky salt</li></ul>",
+            "after": ""
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Braid.",
+            "text": "<p>Heat the oven to 325°F. Trim off the dark greens (save them for stock). Split each leek lengthwise into three strands, leaving the root end intact, and rinse out the grit. Braid loosely and tie the end with kitchen twine.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Brown.",
+            "text": "<p>Melt the butter in a large skillet over medium heat. Season the leeks with salt and cook until lightly golden, about 3 minutes per side, working in batches. Move them to the baking dishes in a single layer.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Braise.",
+            "text": "<p>Pour the wine into the skillet, scraping up the browned bits, and whisk in the miso. Pour it over the leeks and add water to come halfway up them. Tuck in the bay and thyme. Cover tightly with foil and braise for 35–40 minutes, until a knife slides through.</p>"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Make the pangrattato.",
+            "text": "<p>While the leeks braise, heat the olive oil and garlic in a skillet over medium heat. Add the breadcrumbs and toast, stirring, until golden, about 5 minutes. Off the heat, discard the garlic and toss in the lemon zest, parsley and a pinch of salt.</p>"
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Make the sauce.",
+            "text": "<p>Lift out the leeks and keep them warm. Pour the braising liquid into the skillet, discard the herbs, and boil until reduced to about 1 cup. Add the shallot and dates and simmer for 2 minutes, then stir in the pomegranate molasses. Lower the heat and whisk in the cold butter a piece at a time, then a squeeze of lemon. Add the scallops and cook gently for 1–2 minutes, until just opaque. Take it off the heat.</p>"
+          }
+        },
+        "step_6": {
+          "type": "step",
+          "settings": {
+            "title": "Finish at the table.",
+            "text": "<p>Snip the twine and arrange the braids side by side. Spoon the sauce and scallops over them. Scatter with pangrattato, add spoonfuls of salmon roe down each braid, and finish with dill and flaky salt.</p>"
+          }
+        },
+        "note_1": {
+          "type": "note",
+          "settings": {
+            "title": "Make ahead:",
+            "text": "<p>Braise the leeks up to 3 hours ahead and rewarm, covered, at 325°F for 15 minutes. The pangrattato keeps for 3 days in a jar. Make the sauce just before serving, since scallops toughen if they sit.</p>"
+          }
+        },
+        "note_2": {
+          "type": "note",
+          "settings": {
+            "title": "Salmon roe:",
+            "text": "<p>Add it off the heat so it stays glossy and pops.</p>"
+          }
+        },
+        "menu_1": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Drink by the fire",
+            "title": "Solstice Mulled Wassail",
+            "url": "/blogs/seafood-recipes/solstice-mulled-wassail"
+          }
+        },
+        "menu_2": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Amuse-bouche by the fire",
+            "title": "Kabocha Cornbread with Whipped Goat Cheese, Toasted Almond, Meyer Lemon and Osetra Caviar",
+            "url": "/blogs/seafood-recipes/kabocha-cornbread-goat-cheese-osetra-caviar"
+          }
+        },
+        "menu_3": {
+          "type": "menu_link",
+          "settings": {
+            "course": "First course",
+            "title": "Sea Bream Crudo with Oro Blanco, Fresno Pepper, Fennel Fronds and Finger Lime",
+            "url": "/blogs/seafood-recipes/sea-bream-crudo-oro-blanco-finger-lime"
+          }
+        },
+        "menu_4": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Second course",
+            "title": "Saffron-Butter Shrimp Scampi on a Bed of Charred Radicchio",
+            "url": "/blogs/seafood-recipes/saffron-butter-shrimp-scampi-charred-radicchio"
+          }
+        },
+        "menu_5": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Fourth course",
+            "title": "Pistachio-Crusted Atlantic Salmon with Pomegranate Relish",
+            "url": "/blogs/seafood-recipes/pistachio-crusted-atlantic-salmon-pomegranate-relish"
+          }
+        },
+        "menu_6": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Dessert",
+            "title": "Red Wine Poached Pears with Shaved Cacao and Cardamom Cream",
+            "url": "/blogs/seafood-recipes/red-wine-poached-pears-cardamom-cream"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "group_1",
+        "group_2",
+        "group_3",
+        "group_4",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "step_6",
+        "note_1",
+        "note_2",
+        "menu_1",
+        "menu_2",
+        "menu_3",
+        "menu_4",
+        "menu_5",
+        "menu_6"
+      ],
+      "settings": {
+        "section_id": "recipe",
+        "intro": "<p>Why have a regular leek when you can have a braided one?</p><p>The pangrattato was meant for the scampi, but it landed here, and the accident became a little miracle. The leeks melt in your mouth, the scallop and date sauce (a match made in heaven) pools around them, and the crisp breadcrumbs on top make it feel wonderfully festive.</p>",
+        "meta": "<p><strong>Serves:</strong> 10, one leek each &middot; <strong>Prep:</strong> 30 min &middot; <strong>Cook:</strong> 1 hr 15 min</p><p><strong>Pan:</strong> a large skillet for browning, plus two 9×13 baking dishes (5 braids each) or one large roasting pan</p>",
+        "ingredients_heading": "Ingredients",
+        "method_heading": "Method",
+        "notes_heading": "Notes",
+        "menu_heading": "The rest of the solstice menu",
+        "emit_schema": true,
+        "author_name": "Miriam Thom",
+        "recipe_yield": "10 servings",
+        "prep_time": "PT30M",
+        "cook_time": "PT1H15M",
+        "recipe_category": "Main course",
+        "padding_top": 32,
+        "padding_bottom": 40
+      }
+    },
+    "shop_the_plate": {
+      "type": "featured-collection",
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "collection": "",
+        "products": [
+          "half-shell-scallops-2x-12oz-bag",
+          "lab-tested-salmon-roe-caviar"
+        ],
+        "product_limit": 2,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Shop this recipe",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>1 lb of our Half-Shell Scallops and four 30 g tins of our Salmon Roe Caviar.</p>",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "blog-posts": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "seafood-recipes",
+        "post_limit": 8,
+        "columns": 3,
+        "carousel_on_desktop": true,
+        "show_view_all": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "image_ratio": "landscape",
+        "show_tags": false,
+        "show_date": false,
+        "show_comments": false,
+        "show_author": false,
+        "show_excerpt": false,
+        "heading": "More seafood to cook this week",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Recipes from our kitchen and from the people who cook with us.</p>",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
+    },
+    "newsletter_banner": {
+      "type": "newsletter-banner",
+      "blocks": {
+        "h_news": {
+          "type": "heading",
+          "settings": {
+            "heading": "Be the first to know",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "t_news": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Get on the list for more seasonal seafood, cooking temperatures and recipes from our kitchen, straight to your inbox.</p>",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_font": "body",
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "f_news": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "h_news",
+        "t_news",
+        "f_news"
+      ],
+      "name": "t:sections.newsletter-banner.presets.name",
+      "settings": {
+        "transparent_header": false,
+        "transparent_footer": false,
+        "image": "shopify://shop_images/IMG_4676.heic",
+        "image_height": "650px",
+        "content_width": "medium",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-start",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_highlight": "#e0a580",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    }
+  },
+  "order": [
+    "main-article-banner",
+    "collab_card",
+    "recipe",
+    "shop_the_plate",
+    "blog-posts",
+    "newsletter_banner"
+  ]
+}

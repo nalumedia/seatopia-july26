@@ -1,0 +1,370 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-article-banner": {
+      "type": "main-article-banner",
+      "custom_css": [
+        ".media img {object-position: 50% 62%;}"
+      ],
+      "blocks": {
+        "spacing": {
+          "type": "spacing",
+          "settings": {
+            "height": 68,
+            "height_mobile": 0
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "title-lg tracking-heading",
+            "show_tags": true,
+            "show_date": false,
+            "show_comments": false,
+            "show_author": true
+          }
+        }
+      },
+      "block_order": [
+        "spacing",
+        "title"
+      ],
+      "settings": {
+        "transparent_header": true,
+        "show_image": true,
+        "image": "shopify://shop_images/solstice-red-wine-poached-pear-table.jpg",
+        "image_height": "750px",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-center",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_overlay": "#000000",
+        "overlay_opacity": 40,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": true,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    },
+    "collab_card": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_id": "recipe-collab",
+        "liquid": "<style>\n  .sea-collab {\n    --ink: #171717;\n    --muted: #5c5c5c;\n    --line: #e5e2dc;\n    --wash: #faf8f4;\n    --gold: #bb8f50;\n    border: 1px solid var(--line);\n    border-radius: 18px;\n    background: var(--wash);\n    padding: 24px 28px;\n    display: flex;\n    align-items: center;\n    gap: 20px;\n    flex-wrap: wrap;\n    color: var(--ink);\n  }\n  .sea-collab__avatar {\n    flex: 0 0 auto;\n    width: 68px;\n    height: 68px;\n    border-radius: 50%;\n    overflow: hidden;\n    border: 2px solid #fff;\n    box-shadow: 0 0 0 2px var(--gold);\n    background: #eee;\n  }\n  .sea-collab__badge::before {\n    content: \"\\00b7\";\n    margin: 0 .5em 0 0;\n  }\n  .sea-collab__avatar img {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    object-position: 50% 30%;\n    display: block;\n  }\n  .sea-collab__body {\n    flex: 1 1 260px;\n    min-width: 0;\n  }\n  .sea-collab__eyebrow {\n    font-size: 11px;\n    letter-spacing: .14em;\n    text-transform: uppercase;\n    color: var(--gold);\n    font-weight: 600;\n    margin: 0 0 5px;\n  }\n  .sea-collab__name {\n    font-size: 21px;\n    font-weight: 600;\n    line-height: 1.2;\n    margin: 0 0 4px;\n  }\n  .sea-collab__role {\n    font-size: 15px;\n    color: var(--muted);\n    line-height: 1.45;\n    margin: 0;\n  }\n  .sea-collab__cred {\n    font-size: 13px;\n    color: var(--muted);\n    line-height: 1.5;\n    margin: 10px 0 0;\n    padding-top: 10px;\n    border-top: 1px solid var(--line);\n  }\n  .sea-collab__follow {\n    flex: 0 0 auto;\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    padding: 11px 20px;\n    border: 1px solid var(--ink);\n    border-radius: 999px;\n    font-size: 15px;\n    font-weight: 600;\n    text-decoration: none;\n    color: var(--ink);\n    background: #fff;\n    transition: background .18s ease, color .18s ease;\n  }\n  .sea-collab__follow:hover {\n    background: var(--ink);\n    color: #fff;\n  }\n  .sea-collab__follow svg {\n    width: 18px;\n    height: 18px;\n  }\n  @media (max-width: 749px) {\n    .sea-collab {\n      padding: 20px;\n      gap: 16px;\n    }\n    .sea-collab__follow {\n      width: 100%;\n      justify-content: center;\n    }\n    .sea-collab__name {\n      font-size: 19px;\n    }\n  }\n</style>\n\n<div class=\"sea-collab\">\n  <div class=\"sea-collab__avatar\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/miriam-thom-headshot.jpg?width=200\" alt=\"Miriam Thom\" width=\"136\" height=\"136\" loading=\"lazy\" decoding=\"async\">\n  </div>\n\n  <div class=\"sea-collab__body\">\n    <p class=\"sea-collab__eyebrow\">\n      <span>From the Seatopia kitchen</span>\n      <span class=\"sea-collab__badge\">In-house</span>\n    </p>\n    <p class=\"sea-collab__name\">Recipe by Miriam Thom</p>\n    <p class=\"sea-collab__role\">Culinary Education at Seatopia &mdash; she develops the recipes that ship with the boxes and teaches the <a href=\"/pages/seatopia-member-cooking-classes\" title=\"Seatopia Member Cooking Classes\">member cooking classes</a></p>\n    <p class=\"sea-collab__cred\">Winter Solstice menu &middot; Dessert</p>\n  </div>\n\n  <a class=\"sea-collab__follow\" href=\"https://www.instagram.com/miriamthom\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\"></rect>\n      <circle cx=\"12\" cy=\"12\" r=\"4\"></circle>\n      <circle cx=\"17.5\" cy=\"6.5\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"></circle>\n    </svg>\n    <span>Follow</span>\n  </a>\n</div>",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "padding_top": 28,
+        "padding_bottom": 8,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
+    "recipe": {
+      "type": "solstice-recipe",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/solstice-red-wine-poached-pear-stone.jpg",
+            "alt": "A single red wine poached pear with its stem on a plate resting on a stone in warm golden light",
+            "caption": "",
+            "position": ""
+          }
+        },
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "heading": "For the pears",
+            "before": "",
+            "items": "<ul><li>10 firm, ripe Bosc pears, with stems</li><li>1 bottle (750 ml) dry, fruity red wine, such as Pinot Noir or Grenache</li><li>3 cups water</li><li>½ cup maple syrup or coconut sugar</li><li>1 vanilla bean, split, or 1 tsp vanilla bean paste</li><li>2 tbsp loose lapsang souchong tea, in a tea filter or tied in cheesecloth</li><li>2 bay leaves</li><li>6 black peppercorns</li><li>1 wide strip of orange peel</li></ul>",
+            "after": ""
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "heading": "For the cardamom cream",
+            "before": "",
+            "items": "<ul><li>1½ cups heavy cream, cold</li><li>¼ cup crème fraîche</li><li>1 tbsp maple syrup</li><li>½ tsp vanilla bean paste</li><li>½ tsp freshly ground cardamom (from about 8 pods)</li></ul>",
+            "after": ""
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "heading": "To finish",
+            "before": "",
+            "items": "<ul><li>2 oz dark or semisweet chocolate, in one block, for shaving</li><li>Flaky sea salt</li></ul>",
+            "after": ""
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Peel the pears.",
+            "text": "<p>Peel smoothly from top to bottom, leaving the stems on. Slice a thin piece off each base so they stand upright. Scoop out the core from the bottom with a melon baller or small spoon.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Build the poaching liquid.",
+            "text": "<p>In a deep pot just wide enough to hold 5 pears snugly on their sides, bring the wine, water, maple syrup, vanilla, bay, peppercorns and orange peel to a simmer. Turn off the heat, add the lapsang and steep for 5 minutes, then remove it; any longer and it turns bitter. Return to a gentle simmer.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Poach.",
+            "text": "<p>Poach the pears in two batches of 5 in the same liquid. Lay them on their sides and cover with a round of parchment to keep them submerged. Simmer gently for 25–35 minutes, turning once or twice, until a knife slides in easily. Lift them into a deep container and poach the second batch.</p>"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Steep.",
+            "text": "<p>Pour the poaching liquid over all 10 pears. Let cool, then refrigerate overnight, turning once so they color evenly. This is when they turn ruby all the way through.</p>"
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Make the syrup.",
+            "text": "<p>Lift out the pears. Strain 3 cups of the poaching liquid into a wide pan and boil until reduced to about 1 cup and it coats a spoon, 20–25 minutes.</p>"
+          }
+        },
+        "step_6": {
+          "type": "step",
+          "settings": {
+            "title": "Whip the cream.",
+            "text": "<p>Whip the cream, crème fraîche, maple syrup, vanilla and cardamom to soft, loose peaks.</p>"
+          }
+        },
+        "step_7": {
+          "type": "step",
+          "settings": {
+            "title": "Serve.",
+            "text": "<p>Stand each pear in a shallow bowl, at room temperature or gently warmed in a little poaching liquid. Spoon the cream alongside and pour the syrup over the pear. Shave chocolate over the pear and cream with a vegetable peeler or fine grater, then finish with a pinch of flaky salt.</p>"
+          }
+        },
+        "note_1": {
+          "type": "note",
+          "settings": {
+            "title": "Make ahead:",
+            "text": "<p>Poach the pears 1–2 days ahead and keep them in their liquid. Make the syrup the morning of. Whip the cream up to 1 hour ahead and refrigerate.</p>"
+          }
+        },
+        "menu_1": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Drink by the fire",
+            "title": "Solstice Mulled Wassail",
+            "url": "/blogs/seafood-recipes/solstice-mulled-wassail"
+          }
+        },
+        "menu_2": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Amuse-bouche by the fire",
+            "title": "Kabocha Cornbread with Whipped Goat Cheese, Toasted Almond, Meyer Lemon and Osetra Caviar",
+            "url": "/blogs/seafood-recipes/kabocha-cornbread-goat-cheese-osetra-caviar"
+          }
+        },
+        "menu_3": {
+          "type": "menu_link",
+          "settings": {
+            "course": "First course",
+            "title": "Sea Bream Crudo with Oro Blanco, Fresno Pepper, Fennel Fronds and Finger Lime",
+            "url": "/blogs/seafood-recipes/sea-bream-crudo-oro-blanco-finger-lime"
+          }
+        },
+        "menu_4": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Second course",
+            "title": "Saffron-Butter Shrimp Scampi on a Bed of Charred Radicchio",
+            "url": "/blogs/seafood-recipes/saffron-butter-shrimp-scampi-charred-radicchio"
+          }
+        },
+        "menu_5": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Third course",
+            "title": "Braided Miso-Braised Leeks with Scallops, Dates and Pangrattato",
+            "url": "/blogs/seafood-recipes/braided-miso-leeks-scallops-dates-pangrattato"
+          }
+        },
+        "menu_6": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Fourth course",
+            "title": "Pistachio-Crusted Atlantic Salmon with Pomegranate Relish",
+            "url": "/blogs/seafood-recipes/pistachio-crusted-atlantic-salmon-pomegranate-relish"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "group_1",
+        "group_2",
+        "group_3",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "step_6",
+        "step_7",
+        "note_1",
+        "menu_1",
+        "menu_2",
+        "menu_3",
+        "menu_4",
+        "menu_5",
+        "menu_6"
+      ],
+      "settings": {
+        "section_id": "recipe",
+        "intro": "<p>Whole Bosc pears are poached in red wine and smoky lapsang souchong tea until they turn deep ruby all the way through. It's a wine-and-chocolate moment by the fire: simple and elegant, with a shape and color that brings a little wow.</p>",
+        "meta": "<p><strong>Serves:</strong> 10 &middot; <strong>Prep:</strong> 20 min &middot; <strong>Cook:</strong> 1 hr, plus an overnight steep</p>",
+        "ingredients_heading": "Ingredients",
+        "method_heading": "Method",
+        "notes_heading": "Notes",
+        "menu_heading": "The rest of the solstice menu",
+        "emit_schema": true,
+        "author_name": "Miriam Thom",
+        "recipe_yield": "10 servings",
+        "prep_time": "PT20M",
+        "cook_time": "PT1H",
+        "recipe_category": "Dessert",
+        "padding_top": 32,
+        "padding_bottom": 40
+      }
+    },
+    "blog-posts": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "seafood-recipes",
+        "post_limit": 8,
+        "columns": 3,
+        "carousel_on_desktop": true,
+        "show_view_all": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "image_ratio": "landscape",
+        "show_tags": false,
+        "show_date": false,
+        "show_comments": false,
+        "show_author": false,
+        "show_excerpt": false,
+        "heading": "More seafood to cook this week",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Recipes from our kitchen and from the people who cook with us.</p>",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
+    },
+    "newsletter_banner": {
+      "type": "newsletter-banner",
+      "blocks": {
+        "h_news": {
+          "type": "heading",
+          "settings": {
+            "heading": "Be the first to know",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "t_news": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Get on the list for more seasonal seafood, cooking temperatures and recipes from our kitchen, straight to your inbox.</p>",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_font": "body",
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "f_news": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "h_news",
+        "t_news",
+        "f_news"
+      ],
+      "name": "t:sections.newsletter-banner.presets.name",
+      "settings": {
+        "transparent_header": false,
+        "transparent_footer": false,
+        "image": "shopify://shop_images/IMG_4676.heic",
+        "image_height": "650px",
+        "content_width": "medium",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-start",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_highlight": "#e0a580",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    }
+  },
+  "order": [
+    "main-article-banner",
+    "collab_card",
+    "recipe",
+    "blog-posts",
+    "newsletter_banner"
+  ]
+}

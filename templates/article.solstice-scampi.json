@@ -1,0 +1,406 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-article-banner": {
+      "type": "main-article-banner",
+      "custom_css": [
+        ".media img {object-position: 50% 50%;}"
+      ],
+      "blocks": {
+        "spacing": {
+          "type": "spacing",
+          "settings": {
+            "height": 68,
+            "height_mobile": 0
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "title-lg tracking-heading",
+            "show_tags": true,
+            "show_date": false,
+            "show_comments": false,
+            "show_author": true
+          }
+        }
+      },
+      "block_order": [
+        "spacing",
+        "title"
+      ],
+      "settings": {
+        "transparent_header": true,
+        "show_image": true,
+        "image": "shopify://shop_images/solstice-saffron-butter-shrimp.jpg",
+        "image_height": "750px",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-center",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_overlay": "#000000",
+        "overlay_opacity": 40,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": true,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    },
+    "collab_card": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_id": "recipe-collab",
+        "liquid": "<style>\n  .sea-collab {\n    --ink: #171717;\n    --muted: #5c5c5c;\n    --line: #e5e2dc;\n    --wash: #faf8f4;\n    --gold: #bb8f50;\n    border: 1px solid var(--line);\n    border-radius: 18px;\n    background: var(--wash);\n    padding: 24px 28px;\n    display: flex;\n    align-items: center;\n    gap: 20px;\n    flex-wrap: wrap;\n    color: var(--ink);\n  }\n  .sea-collab__avatar {\n    flex: 0 0 auto;\n    width: 68px;\n    height: 68px;\n    border-radius: 50%;\n    overflow: hidden;\n    border: 2px solid #fff;\n    box-shadow: 0 0 0 2px var(--gold);\n    background: #eee;\n  }\n  .sea-collab__badge::before {\n    content: \"\\00b7\";\n    margin: 0 .5em 0 0;\n  }\n  .sea-collab__avatar img {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    object-position: 50% 30%;\n    display: block;\n  }\n  .sea-collab__body {\n    flex: 1 1 260px;\n    min-width: 0;\n  }\n  .sea-collab__eyebrow {\n    font-size: 11px;\n    letter-spacing: .14em;\n    text-transform: uppercase;\n    color: var(--gold);\n    font-weight: 600;\n    margin: 0 0 5px;\n  }\n  .sea-collab__name {\n    font-size: 21px;\n    font-weight: 600;\n    line-height: 1.2;\n    margin: 0 0 4px;\n  }\n  .sea-collab__role {\n    font-size: 15px;\n    color: var(--muted);\n    line-height: 1.45;\n    margin: 0;\n  }\n  .sea-collab__cred {\n    font-size: 13px;\n    color: var(--muted);\n    line-height: 1.5;\n    margin: 10px 0 0;\n    padding-top: 10px;\n    border-top: 1px solid var(--line);\n  }\n  .sea-collab__follow {\n    flex: 0 0 auto;\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    padding: 11px 20px;\n    border: 1px solid var(--ink);\n    border-radius: 999px;\n    font-size: 15px;\n    font-weight: 600;\n    text-decoration: none;\n    color: var(--ink);\n    background: #fff;\n    transition: background .18s ease, color .18s ease;\n  }\n  .sea-collab__follow:hover {\n    background: var(--ink);\n    color: #fff;\n  }\n  .sea-collab__follow svg {\n    width: 18px;\n    height: 18px;\n  }\n  @media (max-width: 749px) {\n    .sea-collab {\n      padding: 20px;\n      gap: 16px;\n    }\n    .sea-collab__follow {\n      width: 100%;\n      justify-content: center;\n    }\n    .sea-collab__name {\n      font-size: 19px;\n    }\n  }\n</style>\n\n<div class=\"sea-collab\">\n  <div class=\"sea-collab__avatar\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/miriam-thom-headshot.jpg?width=200\" alt=\"Miriam Thom\" width=\"136\" height=\"136\" loading=\"lazy\" decoding=\"async\">\n  </div>\n\n  <div class=\"sea-collab__body\">\n    <p class=\"sea-collab__eyebrow\">\n      <span>From the Seatopia kitchen</span>\n      <span class=\"sea-collab__badge\">In-house</span>\n    </p>\n    <p class=\"sea-collab__name\">Recipe by Miriam Thom</p>\n    <p class=\"sea-collab__role\">Culinary Education at Seatopia &mdash; she develops the recipes that ship with the boxes and teaches the <a href=\"/pages/seatopia-member-cooking-classes\" title=\"Seatopia Member Cooking Classes\">member cooking classes</a></p>\n    <p class=\"sea-collab__cred\">Winter Solstice menu &middot; Second course</p>\n  </div>\n\n  <a class=\"sea-collab__follow\" href=\"https://www.instagram.com/miriamthom\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\"></rect>\n      <circle cx=\"12\" cy=\"12\" r=\"4\"></circle>\n      <circle cx=\"17.5\" cy=\"6.5\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"></circle>\n    </svg>\n    <span>Follow</span>\n  </a>\n</div>",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "padding_top": 28,
+        "padding_bottom": 8,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
+    "recipe": {
+      "type": "solstice-recipe",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/solstice-saffron-shrimp-scampi-plate.jpg",
+            "alt": "Plate of saffron-butter shrimp scampi linguine at a candlelit table with a wine glass and centerpiece",
+            "caption": "",
+            "position": ""
+          }
+        },
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "heading": "For the saffron butter",
+            "before": "",
+            "items": "<ul><li>8 tbsp butter</li><li>2 tbsp olive oil</li><li>2 garlic cloves, smashed</li><li>½ tsp saffron threads</li><li>½ cup water</li></ul>",
+            "after": ""
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "heading": "For the pasta",
+            "before": "",
+            "items": "<ul><li>1½ lb linguine</li><li>1 lb Seatopia Black Tiger shrimp, peeled, halved lengthwise for a tasting course</li><li>2 heads radicchio</li><li>6 garlic cloves, thinly sliced</li><li>½ tsp chili flakes</li><li>1 bunch flat-leaf parsley: 1 cup whole leaves for frying, plus a handful minced</li><li>1 lemon, zested and juiced</li><li>Olive oil, for charring and frying</li><li>Kosher and flaky salt</li></ul>",
+            "after": ""
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Make the saffron butter.",
+            "text": "<p>Melt the butter with the olive oil in a saucepan over medium heat. Add the smashed garlic, saffron and water and simmer gently for 10 minutes, until the butter turns deep gold. Strain through a fine sieve. You should have about 1 cup of saffron butter.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Fry the parsley.",
+            "text": "<p>Heat ½ inch of olive oil in a small pan until a leaf sizzles on contact (about 350°F). Fry the whole leaves, which must be completely dry, in batches for 15–30 seconds, until crisp and bright green. Stand back, as they spatter. Drain on paper towels and sprinkle with flaky salt.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Char the radicchio.",
+            "text": "<p>Cut each head into 6–8 wedges through the core so they hold together. Brush with olive oil and season with salt. Sear in a very hot cast-iron pan, or under the broiler, for 1–2 minutes per side, until charred at the edges but still crisp in the center.</p>"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Cook the pasta.",
+            "text": "<p>Boil the linguine in well-salted water until 1 minute short of al dente. Save 2 cups of pasta water before draining.</p>"
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Cook the shrimp.",
+            "text": "<p>While the pasta cooks, warm half the saffron butter with the sliced garlic, minced parsley and chili flakes in your widest pan over medium heat. Add the shrimp and cook for about 1 minute per side, until just pink. Lift them out, leaving the butter in the pan.</p>"
+          }
+        },
+        "step_6": {
+          "type": "step",
+          "settings": {
+            "title": "Toss.",
+            "text": "<p>Add the drained pasta, the rest of the saffron butter and ½ cup of pasta water to the pan. Toss over medium heat for 1–2 minutes, until the sauce turns glossy and clings. Add more pasta water if it looks dry. Finish with the lemon juice, then taste for salt.</p>"
+          }
+        },
+        "step_7": {
+          "type": "step",
+          "settings": {
+            "title": "Plate.",
+            "text": "<p>Pile the pasta onto a large warm platter and tuck the radicchio wedges around it. Arrange the shrimp on top and spoon any butter left in the pan over them. Finish with the fried parsley and lemon zest.</p>"
+          }
+        },
+        "note_1": {
+          "type": "note",
+          "settings": {
+            "title": "Make ahead:",
+            "text": "<p>The saffron butter keeps for 2 days in the fridge. Fry the parsley up to 4 hours ahead and keep it uncovered at room temperature. Char the radicchio up to 2 hours ahead and serve it at room temperature. Only steps 4–7 happen at the last minute.</p>"
+          }
+        },
+        "note_2": {
+          "type": "note",
+          "settings": {
+            "title": "Big batch:",
+            "text": "<p>1½ lb of pasta is a lot for one pan. If yours isn't very wide, toss it in two batches with half the sauce each.</p>"
+          }
+        },
+        "menu_1": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Drink by the fire",
+            "title": "Solstice Mulled Wassail",
+            "url": "/blogs/seafood-recipes/solstice-mulled-wassail"
+          }
+        },
+        "menu_2": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Amuse-bouche by the fire",
+            "title": "Kabocha Cornbread with Whipped Goat Cheese, Toasted Almond, Meyer Lemon and Osetra Caviar",
+            "url": "/blogs/seafood-recipes/kabocha-cornbread-goat-cheese-osetra-caviar"
+          }
+        },
+        "menu_3": {
+          "type": "menu_link",
+          "settings": {
+            "course": "First course",
+            "title": "Sea Bream Crudo with Oro Blanco, Fresno Pepper, Fennel Fronds and Finger Lime",
+            "url": "/blogs/seafood-recipes/sea-bream-crudo-oro-blanco-finger-lime"
+          }
+        },
+        "menu_4": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Third course",
+            "title": "Braided Miso-Braised Leeks with Scallops, Dates and Pangrattato",
+            "url": "/blogs/seafood-recipes/braided-miso-leeks-scallops-dates-pangrattato"
+          }
+        },
+        "menu_5": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Fourth course",
+            "title": "Pistachio-Crusted Atlantic Salmon with Pomegranate Relish",
+            "url": "/blogs/seafood-recipes/pistachio-crusted-atlantic-salmon-pomegranate-relish"
+          }
+        },
+        "menu_6": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Dessert",
+            "title": "Red Wine Poached Pears with Shaved Cacao and Cardamom Cream",
+            "url": "/blogs/seafood-recipes/red-wine-poached-pears-cardamom-cream"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "group_1",
+        "group_2",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "step_6",
+        "step_7",
+        "note_1",
+        "note_2",
+        "menu_1",
+        "menu_2",
+        "menu_3",
+        "menu_4",
+        "menu_5",
+        "menu_6"
+      ],
+      "settings": {
+        "section_id": "recipe",
+        "intro": "<p>This dish was also born on the night. It was meant to be topped with the pangrattato, but it didn't need it: it sang all on its own. The saffron butter and flash-fried parsley were the stars. For the tasting menu we served one shrimp per person, halved lengthwise, but it scales up easily into a main. Every plate came back clean.</p>",
+        "meta": "<p><strong>Serves:</strong> 10 as part of the menu &middot; <strong>Prep:</strong> 45 min &middot; <strong>Cook:</strong> 30 min (15 at the last minute)</p>",
+        "ingredients_heading": "Ingredients",
+        "method_heading": "Method",
+        "notes_heading": "Notes",
+        "menu_heading": "The rest of the solstice menu",
+        "emit_schema": true,
+        "author_name": "Miriam Thom",
+        "recipe_yield": "10 servings",
+        "prep_time": "PT45M",
+        "cook_time": "PT30M",
+        "recipe_category": "Main course",
+        "padding_top": 32,
+        "padding_bottom": 40
+      }
+    },
+    "shop_the_plate": {
+      "type": "featured-collection",
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "collection": "",
+        "products": [
+          "black-tiger-shrimp-mangrove-regeneration"
+        ],
+        "product_limit": 2,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Shop this recipe",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>The recipe uses 1 lb of our Mangrove Black Tiger Shrimp. The rest is pantry and produce.</p>",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "blog-posts": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "seafood-recipes",
+        "post_limit": 8,
+        "columns": 3,
+        "carousel_on_desktop": true,
+        "show_view_all": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "image_ratio": "landscape",
+        "show_tags": false,
+        "show_date": false,
+        "show_comments": false,
+        "show_author": false,
+        "show_excerpt": false,
+        "heading": "More seafood to cook this week",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Recipes from our kitchen and from the people who cook with us.</p>",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
+    },
+    "newsletter_banner": {
+      "type": "newsletter-banner",
+      "blocks": {
+        "h_news": {
+          "type": "heading",
+          "settings": {
+            "heading": "Be the first to know",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "t_news": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Get on the list for more seasonal seafood, cooking temperatures and recipes from our kitchen, straight to your inbox.</p>",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_font": "body",
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "f_news": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "h_news",
+        "t_news",
+        "f_news"
+      ],
+      "name": "t:sections.newsletter-banner.presets.name",
+      "settings": {
+        "transparent_header": false,
+        "transparent_footer": false,
+        "image": "shopify://shop_images/IMG_4676.heic",
+        "image_height": "650px",
+        "content_width": "medium",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-start",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_highlight": "#e0a580",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    }
+  },
+  "order": [
+    "main-article-banner",
+    "collab_card",
+    "recipe",
+    "shop_the_plate",
+    "blog-posts",
+    "newsletter_banner"
+  ]
+}

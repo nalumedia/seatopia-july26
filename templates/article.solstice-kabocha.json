@@ -1,0 +1,440 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-article-banner": {
+      "type": "main-article-banner",
+      "custom_css": [
+        ".media img {object-position: 50% 55%;}"
+      ],
+      "blocks": {
+        "spacing": {
+          "type": "spacing",
+          "settings": {
+            "height": 68,
+            "height_mobile": 0
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "title-lg tracking-heading",
+            "show_tags": true,
+            "show_date": false,
+            "show_comments": false,
+            "show_author": true
+          }
+        }
+      },
+      "block_order": [
+        "spacing",
+        "title"
+      ],
+      "settings": {
+        "transparent_header": true,
+        "show_image": true,
+        "image": "shopify://shop_images/solstice-kabocha-cornbread-caviar-tray.jpg",
+        "image_height": "750px",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-center",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_overlay": "#000000",
+        "overlay_opacity": 40,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": true,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    },
+    "collab_card": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_id": "recipe-collab",
+        "liquid": "<style>\n  .sea-collab {\n    --ink: #171717;\n    --muted: #5c5c5c;\n    --line: #e5e2dc;\n    --wash: #faf8f4;\n    --gold: #bb8f50;\n    border: 1px solid var(--line);\n    border-radius: 18px;\n    background: var(--wash);\n    padding: 24px 28px;\n    display: flex;\n    align-items: center;\n    gap: 20px;\n    flex-wrap: wrap;\n    color: var(--ink);\n  }\n  .sea-collab__avatar {\n    flex: 0 0 auto;\n    width: 68px;\n    height: 68px;\n    border-radius: 50%;\n    overflow: hidden;\n    border: 2px solid #fff;\n    box-shadow: 0 0 0 2px var(--gold);\n    background: #eee;\n  }\n  .sea-collab__badge::before {\n    content: \"\\00b7\";\n    margin: 0 .5em 0 0;\n  }\n  .sea-collab__avatar img {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    object-position: 50% 30%;\n    display: block;\n  }\n  .sea-collab__body {\n    flex: 1 1 260px;\n    min-width: 0;\n  }\n  .sea-collab__eyebrow {\n    font-size: 11px;\n    letter-spacing: .14em;\n    text-transform: uppercase;\n    color: var(--gold);\n    font-weight: 600;\n    margin: 0 0 5px;\n  }\n  .sea-collab__name {\n    font-size: 21px;\n    font-weight: 600;\n    line-height: 1.2;\n    margin: 0 0 4px;\n  }\n  .sea-collab__role {\n    font-size: 15px;\n    color: var(--muted);\n    line-height: 1.45;\n    margin: 0;\n  }\n  .sea-collab__cred {\n    font-size: 13px;\n    color: var(--muted);\n    line-height: 1.5;\n    margin: 10px 0 0;\n    padding-top: 10px;\n    border-top: 1px solid var(--line);\n  }\n  .sea-collab__follow {\n    flex: 0 0 auto;\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    padding: 11px 20px;\n    border: 1px solid var(--ink);\n    border-radius: 999px;\n    font-size: 15px;\n    font-weight: 600;\n    text-decoration: none;\n    color: var(--ink);\n    background: #fff;\n    transition: background .18s ease, color .18s ease;\n  }\n  .sea-collab__follow:hover {\n    background: var(--ink);\n    color: #fff;\n  }\n  .sea-collab__follow svg {\n    width: 18px;\n    height: 18px;\n  }\n  @media (max-width: 749px) {\n    .sea-collab {\n      padding: 20px;\n      gap: 16px;\n    }\n    .sea-collab__follow {\n      width: 100%;\n      justify-content: center;\n    }\n    .sea-collab__name {\n      font-size: 19px;\n    }\n  }\n</style>\n\n<div class=\"sea-collab\">\n  <div class=\"sea-collab__avatar\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/miriam-thom-headshot.jpg?width=200\" alt=\"Miriam Thom\" width=\"136\" height=\"136\" loading=\"lazy\" decoding=\"async\">\n  </div>\n\n  <div class=\"sea-collab__body\">\n    <p class=\"sea-collab__eyebrow\">\n      <span>From the Seatopia kitchen</span>\n      <span class=\"sea-collab__badge\">In-house</span>\n    </p>\n    <p class=\"sea-collab__name\">Recipe by Miriam Thom</p>\n    <p class=\"sea-collab__role\">Culinary Education at Seatopia &mdash; she develops the recipes that ship with the boxes and teaches the <a href=\"/pages/seatopia-member-cooking-classes\" title=\"Seatopia Member Cooking Classes\">member cooking classes</a></p>\n    <p class=\"sea-collab__cred\">Winter Solstice menu &middot; Amuse-bouche by the fire</p>\n  </div>\n\n  <a class=\"sea-collab__follow\" href=\"https://www.instagram.com/miriamthom\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\"></rect>\n      <circle cx=\"12\" cy=\"12\" r=\"4\"></circle>\n      <circle cx=\"17.5\" cy=\"6.5\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"></circle>\n    </svg>\n    <span>Follow</span>\n  </a>\n</div>",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "padding_top": 28,
+        "padding_bottom": 8,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
+    "recipe": {
+      "type": "solstice-recipe",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/solstice-kabocha-cornbread-caviar-detail.jpg",
+            "alt": "Close-up of kabocha cornbread squares with whipped goat cheese, toasted almond and a mound of caviar",
+            "caption": "",
+            "position": ""
+          }
+        },
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "heading": "For the cornbread",
+            "before": "",
+            "items": "<ul><li>1½ cups masa harina</li><li>1 cup all-purpose flour (or 1:1 gluten-free flour)</li><li>2 tsp baking powder</li><li>½ tsp baking soda</li><li>1 tsp kosher salt</li><li>1½ cups roasted kabocha squash purée (see notes)</li><li>1 cup buttermilk (or 1 cup whole milk plus 1 tbsp apple cider vinegar, left to sit 5–10 minutes)</li><li>¼ cup maple syrup</li><li>3 large eggs</li><li>4 tbsp butter, melted and browned, plus more for the pan</li></ul>",
+            "after": ""
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "heading": "For the topping",
+            "before": "",
+            "items": "<ul><li>8 oz fresh goat cheese, at room temperature</li><li>2–3 tbsp heavy cream</li><li>½ cup almonds, toasted and crushed</li><li>1 Meyer lemon</li><li>4 tins (30 g each) of Seatopia Osetra caviar, about 120 g</li><li>Kelp salt: 1 tbsp dried kelp flakes ground with 2 tbsp flaky sea salt</li></ul>",
+            "after": ""
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "heading": "For the pomegranate date sauce",
+            "before": "<p>We used a store-bought sauce. Here's a quick homemade version.</p>",
+            "items": "<ul><li>½ cup pitted Deglet Noor dates, chopped</li><li>½ cup pomegranate juice</li><li>1 tbsp pomegranate molasses</li><li>1 tsp lemon juice</li><li>Pinch of kosher salt</li></ul>",
+            "after": "<p>Simmer the dates in the pomegranate juice for 5 minutes, until soft. Blend with the molasses, lemon juice and salt until smooth, adding water a tablespoon at a time until it drizzles. It keeps for a week in the fridge.</p>"
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Prep the pan.",
+            "text": "<p>Heat the oven to 400°F. Butter the pan, line it with parchment and butter the parchment.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Mix the dry ingredients.",
+            "text": "<p>In a large bowl, whisk together the masa harina, flour, baking powder, baking soda and salt.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Mix the wet ingredients.",
+            "text": "<p>In another bowl, whisk the kabocha purée, buttermilk, maple syrup and eggs until smooth. Whisk in the browned butter.</p>"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Combine.",
+            "text": "<p>Fold the wet ingredients into the dry until just combined. A few lumps are fine. Let the batter rest for 10 minutes to hydrate.</p>"
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Bake.",
+            "text": "<p>Spread the batter evenly in the pan; it should come about ¾ of the way up the sides. Bake for 18–22 minutes, until golden, springy when pressed and a tester comes out clean.</p>"
+          }
+        },
+        "step_6": {
+          "type": "step",
+          "settings": {
+            "title": "Cool and cut.",
+            "text": "<p>Cool in the pan for 10 minutes, then lift it out by the parchment. Cool to room temperature. Trim the edges, then cut into 1½-inch squares with a long knife, wiping the blade between cuts.</p>"
+          }
+        },
+        "step_7": {
+          "type": "step",
+          "settings": {
+            "title": "Whip the goat cheese.",
+            "text": "<p>Beat the goat cheese with enough cream to make it smooth and pipeable. Spoon it into a piping bag or a zip-top bag with one corner snipped off.</p>"
+          }
+        },
+        "step_8": {
+          "type": "step",
+          "settings": {
+            "title": "Assemble.",
+            "text": "<p>Pipe a small dollop of goat cheese on each square. Top with crushed almonds, Meyer lemon zest and a drizzle of pomegranate date sauce. Right before serving, add a heaped ½ teaspoon of caviar to each, shaped into a little mound with a bone, mother-of-pearl or plastic spoon. Finish with a pinch of kelp salt.</p>"
+          }
+        },
+        "note_1": {
+          "type": "note",
+          "settings": {
+            "title": "Caviar:",
+            "text": "<p>Keep the tins on ice until the last moment, and only top cornbread that has fully cooled. Heat makes the eggs soft and dull.</p>"
+          }
+        },
+        "note_2": {
+          "type": "note",
+          "settings": {
+            "title": "Kabocha:",
+            "text": "<p>Halve a 2½ lb kabocha and scoop out the seeds. Roast cut-side down at 400°F for 40–45 minutes, until very soft. Scoop out the flesh and purée until smooth. Kabocha is denser and sweeter than butternut, which makes the crumb luscious. Roast it up to 3 days ahead.</p>"
+          }
+        },
+        "note_3": {
+          "type": "note",
+          "settings": {
+            "title": "Make ahead:",
+            "text": "<p>Whip the goat cheese and toast the almonds a day ahead. Bake the cornbread the morning of the party and keep it wrapped until you cut it. Cut and assemble within an hour of serving.</p>"
+          }
+        },
+        "note_4": {
+          "type": "note",
+          "settings": {
+            "title": "Serving:",
+            "text": "<p>Arrange the squares in rows on a long board. To be extra generous, open one or two more 30 g tins in a small bowl on ice so guests can help themselves.</p>"
+          }
+        },
+        "menu_1": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Drink by the fire",
+            "title": "Solstice Mulled Wassail",
+            "url": "/blogs/seafood-recipes/solstice-mulled-wassail"
+          }
+        },
+        "menu_2": {
+          "type": "menu_link",
+          "settings": {
+            "course": "First course",
+            "title": "Sea Bream Crudo with Oro Blanco, Fresno Pepper, Fennel Fronds and Finger Lime",
+            "url": "/blogs/seafood-recipes/sea-bream-crudo-oro-blanco-finger-lime"
+          }
+        },
+        "menu_3": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Second course",
+            "title": "Saffron-Butter Shrimp Scampi on a Bed of Charred Radicchio",
+            "url": "/blogs/seafood-recipes/saffron-butter-shrimp-scampi-charred-radicchio"
+          }
+        },
+        "menu_4": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Third course",
+            "title": "Braided Miso-Braised Leeks with Scallops, Dates and Pangrattato",
+            "url": "/blogs/seafood-recipes/braided-miso-leeks-scallops-dates-pangrattato"
+          }
+        },
+        "menu_5": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Fourth course",
+            "title": "Pistachio-Crusted Atlantic Salmon with Pomegranate Relish",
+            "url": "/blogs/seafood-recipes/pistachio-crusted-atlantic-salmon-pomegranate-relish"
+          }
+        },
+        "menu_6": {
+          "type": "menu_link",
+          "settings": {
+            "course": "Dessert",
+            "title": "Red Wine Poached Pears with Shaved Cacao and Cardamom Cream",
+            "url": "/blogs/seafood-recipes/red-wine-poached-pears-cardamom-cream"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "group_1",
+        "group_2",
+        "group_3",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "step_6",
+        "step_7",
+        "step_8",
+        "note_1",
+        "note_2",
+        "note_3",
+        "note_4",
+        "menu_1",
+        "menu_2",
+        "menu_3",
+        "menu_4",
+        "menu_5",
+        "menu_6"
+      ],
+      "settings": {
+        "section_id": "recipe",
+        "intro": "<p>A surprise star of the night. An amuse-bouche whets the palate before everyone sits down, so we served these at the fire with the wassail. Soft, buttery cornbread is cut into bite-size squares, topped with whipped goat cheese and a generous scoop of caviar, then showered with Meyer lemon zest.</p><p>For the full menu, you only need 1–2 per person, but this recipe makes more. Assemble only what you need. The cornbread keeps for a few days in an airtight container.</p>",
+        "meta": "<p><strong>Makes:</strong> about 40 squares &middot; <strong>Prep:</strong> 30 min &middot; <strong>Bake:</strong> 18–22 min</p><p><strong>Pan:</strong> a quarter sheet pan (9×13×1 inch), lined with parchment that overhangs the long sides</p>",
+        "ingredients_heading": "Ingredients",
+        "method_heading": "Method",
+        "notes_heading": "Notes",
+        "menu_heading": "The rest of the solstice menu",
+        "emit_schema": true,
+        "author_name": "Miriam Thom",
+        "recipe_yield": "About 40 squares",
+        "prep_time": "PT30M",
+        "cook_time": "PT22M",
+        "recipe_category": "Appetizer",
+        "padding_top": 32,
+        "padding_bottom": 40
+      }
+    },
+    "shop_the_plate": {
+      "type": "featured-collection",
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "collection": "",
+        "products": [
+          "marshallberg-classic-osetra-caviar"
+        ],
+        "product_limit": 2,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Shop this recipe",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Our Osetra Caviar comes in a 30 g tin. The topping uses four tins, about 120 g, for roughly 40 squares.</p>",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "blog-posts": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "seafood-recipes",
+        "post_limit": 8,
+        "columns": 3,
+        "carousel_on_desktop": true,
+        "show_view_all": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "image_ratio": "landscape",
+        "show_tags": false,
+        "show_date": false,
+        "show_comments": false,
+        "show_author": false,
+        "show_excerpt": false,
+        "heading": "More seafood to cook this week",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Recipes from our kitchen and from the people who cook with us.</p>",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
+    },
+    "newsletter_banner": {
+      "type": "newsletter-banner",
+      "blocks": {
+        "h_news": {
+          "type": "heading",
+          "settings": {
+            "heading": "Be the first to know",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "t_news": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Get on the list for more seasonal seafood, cooking temperatures and recipes from our kitchen, straight to your inbox.</p>",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_font": "body",
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "f_news": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "h_news",
+        "t_news",
+        "f_news"
+      ],
+      "name": "t:sections.newsletter-banner.presets.name",
+      "settings": {
+        "transparent_header": false,
+        "transparent_footer": false,
+        "image": "shopify://shop_images/IMG_4676.heic",
+        "image_height": "650px",
+        "content_width": "medium",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-start",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_highlight": "#e0a580",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    }
+  },
+  "order": [
+    "main-article-banner",
+    "collab_card",
+    "recipe",
+    "shop_the_plate",
+    "blog-posts",
+    "newsletter_banner"
+  ]
+}

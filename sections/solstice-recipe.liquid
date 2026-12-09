@@ -1,0 +1,507 @@
+{%- comment -%}
+  Solstice recipe (T-049). One full recipe rendered from blocks so the copy lives in the
+  template, not in Recipe Kit: intro, serves/prep/cook line, photos, grouped ingredients,
+  numbered method, notes, and links to the rest of the menu. Emits Recipe JSON-LD built from
+  the same blocks. Used by the seven Winter Solstice article templates (Chef Miriam Thom).
+{%- endcomment -%}
+
+{%- liquid
+  assign ingredient_groups = section.blocks | where: 'type', 'group'
+  assign steps = section.blocks | where: 'type', 'step'
+  assign notes = section.blocks | where: 'type', 'note'
+  assign photos = section.blocks | where: 'type', 'photo'
+  assign links = section.blocks | where: 'type', 'menu_link'
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --sr-ink: #171717;
+    --sr-muted: #5c5c5c;
+    --sr-line: #e5e2dc;
+    --sr-wash: #faf8f4;
+    --sr-gold: #bb8f50;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  .sol-rec {
+    color: var(--sr-ink);
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .sol-rec__intro {
+    max-width: 760px;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  .sol-rec__intro p + p {
+    margin-top: 1em;
+  }
+  .sol-rec__meta {
+    margin-top: 24px;
+    padding: 16px 20px;
+    border: 1px solid var(--sr-line);
+    border-radius: 14px;
+    background: var(--sr-wash);
+    font-size: 15px;
+    line-height: 1.55;
+    max-width: 760px;
+  }
+  .sol-rec__meta p + p {
+    margin-top: 6px;
+  }
+  .sol-rec__top--photos {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .sol-rec__photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .sol-rec__photo {
+    margin: 0;
+  }
+  .sol-rec__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 640px;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+  .sol-rec__photo figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--sr-muted);
+  }
+  .sol-rec__body {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+    margin-top: 48px;
+    align-items: start;
+  }
+  .sol-rec__h {
+    font-family: var(--font-heading-family);
+    font-size: 30px;
+    line-height: 1.15;
+    margin: 0 0 18px;
+  }
+  .sol-rec__ingredients {
+    position: sticky;
+    top: 100px;
+    border: 1px solid var(--sr-line);
+    border-radius: 18px;
+    padding: 26px 26px 10px;
+    background: #fff;
+  }
+  .sol-rec__group {
+    margin-bottom: 22px;
+  }
+  .sol-rec__group-h {
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--sr-gold);
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+  .sol-rec__group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sol-rec__group li {
+    position: relative;
+    padding: 7px 0 7px 18px;
+    border-bottom: 1px solid var(--sr-line);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .sol-rec__group li:last-child {
+    border-bottom: 0;
+  }
+  .sol-rec__group li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 15px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sr-gold);
+  }
+  .sol-rec__group-after.sol-rec__group-before {
+    margin: 0 0 8px;
+  }
+  .sol-rec__group-after {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--sr-muted);
+    margin-top: 10px;
+  }
+  .sol-rec__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: solstep;
+  }
+  .sol-rec__step {
+    counter-increment: solstep;
+    position: relative;
+    padding: 0 0 26px 54px;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .sol-rec__step::before {
+    content: counter(solstep);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--sr-gold);
+    color: var(--sr-gold);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+  }
+  .sol-rec__step strong {
+    font-weight: 600;
+  }
+  .sol-rec__notes {
+    margin-top: 16px;
+    padding: 26px;
+    border-radius: 18px;
+    background: var(--sr-wash);
+    border: 1px solid var(--sr-line);
+  }
+  .sol-rec__notes ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sol-rec__note {
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--sr-line);
+  }
+  .sol-rec__note:last-child {
+    border-bottom: 0;
+  }
+  .sol-rec__menu {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--sr-line);
+  }
+  .sol-rec__menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px 24px;
+  }
+  .sol-rec__menu-list a {
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--sr-line);
+    font-size: 15px;
+    line-height: 1.4;
+    text-decoration: none;
+    color: var(--sr-ink);
+  }
+  .sol-rec__menu-list a:hover {
+    color: var(--sr-gold);
+  }
+  .sol-rec__menu-course {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--sr-muted);
+    margin-bottom: 2px;
+  }
+  @media (max-width: 899px) {
+    .sol-rec__body {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .sol-rec__ingredients {
+      position: static;
+    }
+    .sol-rec__top--photos {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+  @media (max-width: 749px) {
+    .sol-rec__intro {
+      font-size: 17px;
+    }
+    .sol-rec__photo img {
+      max-height: 520px;
+    }
+    .sol-rec__h {
+      font-size: 25px;
+    }
+    .sol-rec__ingredients,
+    .sol-rec__notes {
+      padding: 20px 18px 6px;
+    }
+    .sol-rec__notes {
+      padding-bottom: 14px;
+    }
+    .sol-rec__step {
+      padding-left: 46px;
+    }
+  }
+</style>
+
+<div class="sol-rec"{% if section.settings.section_id != blank %} id="{{ section.settings.section_id | escape }}"{% endif %}>
+  <div class="sol-rec__top{% if photos.size > 0 %} sol-rec__top--photos{% endif %}">
+  <div class="sol-rec__lede">
+  {%- if section.settings.intro != blank -%}
+    <div class="sol-rec__intro">{{ section.settings.intro }}</div>
+  {%- endif -%}
+
+  {%- if section.settings.meta != blank -%}
+    <div class="sol-rec__meta">{{ section.settings.meta }}</div>
+  {%- endif -%}
+  </div>
+
+  {%- if photos.size > 0 -%}
+    <div class="sol-rec__photos">
+      {%- for block in photos -%}
+        {%- if block.settings.image != blank -%}
+          {%- assign photo_alt = block.settings.alt | default: block.settings.image.alt | default: article.title -%}
+          <figure class="sol-rec__photo" {{ block.shopify_attributes }}>
+            {{- block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400,600,800,1000,1200,1600', sizes: '(min-width: 1120px) 540px, (min-width: 750px) 50vw, 100vw', alt: photo_alt, style: block.settings.position -}}
+            {%- if block.settings.caption != blank -%}
+              <figcaption>{{ block.settings.caption | escape }}</figcaption>
+            {%- endif -%}
+          </figure>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+  </div>
+
+  <div class="sol-rec__body">
+    {%- if ingredient_groups.size > 0 -%}
+      <aside class="sol-rec__ingredients" aria-labelledby="sol-ing-{{ section.id }}">
+        <h2 class="sol-rec__h" id="sol-ing-{{ section.id }}">{{ section.settings.ingredients_heading | default: 'Ingredients' | escape }}</h2>
+        {%- for block in ingredient_groups -%}
+          <div class="sol-rec__group" {{ block.shopify_attributes }}>
+            {%- if block.settings.heading != blank -%}
+              <h3 class="sol-rec__group-h">{{ block.settings.heading | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.before != blank -%}
+              <div class="sol-rec__group-after sol-rec__group-before">{{ block.settings.before }}</div>
+            {%- endif -%}
+            {{ block.settings.items }}
+            {%- if block.settings.after != blank -%}
+              <div class="sol-rec__group-after">{{ block.settings.after }}</div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </aside>
+    {%- endif -%}
+
+    <div class="sol-rec__main">
+      {%- if steps.size > 0 -%}
+        <h2 class="sol-rec__h">{{ section.settings.method_heading | default: 'Method' | escape }}</h2>
+        <ol class="sol-rec__steps">
+          {%- for block in steps -%}
+            <li class="sol-rec__step" {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}<strong>{{ block.settings.title | escape }}</strong> {% endif -%}
+              {{- block.settings.text | remove: '<p>' | remove: '</p>' -}}
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+
+      {%- if notes.size > 0 -%}
+        <div class="sol-rec__notes">
+          <h2 class="sol-rec__h">{{ section.settings.notes_heading | default: 'Notes' | escape }}</h2>
+          <ul>
+            {%- for block in notes -%}
+              <li class="sol-rec__note" {{ block.shopify_attributes }}>
+                {%- if block.settings.title != blank -%}<strong>{{ block.settings.title | escape }}</strong> {% endif -%}
+                {{- block.settings.text | remove: '<p>' | remove: '</p>' -}}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if links.size > 0 -%}
+    <nav class="sol-rec__menu" aria-labelledby="sol-menu-{{ section.id }}">
+      <h2 class="sol-rec__h" id="sol-menu-{{ section.id }}">{{ section.settings.menu_heading | default: 'The rest of the menu' | escape }}</h2>
+      <ul class="sol-rec__menu-list">
+        {%- for block in links -%}
+          {%- if block.settings.url != blank and block.settings.title != blank -%}
+            <li {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.url }}">
+                {%- if block.settings.course != blank -%}<span class="sol-rec__menu-course">{{ block.settings.course | escape }}</span>{%- endif -%}
+                {{- block.settings.title | escape -}}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+</div>
+
+{%- if section.settings.emit_schema and steps.size > 0 -%}
+  {%- liquid
+    assign schema_image = article.image | default: photos.first.settings.image
+    assign author_name = section.settings.author_name | default: article.author
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Recipe",
+      "name": {{ article.title | default: page_title | json }},
+      {%- if schema_image != blank %}
+      "image": [{{ schema_image | image_url: width: 1600 | prepend: 'https:' | json }}],
+      {%- endif %}
+      "author": { "@type": "Person", "name": {{ author_name | json }} },
+      {%- if section.settings.intro != blank %}
+      "description": {{ section.settings.intro | strip_html | strip_newlines | truncate: 300 | json }},
+      {%- endif %}
+      {%- if section.settings.recipe_yield != blank %}
+      "recipeYield": {{ section.settings.recipe_yield | json }},
+      {%- endif %}
+      {%- if section.settings.prep_time != blank %}
+      "prepTime": {{ section.settings.prep_time | json }},
+      {%- endif %}
+      {%- if section.settings.cook_time != blank %}
+      "cookTime": {{ section.settings.cook_time | json }},
+      {%- endif %}
+      "recipeCategory": {{ section.settings.recipe_category | default: 'Main course' | json }},
+      "recipeIngredient": [
+        {%- assign first_item = true -%}
+        {%- for block in ingredient_groups -%}
+          {%- assign items = block.settings.items | split: '</li>' -%}
+          {%- for item in items -%}
+            {%- assign item_text = item | strip_html | strip -%}
+            {%- if item_text != blank -%}
+              {%- unless first_item %},{% endunless -%}
+              {{ item_text | json }}
+              {%- assign first_item = false -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      ],
+      "recipeInstructions": [
+        {%- for block in steps -%}
+          {%- capture step_text %}{{ block.settings.title }} {{ block.settings.text | strip_html }}{% endcapture -%}
+          { "@type": "HowToStep", "text": {{ step_text | strip | json }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Solstice recipe",
+  "tag": "section",
+  "class": "section-solstice-recipe",
+  "settings": [
+    { "type": "text", "id": "section_id", "label": "Anchor id", "default": "recipe" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "richtext", "id": "meta", "label": "Serves / prep / cook line" },
+    { "type": "text", "id": "ingredients_heading", "label": "Ingredients heading", "default": "Ingredients" },
+    { "type": "text", "id": "method_heading", "label": "Method heading", "default": "Method" },
+    { "type": "text", "id": "notes_heading", "label": "Notes heading", "default": "Notes" },
+    { "type": "text", "id": "menu_heading", "label": "Menu links heading", "default": "The rest of the menu" },
+    { "type": "header", "content": "Recipe structured data" },
+    { "type": "checkbox", "id": "emit_schema", "label": "Output Recipe JSON-LD", "default": true },
+    { "type": "text", "id": "author_name", "label": "Author name" },
+    { "type": "text", "id": "recipe_yield", "label": "Yield", "info": "For example: 10 servings" },
+    { "type": "text", "id": "prep_time", "label": "Prep time (ISO 8601)", "info": "For example: PT20M" },
+    { "type": "text", "id": "cook_time", "label": "Cook time (ISO 8601)", "info": "For example: PT1H" },
+    { "type": "text", "id": "recipe_category", "label": "Category", "default": "Main course" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "alt", "label": "Alt text", "info": "Falls back to the image's alt text in Files" },
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "text", "id": "position", "label": "Inline style", "info": "Optional, for example: object-position: 50% 30%;" }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Ingredient group",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "before", "label": "Text above the list" },
+        { "type": "richtext", "id": "items", "label": "Ingredients (bulleted list)" },
+        { "type": "richtext", "id": "after", "label": "Text under the list" }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Method step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Lead (bold)" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "note",
+      "name": "Note",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Lead (bold)", "info": "Include the colon, for example: Make ahead:" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "menu_link",
+      "name": "Menu link",
+      "settings": [
+        { "type": "text", "id": "course", "label": "Course" },
+        { "type": "text", "id": "title", "label": "Dish" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Solstice recipe" }]
+}
+{% endschema %}
