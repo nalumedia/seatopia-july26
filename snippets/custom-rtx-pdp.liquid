@@ -513,9 +513,12 @@ window.waitForElement = (selector, callback, timeout = 5000) => {
   };
 
   // Hide subscription box
+  // T-052: one-time runs this more than once (native listener + the jQuery handler below), and the
+  // second run used to cache '' over the real plan id, so switching back to subscription added a
+  // one-time item with no plan. Only ever cache a real plan id.
   buyBox.hideSubscriptionBox = () => {
     if (!buyBox.subscriptionBox) return;
-    buyBox.cachedSellingPlanId = buyBox.sellingPlanSelector?.value || '';
+    if (buyBox.sellingPlanSelector?.value) buyBox.cachedSellingPlanId = buyBox.sellingPlanSelector.value;
     buyBox.subscriptionBox.classList.remove('is-visible');
     buyBox.sellingPlanSelector.value = '';
     buyBox.updateSellingPlan();
@@ -527,11 +530,34 @@ window.waitForElement = (selector, callback, timeout = 5000) => {
   buyBox.showSubscriptionBox = () => {
     if (!buyBox.subscriptionBox) return;
     buyBox.subscriptionBox.classList.add('is-visible');
-    buyBox.sellingPlanSelector.value = buyBox.cachedSellingPlanId;
+    buyBox.restoreSellingPlan();
     // buyBox.removeEmptyOption();
     buyBox.updateSellingPlan();
     buyBox.labelOneTime?.classList.remove('is-selected');
     buyBox.labelSubscription?.classList.add('is-selected');
+  };
+
+  // T-052: put the cached plan back, or the first real plan if the cache is empty or no longer
+  // offered (e.g. after a variant change). The dropdown is hidden when there is only one plan.
+  buyBox.restoreSellingPlan = () => {
+    let sel = buyBox.sellingPlanSelector;
+    if (!sel) return;
+    if (buyBox.cachedSellingPlanId) sel.value = buyBox.cachedSellingPlanId;
+    if (!sel.value) {
+      let first = Array.from(sel.options).find(o => o.value);
+      if (first) sel.value = first.value;
+    }
+    if (sel.value) buyBox.cachedSellingPlanId = sel.value;
+  };
+
+  // T-052: the product form posts the hidden .custom-selling-plan input from
+  // snippets/buy-buttons.liquid, not this dropdown. Write the plan the shopper actually sees into
+  // every form for this product (and only this product) on each change.
+  buyBox.syncFormSellingPlan = () => {
+    let planId = buyBox.isSubscriptionBoxVisible() ? (buyBox.sellingPlanSelector?.value || '') : '';
+    document.querySelectorAll('.custom-selling-plan').forEach(input => {
+      if (input.form?.querySelector('[name="product-id"]')?.value == buyBox.product.id) input.value = planId;
+    });
   };
 
   // Check if subscription box is visible
@@ -598,7 +624,7 @@ window.waitForElement = (selector, callback, timeout = 5000) => {
       let sellingPlanId = buyBox.isSubscriptionBoxVisible() ? buyBox.getSellingPlanId() : undefined;
       console.log('Selling Plan ID:', sellingPlanId);
    
-    $('.custom-selling-plan').val(sellingPlanId);
+    buyBox.syncFormSellingPlan();
       $('select.rtx-subscription-dropdown').change(function(){
    var subscription_value = $(this).val();
     if(subscription_value){
@@ -648,7 +674,9 @@ window.waitForElement = (selector, callback, timeout = 5000) => {
       fullPriceLabels.forEach(fp => fp.textContent = strFullPrice);
 
       setTimeout(() => {
-        let price_addCart = window.retextionApi.formatMoney(firstSellingPlanAllocation.price);
+        let price_addCart = buyBox.isSubscriptionBoxVisible()
+          ? window.retextionApi.formatMoney(firstSellingPlanAllocation.price)
+          : strFullPrice;
         let getAddToBtn = document.querySelector('product-buy-price'); 
         console.log(price_addCart, "price_addCart");
         if (price_addCart && getAddToBtn) {
