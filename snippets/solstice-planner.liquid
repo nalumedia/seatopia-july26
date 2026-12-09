@@ -1,0 +1,325 @@
+{%- comment -%}
+  Winter Solstice hub: the menu planner (Ryan, 2026-12-09: "how many people are you serving? what menu
+  items do you want to serve, then it shows you how much you need and I can click add to cart").
+
+  Rendered by sections/solstice-shop.liquid from its "course" blocks. Each course names up to two
+  seafood products and how much of each one guest needs, in the product's own pack unit (a 6 oz
+  fillet, a 30 g tin, a 16 oz bag). Defaults are Miriam's recipes divided by the 10 guests they were
+  written for. A course with no product (wassail, pears) still shows, marked "No seafood needed".
+
+  The browser does the rest: guests x amount per guest, summed per product across the chosen courses,
+  rounded up to whole units, then the cheapest mix of the product's live pack sizes ("2-Pack",
+  "4-Pack" ... parsed from the variant title; a single-variant product is one unit per item) that
+  covers it. "Add all to cart" posts every line to /cart/add.js in one request and opens the cart
+  drawer the way sections/recipe-inline-product.liquid does, so the drawer's own messaging applies.
+  No offers, delivery dates or nutrition copy here.
+
+  Accepts:
+  - section: the solstice-shop section (reads section.blocks of type "course" and section.settings)
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign sp_min = s.planner_min | default: 2
+  assign sp_max = s.planner_max | default: 24
+  assign sp_default = s.planner_default | default: 8
+-%}
+<div class="sol-plan" data-sol-plan id="SolPlan-{{ section.id }}">
+  <script type="application/json" data-sol-plan-data>
+    {
+      "min": {{ sp_min | json }}, "max": {{ sp_max | json }}, "guests": {{ sp_default | json }},
+      "courses": [
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'course' -%}{%- continue -%}{%- endif -%}
+          {%- unless forloop.first -%},{%- endunless -%}
+          {
+            "id": {{ block.id | json }},
+            "lines": [
+              {%- assign sp_first = true -%}
+              {%- for i in (1..2) -%}
+                {%- liquid
+                  assign k_prod = 'product_' | append: i
+                  assign k_per = 'per_guest_' | append: i
+                  assign k_one = 'unit_' | append: i
+                  assign k_many = 'units_' | append: i
+                  assign p = block.settings[k_prod]
+                -%}
+                {%- if p != blank -%}
+                  {%- unless sp_first -%},{%- endunless -%}{%- assign sp_first = false -%}
+                  {
+                    "handle": {{ p.handle | json }},
+                    "title": {{ p.title | json }},
+                    "url": {{ p.url | json }},
+                    "per": {{ block.settings[k_per] | default: '1' | json }},
+                    "one": {{ block.settings[k_one] | default: 'unit' | json }},
+                    "many": {{ block.settings[k_many] | default: block.settings[k_one] | default: 'units' | json }},
+                    "variants": [
+                      {%- for v in p.variants -%}
+                        {%- liquid
+                          assign t = v.title | downcase | strip
+                          assign n = t | split: '-' | first | split: ' ' | first | times: 1
+                          if p.has_only_default_variant or t == 'single'
+                            assign n = 1
+                          endif
+                        -%}
+                        {%- unless forloop.first -%},{%- endunless -%}
+                        { "id": {{ v.id }}, "title": {{ v.title | json }}, "n": {{ n }}, "price": {{ v.price }}, "available": {{ v.available | json }} }
+                      {%- endfor -%}
+                    ]
+                  }
+                {%- endif -%}
+              {%- endfor -%}
+            ]
+          }
+        {%- endfor -%}
+      ]
+    }
+  </script>
+
+  <div class="sol-plan__grid">
+    <div class="sol-plan__pick">
+      {%- if s.planner_heading != blank -%}<h3 class="sol-plan__h">{{ s.planner_heading }}</h3>{%- endif -%}
+      {%- if s.planner_text != blank -%}<div class="sol-plan__intro">{{ s.planner_text }}</div>{%- endif -%}
+
+      <div class="sol-plan__guests" role="group" aria-labelledby="SolPlanGuests-{{ section.id }}">
+        <span class="sol-plan__label" id="SolPlanGuests-{{ section.id }}">How many guests?</span>
+        <div class="sol-plan__stepper">
+          <button type="button" class="sol-plan__step" data-sol-plan-step="-1" aria-label="One fewer guest">&minus;</button>
+          <input type="number" inputmode="numeric" class="sol-plan__count" data-sol-plan-guests min="{{ sp_min }}" max="{{ sp_max }}" step="1" value="{{ sp_default }}" aria-labelledby="SolPlanGuests-{{ section.id }}">
+          <button type="button" class="sol-plan__step" data-sol-plan-step="1" aria-label="One more guest">+</button>
+        </div>
+      </div>
+
+      <fieldset class="sol-plan__courses">
+        <legend class="sol-plan__label">Which courses are you serving?</legend>
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'course' -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign b = block.settings
+            assign sp_tags = ''
+            if b.product_1 != blank
+              assign sp_tags = b.tag_1 | default: b.product_1.title
+            endif
+            if b.product_2 != blank
+              assign sp_t2 = b.tag_2 | default: b.product_2.title
+              assign sp_tags = sp_tags | append: ' + ' | append: sp_t2
+            endif
+          -%}
+          <label class="sol-plan__course" {{ block.shopify_attributes }}>
+            <input type="checkbox" data-sol-plan-course="{{ block.id }}"{% if b.checked %} checked{% endif %}>
+            <span class="sol-plan__box" aria-hidden="true"></span>
+            <span class="sol-plan__course-body">
+              {%- if b.course != blank -%}<span class="sol-plan__course-k">{{ b.course }}</span>{%- endif -%}
+              <span class="sol-plan__course-t">{{ b.title }}</span>
+              <span class="sol-plan__course-s">{% if sp_tags != blank %}{{ sp_tags }}{% else %}No seafood needed{% endif %}</span>
+            </span>
+            {%- if b.recipe_url != blank -%}<a class="sol-plan__recipe" href="{{ b.recipe_url }}">Recipe<span class="sol-vh"> for {{ b.title }}</span></a>{%- endif -%}
+          </label>
+        {%- endfor -%}
+      </fieldset>
+    </div>
+
+    <div class="sol-plan__cart" aria-live="polite">
+      <p class="sol-plan__label">Your seafood for <span data-sol-plan-n>{{ sp_default }}</span> guests</p>
+      <ul class="sol-plan__lines" data-sol-plan-lines></ul>
+      <p class="sol-plan__empty" data-sol-plan-empty hidden>Pick a seafood course to see what you need.</p>
+      <div class="sol-plan__total" data-sol-plan-totalrow>
+        <span>Total</span><span data-sol-plan-total></span>
+      </div>
+      <button type="button" class="sol-btn sol-btn--primary sol-plan__add" data-sol-plan-add>Add all to cart</button>
+      <p class="sol-plan__msg" data-sol-plan-msg hidden></p>
+      {%- if s.planner_note != blank -%}<div class="sol-plan__note">{{ s.planner_note }}</div>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .sol-plan { --pl-ink: #2a2622; --pl-muted: #5b5248; --pl-rule: rgba(42, 38, 34, .14); --pl-cran: #8e2436; --pl-gold: #d8a657; color: var(--pl-ink); font-family: var(--font-body-family); margin: 0 0 56px; }
+  .sol-plan *, .sol-plan *::before, .sol-plan *::after { box-sizing: border-box; }
+  .sol-plan__grid { display: grid; gap: 24px; }
+  @media (min-width: 990px) { .sol-plan__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; } .sol-plan__cart { position: sticky; top: 110px; } }
+  .sol-plan__h { font-family: var(--font-heading-family); font-weight: var(--font-heading-weight, 400); font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -.01em; margin: 0 0 10px; color: #1a2226; }
+  .sol-plan__intro { font-size: 16px; line-height: 1.55; color: var(--pl-muted); margin: 0 0 24px; max-width: 560px; }
+  .sol-plan__intro p { margin: 0; }
+  .sol-plan__label { display: block; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pl-cran); margin: 0 0 12px; padding: 0; }
+  .sol-plan__guests { margin: 0 0 28px; }
+  .sol-plan__stepper { display: inline-flex; align-items: center; border: 1px solid var(--pl-rule); border-radius: 999px; background: #fff; }
+  .sol-plan__step { width: 48px; height: 48px; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--pl-ink); cursor: pointer; border-radius: 999px; }
+  .sol-plan__step:hover { color: var(--pl-cran); }
+  .sol-plan__step:disabled { opacity: .3; cursor: default; }
+  .sol-plan__count { width: 56px; height: 48px; border: 0; background: none; text-align: center; font: inherit; font-size: 20px; font-weight: 600; color: var(--pl-ink); -moz-appearance: textfield; }
+  .sol-plan__count::-webkit-outer-spin-button, .sol-plan__count::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .sol-plan__courses { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .sol-plan__course { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--pl-rule); border-radius: 10px; background: #fff; cursor: pointer; transition: border-color .15s ease; }
+  .sol-plan__course:hover { border-color: rgba(142, 36, 54, .45); }
+  .sol-plan__course input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .sol-plan__box { width: 22px; height: 22px; border: 1.5px solid rgba(42, 38, 34, .4); border-radius: 5px; display: grid; place-items: center; }
+  .sol-plan__course input:checked + .sol-plan__box { background: var(--pl-cran); border-color: var(--pl-cran); }
+  .sol-plan__course input:checked + .sol-plan__box::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+  .sol-plan__course input:focus-visible + .sol-plan__box { outline: 2px solid var(--pl-gold); outline-offset: 3px; }
+  .sol-plan__course:has(input:not(:checked)) .sol-plan__course-body { opacity: .6; }
+  .sol-plan__course-body { display: grid; gap: 2px; min-width: 0; }
+  .sol-plan__course-k { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pl-muted); }
+  .sol-plan__course-t { font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .sol-plan__course-s { font-size: 13px; color: var(--pl-muted); }
+  .sol-plan__recipe { position: relative; z-index: 1; font-size: 13px; color: var(--pl-ink); text-decoration: underline; text-decoration-color: var(--pl-cran); text-underline-offset: 4px; white-space: nowrap; padding: 8px 0 8px 8px; }
+  .sol-plan__cart { background: #fff; border: 1px solid var(--pl-rule); border-radius: 14px; padding: 24px; }
+  .sol-plan__lines { list-style: none; margin: 0; padding: 0; display: grid; }
+  .sol-plan__line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--pl-rule); }
+  .sol-plan__line:first-child { padding-top: 0; }
+  .sol-plan__line-t { font-size: 16px; font-weight: 600; }
+  .sol-plan__line-t a { color: inherit; text-decoration: none; }
+  .sol-plan__line-t a:hover { text-decoration: underline; }
+  .sol-plan__line-p { font-size: 16px; font-weight: 600; text-align: right; }
+  .sol-plan__line-d { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; color: var(--pl-muted); }
+  .sol-plan__line-x { color: var(--pl-cran); }
+  .sol-plan__empty { margin: 0; padding: 8px 0 16px; font-size: 15px; color: var(--pl-muted); }
+  .sol-plan__total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 18px; font-size: 18px; font-weight: 600; }
+  .sol-plan__add { display: flex; align-items: center; width: 100%; justify-content: center; min-height: 52px; padding: 0 24px; border: 1px solid var(--pl-gold); border-radius: 999px; background: var(--pl-gold); color: #11181d; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: background .15s ease; }
+  .sol-plan__add:hover:not(:disabled) { background: #e6bb72; border-color: #e6bb72; }
+  .sol-plan__add:focus-visible { outline: 2px solid var(--pl-cran); outline-offset: 3px; }
+  .sol-plan__add:disabled { opacity: .45; cursor: not-allowed; }
+  .sol-plan__msg { margin: 12px 0 0; font-size: 14px; color: var(--pl-cran); }
+  .sol-plan__note { margin-top: 16px; font-size: 13px; line-height: 1.5; color: var(--pl-muted); }
+  .sol-plan__note p { margin: 0; }
+  .sol-plan .sol-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 749px) { .sol-plan__cart { padding: 20px 16px; } .sol-plan__course { padding: 12px 14px; gap: 12px; } }
+</style>
+
+<script>
+  (function () {
+    var root = document.getElementById('SolPlan-{{ section.id }}');
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = '1';
+    var data; try { data = JSON.parse(root.querySelector('[data-sol-plan-data]').textContent); } catch (e) { return; }
+    var guestsIn = root.querySelector('[data-sol-plan-guests]');
+    var linesEl = root.querySelector('[data-sol-plan-lines]');
+    var emptyEl = root.querySelector('[data-sol-plan-empty]');
+    var totalRow = root.querySelector('[data-sol-plan-totalrow]');
+    var totalEl = root.querySelector('[data-sol-plan-total]');
+    var addBtn = root.querySelector('[data-sol-plan-add]');
+    var msgEl = root.querySelector('[data-sol-plan-msg]');
+    var nEl = root.querySelector('[data-sol-plan-n]');
+    var plan = [];
+
+    function money(cents) {
+      var d = cents / 100;
+      return '$' + d.toLocaleString('en-US', { minimumFractionDigits: d % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    }
+    function amount(x) { var r = Math.round(x * 10) / 10; return (r % 1 ? r.toFixed(1) : String(r)); }
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    function guests() {
+      var g = parseInt(guestsIn.value, 10);
+      if (isNaN(g)) g = data.guests;
+      return Math.min(data.max, Math.max(data.min, g));
+    }
+
+    /* cheapest mix of pack sizes covering `need` units; ties go to fewer packages */
+    function packs(variants, need) {
+      var vs = variants.filter(function (v) { return v.available && v.n > 0; });
+      if (!vs.length || need <= 0) return null;
+      var maxN = Math.max.apply(null, vs.map(function (v) { return v.n; }));
+      var top = need + maxN, best = [{ cost: 0, count: 0, pick: null, prev: -1 }];
+      for (var u = 1; u <= top; u++) {
+        best[u] = null;
+        vs.forEach(function (v) {
+          var from = Math.max(0, u - v.n), b = best[from];
+          if (!b) return;
+          var c = { cost: b.cost + v.price, count: b.count + 1, pick: v, prev: from };
+          if (!best[u] || c.cost < best[u].cost || (c.cost === best[u].cost && c.count < best[u].count)) best[u] = c;
+        });
+      }
+      var win = null, units = 0;
+      for (var k = need; k <= top; k++) if (best[k] && (!win || best[k].cost < win.cost)) { win = best[k]; units = k; }
+      if (!win) return null;
+      var qty = {}, at = units;
+      while (at > 0 && best[at] && best[at].pick) { var p = best[at].pick; qty[p.id] = (qty[p.id] || 0) + 1; at = best[at].prev; }
+      var items = vs.filter(function (v) { return qty[v.id]; }).map(function (v) { return { v: v, q: qty[v.id] }; });
+      return { cost: win.cost, units: items.reduce(function (t, it) { return t + it.v.n * it.q; }, 0), items: items };
+    }
+
+    function render() {
+      var g = guests();
+      nEl.textContent = g;
+      root.querySelectorAll('[data-sol-plan-step]').forEach(function (b) {
+        b.disabled = (b.dataset.solPlanStep === '-1' && g <= data.min) || (b.dataset.solPlanStep === '1' && g >= data.max);
+      });
+      var chosen = {};
+      root.querySelectorAll('[data-sol-plan-course]').forEach(function (cb) { if (cb.checked) chosen[cb.dataset.solPlanCourse] = true; });
+      var byProduct = {}, order = [];
+      data.courses.forEach(function (c) {
+        if (!chosen[c.id]) return;
+        c.lines.forEach(function (l) {
+          var per = parseFloat(l.per) || 0;
+          if (!byProduct[l.handle]) { byProduct[l.handle] = { l: l, need: 0 }; order.push(l.handle); }
+          byProduct[l.handle].need += per * g;
+        });
+      });
+      plan = []; var total = 0, html = '';
+      order.forEach(function (h) {
+        var row = byProduct[h], l = row.l, exact = row.need, need = Math.ceil(exact - 1e-9);
+        var pk = packs(l.variants, need);
+        if (!pk) {
+          html += '<li class="sol-plan__line"><span class="sol-plan__line-t">' + esc(l.title) + '</span><span class="sol-plan__line-p"></span><span class="sol-plan__line-d sol-plan__line-x">Sold out right now.</span></li>';
+          return;
+        }
+        total += pk.cost;
+        pk.items.forEach(function (it) { plan.push({ id: it.v.id, quantity: it.q }); });
+        var unitsLabel = function (n) { return n === 1 ? l.one : l.many; };
+        var packed = pk.items.filter(function (it) { return it.v.title !== 'Default Title' && it.v.title.toLowerCase() !== 'single'; });
+        var buy = packed.map(function (it) { return (it.q > 1 ? it.q + ' &times; ' : '') + esc(it.v.title); }).join(' + ');
+        var d = 'Recipes call for ' + amount(exact) + ' ' + esc(unitsLabel(exact)) + '. Adding ' + pk.units + ' ' + esc(unitsLabel(pk.units)) + (buy ? ' (' + buy + ')' : '') + '.';
+        html += '<li class="sol-plan__line"><span class="sol-plan__line-t"><a href="' + esc(l.url) + '">' + esc(l.title) + '</a></span><span class="sol-plan__line-p">' + money(pk.cost) + '</span><span class="sol-plan__line-d">' + d + '</span></li>';
+      });
+      linesEl.innerHTML = html;
+      var none = !plan.length;
+      emptyEl.hidden = !none || order.length > 0;
+      totalRow.hidden = none;
+      totalEl.textContent = money(total);
+      addBtn.disabled = none;
+      addBtn.textContent = none ? 'Add all to cart' : 'Add all to cart · ' + money(total);
+      msgEl.hidden = true;
+    }
+
+    root.addEventListener('change', render);
+    guestsIn.addEventListener('input', render);
+    guestsIn.addEventListener('blur', function () { guestsIn.value = guests(); render(); });
+    root.querySelectorAll('[data-sol-plan-step]').forEach(function (b) {
+      b.addEventListener('click', function () { guestsIn.value = guests() + Number(b.dataset.solPlanStep); render(); });
+    });
+
+    addBtn.addEventListener('click', async function () {
+      if (!plan.length) return;
+      var base = ((window.theme && theme.routes && theme.routes.root_url) || '/').replace(/\/?$/, '/');
+      var drawer = document.querySelector('cart-drawer');
+      var sid = drawer && drawer.getAttribute('data-section-id');
+      var label = addBtn.textContent;
+      addBtn.disabled = true; addBtn.textContent = 'Adding…'; msgEl.hidden = true;
+      try {
+        var body = { items: plan.slice() };
+        if (sid) { body.sections = [sid]; body.sections_url = window.location.pathname; }
+        var res = await fetch(base + 'cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+        var j = await res.json().catch(function () { return null; });
+        if (!res.ok || (j && j.status)) throw new Error((j && j.description) || 'We couldn’t add those. Please try again.');
+        var cart = await (await fetch(base + 'cart.js', { headers: { Accept: 'application/json' } })).json();
+        document.querySelectorAll('cart-count').forEach(function (el) { el.innerText = cart.item_count; el.hidden = cart.item_count === 0; });
+        try { (window.dataLayer = window.dataLayer || []).push({ event: 'solstice_planner_add', guests: guests(), lines: plan.length, value: cart.total_price / 100 }); } catch (e) {}
+        if (drawer && typeof drawer.show === 'function') {
+          if (sid && j && j.sections && window.theme && theme.pubsub && theme.pubsub.PUB_SUB_EVENTS) {
+            theme.pubsub.publish(theme.pubsub.PUB_SUB_EVENTS.cartUpdate, { source: 'solstice-planner', cart: { sections: j.sections, item_count: cart.item_count } });
+          } else {
+            document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { open: true } }));
+          }
+          drawer.show(addBtn);
+        } else {
+          window.location.href = base + 'cart';
+        }
+      } catch (e) {
+        msgEl.textContent = e.message; msgEl.hidden = false;
+      } finally {
+        addBtn.disabled = !plan.length; addBtn.textContent = label;
+      }
+    });
+
+    render();
+  })();
+</script>

@@ -1,5 +1,6 @@
 {%- comment -%}
-  Winter Solstice hub (T-050): Shop the menu. Image band + the theme's standard product card
+  Winter Solstice hub (T-050): Shop the menu. Image band, the menu planner (snippets/solstice-planner, from
+  the "course" blocks, 2026-12-09), then the theme's standard product card
   (live price, quick add through the normal cart drawer and its $125 minimum messaging).
   The card grid sits outside the .sol wrapper so the hub's heading styles never touch the cards.
   No offers, discounts, dates or delivery promises here.
@@ -23,6 +24,10 @@
 
   <div class="sol-shop__panel">
     <div class="page-width">
+      {%- if section.blocks.size > 0 -%}
+        {%- render 'solstice-planner', section: section -%}
+        {%- if s.grid_heading != blank -%}<h3 class="sol-shop__grid-h">{{ s.grid_heading }}</h3>{%- endif -%}
+      {%- endif -%}
       <div class="product-grid card-grid card-grid--3 mobile:card-grid--2 grid">
         {%- for product in s.products -%}
           {%- render 'product-card',
@@ -55,6 +60,7 @@
 <style>
   #shopify-section-{{ section.id }} .sol-shop__panel { background: #f4ede1; padding: 48px 0 72px; }
   @media (min-width: 750px) { #shopify-section-{{ section.id }} .sol-shop__panel { padding: 64px 0 112px; } }
+  #shopify-section-{{ section.id }} .sol-shop__grid-h { margin: 0 0 20px; font-family: var(--font-heading-family); font-weight: var(--font-heading-weight, 400); font-size: 24px; line-height: 1.2; color: #1a2226; }
   #shopify-section-{{ section.id }} .sol-shop__more { margin: 40px 0 0; text-align: center; }
   #shopify-section-{{ section.id }} .sol-shop__more-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 16px; font-weight: 600; color: #2a2622; text-decoration: underline; text-decoration-color: #8e2436; text-underline-offset: 5px; }
 </style>
@@ -74,7 +80,39 @@
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "product_list", "id": "products", "label": "Products", "limit": 8 },
     { "type": "text", "id": "more_label", "label": "Link label" },
-    { "type": "url", "id": "more_url", "label": "Link" }
+    { "type": "url", "id": "more_url", "label": "Link" },
+    { "type": "header", "content": "Menu planner", "info": "Shows when the section has course blocks: guests x the amount per guest on each chosen course, rounded up to the cheapest mix of pack sizes, all added to the cart in one click." },
+    { "type": "text", "id": "planner_heading", "label": "Planner heading", "default": "Plan your solstice table" },
+    { "type": "richtext", "id": "planner_text", "label": "Planner intro" },
+    { "type": "range", "id": "planner_default", "label": "Guests to start with", "min": 2, "max": 24, "step": 1, "default": 8 },
+    { "type": "range", "id": "planner_min", "label": "Fewest guests", "min": 1, "max": 10, "step": 1, "default": 2 },
+    { "type": "range", "id": "planner_max", "label": "Most guests", "min": 10, "max": 60, "step": 2, "default": 24 },
+    { "type": "richtext", "id": "planner_note", "label": "Note under the button" },
+    { "type": "text", "id": "grid_heading", "label": "Heading above the product cards (with the planner)", "default": "Or shop each item" }
+  ],
+  "blocks": [
+    {
+      "type": "course",
+      "name": "Course",
+      "settings": [
+        { "type": "text", "id": "course", "label": "Course label", "info": "For example: First course" },
+        { "type": "text", "id": "title", "label": "Dish" },
+        { "type": "url", "id": "recipe_url", "label": "Recipe link" },
+        { "type": "checkbox", "id": "checked", "label": "Selected to start", "default": true },
+        { "type": "header", "content": "Seafood 1", "info": "Leave the product empty for a course with no seafood." },
+        { "type": "product", "id": "product_1", "label": "Product" },
+        { "type": "text", "id": "tag_1", "label": "Short name", "info": "Shown under the dish, e.g. Sea bream. Defaults to the product title." },
+        { "type": "text", "id": "per_guest_1", "label": "Amount per guest", "info": "In the product's unit below. Packs are counted from the variant names (2-Pack = 2 units).", "default": "1" },
+        { "type": "text", "id": "unit_1", "label": "Unit (one)", "default": "portion" },
+        { "type": "text", "id": "units_1", "label": "Unit (many)", "default": "portions" },
+        { "type": "header", "content": "Seafood 2" },
+        { "type": "product", "id": "product_2", "label": "Product" },
+        { "type": "text", "id": "tag_2", "label": "Short name" },
+        { "type": "text", "id": "per_guest_2", "label": "Amount per guest", "default": "1" },
+        { "type": "text", "id": "unit_2", "label": "Unit (one)", "default": "portion" },
+        { "type": "text", "id": "units_2", "label": "Unit (many)", "default": "portions" }
+      ]
+    }
   ],
   "presets": [{ "name": "Solstice — shop" }]
 }

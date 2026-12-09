@@ -365,8 +365,119 @@
           "atlantic-salmon-2x-6oz-portions"
         ],
         "more_label": "Explore our curated boxes",
-        "more_url": "/pages/curated-boxes"
-      }
+        "more_url": "/pages/curated-boxes",
+        "planner_heading": "Plan your solstice table",
+        "planner_text": "<p>Tell us how many guests and which courses you're making. We'll work out the seafood from Miriam's recipes and add it to your cart in one go.</p>",
+        "planner_default": 8,
+        "planner_min": 2,
+        "planner_max": 24,
+        "planner_note": "<p>Amounts scale Miriam's recipes, written for 10 as a tasting menu. Pack sizes round up, so you may have a little extra. Produce and pantry items aren't included.</p>",
+        "grid_heading": "Or shop each item"
+      },
+      "blocks": {
+        "course_wassail": {
+          "type": "course",
+          "settings": {
+            "course": "Drink by the fire",
+            "title": "Solstice Mulled Wassail",
+            "recipe_url": "/blogs/seafood-recipes/solstice-mulled-wassail",
+            "checked": true
+          }
+        },
+        "course_kabocha": {
+          "type": "course",
+          "settings": {
+            "course": "Amuse-bouche",
+            "title": "Kabocha Cornbread with Osetra Caviar",
+            "recipe_url": "/blogs/seafood-recipes/kabocha-cornbread-goat-cheese-osetra-caviar",
+            "checked": true,
+            "product_1": "marshallberg-classic-osetra-caviar",
+            "tag_1": "Osetra caviar",
+            "per_guest_1": "0.4",
+            "unit_1": "tin",
+            "units_1": "tins"
+          }
+        },
+        "course_crudo": {
+          "type": "course",
+          "settings": {
+            "course": "First course",
+            "title": "Sea Bream Crudo with Oro Blanco and Finger Lime",
+            "recipe_url": "/blogs/seafood-recipes/sea-bream-crudo-oro-blanco-finger-lime",
+            "checked": true,
+            "product_1": "bream-6oz-filets",
+            "tag_1": "Sea bream",
+            "per_guest_1": "0.4",
+            "unit_1": "fillet",
+            "units_1": "fillets"
+          }
+        },
+        "course_scampi": {
+          "type": "course",
+          "settings": {
+            "course": "Second course",
+            "title": "Saffron-Butter Shrimp Scampi",
+            "recipe_url": "/blogs/seafood-recipes/saffron-butter-shrimp-scampi-charred-radicchio",
+            "checked": true,
+            "product_1": "black-tiger-shrimp-mangrove-regeneration",
+            "tag_1": "Black tiger shrimp",
+            "per_guest_1": "0.1",
+            "unit_1": "lb",
+            "units_1": "lb"
+          }
+        },
+        "course_leeks": {
+          "type": "course",
+          "settings": {
+            "course": "Third course",
+            "title": "Braided Miso-Braised Leeks with Scallops",
+            "recipe_url": "/blogs/seafood-recipes/braided-miso-leeks-scallops-dates-pangrattato",
+            "checked": true,
+            "product_1": "half-shell-scallops-2x-12oz-bag",
+            "tag_1": "Half-shell scallops",
+            "per_guest_1": "0.1",
+            "unit_1": "lb",
+            "units_1": "lb",
+            "product_2": "lab-tested-salmon-roe-caviar",
+            "tag_2": "Salmon roe",
+            "per_guest_2": "0.4",
+            "unit_2": "tin",
+            "units_2": "tins"
+          }
+        },
+        "course_salmon": {
+          "type": "course",
+          "settings": {
+            "course": "Fourth course",
+            "title": "Pistachio-Crusted Atlantic Salmon",
+            "recipe_url": "/blogs/seafood-recipes/pistachio-crusted-atlantic-salmon-pomegranate-relish",
+            "checked": true,
+            "product_1": "atlantic-salmon-2x-6oz-portions",
+            "tag_1": "Atlantic salmon",
+            "per_guest_1": "1",
+            "unit_1": "portion",
+            "units_1": "portions"
+          }
+        },
+        "course_pears": {
+          "type": "course",
+          "settings": {
+            "course": "Dessert",
+            "title": "Red Wine Poached Pears with Cardamom Cream",
+            "recipe_url": "/blogs/seafood-recipes/red-wine-poached-pears-cardamom-cream",
+            "checked": true
+          }
+        }
+      },
+      "block_order": [
+        "course_wassail",
+        "course_kabocha",
+        "course_crudo",
+        "course_scampi",
+        "course_leeks",
+        "course_salmon",
+        "course_pears"
+      ]
     }
   },
   "order": [
