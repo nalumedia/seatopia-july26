@@ -199,6 +199,8 @@
 .sol-playlist { text-align: center; }
 .sol-playlist .sol-rte { margin-top: 22px; }
 .sol-playlist .sol-btns { justify-content: center; margin-top: 32px; }
+.sol-playlist__embed { margin: 32px auto 0; max-width: 640px; border-radius: 12px; overflow: hidden; line-height: 0; }
+.sol-playlist__embed iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
 .sol-playlist__glyph { display: block; width: 44px; height: 44px; margin: 0 auto 20px; color: var(--sol-accent); }
 
 /* ================================================================ MENU */
