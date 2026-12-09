@@ -322,10 +322,10 @@
         {%- endunless -%}
 
         <label
-          class="rtx-subscription-label {% if sellingPlanGroups.size > 0 %}is-selected{% endif %} cstm-purchaseTypeSubscription "
+          class="rtx-subscription-label {% if sellingPlanGroups.size > 0 %}is-selected{% endif %} cstm-purchaseTypeSubscription ph-no-capture"
           for="purchaseTypeSubscription" 
         >
-          <div class="rtx-subscription-label__inner-new" id= "purchaseTypeSubscriptionid">
+          <div class="rtx-subscription-label__inner-new ph-no-capture" id= "purchaseTypeSubscriptionid">
             <div class="rtx-subscription-label__inner">
               {% comment %} <input
                 type="radio"
