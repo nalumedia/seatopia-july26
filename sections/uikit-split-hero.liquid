@@ -27,7 +27,7 @@
       {%- if s.text != blank -%}<div class="uikit-body-l uikit-prose uikit-shero__text">{{ s.text }}</div>{%- endif -%}
       {%- if s.cta_label != blank or s.cta2_label != blank -%}
         <div class="uikit-shero__ctas">
-          {%- if s.cta_label != blank -%}<a class="uikit-btn uikit-btn--primary" href="{{ s.cta_link | default: '#' }}">{{ s.cta_label }}</a>{%- endif -%}
+          {%- if s.cta_label != blank -%}<a class="uikit-btn uikit-btn--primary" href="{{ s.cta_link | default: '#' }}"{% if s.cta_mobile_anchor != blank %} data-shero-mobile-anchor="{{ s.cta_mobile_anchor | handleize }}"{% endif %}>{{ s.cta_label }}</a>{%- endif -%}
           {%- if s.cta2_label != blank -%}<a class="uikit-btn uikit-btn--secondary{% if s.panel == 'deep' and s.layout == 'split' %} uikit-btn--on-dark{% endif %}" href="{{ s.cta2_link | default: '#' }}">{{ s.cta2_label }}</a>{%- endif -%}
         </div>
       {%- endif -%}
@@ -35,6 +35,20 @@
     </div>
   </div>
 </div>
+
+{%- if s.cta_mobile_anchor != blank -%}
+<script>
+  /* T-039: under 750px, when the anchored section is on the page and visible, the primary button scrolls to it
+     instead of following its link. Desktop (and no-JS) keep the link. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-shero-mobile-anchor]'); if (!a) return;
+    if (!window.matchMedia('(max-width: 749px)').matches) return;
+    var t = document.getElementById(a.getAttribute('data-shero-mobile-anchor'));
+    if (!t || !t.offsetParent) return;
+    e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+{%- endif -%}
 
 <style>
   .uikit-shero { position: relative; display: grid; min-height: var(--shero-min, 560px); overflow: hidden; }
@@ -113,6 +127,7 @@
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "text", "id": "cta_label", "label": "Button label" },
     { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "text", "id": "cta_mobile_anchor", "label": "Button: mobile scroll target", "info": "Anchor id of a section on this page. Under 750px the button scrolls to it; desktop keeps the link." },
     { "type": "text", "id": "cta2_label", "label": "Second button label" },
     { "type": "url", "id": "cta2_link", "label": "Second button link" },
     { "type": "text", "id": "note", "label": "Note under the buttons" }

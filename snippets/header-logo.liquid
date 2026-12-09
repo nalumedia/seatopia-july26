@@ -13,7 +13,18 @@
   assign white_logo_mobile = settings.white_logo_mobile | default: white_logo
 -%}
 
-{%- if request.page_type == 'index' -%}
+{%- comment -%}
+  The logo is the homepage <h1> on the default template. T-039: the mobile-box-row homepage challenger renders it as
+  a <div> instead so the hero heading is the page's only <h1>.
+{%- endcomment -%}
+{%- liquid
+  assign logo_is_h1 = false
+  if request.page_type == 'index' and template.suffix != 'mobile-box-row'
+    assign logo_is_h1 = true
+  endif
+-%}
+
+{%- if logo_is_h1 -%}
   <h1 class="header__logo flex justify-center z-2" itemscope itemtype="http://schema.org/Organization">
     <span class="sr-only">{{ shop.name }}</span>
 {%- else -%}
@@ -64,7 +75,7 @@
     <a href="{{ routes.root_url }}" itemprop="url" class="h3">{{ shop.name }}</a>
   {%- endif -%}
 
-{%- if request.page_type == 'index' -%}
+{%- if logo_is_h1 -%}
   </h1>
 {%- else -%}
   </div>
