@@ -2,6 +2,10 @@
 {%- comment -%} The kit's fonts and stylesheet, for pages that open with the hero and no promo bar. {%- endcomment -%}
 {%- render 'uikit-fonts' -%}
 {{ 'uikit.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign hero_badges = section.blocks | where: 'type', 'badge'
+  assign hero_picks = section.blocks | where: 'type', 'pick'
+-%}
 
 <div class="uikit uikit-section">
   <div class="uikit-container uikit-stack uikit-hero">
@@ -20,6 +24,7 @@
       {%- if section.settings.chip != blank -%}
         <p class="uikit-label-s uikit-hero__chip">{{ section.settings.chip }}</p>
       {%- endif -%}
+      {%- capture hero_extras -%}
       {%- if section.settings.cta_label != blank or section.settings.cta2_label != blank -%}
         <div class="uikit-hero__ctas">
           {%- if section.settings.cta_label != blank -%}
@@ -47,8 +52,46 @@
       {%- if section.settings.quote != blank -%}
         <blockquote class="uikit-body-m uikit-hero__quote">&ldquo;{{ section.settings.quote }}&rdquo;{% if section.settings.quote_name != blank %} <span class="uikit-label-s uikit-hero__quote-name">{{ section.settings.quote_name }}</span>{% endif %}</blockquote>
       {%- endif -%}
+      {%- endcapture -%}
+      {%- capture hero_note -%}
       {%- if section.settings.note != blank -%}
         <p class="uikit-body-s uikit-hero__note">{{ section.settings.note }}</p>
+      {%- endif -%}
+      {%- endcapture -%}
+
+      {%- if hero_picks.size > 0 -%}
+        {%- comment -%}
+          Product cards on the first screen (T-046): price and the same quick-add as the box-grid
+          cards, so Add opens the cart drawer with its normal $125 messaging. The shipping note sits
+          right under them; the buttons, rating and quote follow.
+        {%- endcomment -%}
+        <ul class="uikit-hero__picks" style="--uk-n: {{ hero_picks.size }};" role="list">
+          {%- for block in hero_picks -%}
+            {%- assign pp = block.settings.product -%}
+            {%- if pp != blank -%}
+              {%- assign p_title = block.settings.title | default: pp.title -%}
+              <li class="uikit-hero__pick" {{ block.shopify_attributes }}>
+                <a class="uikit-hero__pick-link" href="{{ pp.url }}">
+                  <span class="uikit-media uikit-hero__pick-media">
+                    {%- if pp.featured_image != blank -%}
+                      {{ pp.featured_image | image_url: width: 600 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 300px, 45vw', widths: '300,450,600', alt: pp.featured_image.alt | default: p_title }}
+                    {%- endif -%}
+                    {%- if block.settings.tag != blank -%}<span class="uikit-label-s uikit-hero__pick-tag">{{ block.settings.tag }}</span>{%- endif -%}
+                  </span>
+                  <span class="uikit-hero__pick-name">{{ p_title }}</span>
+                  <span class="uikit-body-s uikit-hero__pick-price">{% if pp.price_varies %}From {% endif %}{{ pp.price_min | money_without_trailing_zeros }}</span>
+                </a>
+                {%- capture qa_pid -%}{{ block.id }}-{{ pp.id }}{%- endcapture -%}
+                {%- render 'product-card-quick-add', product: pp, section_id: section.id, product_id: qa_pid -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {{ hero_note }}
+        {{ hero_extras }}
+      {%- else -%}
+        {{ hero_extras }}
+        {{ hero_note }}
       {%- endif -%}
     </div>
 
@@ -59,9 +102,9 @@
                loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 1280px) 1200px, 100vw',
                widths: '600,900,1200,1600,2000,2400', alt: section.settings.image.alt | default: '' }}
         </div>
-        {%- if section.blocks.size > 0 -%}
+        {%- if hero_badges.size > 0 -%}
           <ul class="uikit-hero__badges" role="list" data-uikit-reveal>
-            {%- for block in section.blocks limit: 4 -%}
+            {%- for block in hero_badges limit: 4 -%}
               <li class="uikit-hero__badge uikit-hero__badge--{{ forloop.index }}" style="--uk-delay: {{ forloop.index0 | times: 140 }}ms;" {{ block.shopify_attributes }}>
                 {%- if block.settings.icon_name != 'none' -%}
                   <span class="uikit-hero__badge-icon">{% render 'uikit-icon', name: block.settings.icon_name %}</span>
@@ -127,12 +170,32 @@
     .uikit-hero__badges { grid-template-columns: 1fr; margin-top: -28px; }
     .uikit-hero__badge-icon { width: 32px; height: 32px; }
   }
+  .uikit-hero__picks { display: grid; grid-template-columns: repeat(var(--uk-n), minmax(0, 300px)); justify-content: center; gap: 16px; width: 100%; list-style: none; margin: 0; padding: 0; text-align: left; }
+  .uikit-hero__pick { display: flex; flex-direction: column; padding: 10px; background: var(--uk-white); border-radius: var(--uk-radius-card); box-shadow: 0 6px 20px rgba(46,75,89,.08); }
+  .uikit-hero__pick-link { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 8px; row-gap: 8px; color: inherit; text-decoration: none; }
+  .uikit-hero__pick-media { grid-column: 1 / -1; position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; }
+  .uikit-hero__pick-media img { width: 100%; height: 100%; object-fit: cover; }
+  .uikit-hero__pick-link:hover .uikit-hero__pick-media { opacity: .9; }
+  .uikit-hero__pick-tag { position: absolute; left: 8px; top: 8px; padding: 4px 10px; border-radius: var(--uk-radius-pill); background: var(--uk-gold); color: var(--uk-white); }
+  .uikit-hero__pick-name { font-family: var(--uk-font-body); font-size: 18px; font-weight: 600; line-height: 1.25; color: var(--uk-heading); }
+  .uikit .uikit-hero__pick-price { color: var(--uk-heading); white-space: nowrap; }
+  .uikit-hero__pick .card-qa { padding-top: 0; }
+  @media (max-width: 749px) {
+    .uikit-hero__head:has(.uikit-hero__picks) { gap: 16px; }
+    .uikit-hero__picks { grid-template-columns: repeat(var(--uk-n), minmax(0, 1fr)); gap: 10px; }
+    .uikit-hero__pick { padding: 8px; }
+    .uikit-hero__pick-link { grid-template-columns: 1fr; row-gap: 2px; }
+    .uikit-hero__pick-media { aspect-ratio: 3 / 2; margin-bottom: 6px; }
+    .uikit-hero__pick-name { font-size: 15px; }
+    .uikit-hero__pick .card-qa__packs { padding-top: 10px; }
+    .uikit-hero__pick .card-qa__form { gap: 8px; }
+  }
   .uikit-hero__media--empty { background: var(--uk-gray-4); }
   @media (max-width: 989px) { .uikit-hero { gap: 48px; } .uikit-hero__media { height: 380px; } }
   @media (max-width: 749px) { .uikit-hero__media { height: 280px; } }
 </style>
 
-{%- if section.blocks.size > 0 -%}
+{%- if hero_badges.size > 0 -%}
   <script>
     (function () {
       var el = document.querySelector('#shopify-section-{{ section.id }} [data-uikit-reveal]');
@@ -170,7 +233,7 @@
       "options": [ { "value": "none", "label": "None" }, { "value": "eudemonia", "label": "Eudēmonia" } ]
     }
   ],
-  "max_blocks": 4,
+  "max_blocks": 7,
   "blocks": [
     {
       "type": "badge",
@@ -188,6 +251,17 @@
           ]
         },
         { "type": "text", "id": "text", "label": "Text", "default": "Tested and published" }
+      ]
+    },
+    {
+      "type": "pick",
+      "name": "Product card",
+      "limit": 3,
+      "settings": [
+        { "type": "paragraph", "content": "A product card with price and Add, under the subheading. The shipping note moves right under the cards, then the buttons." },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "title", "label": "Title", "info": "Blank uses the product title." },
+        { "type": "text", "id": "tag", "label": "Tag on image" }
       ]
     }
   ],
