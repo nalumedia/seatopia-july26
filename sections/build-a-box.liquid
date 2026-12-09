@@ -314,6 +314,7 @@
     </build-a-box>
   </div>
 </div>
+{%- if section.settings.sticky_bar -%}{%- render 'bab-sticky-bar', section_id: section.id, free_cents: free_min_cents -%}{%- endif -%}
 
 <style>
   #shopify-section-{{ section.id }} {
@@ -721,6 +722,10 @@
         else this.el.savings.hidden = true;
       }
 
+      /* T-042: the mobile sticky box bar (snippets/bab-sticky-bar.liquid) mirrors these numbers */
+      this.babState = { count, total };
+      this.dispatchEvent(new CustomEvent('bab:paint', { detail: { count, total } }));
+
       if (this.el.cta) {
         const short = this.min - total;
         this.el.cta.disabled = count === 0 || short > 0;
@@ -747,6 +752,7 @@
     { "type": "number", "id": "free_shipping_amount", "label": "Free shipping from ($)", "info": "The flat-rate minimum comes from the subscription threshold in theme settings." },
     { "type": "text", "id": "checkout_label", "label": "Checkout button label", "default": "Check out" },
     { "type": "text", "id": "fine_print", "label": "Under the button", "default": "Taxes and shipping calculated at checkout." },
+    { "type": "checkbox", "id": "sticky_bar", "label": "Mobile sticky box bar", "default": false, "info": "Phones and tablets: a bar above the dock with item count, total, the $125 / free overnight ladder and Check out. Hidden while the box is empty or on screen." },
     { "type": "header", "content": "Subscription" },
     { "type": "checkbox", "id": "show_subscribe", "label": "Offer Subscribe & Save", "default": true },
     { "type": "range", "id": "subscribe_discount", "label": "Subscription discount (%)", "min": 0, "max": 30, "step": 1, "default": 10, "info": "Display only; the price comes from the selling plan." },
