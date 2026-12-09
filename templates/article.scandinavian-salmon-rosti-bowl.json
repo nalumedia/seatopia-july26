@@ -9,6 +9,17 @@
  */
 {
   "sections": {
+    "recipe_fish_card": {
+      "type": "recipe-inline-product",
+      "settings": {
+        "product": "atlantic-salmon-2x-6oz-portions",
+        "eyebrow": "The fish in this recipe",
+        "button_label": "Add",
+        "section_id": "recipe-fish",
+        "padding_top": 8,
+        "padding_bottom": 24
+      }
+    },
     "main-article-banner": {
       "type": "main-article-banner",
       "blocks": {
@@ -951,6 +962,7 @@
     "rich_text_intro",
     "creator_video",
     "at_a_glance",
+    "recipe_fish_card",
     "shrimp_note",
     "recipe_kit_card",
     "shop_the_plate",

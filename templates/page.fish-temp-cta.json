@@ -1,5 +1,56 @@
 {
   "sections": {
+    "temp_chart_signup": {
+      "type": "newsletter",
+      "blocks": {
+        "h_news": {
+          "type": "heading",
+          "settings": {
+            "heading": "Bookmark the temp chart. We'll send the recipes.",
+            "heading_size": "title-md",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "t_news": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Join the weekly newsletter: recipes, farm news and member offers. One email a week.</p>",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_font": "body",
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "f_news": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "h_news",
+        "t_news",
+        "f_news"
+      ],
+      "settings": {
+        "list_tag": "newsletter,temp-guide",
+        "content_width": "medium",
+        "text_alignment": "left",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_background": "#1d3d3e",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "divider": false,
+        "narrow": true,
+        "rounded": true
+      }
+    },
     "sticky_product": {
       "type": "recipe-sticky-product",
       "settings": {
@@ -191,6 +242,7 @@
   "order": [
     "guide_styles",
     "main-page",
+    "temp_chart_signup",
     "standard",
     "thermometer",
     "boxes",

@@ -1,0 +1,136 @@
+{%- comment -%}
+  Inline "the fish in this recipe" card (T-044, 2026-12-08): image, name, smallest pack and its price, Add.
+
+  Sits in the recipe's content (unlike T-027's phone-only sticky bar), on every screen size.
+  - Product: the section's `product` setting, else the article metafield custom.featured_product (the
+    product the sticky bar and the recipe card's "Made with" line use). Renders nothing without an
+    available product, so it is safe to drop into any article template.
+  - Add is a real /cart/add form, so it works without JS (Shopify sends you to /cart). With JS it posts to
+    /cart/add.js and opens the existing cart drawer through the theme's cartUpdate event, the same path as
+    snippets/recipe-sticky-product.liquid, so the drawer's $125 and Subscribe & Save messaging is unchanged.
+  - Because it is a /cart/add form, the sticky bar's own watcher hides the bar while this card is on screen:
+    the two never stack.
+  - No third-party script, no images beyond the product's own, fixed image box (no layout shift).
+{%- endcomment -%}
+{%- liquid
+  assign rip_product = section.settings.product
+  if rip_product == blank and article != blank
+    assign rip_product = article.metafields.custom.featured_product.value
+  endif
+  assign rip_variant = blank
+  if rip_product != blank and rip_product.available
+    for v in rip_product.variants
+      if v.available
+        if rip_variant == blank or v.price < rip_variant.price
+          assign rip_variant = v
+        endif
+      endif
+    endfor
+  endif
+-%}
+{%- if rip_variant != blank -%}
+  <div class="rip-wrap page-width" style="--rip-pt: {{ section.settings.padding_top }}px; --rip-pb: {{ section.settings.padding_bottom }}px;">
+    <div class="rip" id="{{ section.settings.section_id | default: 'recipe-fish' }}">
+      <a class="rip__img" href="{{ rip_product.url }}" tabindex="-1" aria-hidden="true">
+        {%- if rip_product.featured_image -%}
+          {{ rip_product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', width: 88, height: 88, alt: '' }}
+        {%- endif -%}
+      </a>
+      <div class="rip__body">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="rip__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <a class="rip__name" href="{{ rip_product.url }}">{{ rip_product.title | escape }}</a>
+        <p class="rip__meta">{% unless rip_variant.title == 'Default Title' %}{{ rip_variant.title | escape }} &middot; {% endunless %}{{ rip_variant.price | money_without_trailing_zeros }}</p>
+      </div>
+      <form class="rip__form" method="post" action="{{ routes.cart_add_url }}" data-rip-form>
+        <input type="hidden" name="id" value="{{ rip_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="rip__add">{{ section.settings.button_label | default: 'Add' | escape }}</button>
+      </form>
+    </div>
+  </div>
+
+  <style>
+    .rip-wrap { padding-top: var(--rip-pt); padding-bottom: var(--rip-pb); }
+    .rip { display: flex; align-items: center; gap: 16px; max-width: 760px; margin: 0 auto; padding: 14px 16px;
+      background: #faf8f4; border: 1px solid #e5e2dc; border-radius: 18px; color: #171717; }
+    .rip__img { flex: 0 0 88px; width: 88px; height: 88px; border-radius: 12px; overflow: hidden; background: #f3f1ed; }
+    .rip__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .rip__body { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+    .rip__eyebrow { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #bb8f50; font-weight: 600; }
+    .rip__name { font-size: 17px; font-weight: 600; line-height: 1.25; color: inherit; text-decoration: none; }
+    .rip__name:hover { text-decoration: underline; }
+    .rip__meta { margin: 0; font-size: 14px; line-height: 1.3; color: #5c5c5c; }
+    .rip__form { flex: 0 0 auto; margin: 0; }
+    .rip__add { min-width: 88px; height: 44px; padding: 0 22px; border: 0; border-radius: 999px;
+      background: #bb8f50; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .rip__add[disabled] { opacity: .6; cursor: default; }
+    @media (max-width: 749px) {
+      .rip { gap: 12px; padding: 12px; }
+      .rip__img { flex-basis: 64px; width: 64px; height: 64px; }
+      .rip__name { font-size: 15px; }
+      .rip__meta { font-size: 13px; }
+      .rip__add { min-width: 72px; height: 40px; padding: 0 16px; font-size: 14px; }
+    }
+  </style>
+
+  <script>
+    (() => {
+      document.querySelectorAll('[data-rip-form]').forEach((form) => {
+        if (form.dataset.bound) return;
+        form.dataset.bound = '1';
+        form.addEventListener('submit', async (ev) => {
+          const drawer = document.querySelector('cart-drawer');
+          if (!drawer || typeof drawer.show !== 'function' || !window.fetch) return; /* plain post to /cart */
+          ev.preventDefault();
+          const btn = form.querySelector('button');
+          const sid = drawer.getAttribute('data-section-id');
+          const root = ((window.theme && theme.routes && theme.routes.root_url) || '/').replace(/\/?$/, '/');
+          btn.disabled = true;
+          try {
+            const body = { items: [{ id: Number(form.elements.id.value), quantity: 1 }] };
+            if (sid) { body.sections = [sid]; body.sections_url = window.location.pathname; }
+            const res = await fetch(root + 'cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+            const j = await res.json();
+            if (!res.ok || j.status) throw new Error(j.description || 'add failed');
+            const cart = await (await fetch(root + 'cart.js', { headers: { Accept: 'application/json' } })).json();
+            document.querySelectorAll('cart-count').forEach((el) => { el.innerText = cart.item_count; el.hidden = cart.item_count === 0; });
+            if (sid && j.sections && window.theme && theme.pubsub && theme.pubsub.PUB_SUB_EVENTS) {
+              theme.pubsub.publish(theme.pubsub.PUB_SUB_EVENTS.cartUpdate, { source: 'recipe-inline', cart: { sections: j.sections, item_count: cart.item_count } });
+            } else {
+              document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { open: true } }));
+            }
+            drawer.show(btn);
+          } catch (e) {
+            window.location.href = root + 'cart';
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Recipe product card",
+  "tag": "section",
+  "class": "section-recipe-inline-product",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Leave blank to use the article's Featured product metafield. Shows the smallest available pack and its price; renders nothing when there is no product."
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The fish in this recipe" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add" },
+    { "type": "text", "id": "section_id", "label": "Anchor id" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 16 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 16 }
+  ],
+  "presets": [{ "name": "Recipe product card" }]
+}
+{% endschema %}

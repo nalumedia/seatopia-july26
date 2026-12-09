@@ -4,6 +4,21 @@
     --section-padding-bottom: {{ section.settings.padding_bottom }}px;
     {%- render 'section-variables', section: section -%}
   }
+
+  /* Phones: custom-jtpl.css caps every .banner__box at 260px, which squeezes the email field to ~150px.
+     Let the copy and form use the full width (newsletter-banner does the same). */
+  @media screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} .banner .banner__content .banner__box { max-width: none; width: 100%; }
+    #shopify-section-{{ section.id }} .page-width { padding-inline: 24px; }
+    #shopify-section-{{ section.id }} .newsletter-form { max-width: none; }
+    #shopify-section-{{ section.id }} .newsletter-form .field { display: flex; align-items: center; gap: 8px; }
+    #shopify-section-{{ section.id }} .newsletter-form .field .input { flex: 1 1 auto; min-width: 0; height: 48px; }
+    #shopify-section-{{ section.id }} .newsletter-form .label.is-floating { height: 48px; padding-bottom: 0; display: flex; align-items: center; }
+    #shopify-section-{{ section.id }} .newsletter-form .self-submit-button { position: static; flex: 0 0 auto; transform: none; width: auto; height: 48px; }
+    #shopify-section-{{ section.id }} .newsletter-form button.button.button--primary {
+      position: static; right: auto; width: auto; min-width: 96px; height: 48px; padding: 0 24px; margin: 0; transform: none !important;
+    }
+  }
 </style>
 
 <div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}">
@@ -106,7 +121,7 @@
                 {%- endif -%}
 
               {%- when 'form' -%}
-                {%- render 'newsletter-form', section_id: section.id, context: 'section' -%}
+                {%- render 'newsletter-form', section_id: section.id, context: 'section', tags: section.settings.list_tag -%}
 
               {%- when 'media' -%}
                 <div class="social-icons flex items-center" {{ block.shopify_attributes }}>
@@ -127,6 +142,12 @@
     {
       "type": "paragraph",
       "content": "t:sections.newsletter.settings.paragraph.content"
+    },
+    {
+      "type": "text",
+      "id": "list_tag",
+      "label": "Signup tags",
+      "info": "Comma-separated tags applied to the Shopify customer, e.g. newsletter,temp-guide. Klaviyo syncs these as profile tags you can segment on. Leave blank for just 'newsletter'."
     },
     {
       "type": "select",
