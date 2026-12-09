@@ -1,0 +1,115 @@
+{%- comment -%}
+  Winter Solstice hub: "Want more guides like this?" email capture (Ryan, 2026-12-09), placed between the
+  chef band and Shop the menu. Posts straight to Klaviyo's client API the same way the guide PDF gate in
+  sections/seatopia-guide.liquid does: a subscription to the list (default W9Spu3 "Guide Signups",
+  single opt-in) with custom_source naming the page, plus a "Guide Signup" event so a flow can key off
+  it later. No incentive or offer copy: nothing is promised beyond more guides.
+{%- endcomment -%}
+{{ 'solstice-hub.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="sol sol--pine sol-signup" data-sol-signup data-key="{{ s.klaviyo_key | escape }}" data-list="{{ s.klaviyo_list | escape }}" data-source="{{ s.source | escape }}">
+  <div class="sol-wrap sol-signup__inner">
+    <div class="sol-signup__copy">
+      {%- if s.overline != blank -%}<span class="sol-overline">{{ s.overline }}</span>{%- endif -%}
+      <h2 class="sol-signup__h">{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<div class="sol-signup__text">{{ s.text }}</div>{%- endif -%}
+    </div>
+    <div class="sol-signup__formwrap">
+      <form class="sol-signup__form" novalidate>
+        <label class="sol-vh" for="SolSignup-{{ section.id }}">Email address</label>
+        <input id="SolSignup-{{ section.id }}" class="sol-signup__input" type="email" name="email" autocomplete="email" placeholder="Email address" required>
+        <button type="submit" class="sol-signup__btn">{{ s.button | default: 'Sign up' }}</button>
+      </form>
+      <p class="sol-signup__error" role="alert" hidden>Please enter a valid email address and try again.</p>
+      <p class="sol-signup__done" role="status" hidden>{{ s.success | default: "You're on the list." }}</p>
+      {%- if s.fineprint != blank -%}<div class="sol-signup__fine">{{ s.fineprint }}</div>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .sol-signup { padding-block: 56px; }
+  @media (min-width: 750px) { .sol-signup { padding-block: 80px; } }
+  .sol-signup__inner { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 990px) { .sol-signup__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; } }
+  .sol-signup__h { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; margin-top: 8px; }
+  .sol-signup__text { margin-top: 12px; font-size: 17px; line-height: 1.55; color: var(--sol-fg-muted); max-width: 520px; }
+  .sol-signup__text p { margin: 0; }
+  .sol-signup__form { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sol-signup__input { flex: 1 1 240px; min-width: 0; height: 52px; padding: 0 20px; border: 1px solid rgba(241, 232, 216, .45); border-radius: 999px; background: rgba(255, 255, 255, .06); color: var(--sol-on-dark); font: inherit; font-size: 16px; }
+  .sol-signup__input::placeholder { color: var(--sol-on-dark-muted); }
+  .sol-signup__input:focus { outline: 2px solid var(--sol-gold); outline-offset: 2px; border-color: var(--sol-gold); }
+  .sol-signup__btn { flex: 0 0 auto; height: 52px; padding: 0 28px; border: 1px solid var(--sol-gold); border-radius: 999px; background: var(--sol-gold); color: var(--sol-ink); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .sol-signup__btn:hover:not(:disabled) { background: #e6bb72; border-color: #e6bb72; }
+  .sol-signup__btn:disabled { opacity: .6; cursor: default; }
+  .sol-signup__btn:focus-visible { outline: 2px solid var(--sol-on-dark); outline-offset: 3px; }
+  @media (max-width: 480px) { .sol-signup__btn { flex: 1 1 100%; } }
+  .sol-signup__error { margin: 10px 0 0; font-size: 14px; color: #f0a2ac; }
+  .sol-signup__done { margin: 0; font-size: 18px; color: var(--sol-gold); }
+  .sol-signup__fine { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--sol-fg-muted); }
+  .sol-signup__fine p { margin: 0; }
+  .sol-signup__fine a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .sol-signup .sol-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+
+<script>
+  (function () {
+    document.querySelectorAll('[data-sol-signup]').forEach(function (root) {
+      if (root.dataset.bound) return;
+      root.dataset.bound = '1';
+      var form = root.querySelector('.sol-signup__form');
+      var err = root.querySelector('.sol-signup__error');
+      var done = root.querySelector('.sol-signup__done');
+      var KEY = root.dataset.key, LIST = root.dataset.list, SOURCE = root.dataset.source || location.pathname;
+      if (!form || !KEY || !LIST) return;
+      var post = function (path, body) {
+        return fetch('https://a.klaviyo.com/client/' + path + '/?company_id=' + encodeURIComponent(KEY), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/vnd.api+json', 'revision': '2024-10-15' },
+          body: JSON.stringify(body)
+        }).then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
+      };
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = (form.email.value || '').trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.hidden = false; form.email.focus(); return; }
+        var btn = form.querySelector('button');
+        btn.disabled = true; err.hidden = true;
+        var profile = { data: { type: 'profile', attributes: { email: email } } };
+        Promise.all([
+          post('subscriptions', { data: { type: 'subscription', attributes: { custom_source: SOURCE, profile: profile },
+            relationships: { list: { data: { type: 'list', id: LIST } } } } }),
+          post('events', { data: { type: 'event', attributes: {
+            properties: { source: SOURCE, page: location.pathname },
+            metric: { data: { type: 'metric', attributes: { name: 'Guide Signup' } } },
+            profile: profile
+          } } }).catch(function () {})
+        ]).then(function () {
+          form.hidden = true; done.hidden = false;
+          try { (window.dataLayer = window.dataLayer || []).push({ event: 'guide_signup', source: SOURCE }); } catch (e2) {}
+        }).catch(function () { err.hidden = false; btn.disabled = false; });
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Solstice — email sign-up",
+  "tag": "div",
+  "class": "section-solstice-signup",
+  "settings": [
+    { "type": "text", "id": "overline", "label": "Overline" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Want more guides like this?" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Sign up" },
+    { "type": "text", "id": "success", "label": "Thank-you message", "default": "You're on the list." },
+    { "type": "richtext", "id": "fineprint", "label": "Small print" },
+    { "type": "header", "content": "Klaviyo" },
+    { "type": "text", "id": "klaviyo_key", "label": "Public API key (site ID)", "default": "UzEgpY" },
+    { "type": "text", "id": "klaviyo_list", "label": "List ID", "default": "W9Spu3", "info": "W9Spu3 = Guide Signups" },
+    { "type": "text", "id": "source", "label": "Source name in Klaviyo", "default": "Guide: Winter Solstice" }
+  ],
+  "presets": [{ "name": "Solstice — email sign-up" }]
+}
+{% endschema %}

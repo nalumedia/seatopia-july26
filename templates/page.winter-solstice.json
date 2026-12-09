@@ -478,6 +478,20 @@
         "course_salmon",
         "course_pears"
       ]
+    },
+    "signup": {
+      "type": "solstice-signup",
+      "settings": {
+        "overline": "The Seatopia guides",
+        "heading": "Want more guides like this?",
+        "text": "<p>Menus, rituals and recipes for the seasons, from our kitchen and the chefs we cook with. Join the list and we'll send the next one when it's ready.</p>",
+        "button": "Sign up",
+        "success": "You're on the list. Watch your inbox for the next guide.",
+        "fineprint": "<p>Unsubscribe anytime. See our <a href=\"/policies/privacy-policy\">privacy policy</a>.</p>",
+        "klaviyo_key": "UzEgpY",
+        "klaviyo_list": "W9Spu3",
+        "source": "Guide: Winter Solstice"
+      }
     }
   },
   "order": [
@@ -490,6 +504,7 @@
     "menu",
     "testimonials",
     "chef",
+    "signup",
     "shop"
   ]
 }
