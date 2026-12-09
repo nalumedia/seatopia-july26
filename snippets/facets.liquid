@@ -13,6 +13,7 @@
   - open_count: {Number} with collapsed, how many filter groups start open (default 0)
   - hidden_filters: {String} filter param names to leave out, e.g. 'filter.p.m.custom.seafood_category'
   - first_filter: {String} one filter param name to list first, e.g. 'filter.p.m.custom.seafood_species'
+  - nutrition_filter: {Boolean} render the 'Nutrition per serving' group (snippets/facets-nutrition.liquid) after the first filter
 
   Usage:
   {% render 'facets', results: collection, collapsed: true, enable_color_swatches: true %}
@@ -289,7 +290,14 @@
               </details>
           {%- endcase -%}
         {%- endif -%}
+        {%- if nutrition_filter and nutri_done != true and filter.param_name == first_filter_name -%}
+          {%- render 'facets-nutrition', context: context -%}
+          {%- assign nutri_done = true -%}
+        {%- endif -%}
       {%- endfor -%}
+      {%- if nutrition_filter and nutri_done != true -%}
+        {%- render 'facets-nutrition', context: context -%}
+      {%- endif -%}
     {%- endif -%}
   </form>
 {%- endif -%}

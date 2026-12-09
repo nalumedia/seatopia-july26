@@ -17,6 +17,7 @@
   - amount_type: {String} Save amount type.
   - show_icon_list: {Boolean} Show icon list.
   - product_id: {String} The ID of the current product.
+  - nutri_data: {Boolean} write as-tested per-serving data-nutri-* attributes for the nutrition filter
   - section_id: {String} The ID of the section that contains this card.
   - block_id: {String} The ID of the block that contains this card.
 
@@ -73,7 +74,30 @@ endif
 
 
 
-  <div product-tags="{{ product.tags }}" class="card product-card product-card--{{ settings.card_style }}{% if settings.card_border_thickness > 0 %} product-card--thickness{% endif %}{% unless featured_media %} no-media{% endunless %}{% if product.available and show_quick_add and mobile_quick_add and card_inline_qa == false %} mobile:with-quick-add{% endif %} flex flex-col leading-none relative">
+  {%- liquid
+    # Shop All nutrition filter (snippets/facets-nutrition.liquid): as-tested per-serving numbers on the card, only when the section asks.
+    assign nc_attrs = ''
+    if nutri_data
+      assign nc_v = product.selected_or_first_available_variant
+      assign nc_nb = shop.metafields.custom.nutrition_by_sku.value
+      if nc_nb and nc_v.sku != blank
+        assign nc_rec = nc_nb[nc_v.sku]
+        if nc_rec and nc_rec.perServing
+          assign nc_ps = nc_rec.perServing
+          if nc_ps.epaDhaMg != blank
+            assign nc_attrs = nc_attrs | append: ' data-nutri-epa="' | append: nc_ps.epaDhaMg | append: '"'
+          endif
+          if nc_ps.proteinG != blank
+            assign nc_attrs = nc_attrs | append: ' data-nutri-prot="' | append: nc_ps.proteinG | append: '"'
+          endif
+          if nc_ps.vitaminDMcg != blank
+            assign nc_attrs = nc_attrs | append: ' data-nutri-vitd="' | append: nc_ps.vitaminDMcg | append: '"'
+          endif
+        endif
+      endif
+    endif
+  -%}
+  <div{{ nc_attrs }} product-tags="{{ product.tags }}" class="card product-card product-card--{{ settings.card_style }}{% if settings.card_border_thickness > 0 %} product-card--thickness{% endif %}{% unless featured_media %} no-media{% endunless %}{% if product.available and show_quick_add and mobile_quick_add and card_inline_qa == false %} mobile:with-quick-add{% endif %} flex flex-col leading-none relative">
     {%- if featured_media -%}
       <div class="product-card__media relative h-auto">
         {%- if show_quick_view -%}

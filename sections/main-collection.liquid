@@ -51,7 +51,8 @@
           section_id: section.id,
           open_count: section.settings.filter_open_count,
           hidden_filters: section.settings.filter_hidden,
-          first_filter: section.settings.filter_first
+          first_filter: section.settings.filter_first,
+          nutrition_filter: section.settings.nutrition_filter
         -%}
       {%- endif -%}
 
@@ -69,7 +70,8 @@
                 section_id: section.id,
                 open_count: section.settings.filter_open_count,
                 hidden_filters: section.settings.filter_hidden,
-          first_filter: section.settings.filter_first
+          first_filter: section.settings.filter_first,
+          nutrition_filter: section.settings.nutrition_filter
               -%}
             {%- elsif filter_type == 'sidebar' -%}
               <div class="facet-wrapper">
@@ -178,7 +180,8 @@
                 section_id: section.id,
                 open_count: section.settings.filter_open_count,
                 hidden_filters: section.settings.filter_hidden,
-          first_filter: section.settings.filter_first
+          first_filter: section.settings.filter_first,
+          nutrition_filter: section.settings.nutrition_filter
               -%}
             </sticky-element>
           </div>
@@ -238,6 +241,7 @@
                 {%- render 'product-card',
                   product: product,
                   product_id: product.id,
+                  nutri_data: section.settings.nutrition_filter,
                   section_id: section.id,
                   lazy_load: lazy_load,
                   image_ratio: settings.product_image_ratio,
@@ -402,6 +406,13 @@
       "id": "filter_first",
       "label": "Show this filter first",
       "info": "Filter parameter name to move to the top of the list, e.g. filter.p.m.custom.seafood_species. Other filters keep the Search & Discovery order."
+    },
+    {
+      "type": "checkbox",
+      "id": "nutrition_filter",
+      "label": "Nutrition per serving filter",
+      "info": "Adds EPA+DHA, protein and vitamin D thresholds and ordering from the as-tested per-serving lab numbers (shop metafield custom.nutrition_by_sku). Shown right after the 'Show this filter first' group.",
+      "default": false
     },
     {
       "type": "select",

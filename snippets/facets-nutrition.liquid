@@ -1,0 +1,177 @@
+{%- comment -%}
+  "Nutrition per serving" group in the collection filter sidebar and drawer (Ryan, 2026-12-09: filter and sort
+  by the functional benefits of the seafood). Thresholds and ordering over the as-tested per-serving numbers that
+  snippets/product-card.liquid writes onto each card (data-nutri-*, from shop metafield custom.nutrition_by_sku).
+
+  Claims: numbers only, never level words. "Omega rich" / "high protein" are nutrient content claims
+  (21 CFR 101.54); EPA+DHA has no RDI, so they are not available (claims guide §4.E, §8.18). Every card keeps
+  its own three-part figure (omega-line), and this group carries the variance note.
+
+  Runs in the browser and sits outside Shopify's filter params: the inputs have no name and the change event
+  stops here, so facet-form never re-fetches for it. No data-filter attribute, so collection.js leaves it in
+  place when it re-renders the other groups.
+
+  Accepts:
+  - context: {String} 'sidebar' | 'drawer' | 'sticky'
+{%- endcomment -%}
+<details class="details nutri-facet active" is="accordion-details" open data-nutri-facet>
+  <summary class="details__summary flex items-center justify-between gap-2 cursor-pointer">
+    <span class="text-base-xl font-medium">Nutrition per serving</span>
+    {%- render 'icon', icon: 'chevron-up' -%}
+  </summary>
+  <div class="details__content">
+    <ul class="list grid gap-3" role="list">
+      {%- liquid
+        assign nf_opts = 'epa:2000:EPA+DHA 2,000 mg or more|epa:1000:EPA+DHA 1,000 mg or more|prot:30:Protein 30 g or more|vitd:20:Vitamin D 20 mcg or more' | split: '|'
+      -%}
+      {%- for opt in nf_opts -%}
+        {%- assign nf = opt | split: ':' -%}
+        <li class="flex items-center gap-3">
+          <input class="checkbox" id="Nutri-{{ context }}-{{ forloop.index }}" type="checkbox" form="NutriForm-{{ context }}" data-nutri-key="{{ nf[0] }}" data-nutri-min="{{ nf[1] }}" />
+          <label for="Nutri-{{ context }}-{{ forloop.index }}" class="flex items-baseline gap-1">
+            {{- nf[2] -}}
+            <span class="text-sm text-opacity" data-nutri-count></span>
+          </label>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <p class="nutri-facet__label text-sm font-medium">Order by</p>
+    <ul class="list grid gap-3" role="list">
+      {%- liquid
+        assign ns_opts = ':Shop order|epa:EPA+DHA per serving, high to low|prot:Protein per serving, high to low' | split: '|'
+      -%}
+      {%- for opt in ns_opts -%}
+        {%- assign ns = opt | split: ':' -%}
+        <li class="flex items-center gap-3">
+          <input class="checkbox" id="NutriSort-{{ context }}-{{ forloop.index }}" type="radio" name="nutri-sort-{{ context }}" form="NutriForm-{{ context }}" value="{{ ns[0] }}" data-nutri-sort{% if forloop.first %} checked{% endif %} />
+          <label for="NutriSort-{{ context }}-{{ forloop.index }}">{{ ns[1] }}</label>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <p class="nutri-facet__note text-sm text-opacity">Lab results per serving, as tested. Serving sizes differ by product; each card shows its own. Values vary by sample and season.</p>
+  </div>
+</details>
+<style>
+  .nutri-facet .details__content { display: grid; gap: 14px; }
+  .nutri-facet__label { margin: 4px 0 -4px; }
+  .nutri-facet__note { line-height: 1.45; margin: 0; }
+  .nutri-facet input[type="radio"].checkbox { border-radius: 50%; }
+  .nutri-empty { grid-column: 1 / -1; padding: 32px 0; text-align: center; }
+</style>
+<script>
+  (function () {
+    if (window.__nutriFacet) return;
+    window.__nutriFacet = true;
+    var state = { mins: {}, sort: '' };
+    var applying = false;
+
+    function isCard(el) { return el.hasAttribute('product-tags'); }
+    function grid() { return document.querySelector('#ProductGridContainer motion-list'); }
+    function cardVal(el, key) { var v = el.getAttribute('data-nutri-' + key); return v === null || v === '' ? null : parseFloat(v); }
+    function active() { return Object.keys(state.mins).length > 0 || state.sort !== ''; }
+    function passes(el, mins) {
+      for (var k in mins) { var v = cardVal(el, k); if (v === null || v < mins[k]) return false; }
+      return true;
+    }
+
+    function readFrom(group) {
+      var mins = {};
+      group.querySelectorAll('[data-nutri-min]').forEach(function (i) {
+        if (!i.checked) return;
+        var k = i.getAttribute('data-nutri-key'), m = parseFloat(i.getAttribute('data-nutri-min'));
+        mins[k] = Math.max(mins[k] || 0, m);
+      });
+      var s = group.querySelector('[data-nutri-sort]:checked');
+      state = { mins: mins, sort: s ? s.value : '' };
+      document.querySelectorAll('[data-nutri-facet]').forEach(function (g) {
+        if (g === group) return;
+        var src = group.querySelectorAll('[data-nutri-min]'), dst = g.querySelectorAll('[data-nutri-min]');
+        dst.forEach(function (i, n) { if (src[n]) i.checked = src[n].checked; });
+        g.querySelectorAll('[data-nutri-sort]').forEach(function (r) { r.checked = r.value === state.sort; });
+      });
+    }
+
+    function apply() {
+      var list = grid();
+      if (!list) return;
+      applying = true;
+      var kids = Array.prototype.slice.call(list.children);
+      var cards = [];
+      kids.forEach(function (el, n) {
+        if (!el.hasAttribute('data-nutri-order')) el.setAttribute('data-nutri-order', n);
+        if (isCard(el)) cards.push(el);
+      });
+      var on = active();
+      var shown = 0;
+      kids.forEach(function (el) {
+        if (isCard(el)) {
+          var ok = passes(el, state.mins);
+          el.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        } else if (el.tagName !== 'STYLE' && el.tagName !== 'SCRIPT' && !el.classList.contains('nutri-empty')) {
+          el.style.display = on ? 'none' : '';
+        }
+      });
+      var byOrder = function (x, y) { return x.getAttribute('data-nutri-order') - y.getAttribute('data-nutri-order'); };
+      var ordered;
+      if (state.sort) {
+        var others = kids.filter(function (el) { return !isCard(el); }).sort(byOrder);
+        var sorted = cards.slice().sort(function (x, y) {
+          var xv = cardVal(x, state.sort), yv = cardVal(y, state.sort);
+          if (xv === null && yv === null) return byOrder(x, y);
+          if (xv === null) return 1;
+          if (yv === null) return -1;
+          return yv - xv || byOrder(x, y);
+        });
+        ordered = others.concat(sorted);
+      } else {
+        ordered = kids.slice().sort(byOrder);
+      }
+      ordered.forEach(function (el) { list.appendChild(el); });
+      var empty = list.querySelector('.nutri-empty');
+      if (on && shown === 0 && cards.length) {
+        if (!empty) { empty = document.createElement('p'); empty.className = 'nutri-empty'; empty.textContent = 'No products in this view meet every nutrition filter. Try unticking one.'; list.appendChild(empty); }
+      } else if (empty) { empty.remove(); }
+      document.querySelectorAll('[data-nutri-facet]').forEach(function (g) {
+        g.querySelectorAll('[data-nutri-min]').forEach(function (i) {
+          var mins = Object.assign({}, state.mins);
+          var k = i.getAttribute('data-nutri-key');
+          mins[k] = Math.max(mins[k] || 0, parseFloat(i.getAttribute('data-nutri-min')));
+          var c = cards.filter(function (el) { return passes(el, mins); }).length;
+          var span = i.parentNode.querySelector('[data-nutri-count]');
+          if (span) span.textContent = '(' + c + ')';
+        });
+      });
+      var count = document.getElementById('ProductCount');
+      if (count) {
+        if (count.innerHTML !== count.__nutriWrote) count.__nutriOrig = count.innerHTML;
+        var html = Object.keys(state.mins).length ? count.__nutriOrig.replace(/\d[\d,]*/, String(shown)) : count.__nutriOrig;
+        count.innerHTML = html;
+        count.__nutriWrote = count.innerHTML;
+      }
+      setTimeout(function () { applying = false; }, 0);
+    }
+
+    document.addEventListener('change', function (e) {
+      var group = e.target.closest && e.target.closest('[data-nutri-facet]');
+      if (!group) return;
+      e.stopPropagation();
+      readFrom(group);
+      apply();
+    }, true);
+
+    var timer;
+    function watch() {
+      var box = document.getElementById('ProductGridContainer');
+      if (!box || box.__nutriWatch) return;
+      box.__nutriWatch = true;
+      new MutationObserver(function () {
+        if (applying) return;
+        clearTimeout(timer);
+        timer = setTimeout(apply, 60);
+      }).observe(box, { childList: true, subtree: true });
+    }
+    function init() { watch(); apply(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  })();
+</script>
