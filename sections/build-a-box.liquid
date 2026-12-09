@@ -214,7 +214,7 @@
             endif
           endif
         -%}
-        <aside class="bab__aside{% if show_promo %} bab__aside--promo{% endif %}">
+        <aside class="bab__aside">
           <div class="bab__box">
             <div class="bab__head">
               <p class="bab__title"><span data-bab-title-empty>Build My Box</span><span data-bab-title-full hidden>My Box</span></p>
@@ -271,7 +271,6 @@
               <button type="button" class="bab__checkout" data-bab-checkout disabled>Add items to your box</button>
               <p class="bab__fine">{{ section.settings.fine_print | default: 'Taxes and shipping calculated at checkout.' }}</p>
             </div>
-          </div>
           {%- if show_promo -%}
             {%- liquid
               assign promo_img = section.settings.promo_image | default: images['holiday-guide-hero.jpg']
@@ -284,7 +283,7 @@
             <a class="bab__promo" id="BabPromo-{{ section.id }}" href="{{ promo_url }}" data-promo="holiday-guide" data-promo-location="build_your_box_sidebar">
               {%- if promo_img != blank -%}
                 <span class="bab__promo-media">
-                  {{- promo_img | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 990px) 400px, 100vw', alt: promo_alt -}}
+                  {{- promo_img | image_url: width: 192 | image_tag: loading: 'lazy', widths: '128, 192', sizes: '64px', alt: promo_alt -}}
                 </span>
               {%- endif -%}
               <span class="bab__promo-body">
@@ -309,6 +308,7 @@
               })();
             </script>
           {%- endif -%}
+          </div>
         </aside>
       </div>
     </build-a-box>
@@ -332,23 +332,19 @@
   @media screen and (min-width: 990px) {
     .bab__layout { grid-template-columns: minmax(0, 1fr) 400px; gap: 36px; }
     .bab__aside { position: sticky; top: 96px; }
-    /* T-021: with the promo, only the box (and its checkout button) sticks; the promo scrolls in normal flow under it. */
-    .bab__aside--promo { position: static; align-self: stretch; align-content: start; }
-    .bab__aside--promo .bab__box { position: sticky; top: 96px; z-index: 2; }
   }
-  /* holiday guide promo (T-021) */
-  .bab__aside--promo { display: grid; gap: 14px; }
-  .bab__promo { display: block; border: 1px solid var(--uk-rule); border-radius: 16px; background: var(--uk-surface); overflow: hidden; color: inherit; text-decoration: none; }
-  .bab__promo:focus-visible { outline: 2px solid var(--uk-heading); outline-offset: 3px; }
-  .bab__promo-media { display: block; height: 150px; background: var(--uk-rule); }
+  /* holiday guide promo (T-021), inside the box under the fine print (Ryan, 2026-12-09: the card under the sticky box was never seen) */
+  .bab__promo { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; padding-top: 14px; border-top: 1px solid var(--uk-rule); color: inherit; text-decoration: none; }
+  .bab__promo:focus-visible { outline: 2px solid var(--uk-heading); outline-offset: 3px; border-radius: 8px; }
+  .bab__promo-media { display: block; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: var(--uk-rule); }
   .bab__promo-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .bab__promo-body { display: grid; gap: 6px; padding: 14px 20px 18px; }
-  .bab__promo-title { font-family: var(--uk-font-heading); font-weight: 400; font-size: 23px; line-height: 1.1; letter-spacing: -.01em; color: var(--uk-heading); }
-  .bab__promo-text { font-size: 13px; line-height: 1.4; color: var(--uk-muted); }
-  .bab__promo-btn { justify-self: start; margin-top: 6px; padding: 10px 18px; border-radius: 999px; background: var(--uk-gold); color: #fff; font-size: 14px; font-weight: 600; }
-  .bab__promo:hover .bab__promo-btn { background: var(--uk-deep); }
-  @media screen and (min-width: 990px) and (max-height: 860px) { .bab__promo-media { height: 96px; } }
-  @media screen and (min-width: 990px) and (max-height: 760px) { .bab__promo-media { display: none; } }
+  .bab__promo-body { display: grid; gap: 3px; min-width: 0; }
+  .bab__promo-title { font-family: var(--uk-font-heading); font-weight: 400; font-size: 17px; line-height: 1.15; color: var(--uk-heading); }
+  .bab__promo-text { font-size: 12px; line-height: 1.35; color: var(--uk-muted); }
+  .bab__promo-btn { font-size: 13px; font-weight: 600; color: var(--uk-gold); }
+  .bab__promo-btn::after { content: " \2192"; }
+  .bab__promo:hover .bab__promo-btn { color: var(--uk-deep); text-decoration: underline; }
+  @media screen and (min-width: 990px) and (max-height: 820px) { .bab__promo-text { display: none; } }
   /* cards */
   .bab__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; transform: translateZ(0); } /* own layer: headless Chrome skipped painting the card bodies without it */
   @media screen and (min-width: 750px) { .bab__grid { grid-template-columns: repeat({{ section.settings.columns }}, minmax(0, 1fr)); gap: 28px 20px; } }
