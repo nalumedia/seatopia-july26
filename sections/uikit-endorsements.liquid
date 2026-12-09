@@ -49,7 +49,7 @@
         <li class="uikit-endorse__card" {{ block.shopify_attributes }}>
           <span class="uikit-endorse__media">
             {%- if b.image != blank -%}
-              {{ b.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400,600,900', sizes: '(min-width: 750px) 380px, 80vw', alt: b.name | default: '' }}
+              {%- render 'uikit-face-photo', image: b.image, face_x: b.face_x, face_y: b.face_y, face_size: b.face_size, frame_h: 497, frame_h_m: '120vw', bp: '750px', width: 1600, widths: '600,900,1200,1600,2000', alt: b.name -%}
             {%- endif -%}
             {%- render 'uikit-stat', value: b.stat_value, label: b.stat_label, note: b.stat_note -%}
           </span>
@@ -103,7 +103,7 @@
   .uikit-endorse__panel { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 20px; margin: 0; background: rgba(46,75,89,.62); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--uk-white); }
   .uikit .uikit-endorse__quote { margin: 0; padding: 0; border: 0; font-family: var(--uk-font-body); font-style: normal; font-size: 16px; line-height: 1.45; color: var(--uk-white); }
   .uikit .uikit-endorse__quote p { margin: 0; }
-  .uikit .uikit-endorse__role { color: var(--uk-muted); letter-spacing: .08em; text-transform: uppercase; font-weight: 500; }
+  .uikit .uikit-endorse__role { margin-top: auto; color: var(--uk-muted); letter-spacing: .08em; text-transform: uppercase; font-weight: 500; }
   .uikit-endorse__more { color: var(--uk-white); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.4); align-self: flex-start; padding-bottom: 1px; }
   .uikit-endorse__more:hover { border-color: var(--uk-white); }
   .uikit-endorse__arrows { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
@@ -114,7 +114,11 @@
     .uikit-endorse__head { flex-direction: column; align-items: flex-start; }
   }
   @media (max-width: 749px) {
-    .uikit-endorse__card { flex-basis: 80vw; }
+    /* T-029: a little taller than 3:4 on phones, so the face stays clear of the (taller) quote panel */
+    .uikit-endorse__card { flex-basis: 80vw; aspect-ratio: 2 / 3; }
+    .uikit-endorse .uikit-face { --face-h: .32; --face-y: .23; }
+    .uikit-endorse__panel { gap: 10px; padding: 16px 18px 18px; }
+    .uikit .uikit-endorse__quote { font-size: 15px; line-height: 1.4; }
     .uikit-endorse__arrows { display: none; }
   }
   @media (prefers-reduced-motion: no-preference) { .uikit-endorse__track { scroll-behavior: smooth; } }
@@ -127,8 +131,17 @@
     if (!root) return;
     var track = root.querySelector('[data-uk-track]');
     var arrows = root.querySelector('.uikit-endorse__arrows');
-    function fit() { if (arrows && track) arrows.hidden = track.scrollWidth <= track.clientWidth + 48; }
+    // T-029: every frosted panel takes the tallest panel's height, so each card shows the same photo area
+    var panels = root.querySelectorAll('.uikit-endorse__panel');
+    function even() {
+      var m = 0;
+      panels.forEach(function (p) { p.style.minHeight = ''; });
+      panels.forEach(function (p) { m = Math.max(m, p.offsetHeight); });
+      if (panels.length > 1) panels.forEach(function (p) { p.style.minHeight = m + 'px'; });
+    }
+    function fit() { even(); if (arrows && track) arrows.hidden = track.scrollWidth <= track.clientWidth + 48; }
     fit(); window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     root.querySelectorAll('[data-uk-scroll]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var card = track.querySelector('.uikit-endorse__card');
@@ -161,7 +174,11 @@
       "type": "endorser",
       "name": "Endorser",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Photo (portrait)" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "paragraph", "content": "Every face is placed at the same spot and size on every card. Tell the crop where the face is in the original file." },
+        { "type": "range", "id": "face_x", "label": "Face centre, across (% of photo width)", "min": 0, "max": 100, "step": 1, "default": 50 },
+        { "type": "range", "id": "face_y", "label": "Face centre, down (% of photo height)", "min": 0, "max": 100, "step": 1, "default": 30 },
+        { "type": "range", "id": "face_size", "label": "Head height, crown to chin (% of photo height)", "min": 10, "max": 60, "step": 1, "default": 25 },
         { "type": "header", "content": "Stat overlay on the photo" },
         { "type": "text", "id": "stat_value", "label": "Stat number", "info": "e.g. 0.1 ppm. Approved figures only (claims guide)." },
         { "type": "text", "id": "stat_label", "label": "Stat label", "info": "What the number is." },
@@ -169,7 +186,7 @@
 
         { "type": "text", "id": "name", "label": "Name" },
         { "type": "text", "id": "role", "label": "Role" },
-        { "type": "textarea", "id": "quote", "label": "Quote (approved, verbatim)" },
+        { "type": "textarea", "id": "quote", "label": "Quote (approved, verbatim)", "info": "Keep the cards close in length (about 20 to 32 words) and name Seatopia." },
         { "type": "text", "id": "disclosure", "label": "Disclosure", "info": "Paid partner / Paid partner and affiliate. Leave blank only for an unpaid endorser." },
         { "type": "url", "id": "link", "label": "Link" },
         { "type": "text", "id": "link_label", "label": "Link label", "default": "Why they support Seatopia" }

@@ -25,7 +25,7 @@
           {%- assign b = block.settings -%}
           <li class="uikit-trust__doc" {{ block.shopify_attributes }}>
             <span class="uikit-trust__doc-media">
-              {%- if b.image != blank -%}{{ b.image | image_url: width: 500 | image_tag: loading: 'lazy', widths: '250,400,500', sizes: '(min-width: 990px) 180px, 40vw', alt: b.name }}{%- endif -%}
+              {%- if b.image != blank -%}{%- render 'uikit-face-photo', image: b.image, face_x: b.face_x, face_y: b.face_y, face_size: b.face_size, frame_h: 320, frame_h_m: '260px', bp: '990px', width: 1200, widths: '400,600,900,1200', alt: b.name -%}{%- endif -%}
             </span>
             <span class="uikit-trust__doc-body">
               {%- if b.disclosure != blank -%}<span class="uikit-label-s uikit-trust__tag">{{ b.disclosure }}</span>{%- endif -%}
@@ -114,7 +114,12 @@
       { "type": "text", "id": "name", "label": "Name" },
       { "type": "text", "id": "role", "label": "Title" },
       { "type": "text", "id": "disclosure", "label": "Disclosure", "info": "e.g. Paid partner" },
-      { "type": "textarea", "id": "quote", "label": "Quote" },
+      { "type": "textarea", "id": "quote", "label": "Quote", "info": "Approved and verbatim. Keep the three cards close in length (about 20 to 32 words) and name Seatopia." },
+      { "type": "header", "content": "Photo framing" },
+      { "type": "paragraph", "content": "Every face is placed at the same spot and size on every card. Tell the crop where the face is in the original file." },
+      { "type": "range", "id": "face_x", "label": "Face centre, across (% of photo width)", "min": 0, "max": 100, "step": 1, "default": 50 },
+      { "type": "range", "id": "face_y", "label": "Face centre, down (% of photo height)", "min": 0, "max": 100, "step": 1, "default": 30 },
+      { "type": "range", "id": "face_size", "label": "Head height, crown to chin (% of photo height)", "min": 10, "max": 60, "step": 1, "default": 25 },
       { "type": "url", "id": "link", "label": "Link" },
       { "type": "text", "id": "link_label", "label": "Link label" }
     ]},

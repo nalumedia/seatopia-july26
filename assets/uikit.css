@@ -232,3 +232,23 @@
 .uikit .uikit-analytes-omega { display: block; font-family: var(--uk-font-body); font-size: 12px; line-height: 1.35; color: var(--uk-muted); text-transform: none; letter-spacing: 0; font-weight: 400; }
 .uikit .uikit-analytes-omega b { font-weight: 600; color: var(--uk-gold); }
 .uikit .uikit-analytes-omega small { font-size: 11px; opacity: .85; }
+
+/* Face-anchored portrait crop — snippets/uikit-face-photo.liquid (T-029). Same face position and size in every frame.
+   --face-h: head height as a share of the frame; --face-y: where the middle of the face sits, down the frame.
+   --face-x: where it sits across (default centre). A component can set these on its frame. The zoom never drops below 1, so a tight source (Nick_1) can run a little larger. */
+.uikit .uikit-face { --face-h: .36; --face-y: .25; --face-x: .5; position: absolute; inset: 0; display: block; overflow: hidden; }
+.uikit .uikit-face img { position: absolute; inset: 0; display: block; max-width: none; width: 100%; height: 100%; object-fit: cover; object-position: calc(var(--fx) * 100%) calc(var(--fy) * 100%) !important; }
+@supports (container-type: size) {
+  .uikit .uikit-face { container-type: size; }
+  .uikit .uikit-face img {
+    --fz: max(calc(var(--face-h) / var(--fs)), 1);
+    --h: max(calc(var(--fz) * 100cqh), calc(100cqw / var(--fr)));
+    --w: calc(var(--fr) * var(--h));
+    inset: auto; width: var(--w); height: var(--h); object-fit: fill;
+    left: clamp(calc(100cqw - var(--w)), calc(var(--face-x) * 100cqw - var(--fx) * var(--w)), 0px);
+    top: clamp(calc(100cqh - var(--h)), calc(var(--face-y) * 100cqh - var(--fy) * var(--h)), 0px);
+  }
+}
+/* Endorsement cards that carry a stat pill (the /pages/pro band): the pill takes the left of the photo, the face moves right */
+.uikit .uikit-endorse__media:has(.uikit-stat) .uikit-face { --face-x: .66; }
+.uikit .uikit-endorse__media .uikit-stat { max-width: 42%; }

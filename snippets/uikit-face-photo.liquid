@@ -1,0 +1,35 @@
+{%- comment -%}
+  UI kit — face-anchored portrait crop (T-029). The doctor photos are landscape shots with the face
+  at a different place and scale in each file, so one object-position cannot frame them alike.
+  This places every face at the same spot and the same size inside whatever frame it is given:
+  centred across, by default its middle 25% down and the head 36% of the frame's height (a section
+  can override --face-y / --face-h on .uikit-face). The frame (the parent) must be positioned and
+  sized; the image fills it, and the crop never shows an edge.
+
+  Accepts:
+  - image: {Image} the photo
+  - face_x / face_y: {Number} where the middle of the face sits in the source file, in % of its
+    width / height
+  - face_size: {Number} the head's height (crown to chin) in % of the source file's height
+  - frame_h: {Number} the frame's height on desktop, in px; frame_h_m: {String} its height on mobile
+    (any CSS length); bp: {String} the desktop breakpoint, e.g. 750px. Used to build `sizes`, since
+    the rendered image is wider than the frame by the zoom.
+  - width / widths / alt: passed to image_tag
+
+  CSS lives in assets/uikit.css ("Face-anchored portrait crop").
+{%- endcomment -%}
+{%- liquid
+  assign fx = face_x | default: 50 | times: 0.01
+  assign fy = face_y | default: 30 | times: 0.01
+  assign fsz = face_size | default: 25 | at_least: 5
+  # zoom here only sizes the `sizes` hint; the crop itself is computed in CSS
+  assign zoom = 36.0 | divided_by: fsz | at_least: 1.0
+  assign ratio = image.aspect_ratio | default: 1.5
+  assign k = ratio | times: zoom | round: 2
+  assign fh = frame_h | default: 400
+  assign desk_px = fh | times: k | ceil
+  assign sizes = '(min-width: ' | append: bp | append: ') ' | append: desk_px | append: 'px, calc(' | append: frame_h_m | append: ' * ' | append: k | append: ')'
+-%}
+<span class="uikit-face" style="--fx:{{ fx }};--fy:{{ fy }};--fs:{{ fsz | times: 0.01 }};--fr:{{ ratio | round: 4 }};">
+  {{- image | image_url: width: width | image_tag: loading: 'lazy', widths: widths, sizes: sizes, alt: alt -}}
+</span>
