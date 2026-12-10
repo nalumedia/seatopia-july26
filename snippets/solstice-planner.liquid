@@ -111,12 +111,17 @@
           <label class="sol-plan__course" {{ block.shopify_attributes }}>
             <input type="checkbox" data-sol-plan-course="{{ block.id }}"{% if b.checked %} checked{% endif %}>
             <span class="sol-plan__box" aria-hidden="true"></span>
+            {%- if b.image != blank -%}
+              <span class="sol-plan__dish">{{ b.image | image_url: width: 200 | image_tag: width: 72, height: 72, alt: '', loading: 'lazy', decoding: 'async' }}</span>
+            {%- else -%}
+              <span class="sol-plan__dish sol-plan__dish--none" aria-hidden="true"></span>
+            {%- endif -%}
             <span class="sol-plan__course-body">
               {%- if b.course != blank -%}<span class="sol-plan__course-k">{{ b.course }}</span>{%- endif -%}
               <span class="sol-plan__course-t">{{ b.title }}</span>
               <span class="sol-plan__course-s">{% if sp_tags != blank %}{{ sp_tags }}{% else %}No seafood needed{% endif %}</span>
             </span>
-            {%- if b.recipe_url != blank -%}<a class="sol-plan__recipe" href="{{ b.recipe_url }}">Recipe<span class="sol-vh"> for {{ b.title }}</span></a>{%- endif -%}
+            {%- if b.recipe_url != blank -%}<a class="sol-plan__recipe" href="{{ b.recipe_url }}" target="_blank" rel="noopener">Recipe<span class="sol-vh"> for {{ b.title }} (opens in a new tab)</span> <span aria-hidden="true">&#8599;</span></a>{%- endif -%}
           </label>
         {%- endfor -%}
       </fieldset>
@@ -153,7 +158,7 @@
   .sol-plan__count { width: 56px; height: 48px; border: 0; background: none; text-align: center; font: inherit; font-size: 20px; font-weight: 600; color: var(--pl-ink); -moz-appearance: textfield; }
   .sol-plan__count::-webkit-outer-spin-button, .sol-plan__count::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .sol-plan__courses { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .sol-plan__course { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--pl-rule); border-radius: 10px; background: #fff; cursor: pointer; transition: border-color .15s ease; }
+  .sol-plan__course { position: relative; display: grid; grid-template-columns: 22px 72px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--pl-rule); border-radius: 10px; background: #fff; cursor: pointer; transition: border-color .15s ease; }
   .sol-plan__course:hover { border-color: rgba(142, 36, 54, .45); }
   .sol-plan__course input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .sol-plan__box { width: 22px; height: 22px; border: 1.5px solid rgba(42, 38, 34, .4); border-radius: 5px; display: grid; place-items: center; }
@@ -161,6 +166,9 @@
   .sol-plan__course input:checked + .sol-plan__box::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
   .sol-plan__course input:focus-visible + .sol-plan__box { outline: 2px solid var(--pl-gold); outline-offset: 3px; }
   .sol-plan__course:has(input:not(:checked)) .sol-plan__course-body { opacity: .6; }
+  .sol-plan__dish { display: block; width: 72px; height: 72px; border-radius: 8px; overflow: hidden; background: #f4ede1; }
+  .sol-plan__dish img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sol-plan__course:has(input:not(:checked)) .sol-plan__dish { opacity: .55; }
   .sol-plan__course-body { display: grid; gap: 2px; min-width: 0; }
   .sol-plan__course-k { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pl-muted); }
   .sol-plan__course-t { font-size: 15px; font-weight: 600; line-height: 1.3; }
@@ -194,7 +202,7 @@
   .sol-plan__note { margin-top: 16px; font-size: 13px; line-height: 1.5; color: var(--pl-muted); }
   .sol-plan__note p { margin: 0; }
   .sol-plan .sol-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (max-width: 749px) { .sol-plan__cart { padding: 20px 16px; } .sol-plan__course { padding: 12px 14px; gap: 12px; } }
+  @media (max-width: 749px) { .sol-plan__cart { padding: 20px 16px; } .sol-plan__course { padding: 12px 14px; gap: 12px; grid-template-columns: 22px 56px minmax(0, 1fr) auto; } .sol-plan__dish { width: 56px; height: 56px; } }
 </style>
 
 <script>
