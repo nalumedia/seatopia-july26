@@ -5,7 +5,7 @@
   Rendered by sections/solstice-shop.liquid from its "course" blocks. Each course names up to two
   seafood products and how much of each one guest needs, in the product's own pack unit (a 6 oz
   fillet, a 30 g tin, a 16 oz bag). Defaults are Miriam's recipes divided by the 10 guests they were
-  written for. A course with no product (wassail, pears) still shows, marked "No seafood needed".
+  written for (caviar: 4 squares a guest, 24 squares a 30 g tin = 1/6 tin). A course with no product (wassail, pears) still shows, marked "No seafood needed".
 
   The browser does the rest: guests x amount per guest, summed per product across the chosen courses,
   rounded up to whole units, then the cheapest mix of the product's live pack sizes ("2-Pack",
@@ -256,7 +256,7 @@
       });
       plan = []; var total = 0, html = '';
       order.forEach(function (h) {
-        var row = byProduct[h], l = row.l, exact = row.need, need = Math.ceil(exact - 1e-9);
+        var row = byProduct[h], l = row.l, exact = row.need, need = Math.ceil(exact - 1e-4);
         var pk = packs(l.variants, need);
         if (!pk) {
           html += '<li class="sol-plan__line"><span class="sol-plan__line-t">' + esc(l.title) + '</span><span class="sol-plan__line-p"></span><span class="sol-plan__line-d sol-plan__line-x">Sold out right now.</span></li>';
