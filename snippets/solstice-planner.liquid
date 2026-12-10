@@ -49,6 +49,10 @@
                     "handle": {{ p.handle | json }},
                     "title": {{ p.title | json }},
                     "url": {{ p.url | json }},
+                    {%- capture sp_omega -%}{%- render 'omega-line', product: p -%}{%- endcapture -%}
+                    "img": {% if p.featured_image %}{{ p.featured_image | image_url: width: 160 | json }}{% else %}null{% endif %},
+                    "alt": {{ p.featured_image.alt | default: p.title | json }},
+                    "omega": {{ sp_omega | strip | json }},
                     "per": {{ block.settings[k_per] | default: '1' | json }},
                     "one": {{ block.settings[k_one] | default: 'unit' | json }},
                     "many": {{ block.settings[k_many] | default: block.settings[k_one] | default: 'units' | json }},
@@ -164,13 +168,21 @@
   .sol-plan__recipe { position: relative; z-index: 1; font-size: 13px; color: var(--pl-ink); text-decoration: underline; text-decoration-color: var(--pl-cran); text-underline-offset: 4px; white-space: nowrap; padding: 8px 0 8px 8px; }
   .sol-plan__cart { background: #fff; border: 1px solid var(--pl-rule); border-radius: 14px; padding: 24px; }
   .sol-plan__lines { list-style: none; margin: 0; padding: 0; display: grid; }
-  .sol-plan__line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--pl-rule); }
+  .sol-plan__line { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--pl-rule); }
+  .sol-plan__thumb { display: block; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: #f4ede1; }
+  .sol-plan__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sol-plan__line-b { display: grid; gap: 4px; min-width: 0; }
+  .sol-plan__line-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .sol-plan__line-o { font-size: 13px; line-height: 1.4; color: #7a5a2a; }
+  .sol-plan__line-o .omega-line { margin: 0; font-size: inherit; color: inherit; }
+  .sol-plan__line-o b { color: #8e5f1f; }
+  .sol-plan__line-o small { color: var(--pl-muted); font-size: 12px; }
   .sol-plan__line:first-child { padding-top: 0; }
   .sol-plan__line-t { font-size: 16px; font-weight: 600; }
   .sol-plan__line-t a { color: inherit; text-decoration: none; }
   .sol-plan__line-t a:hover { text-decoration: underline; }
   .sol-plan__line-p { font-size: 16px; font-weight: 600; text-align: right; }
-  .sol-plan__line-d { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; color: var(--pl-muted); }
+  .sol-plan__line-d { font-size: 13px; line-height: 1.45; color: var(--pl-muted); }
   .sol-plan__line-x { color: var(--pl-cran); }
   .sol-plan__empty { margin: 0; padding: 8px 0 16px; font-size: 15px; color: var(--pl-muted); }
   .sol-plan__total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 18px; font-size: 18px; font-weight: 600; }
@@ -206,6 +218,7 @@
       return '$' + d.toLocaleString('en-US', { minimumFractionDigits: d % 1 ? 2 : 0, maximumFractionDigits: 2 });
     }
     function amount(x) { var r = Math.round(x * 10) / 10; return (r % 1 ? r.toFixed(1) : String(r)); }
+    function thumb(l) { return l.img ? '<a class="sol-plan__thumb" href="' + esc(l.url) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(l.img) + '" alt="" width="64" height="64" decoding="async"></a>' : '<span class="sol-plan__thumb"></span>'; }
     function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
     function guests() {
       var g = parseInt(guestsIn.value, 10);
@@ -259,7 +272,7 @@
         var row = byProduct[h], l = row.l, exact = row.need, need = Math.ceil(exact - 1e-4);
         var pk = packs(l.variants, need);
         if (!pk) {
-          html += '<li class="sol-plan__line"><span class="sol-plan__line-t">' + esc(l.title) + '</span><span class="sol-plan__line-p"></span><span class="sol-plan__line-d sol-plan__line-x">Sold out right now.</span></li>';
+          html += '<li class="sol-plan__line">' + thumb(l) + '<div class="sol-plan__line-b"><span class="sol-plan__line-t">' + esc(l.title) + '</span><span class="sol-plan__line-d sol-plan__line-x">Sold out right now.</span></div></li>';
           return;
         }
         total += pk.cost;
@@ -268,7 +281,7 @@
         var packed = pk.items.filter(function (it) { return it.v.title !== 'Default Title' && it.v.title.toLowerCase() !== 'single'; });
         var buy = packed.map(function (it) { return (it.q > 1 ? it.q + ' &times; ' : '') + esc(it.v.title); }).join(' + ');
         var d = 'Recipes call for ' + amount(exact) + ' ' + esc(unitsLabel(exact)) + '. Adding ' + pk.units + ' ' + esc(unitsLabel(pk.units)) + (buy ? ' (' + buy + ')' : '') + '.';
-        html += '<li class="sol-plan__line"><span class="sol-plan__line-t"><a href="' + esc(l.url) + '">' + esc(l.title) + '</a></span><span class="sol-plan__line-p">' + money(pk.cost) + '</span><span class="sol-plan__line-d">' + d + '</span></li>';
+        html += '<li class="sol-plan__line">' + thumb(l) + '<div class="sol-plan__line-b"><div class="sol-plan__line-h"><span class="sol-plan__line-t"><a href="' + esc(l.url) + '">' + esc(l.title) + '</a></span><span class="sol-plan__line-p">' + money(pk.cost) + '</span></div>' + (l.omega ? '<div class="sol-plan__line-o">' + l.omega + '</div>' : '') + '<span class="sol-plan__line-d">' + d + '</span></div></li>';
       });
       linesEl.innerHTML = html;
       var none = !plan.length;
