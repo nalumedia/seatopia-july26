@@ -1,0 +1,179 @@
+{%- comment -%}
+  Winter Solstice menu landing page: the menu, course by course.
+  Each "course" block has a dish photo, the recipe link, a make-ahead tip and up to two products.
+  Each product is offered in its smallest available pack (the cheapest available variant), looked up
+  here from Shopify, never typed. "Add the whole menu" carries every course's smallest packs and its
+  price is the live sum, which the hero button and the mobile sticky bar also show.
+{%- endcomment -%}
+{{ 'solstice-lp.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'solstice-lp.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign all_ids = ''
+  assign all_items = ''
+  assign all_total = 0
+  assign all_count = 0
+-%}
+{%- capture courses -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type != 'course' -%}{%- continue -%}{%- endif -%}
+    {%- liquid
+      assign items = ''
+      assign course_total = 0
+      assign n_products = 0
+    -%}
+    {%- capture lines -%}
+      {%- for i in (1..2) -%}
+        {%- liquid
+          assign k = 'product_' | append: i
+          assign kl = 'label_' | append: i
+          assign p = block.settings[k]
+          if p == blank
+            continue
+          endif
+          assign v = nil
+          for pv in p.variants
+            if pv.available
+              if v == nil
+                assign v = pv
+              elsif pv.price < v.price
+                assign v = pv
+              endif
+            endif
+          endfor
+          assign n_products = n_products | plus: 1
+        -%}
+        {%- if v -%}
+          {%- liquid
+            assign course_total = course_total | plus: v.price
+            if items != ''
+              assign items = items | append: ','
+            endif
+            assign items = items | append: '{"id":' | append: v.id | append: ',"quantity":1}'
+            assign vid = v.id | append: ''
+            assign key = '|' | append: vid | append: '|'
+            unless all_ids contains key
+              assign all_ids = all_ids | append: key
+              if all_items != ''
+                assign all_items = all_items | append: ','
+              endif
+              assign all_items = all_items | append: '{"id":' | append: v.id | append: ',"quantity":1}'
+              assign all_total = all_total | plus: v.price
+              assign all_count = all_count | plus: 1
+            endunless
+            assign label = block.settings[kl]
+            if label == blank
+              assign label = p.title
+              if p.has_only_default_variant == false
+                assign label = label | append: ' · ' | append: v.title | replace: '-Pack', '-pack'
+              endif
+            endif
+          -%}
+          <p class="slp-course__line"><a href="{{ p.url }}">{{ label }}</a> · {{ v.price | money_without_trailing_zeros }}</p>
+        {%- else -%}
+          <p class="slp-course__none"><a href="{{ p.url }}">{{ p.title }}</a> is sold out</p>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    <article class="slp-course" {{ block.shopify_attributes }} data-slp-reveal>
+      {%- if block.settings.image != blank -%}
+        <a class="slp-course__img" href="{{ block.settings.recipe_url | default: '#' }}" tabindex="-1" aria-hidden="true">
+          {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', decoding: 'async', widths: '400,600,900', sizes: '(min-width: 990px) 240px, (min-width: 750px) 200px, calc(100vw - 40px)', alt: '' }}
+        </a>
+      {%- else -%}
+        <span class="slp-course__img" aria-hidden="true"></span>
+      {%- endif -%}
+      <div class="slp-course__body">
+        {%- if block.settings.course != blank -%}<span class="slp-over">{{ block.settings.course }}</span>{%- endif -%}
+        <h3>{%- if block.settings.recipe_url != blank -%}<a href="{{ block.settings.recipe_url }}">{{ block.settings.title }}</a>{%- else -%}{{ block.settings.title }}{%- endif -%}</h3>
+        {%- if block.settings.tip != blank -%}<p class="slp-course__tip">{{ block.settings.tip }}</p>{%- endif -%}
+        {%- if block.settings.note != blank -%}<p class="slp-course__note">{{ block.settings.note }}</p>{%- endif -%}
+      </div>
+      <div class="slp-course__buy">
+        {%- if n_products == 0 -%}
+          <p class="slp-course__none">No seafood in this one</p>
+          {%- if block.settings.recipe_url != blank -%}<a class="slp-btn slp-btn--line" href="{{ block.settings.recipe_url }}">Get the recipe<span class="slp-vh"> for {{ block.settings.title }}</span></a>{%- endif -%}
+        {%- else -%}
+          {{ lines }}
+          {%- if items != '' -%}
+            {%- assign n_items = items | split: '},{' | size -%}
+            <button type="button" class="slp-btn slp-btn--dark" data-slp-add data-slp-source="course" data-items="[{{ items | escape }}]">
+              {%- if n_items > 1 -%}Add both · {{ course_total | money_without_trailing_zeros }}{%- else -%}Add to cart{%- endif -%}<span class="slp-vh"> for {{ block.settings.title }}</span>
+            </button>
+            <p class="slp-msg" data-slp-msg role="status" hidden></p>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </article>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<section class="slp slp-menu" id="menu">
+  <div class="slp-wrap">
+    <div class="slp-menu__head">
+      <div>
+        {%- if section.settings.overline != blank -%}<span class="slp-over">{{ section.settings.overline }}</span>{%- endif -%}
+        <h2>{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+      {%- if all_count > 0 -%}
+        <div class="slp-menu__all" data-slp-sticky-after>
+          {%- if section.settings.all_note != blank -%}<small>{{ section.settings.all_note }}</small>{%- endif -%}
+          <button type="button" class="slp-btn slp-btn--gold" data-slp-add data-slp-source="whole-menu" data-total="{{ all_total }}" data-items="[{{ all_items | escape }}]">{{ section.settings.all_label | default: 'Add the whole menu' }} · {{ all_total | money_without_trailing_zeros }}</button>
+          <p class="slp-msg" data-slp-msg role="status" hidden></p>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {{ courses }}
+
+    {%- if section.settings.more != blank -%}<div class="slp-menu__more">{{ section.settings.more }}</div>{%- endif -%}
+  </div>
+
+  {%- if all_count > 0 -%}
+    <div class="slp slp-sticky" data-slp-sticky aria-hidden="true">
+      <div>
+        <b>{{ section.settings.sticky_title | default: 'The whole menu' }}</b>
+        <small>{{ all_count }} products · {{ all_total | money_without_trailing_zeros }}</small>
+      </div>
+      <button type="button" class="slp-btn slp-btn--gold" data-slp-add data-slp-source="sticky" data-items="[{{ all_items | escape }}]">{{ section.settings.sticky_label | default: 'Add all' }}</button>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Solstice LP — menu",
+  "tag": "div",
+  "class": "section-solstice-lp-menu",
+  "settings": [
+    { "type": "text", "id": "overline", "label": "Overline", "default": "The menu, course by course" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Seven courses, five from the sea." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "all_note", "label": "Whole-menu note", "default": "Six products, smallest packs" },
+    { "type": "text", "id": "all_label", "label": "Whole-menu button", "info": "The live total is added after it.", "default": "Add the whole menu" },
+    { "type": "text", "id": "sticky_title", "label": "Mobile bar title", "default": "The whole menu" },
+    { "type": "text", "id": "sticky_label", "label": "Mobile bar button", "default": "Add all" },
+    { "type": "richtext", "id": "more", "label": "Line under the menu" }
+  ],
+  "blocks": [
+    {
+      "type": "course",
+      "name": "Course",
+      "settings": [
+        { "type": "text", "id": "course", "label": "Course", "default": "First course" },
+        { "type": "text", "id": "title", "label": "Dish", "default": "Dish name" },
+        { "type": "url", "id": "recipe_url", "label": "Recipe link" },
+        { "type": "image_picker", "id": "image", "label": "Dish photo" },
+        { "type": "textarea", "id": "tip", "label": "Make-ahead tip" },
+        { "type": "text", "id": "note", "label": "Note (gold, under the tip)" },
+        { "type": "product", "id": "product_1", "label": "Product" },
+        { "type": "text", "id": "label_1", "label": "Product label", "info": "Optional. Defaults to the product title and pack." },
+        { "type": "product", "id": "product_2", "label": "Second product" },
+        { "type": "text", "id": "label_2", "label": "Second product label" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Solstice LP — menu" }]
+}
+{% endschema %}

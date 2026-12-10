@@ -1,0 +1,11 @@
+{%- comment -%} Whole number with a thousands comma (2035 -> 2,035). Accepts: n {%- endcomment -%}
+{%- liquid
+  assign num = n | round
+  if num >= 1000
+    assign th = num | divided_by: 1000 | floor
+    assign rest = num | modulo: 1000 | prepend: '00' | slice: -3, 3
+    echo th | append: ',' | append: rest
+  else
+    echo num
+  endif
+-%}

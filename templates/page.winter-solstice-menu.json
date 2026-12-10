@@ -1,0 +1,231 @@
+{
+  "sections": {
+    "hero": {
+      "type": "solstice-lp-hero",
+      "settings": {
+        "image": "shopify://shop_images/solstice-mood-candlelit-table.jpg",
+        "focal_mobile": "34% 40%",
+        "focal_desktop": "50% 40%",
+        "overline": "Winter solstice · Monday, December 21",
+        "heading": "Cook for the longest night.",
+        "text": "A seven-course menu by Chef Miriam Thom, and the seafood for every course in one cart.",
+        "cta_label": "Shop the menu",
+        "cta_link": "#menu",
+        "cta2_label": "Read the guide",
+        "cta2_link": "/pages/winter-solstice"
+      }
+    },
+    "menu": {
+      "type": "solstice-lp-menu",
+      "blocks": {
+        "course_wassail": {
+          "type": "course",
+          "settings": {
+            "course": "Drink by the fire",
+            "title": "Solstice mulled wassail",
+            "recipe_url": "/blogs/seafood-recipes/solstice-mulled-wassail",
+            "image": "shopify://shop_images/solstice-wassail-mulled-pot.jpg",
+            "tip": "Steep the base up to a day ahead, then reheat it gently on the day."
+          }
+        },
+        "course_kabocha": {
+          "type": "course",
+          "settings": {
+            "course": "Amuse-bouche, by the fire",
+            "title": "Kabocha cornbread, whipped goat cheese, Meyer lemon and Osetra caviar",
+            "recipe_url": "/blogs/seafood-recipes/kabocha-cornbread-goat-cheese-osetra-caviar",
+            "image": "shopify://shop_images/solstice-kabocha-cornbread-caviar-tray.jpg",
+            "tip": "Whip the goat cheese a day ahead. Cut and assemble within an hour of serving.",
+            "note": "One 30 g tin tops about 24 squares.",
+            "product_1": "marshallberg-classic-osetra-caviar",
+            "label_1": "Classic Osetra Caviar · 30 g"
+          }
+        },
+        "course_crudo": {
+          "type": "course",
+          "settings": {
+            "course": "First course",
+            "title": "Sea Bream crudo with oro blanco, Fresno pepper, fennel fronds and finger lime",
+            "recipe_url": "/blogs/seafood-recipes/sea-bream-crudo-oro-blanco-finger-lime",
+            "image": "shopify://shop_images/solstice-sea-bream-crudo-platter.jpg",
+            "tip": "Sashimi-grade. Blast-frozen to -10°F at harvest, vacuum sealed. Slice the fish up to 2 hours ahead and dress it at the last minute.",
+            "product_1": "bream-6oz-filets",
+            "label_1": "Sea Bream · 2-pack"
+          }
+        },
+        "course_scampi": {
+          "type": "course",
+          "settings": {
+            "course": "Second course",
+            "title": "Saffron-butter shrimp scampi on charred radicchio",
+            "recipe_url": "/blogs/seafood-recipes/saffron-butter-shrimp-scampi-charred-radicchio",
+            "image": "shopify://shop_images/solstice-saffron-butter-shrimp.jpg",
+            "tip": "The saffron butter keeps for 2 days in the fridge, so only the last four steps happen at the last minute.",
+            "product_1": "black-tiger-shrimp-mangrove-regeneration",
+            "label_1": "Black Tiger Shrimp · 2-pack"
+          }
+        },
+        "course_leeks": {
+          "type": "course",
+          "settings": {
+            "course": "Third course",
+            "title": "Braided miso-braised leeks with scallops, dates, pangrattato and salmon roe",
+            "recipe_url": "/blogs/seafood-recipes/braided-miso-leeks-scallops-dates-pangrattato",
+            "image": "shopify://shop_images/solstice-miso-braised-leeks-braising.jpg",
+            "tip": "Braise the leeks up to 3 hours ahead. Make the sauce just before serving, since scallops toughen if they sit.",
+            "product_1": "half-shell-scallops-2x-12oz-bag",
+            "product_2": "lab-tested-salmon-roe-caviar"
+          }
+        },
+        "course_salmon": {
+          "type": "course",
+          "settings": {
+            "course": "Fourth course",
+            "title": "Pistachio-crusted Atlantic salmon with pomegranate relish",
+            "recipe_url": "/blogs/seafood-recipes/pistachio-crusted-atlantic-salmon-pomegranate-relish",
+            "image": "shopify://shop_images/solstice-plate-pistachio-salmon-leeks.jpg",
+            "tip": "Make the relish up to 4 hours ahead, and add the herbs at the end.",
+            "product_1": "atlantic-salmon-2x-6oz-portions"
+          }
+        },
+        "course_pears": {
+          "type": "course",
+          "settings": {
+            "course": "Dessert",
+            "title": "Red wine poached pears with shaved cacao and cardamom cream",
+            "recipe_url": "/blogs/seafood-recipes/red-wine-poached-pears-cardamom-cream",
+            "image": "shopify://shop_images/solstice-red-wine-poached-pear-table.jpg",
+            "tip": "Poach the pears 1–2 days ahead and keep them in their liquid."
+          }
+        }
+      },
+      "block_order": [
+        "course_wassail",
+        "course_kabocha",
+        "course_crudo",
+        "course_scampi",
+        "course_leeks",
+        "course_salmon",
+        "course_pears"
+      ],
+      "settings": {
+        "overline": "The menu, course by course",
+        "heading": "Seven courses, five from the sea.",
+        "text": "Buy one course or the whole table. Every recipe, with the host timeline that tells you what to do the day before, is in the guide.",
+        "all_note": "Six products, smallest packs",
+        "all_label": "Add the whole menu",
+        "sticky_title": "The whole menu",
+        "sticky_label": "Add all six",
+        "more": "<p>Hosting a bigger table? <a href=\"/pages/winter-solstice#shop\">Plan by guest count in the guide</a>, and it works out how much of each to buy.</p>"
+      }
+    },
+    "tested": {
+      "type": "solstice-lp-lab",
+      "blocks": {
+        "claim_1": {
+          "type": "claim",
+          "settings": {
+            "title": "Third-party lab tested for nutrition, mercury and microplastics.",
+            "text": "Every supplier is tested before we approve them, then randomly audited to ensure consistent compliance with the Seatopia Standard."
+          }
+        },
+        "claim_2": {
+          "type": "claim",
+          "settings": {
+            "title": "Low mercury, tested to a tenth of the FDA action level.",
+            "text": "Our 0.1 ppm standard is below every mercury screening value FDA and EPA publish."
+          }
+        },
+        "claim_3": {
+          "type": "claim",
+          "settings": {
+            "title": "Sashimi-grade. Blast-frozen to -10°F at harvest, vacuum sealed.",
+            "text": "Farms named, panels published."
+          }
+        }
+      },
+      "block_order": [
+        "claim_1",
+        "claim_2",
+        "claim_3"
+      ],
+      "settings": {
+        "overline": "What's behind every course",
+        "heading": "Tested and published.",
+        "link_label": "See the panels →",
+        "link_url": "/pages/why-clean-seafood-matters#lab-results",
+        "lab_overline": "The menu, measured",
+        "lab_heading": "Six products, three tests.",
+        "lab_text": "The results for each product on this menu, from the samples we sent to the lab, with the certificate behind every number.",
+        "slugs": "marshallberg-classic-osetra-caviar,esteros-lubimar-sea-bream-fillet,mangrove-black-tiger-shrimp,half-shell-scallops,salmon-roe-caviar,bakkafrost-atlantic-salmon-fillet"
+      }
+    },
+    "chef": {
+      "type": "solstice-lp-chef",
+      "disabled": true,
+      "settings": {
+        "image": "shopify://shop_images/solstice-pistachio-salmon-crust-prep.jpg",
+        "overline": "Chef 1:1",
+        "heading": "Cook it with a chef.",
+        "text": "Every order comes with a free Chef 1:1, where we teach you how to cook it. Twenty minutes, Dec 14–20: which courses to make, when to start each one, and how to thaw the fish for the crudo.",
+        "link_label": "Book after you order →"
+      }
+    },
+    "gift": {
+      "type": "solstice-lp-gift",
+      "settings": {
+        "image": "shopify://shop_images/solstice-mood-sunset-hills.jpg",
+        "overline": "Gift cards",
+        "heading": "Give the solstice menu.",
+        "text": "Digital gift cards from $50 to $1,000, delivered by email. Nothing to ship.",
+        "button_label": "Send a gift card",
+        "button_link": "/products/seatopia-gift-card",
+        "show_from": "2026-12-15T12:00:00-05:00"
+      }
+    },
+    "questions": {
+      "type": "solstice-lp-faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "When do I need to order?",
+            "answer": "<p>Our holiday shipping deadline is December 15.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I thaw it?",
+            "answer": "<p>Start the day before you cook. For vacuum-packed fish, remove it from the packaging while still frozen, wrap in paper towels, then thaw it in the refrigerator.</p><p>The <a href=\"/pages/winter-solstice\">host timeline in the guide</a> covers the rest, from two weeks out to the table.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Do I have to cook all seven?",
+            "answer": "<p>No. Each course stands on its own, and each product is sold on its own. For a smaller table, start with the crudo and the scampi.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3"
+      ],
+      "settings": {
+        "overline": "Before you order",
+        "heading": "Three questions hosts ask.",
+        "allergens": "Allergens: the menu includes fish, shellfish, tree nuts, milk, eggs, wheat and soy."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "menu",
+    "tested",
+    "chef",
+    "gift",
+    "questions"
+  ]
+}
