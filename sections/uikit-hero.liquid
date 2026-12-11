@@ -82,7 +82,7 @@
                   <span class="uikit-body-s uikit-hero__pick-price">{% if pp.price_varies %}From {% endif %}{{ pp.price_min | money_without_trailing_zeros }}</span>
                 </a>
                 {%- capture qa_pid -%}{{ block.id }}-{{ pp.id }}{%- endcapture -%}
-                {%- render 'product-card-quick-add', product: pp, section_id: section.id, product_id: qa_pid -%}
+                {%- render 'product-card-quick-add', product: pp, section_id: section.id, product_id: qa_pid, default_pack: block.settings.default_pack -%}
               </li>
             {%- endif -%}
           {%- endfor -%}
@@ -261,7 +261,8 @@
         { "type": "paragraph", "content": "A product card with price and Add, under the subheading. The shipping note moves right under the cards, then the buttons." },
         { "type": "product", "id": "product", "label": "Product" },
         { "type": "text", "id": "title", "label": "Title", "info": "Blank uses the product title." },
-        { "type": "text", "id": "tag", "label": "Tag on image" }
+        { "type": "text", "id": "tag", "label": "Tag on image" },
+        { "type": "text", "id": "default_pack", "label": "Default pack", "info": "Size name to preselect, e.g. 4-Pack. Blank = first size." }
       ]
     }
   ],

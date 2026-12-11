@@ -109,7 +109,7 @@
             {%- comment -%} The curated-boxes buy bar: size chips with savings, one-tap add. {%- endcomment -%}
             <div class="uikit-boxgrid__buy">
               {%- capture qa_pid -%}{{ block.id }}-{{ bp.id }}{%- endcapture -%}
-              {%- render 'product-card-quick-add', product: bp, section_id: section.id, product_id: qa_pid -%}
+              {%- render 'product-card-quick-add', product: bp, section_id: section.id, product_id: qa_pid, default_pack: block.settings.default_pack -%}
             </div>
           {%- endif -%}
         </li>
@@ -236,6 +236,7 @@
       { "type": "product", "id": "product", "label": "Product", "info": "Supplies the image, title, link and price when those are empty." },
       { "type": "checkbox", "id": "show_price", "label": "Show starting price", "default": false },
       { "type": "checkbox", "id": "show_buy", "label": "Show size picker and Add button", "default": false },
+      { "type": "text", "id": "default_pack", "label": "Default pack", "info": "Size name to preselect, e.g. 4-Pack. Blank = first size." },
       { "type": "checkbox", "id": "show_savings", "label": "Show per-portion savings", "info": "Largest size against smallest, from the variant names.", "default": false },
       { "type": "text", "id": "savings_text", "label": "Savings line", "info": "Overrides the calculated saving. Only an offer that is live." },
       { "type": "text", "id": "group", "label": "Group label above card", "info": "e.g. Favorites, Specialty. Also drives the filter buttons." },

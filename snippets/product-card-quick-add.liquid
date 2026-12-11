@@ -21,9 +21,21 @@
   - product: {Object}
   - section_id: {String}
   - product_id: {String}
+  - default_pack: {String} optional. Variant title to preselect, e.g. "4-Pack" (case-insensitive).
+    Falls back to the first available variant when blank, missing or sold out (T-060).
 {%- endcomment -%}
 {%- liquid
   assign qa_variant = product.selected_or_first_available_variant
+  if default_pack != blank
+    assign qa_want = default_pack | downcase | strip
+    for v in product.variants
+      assign t = v.title | downcase | strip
+      if t == qa_want and v.available
+        assign qa_variant = v
+        break
+      endif
+    endfor
+  endif
 
   # Chips when there are at most five sizes and every size name gives a count: a leading
   # number ("2-Pack", "12 Portion") or "Single" (= 1). Otherwise a select.
