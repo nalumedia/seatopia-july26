@@ -58,8 +58,9 @@
             </dl>
             {%- if b.note != blank -%}<p class="uikit-body-s uikit-panels__note">{{ b.note }}</p>{%- endif -%}
             <div class="uikit-panels__embed">
-              {%- if b.embed_product != blank and b.embed_config != blank -%}
-                <div data-edacious-product='{"brand":"seatopia","product":"{{ b.embed_product | escape }}","config":"{{ b.embed_config | escape }}"}'></div>
+              {%- if b.embed_product != blank -%}
+                {%- comment -%} Config is optional: some Edacious products (e.g. the McFarland fillet) have none. {%- endcomment -%}
+                <div data-edacious-product='{"brand":"seatopia","product":"{{ b.embed_product | escape }}"{% if b.embed_config != blank %},"config":"{{ b.embed_config | escape }}"{% endif %}}'></div>
               {%- endif -%}
             </div>
           </div>
@@ -197,7 +198,7 @@
       { "type": "text", "id": "stat_5", "label": "Stat 5" },
       { "type": "text", "id": "note", "label": "Note under the numbers" },
       { "type": "text", "id": "embed_product", "label": "Edacious product ID" },
-      { "type": "text", "id": "embed_config", "label": "Edacious config" },
+      { "type": "text", "id": "embed_config", "label": "Edacious config", "info": "Optional" },
       { "type": "article", "id": "recipe", "label": "Recipe" },
       { "type": "product", "id": "product", "label": "Product page link" }
     ]}
