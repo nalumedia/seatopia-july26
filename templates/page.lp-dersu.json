@@ -1,0 +1,792 @@
+{
+  "sections": {
+    "hero": {
+      "type": "uikit-photo-band",
+      "settings": {
+        "min_height": 660,
+        "wash": 55,
+        "heading_tag": "h1",
+        "heading": "Seafood third-party lab tested for nutrition, mercury and microplastics, delivered to your door.",
+        "cta_label": "Shop curated boxes",
+        "cta_link": "#curated-box",
+        "image_asset": "dersu-hero.jpg",
+        "image_alt": "Slicing a fillet on a wooden board",
+        "object_position_mobile": "58% 50%"
+      }
+    },
+    "logos": {
+      "type": "uikit-logo-cloud",
+      "settings": {
+        "heading": "Featured in",
+        "logo_height": 96,
+        "white_background": true
+      },
+      "blocks": {
+        "goop": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/goop.png",
+            "name": "goop"
+          }
+        },
+        "forbes": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/forbes.png",
+            "name": "Forbes"
+          }
+        }
+      },
+      "block_order": [
+        "goop",
+        "forbes"
+      ]
+    },
+    "problem": {
+      "type": "uikit-text-band",
+      "settings": {
+        "eyebrow": "The problem",
+        "heading": "The American Heart Association recommends two servings of fish a week.",
+        "text": "<p>But how do you find seafood you can trust?</p>",
+        "tight": false
+      }
+    },
+    "lab": {
+      "type": "uikit-photo-band",
+      "settings": {
+        "image": "shopify://shop_images/omegamaxxing-01-hero-salmon-platter.jpg",
+        "min_height": 560,
+        "wash": 60,
+        "heading_tag": "h2",
+        "heading": "We third-party lab test our seafood and show you the results.",
+        "text": "<p>Every supplier is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard. We <a href=\"/pages/why-clean-seafood-matters#lab-results\" title=\"Lab results\">publish the results</a>.</p>",
+        "footnote": "<p>Nutrient panels by Edacious; microplastics by EMSL. <a href=\"/pages/why-clean-seafood-matters#lab-results\" title=\"Certificates of Analysis\">See every Certificate of Analysis</a>.</p>"
+      },
+      "blocks": {
+        "results": {
+          "type": "results",
+          "settings": {
+            "product": "king-salmon",
+            "label": "Our King Salmon",
+            "show_epa_dha": true,
+            "show_protein": true,
+            "show_vitamin_d": true,
+            "show_selenium": false
+          }
+        },
+        "mercury": {
+          "type": "chip",
+          "settings": {
+            "title": "Tested to ≤0.1 ppm mercury, a tenth of the FDA action level"
+          }
+        },
+        "micro": {
+          "type": "chip",
+          "settings": {
+            "title": "Zero microplastics detected in third-party testing",
+            "text": "Tested down to 1 micron by EMSL"
+          }
+        },
+        "sashimi": {
+          "type": "chip",
+          "settings": {
+            "title": "Sashimi-grade",
+            "text": "Blast-frozen to -10°F at harvest, vacuum sealed"
+          }
+        }
+      },
+      "block_order": [
+        "results",
+        "mercury",
+        "micro",
+        "sashimi"
+      ]
+    },
+    "curated_box": {
+      "type": "uikit-curated-box",
+      "settings": {
+        "anchor": "curated-box",
+        "product": "seatopia-regenerative-seafood-bundle",
+        "style_option_name": "Style",
+        "size_option_name": "Size",
+        "eyebrow": "Curated boxes",
+        "heading": "Get started with a curated box",
+        "text": "<p>Hand-picked selections of third-party lab tested seafood, delivered snap-frozen to your door. Pick the box, pick the size, and the published EPA+DHA adds up.</p>",
+        "show_reviews": true,
+        "style_label": "Choose your box",
+        "size_label": "Choose your size",
+        "contents_heading": "What's in the box",
+        "contents_note": "Chef-curated selection. Exact varieties may shift slightly with the season and best available harvest.",
+        "ship_note": "Arrives snap frozen. Orders ship Tuesday and Wednesday. Flat-rate overnight shipping from $26 on orders $125-$500. Free overnight shipping over $500. Taxes calculated at checkout.",
+        "component_products": [
+          "bakkafrost-atlantic-salmon",
+          "mt-cook-alpine-salmon-7oz",
+          "caleta-bay-steelhead-sashimi-loin",
+          "caleta-bay-steelhead",
+          "esteros-lubimar-bream",
+          "esteros-lubimar-branzino-6oz-copy",
+          "australis-barramundi",
+          "tarakan-black-tiger-shrimp",
+          "atlantic-salmon-2x-6oz-portions",
+          "mt-cook-alpine-salmon-7oz-filet",
+          "steelhead-sashimi-loin-12oz",
+          "steelhead-2x-6oz-filets",
+          "bream-6oz-filets",
+          "branzino-bundle-2x-6oz-portions",
+          "barramundi-2-pack",
+          "black-tiger-shrimp-mangrove-regeneration"
+        ]
+      },
+      "blocks": {
+        "style_salmon": {
+          "type": "style",
+          "settings": {
+            "style_value": "Salmon Lovers",
+            "image": "shopify://shop_images/salmon-lovers-box-837422.png",
+            "description": "<p>Curated variety may include King Salmon, Atlantic Salmon, Steelhead, and Smoked Salmon selections.</p>"
+          }
+        },
+        "style_variety": {
+          "type": "style",
+          "settings": {
+            "style_value": "Fish & Shellfish Variety",
+            "image": "shopify://shop_images/fish-shell-variety-box-700099.jpg",
+            "description": "<p>Curated variety of salmon, whitefish, and Peruvian scallops for adventurous palates.</p>"
+          }
+        },
+        "style_white": {
+          "type": "style",
+          "settings": {
+            "style_value": "White Fish Box",
+            "image": "shopify://shop_images/white-fish-box-281733.jpg",
+            "description": "<p>Curated variety may include Sea Bream, Branzino, Yellowtail, and Barramundi.</p>"
+          }
+        },
+        "size_12": {
+          "type": "size",
+          "settings": {
+            "size_value": "12 Portions",
+            "tagline": "Perfect for you",
+            "badge": ""
+          }
+        },
+        "size_18": {
+          "type": "size",
+          "settings": {
+            "size_value": "18 Portions",
+            "tagline": "For you to share",
+            "badge": "Most Popular"
+          }
+        },
+        "size_24": {
+          "type": "size",
+          "settings": {
+            "size_value": "24 Portions",
+            "tagline": "For your family",
+            "badge": ""
+          }
+        }
+      },
+      "block_order": [
+        "style_salmon",
+        "style_variety",
+        "style_white",
+        "size_12",
+        "size_18",
+        "size_24"
+      ]
+    },
+    "protein": {
+      "type": "uikit-result-band",
+      "settings": {
+        "product": "king-salmon",
+        "label": "Our King Salmon",
+        "show_protein": true,
+        "show_epa_dha": false
+      }
+    },
+    "family": {
+      "type": "uikit-photo-band",
+      "settings": {
+        "image_asset": "dersu-family.jpg",
+        "image_alt": "A child reaching for a piece of salmon from a plate",
+        "min_height": 680,
+        "wash": 0,
+        "object_position_mobile": "62% 50%"
+      }
+    },
+    "bestsellers": {
+      "type": "uikit-box-grid",
+      "settings": {
+        "layout": "grid",
+        "anchor": "best-sellers",
+        "heading": "Shop our best sellers, à la carte.",
+        "text": "Sashimi-grade. Third-party lab tested for nutrition, mercury and microplastics.",
+        "cta_label": "Shop all seafood",
+        "cta_link": "/collections/all-seafood",
+        "show_filters": false,
+        "show_omega": true,
+        "show_rating": true,
+        "default_group": ""
+      },
+      "blocks": {
+        "atlantic": {
+          "type": "box",
+          "settings": {
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "title": "Atlantic Salmon",
+            "text": "Skin-off, sashimi-grade 6 oz portions.",
+            "show_price": true,
+            "show_buy": true
+          }
+        },
+        "king": {
+          "type": "box",
+          "settings": {
+            "product": "king-salmon",
+            "default_pack": "4-Pack",
+            "title": "King Salmon",
+            "tag": "Best seller",
+            "tag_gold": true,
+            "text": "Skin-on, sashimi-grade 8.5 oz portions.",
+            "show_price": true,
+            "show_buy": true
+          }
+        },
+        "branzino": {
+          "type": "box",
+          "settings": {
+            "product": "branzino-bundle-2x-6oz-portions",
+            "title": "Branzino",
+            "text": "Lean and mild, sashimi-grade 6 oz portions.",
+            "show_price": true,
+            "show_buy": true
+          }
+        }
+      },
+      "block_order": [
+        "atlantic",
+        "king",
+        "branzino"
+      ]
+    },
+    "cta": {
+      "type": "uikit-text-band",
+      "settings": {
+        "heading": "If you're looking for seafood you can trust, start here.",
+        "text": "<p>Lab results published. Pause, skip or cancel your subscription anytime.</p>",
+        "cta_label": "Order lab-tested seafood",
+        "cta_link": "#curated-box",
+        "tight": false
+      }
+    },
+    "farms": {
+      "type": "uikit-photo-band",
+      "settings": {
+        "image_asset": "dersu-farm-fjord.jpg",
+        "image_alt": "Net pens in a fjord",
+        "min_height": 600,
+        "wash": 50,
+        "heading_tag": "h2",
+        "heading": "Farms named, panels published.",
+        "text": "<p>Sourced from best-in-class aquaculture. Scan the QR on the box and the farm page opens with its panels.</p>",
+        "cta_label": "Meet our farms",
+        "cta_link": "shopify://pages/meet-our-farms",
+        "caption": "Caleta Bay, Chile",
+        "object_position_mobile": "40% 50%"
+      }
+    },
+    "reviews": {
+      "type": "uikit-reviews",
+      "blocks": {
+        "r_lori": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "The Best",
+            "quote": "The most delicious fish we have ever had. Every piece is so fresh and perfect!",
+            "name": "Lori O.",
+            "date": "11/16/2026",
+            "product": "white-fish-box",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_tpm": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Honestly best fish I’ve ever had",
+            "quote": "I’ve never been able to cook really good fish at home, and I swear this is some of the best fish I’ve ever had, at home OR in a restaurant. The quality is incredible, it tastes so fresh, and I love that it comes in individually portioned packets.",
+            "name": "T. P. M.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_rosemary": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Scallops - tender and flavorful!",
+            "quote": "I made a fresh mixed veggie/scallop stirfry with shallots, coconut aminos and sesame oil and it was heavenly. The scallops were tender...buttery and delish!",
+            "name": "Rosemary L.",
+            "date": "11/11/2026",
+            "product": "scallop-meat-16oz",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_nathan": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Best tasting",
+            "quote": "The best tasting salmon I have ever had.",
+            "name": "Nathan R.",
+            "date": "11/10/2026",
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_andrea": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "king salmon",
+            "quote": "this was the most delicious salmon, I have had in a long time. thank you!!!",
+            "name": "Andrea B.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_ora": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Incredible Salmon",
+            "quote": "I now prefer to eat salmon at home over any of the best restaurants in NYC! Wow! Delicious…and knowing that it is tested and for microplastics and carefully sourced is what keeps me coming back for more! Thanks you for making this available!",
+            "name": "Anonymous",
+            "date": "11/18/2026",
+            "product": "buy-ora-king-salmon-portion-new-zealand",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "r_lori",
+        "r_tpm",
+        "r_rosemary",
+        "r_nathan",
+        "r_andrea",
+        "r_ora"
+      ],
+      "settings": {
+        "anchor": "reviews",
+        "heading": "Trusted by thousands of subscribers",
+        "show_rating": true,
+        "all_reviews_link": "/pages/reviews",
+        "all_reviews_label": "Read more reviews"
+      }
+    },
+    "email": {
+      "type": "uikit-photo-band",
+      "settings": {
+        "image_asset": "dersu-email.jpg",
+        "image_alt": "A parent and child laughing outdoors",
+        "min_height": 420,
+        "wash": 35,
+        "align": "center",
+        "heading_tag": "h2",
+        "heading": "Recipes and cooking guides from Seatopia chefs.",
+        "text": "<p>Weekly recipes from our kitchen, in your inbox. Start with our free <a href=\"/pages/seatopia-101\" title=\"Seatopia 101\">Seatopia 101 guide</a>.</p>",
+        "object_position_mobile": "45% 40%"
+      },
+      "blocks": {
+        "signup": {
+          "type": "newsletter",
+          "settings": {
+            "placeholder": "Email address",
+            "button_label": "Sign up",
+            "tags": "newsletter,dersu-lp",
+            "success": "You're on the list. Your first recipes are on the way.",
+            "fine_print": "<p>Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "signup"
+      ]
+    },
+    "byob": {
+      "type": "build-a-box",
+      "settings": {
+        "collection": "build-your-own-box-copy",
+        "products": [],
+        "sku_allowlist": "",
+        "columns": 3,
+        "free_shipping_amount": 500,
+        "checkout_label": "Check out",
+        "fine_print": "Taxes and shipping calculated at checkout.",
+        "show_subscribe": true,
+        "subscribe_discount": 10,
+        "heading": "Build your own box",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Choose any combination of your favorite seafood. The published EPA+DHA adds up as you build.</p>",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "padding_top": 96,
+        "padding_bottom": 92,
+        "divider": false,
+        "full_width": false,
+        "sticky_bar": true
+      }
+    },
+    "curated_row": {
+      "type": "uikit-curated-row",
+      "settings": {
+        "anchor": "curated-row",
+        "mobile_only": false,
+        "product": "seatopia-regenerative-seafood-bundle",
+        "style_option_name": "Style",
+        "size_option_name": "Size",
+        "default_size": "12 Portions",
+        "show_sizes": true,
+        "heading": "Prefer we choose? Curated boxes",
+        "link_label": "Compare boxes",
+        "link": "#curated-box",
+        "plan_note": "Subscribe & Save",
+        "add_label": "Add"
+      },
+      "blocks": {
+        "style_salmon": {
+          "type": "style",
+          "settings": {
+            "style_value": "Salmon Lovers",
+            "label": "",
+            "image": "shopify://shop_images/salmon-lovers-box-837422.png"
+          }
+        },
+        "style_variety": {
+          "type": "style",
+          "settings": {
+            "style_value": "Fish & Shellfish Variety",
+            "label": "",
+            "image": "shopify://shop_images/fish-shell-variety-box-700099.jpg"
+          }
+        },
+        "style_white": {
+          "type": "style",
+          "settings": {
+            "style_value": "White Fish Box",
+            "label": "",
+            "image": "shopify://shop_images/white-fish-box-281733.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "style_salmon",
+        "style_variety",
+        "style_white"
+      ]
+    },
+    "feed": {
+      "type": "shop-the-feed",
+      "blocks": {
+        "feed_p4CN6J": {
+          "type": "feed",
+          "settings": {
+            "image": "shopify://shop_images/steelhead-sashimi-loin-3702044.png",
+            "video": "shopify://files/videos/IG_reel_createdbycody_2026-03-19.mp4",
+            "video_on_hover": false,
+            "account_name": "@seatopia",
+            "account_description": "",
+            "account_button": "Follow",
+            "account_link": "https://www.instagram.com/seatopia/",
+            "button_external": false,
+            "color_text": "#ffffff",
+            "color_button_text": "#000000",
+            "color_button_background": "#ffffff",
+            "color_button_gradient": "",
+            "hotspot_color_text_1": "#ffffff",
+            "hotspot_vertical_1": 45,
+            "hotspot_horizontal_1": 25,
+            "hotspot_product_1": "caleta-bay-a-i-steelhead-loin-12oz",
+            "hotspot_color_text_2": "#ffffff",
+            "hotspot_vertical_2": 30,
+            "hotspot_horizontal_2": 65,
+            "hotspot_product_2": "add-on-first-harvest-salmon-roe-30g",
+            "hotspot_color_text_3": "#ffffff",
+            "hotspot_vertical_3": 60,
+            "hotspot_horizontal_3": 75,
+            "hotspot_product_3": "",
+            "hotspot_color_text_4": "#ffffff",
+            "hotspot_vertical_4": 50,
+            "hotspot_horizontal_4": 50,
+            "hotspot_product_4": ""
+          }
+        },
+        "feed_EFiGNw": {
+          "type": "feed",
+          "settings": {
+            "image": "shopify://shop_images/alpine-king-salmon-717593.png",
+            "video": "shopify://files/videos/IG_reel_healthy_withchelsea_2026-02-22.mp4",
+            "video_on_hover": false,
+            "account_avatar": "shopify://shop_images/Seatopia_Social_PP.png",
+            "account_name": "@seatopia",
+            "account_description": "",
+            "account_button": "Follow",
+            "account_link": "https://www.instagram.com/seatopia",
+            "button_external": true,
+            "color_text": "#ffffff",
+            "color_button_text": "#000000",
+            "color_button_background": "#ffffff",
+            "color_button_gradient": "",
+            "hotspot_color_text_1": "#ffffff",
+            "hotspot_vertical_1": 45,
+            "hotspot_horizontal_1": 25,
+            "hotspot_product_1": "king-salmon",
+            "hotspot_color_text_2": "#ffffff",
+            "hotspot_vertical_2": 30,
+            "hotspot_horizontal_2": 65,
+            "hotspot_product_2": "",
+            "hotspot_color_text_3": "#ffffff",
+            "hotspot_vertical_3": 60,
+            "hotspot_horizontal_3": 75,
+            "hotspot_product_3": "",
+            "hotspot_color_text_4": "#ffffff",
+            "hotspot_vertical_4": 50,
+            "hotspot_horizontal_4": 50,
+            "hotspot_product_4": ""
+          }
+        },
+        "feed_4Rxkth": {
+          "type": "feed",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2025-08-05_at_7.27.46_AM.png",
+            "video": "shopify://files/videos/IG_reel_jasonpabst__2026-03-19 (1).mp4",
+            "video_on_hover": false,
+            "account_avatar": "shopify://shop_images/Seatopia_A_png-01.png",
+            "account_name": "@seatopia",
+            "account_description": "Seatopia",
+            "account_button": "Follow",
+            "account_link": "https://www.instagram.com/seatopia",
+            "button_external": true,
+            "color_text": "#ffffff",
+            "color_button_text": "#000000",
+            "color_button_background": "#ffffff",
+            "color_button_gradient": "",
+            "hotspot_color_text_1": "#ffffff",
+            "hotspot_vertical_1": 45,
+            "hotspot_horizontal_1": 25,
+            "hotspot_product_1": "caleta-bay-a-i-steelhead-loin-12oz",
+            "hotspot_color_text_2": "#ffffff",
+            "hotspot_vertical_2": 30,
+            "hotspot_horizontal_2": 65,
+            "hotspot_product_2": "",
+            "hotspot_color_text_3": "#ffffff",
+            "hotspot_vertical_3": 60,
+            "hotspot_horizontal_3": 75,
+            "hotspot_product_3": "",
+            "hotspot_color_text_4": "#ffffff",
+            "hotspot_vertical_4": 50,
+            "hotspot_horizontal_4": 50,
+            "hotspot_product_4": ""
+          }
+        },
+        "feed_ADNxRm": {
+          "type": "feed",
+          "settings": {
+            "image": "shopify://shop_images/miriamcookinginkitchen_051d083b-1eb7-47f7-9b83-b5860b8f2dee.jpg",
+            "video": "shopify://files/videos/IG_reel_thisguycooks_2025-02-21.mp4",
+            "video_on_hover": false,
+            "account_avatar": "shopify://shop_images/Seatopia_Social_PP.png",
+            "account_name": "@seatopia",
+            "account_description": "",
+            "account_button": "Follow",
+            "account_link": "https://www.instagram.com/seatopia",
+            "button_external": true,
+            "color_text": "#ffffff",
+            "color_button_text": "#000000",
+            "color_button_background": "#ffffff",
+            "color_button_gradient": "",
+            "hotspot_color_text_1": "#ffffff",
+            "hotspot_vertical_1": 45,
+            "hotspot_horizontal_1": 25,
+            "hotspot_product_1": "king-salmon",
+            "hotspot_color_text_2": "#ffffff",
+            "hotspot_vertical_2": 30,
+            "hotspot_horizontal_2": 65,
+            "hotspot_product_2": "",
+            "hotspot_color_text_3": "#ffffff",
+            "hotspot_vertical_3": 60,
+            "hotspot_horizontal_3": 75,
+            "hotspot_product_3": "",
+            "hotspot_color_text_4": "#ffffff",
+            "hotspot_vertical_4": 50,
+            "hotspot_horizontal_4": 50,
+            "hotspot_product_4": ""
+          }
+        },
+        "feed_BcVbjm": {
+          "type": "feed",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/37808279049d208951684779e998a9b65b51c0eb.png",
+            "video_on_hover": true,
+            "account_avatar": "shopify://shop_images/Img.png",
+            "account_name": "@Concept",
+            "account_description": "We cultivate sonic excellence",
+            "account_button": "Follow",
+            "account_link": "",
+            "button_external": false,
+            "color_text": "#ffffff",
+            "color_button_text": "#000000",
+            "color_button_background": "#ffffff",
+            "color_button_gradient": "",
+            "hotspot_color_text_1": "#ffffff",
+            "hotspot_vertical_1": 45,
+            "hotspot_horizontal_1": 25,
+            "hotspot_product_1": "fish-shellfish-variety-box-24-servings",
+            "hotspot_color_text_2": "#ffffff",
+            "hotspot_vertical_2": 30,
+            "hotspot_horizontal_2": 65,
+            "hotspot_product_2": "",
+            "hotspot_color_text_3": "#ffffff",
+            "hotspot_vertical_3": 60,
+            "hotspot_horizontal_3": 75,
+            "hotspot_product_3": "",
+            "hotspot_color_text_4": "#ffffff",
+            "hotspot_vertical_4": 50,
+            "hotspot_horizontal_4": 50,
+            "hotspot_product_4": ""
+          }
+        },
+        "feed_LGG8nb": {
+          "type": "feed",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/open-blue-cobia-filet-4oz-skin-off-portion-396077.jpg",
+            "video_on_hover": true,
+            "account_avatar": "shopify://shop_images/Img.png",
+            "account_name": "@seatopia",
+            "account_description": "Cobia, tested and published",
+            "account_button": "Follow",
+            "account_link": "",
+            "button_external": false,
+            "color_text": "#ffffff",
+            "color_button_text": "#000000",
+            "color_button_background": "#ffffff",
+            "color_button_gradient": "",
+            "hotspot_color_text_1": "#ffffff",
+            "hotspot_vertical_1": 45,
+            "hotspot_horizontal_1": 25,
+            "hotspot_product_1": "add-on-cobia-portion-4oz-each",
+            "hotspot_color_text_2": "#ffffff",
+            "hotspot_vertical_2": 30,
+            "hotspot_horizontal_2": 65,
+            "hotspot_product_2": "",
+            "hotspot_color_text_3": "#ffffff",
+            "hotspot_vertical_3": 60,
+            "hotspot_horizontal_3": 75,
+            "hotspot_product_3": "",
+            "hotspot_color_text_4": "#ffffff",
+            "hotspot_vertical_4": 50,
+            "hotspot_horizontal_4": 50,
+            "hotspot_product_4": ""
+          }
+        }
+      },
+      "block_order": [
+        "feed_p4CN6J",
+        "feed_EFiGNw",
+        "feed_4Rxkth",
+        "feed_ADNxRm",
+        "feed_BcVbjm",
+        "feed_LGG8nb"
+      ],
+      "settings": {
+        "section_id": "",
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "image_ratio": "portrait",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "account_avatar": "shopify://shop_images/Seatopia_Social_PP.png",
+        "account_name": "@seatopia",
+        "show_vendor": false,
+        "show_price": true,
+        "heading": "Inspiration from our community.",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>See what recipes our community are preparing this week. Follow us to get the latest updates.</p>",
+        "button_label": "Follow",
+        "button_link": "https://www.instagram.com/seatopia/",
+        "button_external": false,
+        "button_icon": false,
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "#2e4b59",
+        "color_background": "#f8f6f3",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "#ffffff",
+        "color_button_background": "#1c2427",
+        "color_button_gradient": "",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "recipes": {
+      "type": "uikit-recipes",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Seafood Recipes",
+        "blog": "seafood-recipes",
+        "limit": 3,
+        "cta_label": "See all recipes",
+        "cta_link": "shopify://blogs/seafood-recipes",
+        "class_eyebrow": "Included with every order",
+        "class_heading": "A free cooking class with a member of our culinary team.",
+        "class_text": "Every order comes with a free 1:1 class. Learn how to prepare sashimi-grade seafood at home, from the people who cook it every day.",
+        "class_cta_label": "Book your class",
+        "class_cta_link": "shopify://pages/seatopia-member-cooking-classes",
+        "anchor": "recipes",
+        "spacing": "default"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "logos",
+    "problem",
+    "lab",
+    "curated_box",
+    "protein",
+    "family",
+    "bestsellers",
+    "cta",
+    "farms",
+    "reviews",
+    "email",
+    "byob",
+    "curated_row",
+    "feed",
+    "recipes"
+  ]
+}

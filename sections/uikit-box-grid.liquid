@@ -99,6 +99,13 @@
             </span>
             <span class="uikit-body-s uikit-muted">{{ block.settings.text }}</span>
             {%- if section.settings.show_omega and bp != blank -%}{%- render 'omega-line', product: bp -%}{%- endif -%}
+            {%- comment -%} T-064: opt-in product rating from the Judge.me-synced standard metafields; nothing renders without reviews. {%- endcomment -%}
+            {%- if section.settings.show_rating and bp != blank -%}
+              {%- assign rv_n = bp.metafields.reviews.rating_count.value | plus: 0 -%}
+              {%- if rv_n > 0 -%}
+                <span class="uikit-body-s uikit-boxgrid__rating"><span aria-hidden="true">&#9733;</span> {{ bp.metafields.reviews.rating.value.rating | round: 1 }} stars, {{ rv_n }} review{% if rv_n != 1 %}s{% endif %}</span>
+              {%- endif -%}
+            {%- endif -%}
             {%- if block.settings.savings_text != blank -%}
               <span class="uikit-label-s uikit-boxgrid__save">{{ block.settings.savings_text }}</span>
             {%- elsif b_save != '' and block.settings.show_buy == false -%}
@@ -131,6 +138,7 @@
   .uikit-boxgrid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; list-style: none; margin: 0; padding: 0; }
   .uikit-boxgrid--few { grid-template-columns: repeat(var(--uk-n), minmax(0, calc((100% - 56px) / 3))); justify-content: center; }
   .uikit-boxgrid .omega-line { margin-top: 0; }
+  .uikit-boxgrid__rating { color: var(--uk-heading); }
   @media (min-width: 990px) {
     .uikit-boxgrid__head--center, .uikit-boxgrid__head--center .uikit-boxgrid__headtext { align-items: center; text-align: center; }
   }
@@ -224,6 +232,7 @@
     { "type": "url", "id": "cta_link", "label": "Button link" },
     { "type": "checkbox", "id": "show_filters", "label": "Filter buttons by group", "default": false },
     { "type": "checkbox", "id": "show_omega", "label": "Show EPA+DHA line", "default": false, "info": "The standard omega line from the nutrition data (snippets/omega-line). Box products show an across-the-box figure: check that wording with Clark before turning it on for boxes." },
+    { "type": "checkbox", "id": "show_rating", "label": "Show product star rating", "default": false, "info": "Judge.me rating and count from the product's reviews metafields. Hidden when a product has no reviews." },
     { "type": "text", "id": "default_group", "label": "Group shown first", "info": "A group name; the matching filter is pressed on load. Blank shows all." },
     { "type": "text", "id": "anchor", "label": "Anchor ID", "info": "Letters, numbers and hyphens. Link to it with #your-id." },
     {

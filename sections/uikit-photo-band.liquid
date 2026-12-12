@@ -1,0 +1,280 @@
+{%- comment -%}
+  UI kit — photo band (T-064, the Dersu landing page, Figma HREVmqoe7KKA0T6tfvDReB node 405-8634).
+  A full-bleed photo with white copy on a dark wash, left. Used twice on page.lp-dersu: as the hero (h1 + button)
+  and as the lab-results band (h2 + result chips over the photo).
+
+  Blocks:
+  - results: the "panel in brief" as glass chips, read from shop.metafields.custom.nutrition_by_sku by the chosen
+    product's first available variant SKU (same source as snippets/uikit-analytes). Claims guide §8.8: product name,
+    number + unit + serving size, and the variance sentence stay in one visual unit, so the caption and the note
+    are part of the chip group, not separate settings. Numbers are never typed into the template.
+  - chip: one static glass chip (title + optional line). Keep each claim whole in the title: §4.B says "detected"
+    stays in the same unit at the same weight as "zero microplastics".
+  - newsletter: an email field + button under the copy. It is Shopify's own customer form (the same route as
+    snippets/newsletter-form: contact[tags] on the customer record, which the Klaviyo sync carries as profile tags),
+    restyled for the kit. No new integration.
+
+  Images: an image_picker (Shopify Files) wins; otherwise "Theme asset" names a file in assets/ (the Figma-only photos
+  for page.lp-dersu ship as assets/dersu-*.jpg). With no copy and no blocks the band is a plain full-bleed photo.
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+{%- liquid
+  assign s = section.settings
+  assign img = s.image
+  assign img_m = s.image_mobile | default: s.image
+  assign h_tag = s.heading_tag | default: 'h2'
+  assign img_alt = img.alt | default: s.image_alt | default: '' | escape
+  assign has_blocks = false
+  assign has_form = false
+  for block in section.blocks
+    if block.type == 'newsletter'
+      assign has_form = true
+    else
+      assign has_blocks = true
+    endif
+  endfor
+  assign bare = false
+  if s.heading == blank and s.text == blank and s.cta_label == blank and s.eyebrow == blank and section.blocks.size == 0
+    assign bare = true
+  endif
+  assign pos_m = s.object_position_mobile | default: '50% 50%'
+-%}
+<div class="uikit uikit-pband{% if has_blocks %} uikit-pband--chips{% endif %}{% if s.align == 'center' %} uikit-pband--center{% endif %}{% if bare %} uikit-pband--bare{% endif %}" style="--pband-min: {{ s.min_height }}px; --pband-wash: {{ s.wash | divided_by: 100.0 }}; --pband-pos-m: {{ pos_m }};"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="uikit-pband__media">
+    {%- if img == blank and s.image_asset != blank -%}
+      {%- liquid
+        assign a_src = s.image_asset | asset_url
+        assign a_src_m = s.image_asset_mobile | default: s.image_asset | asset_url
+        assign a_load = 'lazy'
+        if h_tag == 'h1'
+          assign a_load = 'eager'
+        endif
+      -%}
+      <picture>
+        {%- if s.image_asset_mobile != blank -%}<source media="(max-width: 749px)" srcset="{{ a_src_m }}">{%- endif -%}
+        <img src="{{ a_src }}" alt="{{ s.image_alt | escape }}" loading="{{ a_load }}"{% if a_load == 'eager' %} fetchpriority="high"{% endif %} width="2000" height="1334">
+      </picture>
+    {%- elsif img != blank -%}
+      <picture>
+        {%- if img_m != img -%}<source media="(max-width: 749px)" srcset="{{ img_m | image_url: width: 900 }} 900w, {{ img_m | image_url: width: 1400 }} 1400w">{%- endif -%}
+        {%- if h_tag == 'h1' -%}
+          {{ img | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '900,1400,2000,2400', sizes: '100vw', alt: img_alt }}
+        {%- else -%}
+          {{ img | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '900,1400,2000,2400', sizes: '100vw', alt: img_alt }}
+        {%- endif -%}
+      </picture>
+    {%- endif -%}
+  </div>
+  {%- unless bare -%}
+  <div class="uikit-container uikit-pband__inner">
+    <div class="uikit-pband__copy">
+      {%- if s.eyebrow != blank -%}<p class="uikit-overline uikit-pband__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<{{ h_tag }} class="uikit-pband__heading">{{ s.heading }}</{{ h_tag }}>{%- endif -%}
+      {%- if s.text != blank -%}<div class="uikit-body-m uikit-prose uikit-pband__text">{{ s.text }}</div>{%- endif -%}
+      {%- if s.cta_label != blank -%}
+        <div><a class="uikit-btn uikit-btn--primary" href="{{ s.cta_link | default: '#' }}">{{ s.cta_label }}</a></div>
+      {%- endif -%}
+      {%- if has_form -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'newsletter' -%}
+            {%- assign form_id = 'newsletter-' | append: section.id -%}
+            <div class="uikit-pband__form-wrap" {{ block.shopify_attributes }}>
+              {%- form 'customer', id: form_id, class: 'uikit-pband__form' -%}
+                <input type="hidden" name="contact[tags]" value="{{ block.settings.tags | default: 'newsletter' | escape }}">
+                <input type="hidden" name="contact[context]" value="{{ section.id }}">
+                <label class="uikit-visually-hidden" for="PbandEmail-{{ section.id }}">{{ block.settings.placeholder | default: 'Email address' }}</label>
+                <input id="PbandEmail-{{ section.id }}" class="uikit-pband__input" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" autocorrect="off" required placeholder="{{ block.settings.placeholder | default: 'Email address' | escape }}">
+                <button type="submit" class="uikit-btn uikit-btn--primary uikit-pband__submit">{{ block.settings.button_label | default: 'Sign up' }} <span aria-hidden="true">&rarr;</span></button>
+                {%- if form.errors -%}<p class="uikit-pband__msg" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+                {%- if form.posted_successfully? -%}
+                  {%- comment -%} posted_successfully? is true for every customer form on the page; the URL fragment names the one submitted (see snippets/newsletter-form). {%- endcomment -%}
+                  <p class="uikit-pband__msg" data-pband-ok="{{ form_id }}" hidden>{{ block.settings.success | default: 'Thanks for signing up.' }}</p>
+                  <script>(function(){var id={{ form_id | json }};if((location.hash||'').slice(1)===id){var m=document.querySelector('[data-pband-ok="'+id+'"]');if(m)m.hidden=false;}})();</script>
+                {%- endif -%}
+              {%- endform -%}
+              {%- if block.settings.fine_print != blank -%}<div class="uikit-pband__fine">{{ block.settings.fine_print }}</div>{%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if has_blocks -%}
+      <div class="uikit-pband__chips">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'newsletter' -%}
+            {%- when 'results' -%}
+              {%- liquid
+                assign bs = block.settings
+                assign rec = blank
+                assign nb = shop.metafields.custom.nutrition_by_sku.value
+                assign v = bs.product.selected_or_first_available_variant
+                if nb and v.sku != blank
+                  assign rec = nb[v.sku]
+                endif
+              -%}
+              {%- if rec and rec.perServing -%}
+                {%- liquid
+                  assign ps = rec.perServing
+                  assign oz = rec.servingOz | round: 1 | append: ' oz' | replace: '.0 oz', ' oz'
+                  assign mg = ps.epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
+                -%}
+                <figure class="uikit-pband__results" {{ block.shopify_attributes }}>
+                  <figcaption class="uikit-pband__basis">{{ bs.label | default: bs.product.title }}, per {{ oz }} serving, as tested</figcaption>
+                  <ul class="uikit-pband__list" role="list">
+                    {%- if bs.show_epa_dha and ps.epaDhaMg -%}<li class="uikit-pband__chip"><span class="uikit-pband__chip-title">EPA+DHA</span><b>{{ mg }} mg</b></li>{%- endif -%}
+                    {%- if bs.show_protein and ps.proteinG -%}<li class="uikit-pband__chip"><span class="uikit-pband__chip-title">Protein</span><b>{{ ps.proteinG | round: 1 }} g</b></li>{%- endif -%}
+                    {%- if bs.show_vitamin_d and ps.vitaminDMcg -%}
+                      {%- assign dv = ps.vitaminDMcg | times: 100 | divided_by: 20.0 | round -%}
+                      <li class="uikit-pband__chip"><span class="uikit-pband__chip-title">Vitamin D</span><b>{{ ps.vitaminDMcg | round: 1 }} mcg</b><small>{{ dv }}% DV</small></li>
+                    {%- endif -%}
+                    {%- if bs.show_selenium and ps.seleniumMcg -%}<li class="uikit-pband__chip"><span class="uikit-pband__chip-title">Selenium</span><b>{{ ps.seleniumMcg | round: 1 }} mcg</b></li>{%- endif -%}
+                  </ul>
+                  <p class="uikit-pband__basis">Values vary by sample and season.</p>
+                </figure>
+              {%- endif -%}
+            {%- when 'chip' -%}
+              {%- if block.settings.title != blank -%}
+                <p class="uikit-pband__chip uikit-pband__chip--claim" {{ block.shopify_attributes }}>
+                  <span class="uikit-pband__chip-title">{{ block.settings.title }}</span>
+                  {%- if block.settings.text != blank -%}<small>{{ block.settings.text }}</small>{%- endif -%}
+                </p>
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.footnote != blank -%}<div class="uikit-pband__foot">{{ s.footnote }}</div>{%- endif -%}
+  </div>
+  {%- endunless -%}
+  {%- if s.caption != blank -%}<p class="uikit-pband__caption">{{ s.caption }}</p>{%- endif -%}
+</div>
+
+<style>
+  .uikit-pband { position: relative; display: flex; align-items: center; min-height: var(--pband-min, 560px); overflow: hidden; background: var(--uk-dark-blue); color: var(--uk-white); }
+  .uikit-pband__media { position: absolute; inset: 0; }
+  .uikit-pband__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .uikit-pband__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28,36,39, var(--pband-wash, .55)) 0%, rgba(28,36,39, calc(var(--pband-wash, .55) * .6)) 45%, rgba(28,36,39, 0) 75%); }
+  .uikit-pband__inner { position: relative; width: 100%; display: grid; gap: 32px; padding-block: 72px 40px; }
+  .uikit-pband__copy { display: grid; gap: 20px; max-width: 560px; align-content: center; }
+  .uikit.uikit-pband .uikit-pband__heading { margin: 0; font-family: var(--uk-font-heading); font-weight: 300; font-size: clamp(34px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -.02em; color: var(--uk-white); text-shadow: 0 1px 18px rgba(0,0,0,.25); }
+  .uikit.uikit-pband .uikit-pband__eyebrow { color: var(--uk-white); opacity: .85; }
+  .uikit.uikit-pband .uikit-pband__text { color: var(--uk-white); max-width: 40ch; }
+  .uikit.uikit-pband .uikit-pband__text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .uikit.uikit-pband .uikit-pband__foot, .uikit.uikit-pband .uikit-pband__foot p { color: var(--uk-white); }
+  .uikit-pband__foot { font-family: var(--uk-font-body); font-size: 12px; line-height: 1.4; opacity: .8; max-width: 60ch; }
+  .uikit-pband__foot p { margin: 0; }
+  .uikit-pband__foot a { color: inherit; text-decoration: underline; }
+
+  /* glass chips */
+  .uikit-pband__chips { display: flex; flex-wrap: wrap; gap: 10px; align-content: center; font-family: var(--uk-font-body); }
+  .uikit-pband__results { margin: 0; display: grid; gap: 8px; width: 100%; }
+  .uikit.uikit-pband .uikit-pband__basis { margin: 0; color: var(--uk-white); font-size: 13px; line-height: 1.35; font-weight: 500; text-shadow: 0 1px 10px rgba(0,0,0,.45); }
+  .uikit-pband__list { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .uikit-pband__chip { margin: 0; display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: 14px; row-gap: 2px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.38); background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--uk-white); font-size: 13px; line-height: 1.25; }
+  .uikit-pband__chip b { font-size: 16px; font-weight: 600; justify-self: end; white-space: nowrap; }
+  .uikit-pband__chip small { grid-column: 1 / -1; font-size: 11px; opacity: .85; }
+  .uikit-pband__chip-title { font-weight: 600; }
+  .uikit-pband__chip--claim { grid-template-columns: minmax(0, 1fr); max-width: 300px; }
+
+  /* photo only (Figma 06) */
+  .uikit-pband--bare .uikit-pband__media::after { display: none; }
+  /* caption, bottom right (Figma 09) */
+  .uikit.uikit-pband .uikit-pband__caption { position: absolute; right: 24px; bottom: 18px; z-index: 1; margin: 0; font-family: var(--uk-font-body); font-size: 12px; line-height: 1.3; color: var(--uk-white); text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  /* centred copy (Figma 11) */
+  .uikit-pband--center { justify-content: center; text-align: center; }
+  .uikit-pband--center .uikit-pband__media::after { background: rgba(28,36,39, var(--pband-wash, .35)); }
+  .uikit-pband--center .uikit-pband__copy { margin-inline: auto; justify-items: center; max-width: 720px; }
+  .uikit-pband--center .uikit-pband__text { margin-inline: auto; }
+  /* newsletter */
+  .uikit-pband__form-wrap { width: 100%; max-width: 560px; display: grid; gap: 10px; }
+  .uikit-pband__form { display: flex; flex-wrap: wrap; width: 100%; }
+  .uikit.uikit-pband .uikit-pband__input { flex: 1 1 220px; min-width: 0; height: 52px; margin: 0; padding: 0 20px; border: 0; border-radius: 6px 0 0 6px; background: var(--uk-white); color: var(--uk-heading); font: 400 15px/1.2 var(--uk-font-body); }
+  .uikit.uikit-pband .uikit-pband__submit { flex: 0 0 auto; height: 52px; border-radius: 0 6px 6px 0; background: #d4a157; border-color: #d4a157; gap: 10px; }
+  .uikit.uikit-pband .uikit-pband__submit:hover { background: var(--uk-gold); }
+  .uikit.uikit-pband .uikit-pband__msg { flex-basis: 100%; margin: 8px 0 0; font-size: 14px; color: var(--uk-white); }
+  .uikit-pband__fine, .uikit-pband__fine p { margin: 0; font-family: var(--uk-font-body); font-size: 12px; line-height: 1.4; color: var(--uk-white); opacity: .85; }
+  .uikit-pband__fine a { color: inherit; text-decoration: underline; }
+  .uikit-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (min-width: 990px) {
+    .uikit-pband--chips .uikit-pband__inner { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); column-gap: 64px; padding-block: 96px 32px; }
+    .uikit-pband__chips { justify-content: flex-start; max-width: 560px; justify-self: end; }
+    .uikit-pband__foot { grid-column: 1 / -1; margin-top: 24px; }
+  }
+  @media (max-width: 989px) {
+    .uikit-pband { align-items: flex-end; }
+    .uikit-pband__media::after { background: linear-gradient(180deg, rgba(28,36,39, calc(var(--pband-wash, .55) * .3)) 0%, rgba(28,36,39, var(--pband-wash, .55)) 60%, rgba(28,36,39, calc(var(--pband-wash, .55) + .2)) 100%); }
+    .uikit-pband__inner { padding-block: 220px 28px; gap: 24px; }
+    .uikit-pband__copy { gap: 16px; }
+    .uikit-pband__media img { object-position: var(--pband-pos-m, 50% 50%); }
+    .uikit-pband--bare { min-height: min(var(--pband-min, 560px), 92vw); }
+    .uikit-pband--center { align-items: center; }
+    .uikit-pband--center .uikit-pband__inner { padding-block: 56px; }
+    .uikit-pband--center .uikit-pband__media::after { background: rgba(28,36,39, calc(var(--pband-wash, .35) + .1)); }
+    .uikit.uikit-pband .uikit-pband__caption { right: 16px; bottom: 12px; }
+  }
+  @media (max-width: 559px) {
+    .uikit.uikit-pband .uikit-pband__input { flex-basis: 100%; border-radius: 6px; }
+    .uikit.uikit-pband .uikit-pband__submit { flex-basis: 100%; margin-top: 8px; border-radius: 6px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "UI kit — photo band",
+  "tag": "section",
+  "class": "section-uikit-photo-band",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile)" },
+    { "type": "text", "id": "image_asset", "label": "Theme asset image", "info": "Used when no image is picked: a file name in the theme's assets, e.g. dersu-hero.jpg." },
+    { "type": "text", "id": "image_asset_mobile", "label": "Theme asset image (mobile)" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "text", "id": "object_position_mobile", "label": "Mobile focal point", "info": "CSS object-position for the phone crop, e.g. 65% 50%. Blank centres." },
+    { "type": "select", "id": "align", "label": "Copy alignment", "default": "left", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "center", "label": "Centre" }
+    ]},
+    { "type": "range", "id": "min_height", "label": "Minimum height (desktop)", "min": 420, "max": 760, "step": 20, "unit": "px", "default": 560 },
+    { "type": "range", "id": "wash", "label": "Dark wash strength", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 55 },
+    { "type": "select", "id": "heading_tag", "label": "Heading level", "default": "h2", "options": [
+      { "value": "h1", "label": "H1 (page hero)" },
+      { "value": "h2", "label": "H2" }
+    ]},
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "richtext", "id": "footnote", "label": "Footnote" },
+    { "type": "text", "id": "caption", "label": "Photo caption", "info": "Small white line, bottom right." },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "info": "Letters, numbers and hyphens. Link to it with #your-id." }
+  ],
+  "blocks": [
+    { "type": "results", "name": "Lab results (product)", "limit": 1, "settings": [
+      { "type": "product", "id": "product", "label": "Product", "info": "Numbers come from the nutrition_by_sku shop metafield for this product's first SKU." },
+      { "type": "text", "id": "label", "label": "Product name in the caption", "info": "Product name, not farm name (claims guide §4.E), e.g. Our King Salmon." },
+      { "type": "checkbox", "id": "show_epa_dha", "label": "EPA+DHA", "default": true },
+      { "type": "checkbox", "id": "show_protein", "label": "Protein", "default": true },
+      { "type": "checkbox", "id": "show_vitamin_d", "label": "Vitamin D (% DV on 20 mcg)", "default": true },
+      { "type": "checkbox", "id": "show_selenium", "label": "Selenium", "default": false }
+    ]},
+    { "type": "chip", "name": "Claim chip", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "info": "Approved claims-guide wording only, kept whole." },
+      { "type": "text", "id": "text", "label": "Second line" }
+    ]},
+    { "type": "newsletter", "name": "Email sign-up", "limit": 1, "settings": [
+      { "type": "text", "id": "placeholder", "label": "Field placeholder", "default": "Email address" },
+      { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign up" },
+      { "type": "text", "id": "tags", "label": "Customer tags", "default": "newsletter", "info": "Comma-separated; Klaviyo picks them up as profile tags." },
+      { "type": "text", "id": "success", "label": "Success message", "default": "Thanks for signing up." },
+      { "type": "richtext", "id": "fine_print", "label": "Fine print" }
+    ]}
+  ],
+  "presets": [{ "name": "UI kit — photo band" }]
+}
+{% endschema %}

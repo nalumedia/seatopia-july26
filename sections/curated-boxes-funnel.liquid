@@ -46,6 +46,7 @@
   assign funnel_url = section.settings.funnel_url | default: '/pages/curated-boxes'
 -%}
 
+{%- comment -%} T-064: page.lp-dersu carries its own curated-box module, so the footer entry copy is skipped there only. {%- endcomment -%}
 {%- liquid
   assign skip_entry = false
   if entry
@@ -54,6 +55,9 @@
       assign skip_entry = true
     endif
     if section.settings.hide_on_articles and request.page_type == 'article'
+      assign skip_entry = true
+    endif
+    if template.suffix == 'lp-dersu'
       assign skip_entry = true
     endif
   endif

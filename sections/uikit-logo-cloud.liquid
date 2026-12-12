@@ -1,6 +1,6 @@
 {%- comment -%} UI kit — logo cloud / featured in. Figma node 47:419 {%- endcomment -%}
 
-<div class="uikit uikit-section uikit-section--tight">
+<div class="uikit uikit-section uikit-section--tight" style="--logo-h: {{ section.settings.logo_height | default: 28 }}px;{% if section.settings.white_background %} background: var(--uk-white);{% endif %}">
   <div class="uikit-container uikit-stack uikit-stack--center uikit-logos">
     {%- if section.settings.heading != blank -%}
       <p class="uikit-overline">{{ section.settings.heading }}</p>
@@ -22,8 +22,8 @@
 <style>
   .uikit-logos { gap: 32px; }
   .uikit-logos__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px; list-style: none; margin: 0; padding: 0; }
-  .uikit-logos__item img { max-height: 28px; width: auto; opacity: .7; }
-  @media (max-width: 749px) { .uikit-logos__row { gap: 28px; } .uikit-logos__item img { max-height: 20px; } }
+  .uikit-logos__item img { max-height: var(--logo-h, 28px); width: auto; opacity: .7; mix-blend-mode: multiply; }
+  @media (max-width: 749px) { .uikit-logos__row { gap: 28px; } .uikit-logos__item img { max-height: calc(var(--logo-h, 28px) * .72); } }
 </style>
 
 {% schema %}
@@ -31,7 +31,9 @@
   "name": "UI kit — logo cloud",
   "tag": "section",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Eyebrow", "default": "Featured In" }
+    { "type": "text", "id": "heading", "label": "Eyebrow", "default": "Featured In" },
+    { "type": "range", "id": "logo_height", "label": "Logo height (desktop)", "min": 20, "max": 120, "step": 4, "unit": "px", "default": 28, "info": "Square logo files with padding need more height. Mobile is 72%." },
+    { "type": "checkbox", "id": "white_background", "label": "White background", "default": false }
   ],
   "blocks": [
     { "type": "logo", "name": "Logo", "settings": [
