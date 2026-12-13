@@ -81,6 +81,7 @@
     {%- if page_description -%}
       <meta name="description" content="{{ page_description | escape }}">
     {%- endif -%}
+    {%- if request.page_type == 'index' -%}{%- render 'seo-organization' -%}{%- endif -%}
 
     {%- liquid
       render 'social-meta-tags'

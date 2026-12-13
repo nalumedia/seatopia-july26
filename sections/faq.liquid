@@ -225,7 +225,7 @@
         {%- for block in question_blocks -%}
           {
             "@type": "Question",
-            "name": {{ block.settings.title | json }},
+            "name": {{ block.settings.title | strip_html | strip | json }},
             "acceptedAnswer": {
               "@type": "Answer",
               "text": {{ block.settings.text | json }}

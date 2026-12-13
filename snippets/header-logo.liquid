@@ -14,12 +14,12 @@
 -%}
 
 {%- comment -%}
-  The logo is the homepage <h1> on the default template. T-039: the mobile-box-row homepage challenger renders it as
-  a <div> instead so the hero heading is the page's only <h1>.
+  The logo is never an <h1>: every homepage template has its own hero <h1>, and a logo <h1> made two (SEO pass,
+  2026-12-13). Exception: index.curated-funnel has no hero <h1>, so the logo keeps it there. T-039 first did this for the mobile-box-row challenger only.
 {%- endcomment -%}
 {%- liquid
   assign logo_is_h1 = false
-  if request.page_type == 'index' and template.suffix != 'mobile-box-row'
+  if request.page_type == 'index' and template.suffix == 'curated-funnel'
     assign logo_is_h1 = true
   endif
 -%}

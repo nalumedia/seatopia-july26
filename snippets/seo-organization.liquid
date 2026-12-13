@@ -1,0 +1,47 @@
+{%- comment -%}
+  SEO pass 2026-12-13: Organization + WebSite structured data, homepage only. Nothing here is a claim: name, URL,
+  logo and the social profiles from theme settings. The SearchAction points at the store's own /search page.
+{%- endcomment -%}
+{%- liquid
+  assign same_as = ''
+  assign socials = 'facebook,instagram,linkedin,pinterest,tiktok,twitter,youtube' | split: ','
+  for s in socials
+    assign key = 'social_' | append: s | append: '_link'
+    assign link = settings[key]
+    if link != blank
+      assign same_as = same_as | append: '|' | append: link
+    endif
+  endfor
+  assign same_as = same_as | remove_first: '|' | split: '|'
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": {{ shop.url | append: '/#organization' | json }},
+        "name": {{ shop.name | json }},
+        "url": {{ shop.url | json }}
+        {%- if settings.logo != blank -%},
+        "logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }}
+        {%- endif -%}
+        {%- if same_as.size > 0 -%},
+        "sameAs": {{ same_as | json }}
+        {%- endif %}
+      },
+      {
+        "@type": "WebSite",
+        "@id": {{ shop.url | append: '/#website' | json }},
+        "name": {{ shop.name | json }},
+        "url": {{ shop.url | json }},
+        "publisher": { "@id": {{ shop.url | append: '/#organization' | json }} },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {{ shop.url | append: routes.search_url | append: '?q={search_term_string}' | json }},
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+  }
+</script>

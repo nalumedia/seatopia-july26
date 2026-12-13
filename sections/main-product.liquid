@@ -1377,8 +1377,34 @@ ul.metafield-single_line_text_field-array {
     </script>
   {%- endif -%}
 
+  {%- comment -%}
+    SEO pass 2026-12-13: Shopify's structured_data has no ratings, so the Judge.me average (reviews.rating /
+    reviews.rating_count metafields) is spliced in as aggregateRating before the object's closing brace. Only when
+    there is at least one review, so no product ever claims a rating it does not have.
+  {%- endcomment -%}
+  {%- liquid
+    assign sd = product | structured_data | strip
+    assign sd_rating = product.metafields.reviews.rating.value
+    assign sd_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
+    assign sd_last = sd | slice: -1
+    if sd_rating != blank and sd_count > 0 and sd_last == '}'
+      assign sd_len = sd.size | minus: 1
+      capture sd_agg
+        echo ',"aggregateRating":{"@type":"AggregateRating","ratingValue":'
+        echo sd_rating.rating | json
+        echo ',"bestRating":'
+        echo sd_rating.scale_max | json
+        echo ',"worstRating":'
+        echo sd_rating.scale_min | json
+        echo ',"ratingCount":'
+        echo sd_count
+        echo '}}'
+      endcapture
+      assign sd = sd | slice: 0, sd_len | append: sd_agg
+    endif
+  -%}
   <script type="application/ld+json">
-    {{- product | structured_data -}}
+    {{- sd -}}
   </script>
 </div>
 

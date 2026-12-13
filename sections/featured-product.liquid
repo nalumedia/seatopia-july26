@@ -1220,9 +1220,12 @@
     </script>
   {%- endif -%}
 
+  {%- comment -%} SEO pass 2026-12-13: no empty ld+json script when the section has no product picked. {%- endcomment -%}
+  {%- if product != blank -%}
   <script type="application/ld+json">
     {{- product | structured_data -}}
   </script>
+  {%- endif -%}
 </div>
 
 {% schema %}
