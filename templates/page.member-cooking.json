@@ -205,6 +205,17 @@
         "cta_link": "https://calendly.com/101-seafood/",
         "tight": true
       }
+    },
+    "fundamentals_link": {
+      "type": "uikit-text-band",
+      "settings": {
+        "eyebrow": "Before your class",
+        "heading": "Read the technique first.",
+        "text": "<p>Every class has a page in Seafood Fundamentals: the method, a short video and the recipes to cook next.</p>",
+        "cta_label": "Open Seafood Fundamentals",
+        "cta_link": "/pages/seafood-fundamentals",
+        "tight": true
+      }
     }
   },
   "order": [
@@ -219,6 +230,7 @@
     "class_sushi",
     "we_teach",
     "team",
+    "fundamentals_link",
     "closing_cta"
   ]
 }
