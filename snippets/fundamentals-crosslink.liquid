@@ -1,0 +1,160 @@
+{%- comment -%}
+  Recipe page -> Seafood Fundamentals hub. Rendered by sections/blog-posts.liquid
+  on article pages, so it appears on every recipe template that has the
+  "more recipes" row (all of them, as of 2026-12-13).
+
+  Shows nothing until a published page with the handle below exists, so this
+  can ship before the hub page does without rendering a dead link.
+
+  The technique is read from the recipe's title first, then its category tags.
+  Slugs must match the technique blocks' "Anchor slug" in
+  templates/page.seafood-fundamentals.json.
+{%- endcomment -%}
+{%- liquid
+  assign hub = pages['seafood-fundamentals']
+  assign fx_show = false
+  if hub != empty and hub.url != blank and article.url contains '/blogs/seafood-recipes/'
+    assign fx_show = true
+  endif
+
+  assign t = article.title | downcase
+  assign tags = article.tags | join: '~' | downcase
+  assign slug = ''
+  assign name = ''
+
+  if t contains 'defrost' or t contains 'thaw'
+    assign slug = 'box'
+    assign name = 'The overnight defrost'
+  elsif t contains 'ceviche' or t contains 'aguachile'
+    assign slug = 'ceviche'
+    assign name = 'Ceviche'
+  elsif t contains 'crudo' or t contains 'carpaccio' or t contains 'tartare'
+    assign slug = 'crudo'
+    assign name = 'Crudo'
+  elsif t contains 'poke'
+    assign slug = 'poke'
+    assign name = 'Poke'
+  elsif t contains 'hand roll' or t contains 'sushi' or t contains 'fresh rolls' or t contains 'summer rolls'
+    assign slug = 'hand-rolls'
+    assign name = 'Hand rolls and sushi night'
+  elsif t contains 'sashimi' or t contains 'chirashi'
+    assign slug = 'sashimi'
+    assign name = 'Sashimi'
+  elsif t contains 'cured' or t contains 'cure ' or t contains 'lox' or t contains 'gravlax'
+    assign slug = 'cure'
+    assign name = 'Cure'
+  elsif t contains 'papillote'
+    assign slug = 'papillote'
+    assign name = 'En papillote'
+  elsif t contains 'poach'
+    assign slug = 'poach'
+    assign name = 'Poach'
+  elsif t contains 'air fr' or t contains 'air-fr'
+    assign slug = 'air-fry'
+    assign name = 'Air fry'
+  elsif t contains 'whole' or t contains 'salt-bake' or t contains 'wellington' or t contains 'butterfl'
+    assign slug = 'whole-fish'
+    assign name = 'Whole fish'
+  elsif t contains 'smoked'
+    assign slug = 'smoked'
+    assign name = 'Smoked fish, no cooking'
+  elsif t contains 'scampi' or t contains 'pan sauce' or t contains 'wine sauce'
+    assign slug = 'pan-sauce'
+    assign name = 'Pan sauce'
+  elsif t contains 'crispy skin' or t contains 'pan-sear' or t contains 'pan sear' or t contains 'seared' or t contains 'pan fr' or t contains 'crispy'
+    assign slug = 'crispy-skin'
+    assign name = 'Crispy skin on parchment'
+  elsif t contains 'miso' or t contains 'broil'
+    assign slug = 'broil'
+    assign name = 'Broil and miso'
+  elsif t contains 'grill'
+    assign slug = 'grill'
+    assign name = 'Grill'
+  elsif t contains 'bake' or t contains 'roast' or t contains 'crusted' or t contains 'glazed'
+    assign slug = 'bake'
+    assign name = 'Bake'
+  elsif tags contains 'sashimi'
+    assign slug = 'crudo'
+    assign name = 'Crudo'
+  elsif tags contains 'curing'
+    assign slug = 'cure'
+    assign name = 'Cure'
+  elsif tags contains 'pan frying'
+    assign slug = 'crispy-skin'
+    assign name = 'Crispy skin on parchment'
+  elsif tags contains 'grilling'
+    assign slug = 'grill'
+    assign name = 'Grill'
+  elsif tags contains 'baking'
+    assign slug = 'bake'
+    assign name = 'Bake'
+  elsif tags contains 'poaching'
+    assign slug = 'poach'
+    assign name = 'Poach'
+  endif
+
+  assign level = ''
+  if t contains 'seafood 101'
+    assign level = '101'
+  elsif t contains 'seafood 201'
+    assign level = '201'
+  elsif t contains 'seafood 301'
+    assign level = '301'
+  elsif tags contains 'seafood 101'
+    assign level = '101'
+  elsif tags contains 'seafood 201'
+    assign level = '201'
+  elsif tags contains 'seafood 301'
+    assign level = '301'
+  endif
+
+  assign target = hub.url
+  if slug == 'box'
+    assign target = hub.url | append: '#box'
+  elsif slug != blank
+    assign target = hub.url | append: '#technique-' | append: slug
+  endif
+-%}
+{%- if fx_show -%}
+<aside class="fx" aria-label="Seafood Fundamentals">
+  <div class="fx__inner">
+    <div class="fx__copy">
+      <p class="fx__eyebrow">{% if level != blank %}Seafood {{ level }} · {% endif %}Seafood Fundamentals</p>
+      {%- if slug != blank -%}
+        {%- if slug == 'box' -%}
+          <p class="fx__title">Defrosted? Pick a technique and a recipe for tomorrow.</p>
+        {%- else -%}
+          <p class="fx__title">New to {{ name | downcase }}? Learn the technique, then come back to this recipe.</p>
+        {%- endif -%}
+      {%- else -%}
+        <p class="fx__title">New to cooking seafood at home? Start with the fundamentals.</p>
+      {%- endif -%}
+    </div>
+    <div class="fx__links">
+      <a class="fx__btn" href="{{ target }}">{% if slug == 'box' %}Your first box, step by step{% elsif slug != blank %}{{ name }}: the technique{% else %}Seafood Fundamentals{% endif %}</a>
+      <a class="fx__link" href="{{ hub.url }}#classes">Book a free 1:1 class</a>
+    </div>
+  </div>
+</aside>
+<style>
+  .fx { max-width: 1200px; margin: 0 auto; padding: 32px 20px 0; }
+  .fx__inner {
+    display: grid; gap: 16px; padding: 22px 24px; border-radius: 16px;
+    background: #f8f6f3; border: 1px solid #e9e9e9; color: #252525;
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .fx__eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6f6f6f; }
+  .fx__title { margin: 6px 0 0; font-family: "Crimson Pro", Georgia, serif; font-weight: 300; font-size: 26px; line-height: 1.1; color: #2e4b59; }
+  .fx__links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .fx__btn {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border-radius: 1000px;
+    background: #2e4b59; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none;
+  }
+  .fx__btn:hover { background: #1c2427; color: #fff; }
+  .fx__link { font-size: 15px; font-weight: 600; color: #2e4b59; text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 750px) {
+    .fx { padding-inline: 40px; }
+    .fx__inner { grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: 24px 32px; }
+  }
+</style>
+{%- endif -%}

@@ -1,0 +1,666 @@
+{
+  "sections": {
+    "hero": {
+      "type": "fundamentals-hero",
+      "blocks": {
+        "hero_1": {
+          "type": "hero",
+          "settings": {
+            "eyebrow": "Cooking Fundamentals",
+            "title": "Seafood Fundamentals",
+            "deck": "<p>Everything our chefs teach in a first class, in one place: how to defrost, slice, sear and plan the week, with the recipes to practise on. Cook ahead of hunger, not in response to it.</p>",
+            "image": "shopify://shop_images/hand_roll_prep_4_of_8.jpg",
+            "chips": "start|Start here\nbox|Your box arrived\ntechniques|Techniques\nlevels|101 · 201 · 301\nclasses|Free 1:1 classes\nwatch|Videos\nguides|Guides\nfaq|Questions"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Your box arrives",
+            "text": "<p>Everything that arrives frozen goes straight into the freezer. Pick tomorrow's fish and move it to the fridge tonight.</p>",
+            "link_label": "The first ten minutes",
+            "link": "#box"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Defrost the night before",
+            "text": "<p>For vacuum-packed fish, remove it from the packaging while still frozen, wrap in paper towels, then thaw it in the refrigerator.</p>",
+            "link_label": "Read the defrost guide",
+            "link": "/blogs/seafood-recipes/best-ways-to-defrost-sushi-grade-seafood-for-sashimi-and-cooking"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Learn one technique",
+            "text": "<p>Slice one sashimi loin, or sear one skin-on fillet on parchment. Start with one and get it right.</p>",
+            "link_label": "Pick a technique",
+            "link": "#techniques"
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Make one recipe",
+            "text": "<p>Every technique links to recipes built on it. Filter by the fish in your box.</p>",
+            "link_label": "Find a recipe",
+            "link": "#techniques"
+          }
+        },
+        "step_6": {
+          "type": "step",
+          "settings": {
+            "title": "Cook it with a chef",
+            "text": "<p>Book a free 1:1 video class and cook alongside a Seatopia chef in your own kitchen.</p>",
+            "link_label": "See the classes",
+            "link": "#classes"
+          }
+        },
+        "day0_7": {
+          "type": "day0",
+          "settings": {
+            "anchor": "box",
+            "eyebrow": "Day 0",
+            "heading": "Your box arrived. Here are the first ten minutes.",
+            "text": "<p>Great seafood is planned a day ahead. Fish defrosted slowly overnight is firm, dry and easy to slice. Thawed in a hurry, it goes soft.</p>",
+            "points": "Freezer first|Everything that arrives frozen goes straight into the freezer, still sealed, until the night before you cook it.\nPantry to the fridge|Pantry items like shoyu, yuzu kosho and ginger go in the fridge.\nPlan two dinners|Decide what you will cook in the next two days, and move tomorrow's fish to the fridge tonight.\nThe overnight defrost|For vacuum-packed fish, remove it from the packaging while still frozen, wrap in paper towels, then thaw it in the refrigerator.\nShort on time|Submerge the sealed pack in a bowl of ice water for 90 to 120 minutes. Pat it dry and keep it in the fridge until you cook.\nScallops and shrimp|Rinse them under cold water in a colander for about a minute, pat dry, cover with a paper towel and finish thawing in the fridge.",
+            "link_label": "Watch the overnight defrost",
+            "link": "https://www.youtube.com/watch?v=BPz-Mj49OWQ"
+          }
+        }
+      },
+      "block_order": [
+        "hero_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "step_6",
+        "day0_7"
+      ],
+      "settings": {
+        "path_eyebrow": "Start here",
+        "path_heading": "From box to dinner in five steps",
+        "path_anchor": "start"
+      }
+    },
+    "techniques": {
+      "type": "fundamentals-techniques",
+      "blocks": {
+        "technique_1": {
+          "type": "technique",
+          "settings": {
+            "name": "Sashimi",
+            "slug": "sashimi",
+            "group": "raw",
+            "level": "101",
+            "method": "<p>Cold fish, a sharp knife, one long pull. Cut about a quarter inch thick, against the grain, and wipe the blade between slices.</p>",
+            "video_id": "hTFXAFPCr9A",
+            "video_label": "Slicing salmon for sashimi",
+            "guide_link": "/pages/seatopia-101#s101-sashimi",
+            "guide_label": "What sashimi-grade means",
+            "recipes": "how-to-slice-yellowtail-sashimi-and-make-a-classic-tamari-citrus-wasabi-sauce|Yellowtail\nquick-easy-sashimi|Yellowtail\nyuzu-cabbage-steelhead-chirashi-bowl|Steelhead"
+          }
+        },
+        "technique_2": {
+          "type": "technique",
+          "settings": {
+            "name": "Crudo",
+            "slug": "crudo",
+            "group": "raw",
+            "level": "201",
+            "method": "<p>Sashimi's Italian cousin: thin slices, a good olive oil, citrus and flaky salt. The fish is the dish, so every layer stays quiet.</p>",
+            "recipes": "vanessas-blood-orange-branzino-crudo|Branzino\nsea-bream-crudo-oro-blanco-finger-lime|Bream\nscallop-crudo-with-poblano-crema-recipe-1|Scallops\nhow-to-make-turbot-crudo-with-heirloom-tomato-and-pickled-shallots|Turbot"
+          }
+        },
+        "technique_3": {
+          "type": "technique",
+          "settings": {
+            "name": "Ceviche",
+            "slug": "ceviche",
+            "group": "raw",
+            "level": "101",
+            "method": "<p>Diced raw fish, lime juice, onion, herbs and salt. Five minutes in the citrus, then straight to the table with tostadas or chips.</p>",
+            "guide_link": "/pages/seatopia-101#s101-ceviche",
+            "guide_label": "Ceviche in the Seatopia 101 guide",
+            "recipes": "simple-ceviche|Yellowtail\npersimmon-passion-fruit-scallop-ceviche|Scallops\nstrawberry-scallop-aguachile|Scallops"
+          }
+        },
+        "technique_4": {
+          "type": "technique",
+          "settings": {
+            "name": "Poke",
+            "slug": "poke",
+            "group": "raw",
+            "level": "101",
+            "method": "<p>Half-inch cubes and a short marinade of shoyu and sesame oil, then rice and whatever crunch is in the fridge.</p>",
+            "video_id": "f6C3423-n-g",
+            "video_label": "Salmon poke 101",
+            "guide_link": "/pages/seatopia-101#s101-poke",
+            "guide_label": "Poke in the Seatopia 101 guide",
+            "recipes": "salmon-poke-101-tamari-ginger-garlic|Salmon\nking-salmon-poke-bowls|Salmon"
+          }
+        },
+        "technique_5": {
+          "type": "technique",
+          "settings": {
+            "name": "Hand rolls and sushi night",
+            "slug": "hand-rolls",
+            "group": "raw",
+            "level": "201",
+            "method": "<p>Seasoned rice, crisp nori, fish and avocado, rolled into a cone at the table. The easiest sushi night there is.</p>",
+            "guide_link": "/pages/seatopia-101#s101-handrolls",
+            "guide_label": "Hand rolls in the Seatopia 101 guide",
+            "recipes": "spicy-salmon-hand-rolls-with-pickled-radish-avocado-cucumber|Salmon\nsushi-date-night|Salmon\nblack-tiger-shrimp-vietnamese-fresh-rolls|Shrimp"
+          }
+        },
+        "technique_6": {
+          "type": "technique",
+          "settings": {
+            "name": "Cure",
+            "slug": "cure",
+            "group": "raw",
+            "level": "201",
+            "method": "<p>Salt and sugar draw out water and firm the flesh over hours or days, so plan ahead. The reward is lox, gravlax and carpaccio at home.</p>",
+            "recipes": "how-to-cure-king-salmon|Salmon\ncitrus-cured-atlantic-salmon-carpaccio|Salmon\nperuvian-chile-scallops-with-trout-pearl|Scallops"
+          }
+        },
+        "technique_7": {
+          "type": "technique",
+          "settings": {
+            "name": "Crispy skin on parchment",
+            "slug": "crispy-skin",
+            "group": "cooked",
+            "level": "101",
+            "method": "<p>Pat the skin dry, lay parchment in the pan, skin side down over medium heat. Press for 30 seconds, then leave it alone until it releases.</p>",
+            "video_id": "QojQs-ZGctg",
+            "video_label": "Crispy skin on parchment",
+            "guide_link": "/pages/seatopia-101#s101-crispy",
+            "guide_label": "Crispy skin in the Seatopia 101 guide",
+            "recipes": "seafood-101-the-secret-to-crispy-skin|Branzino\ncrispy-skin-barramundi-with-shaved-fennel-salad|Barramundi\ncrispy-skin-king-salmon-with-snap-pea-pesto-and-roasted-broccoli|Salmon\nrainbow-trout-honey-garlic-cabbage-miso-broth|Rainbow trout"
+          }
+        },
+        "technique_8": {
+          "type": "technique",
+          "settings": {
+            "name": "Pan sauce",
+            "slug": "pan-sauce",
+            "group": "cooked",
+            "level": "201",
+            "method": "<p>Sear the fish, then keep the pan: wine or stock to lift the browned bits, butter to finish, capers or herbs to brighten.</p>",
+            "recipes": "seared-barramundi-with-white-wine-sauce|Barramundi\nshrimp-scampi-israeli-couscous|Shrimp\nsaffron-butter-shrimp-scampi-charred-radicchio|Shrimp\nscallops-with-romesco-and-marinated-tomatoes|Scallops"
+          }
+        },
+        "technique_9": {
+          "type": "technique",
+          "settings": {
+            "name": "Broil and miso",
+            "slug": "broil",
+            "group": "cooked",
+            "level": "101",
+            "method": "<p>Miso, a little sweetness and a splash of shoyu, brushed on and broiled until it caramelises. Watch the last two minutes.</p>",
+            "guide_link": "/pages/seatopia-101#s101-miso",
+            "guide_label": "The miso marinade in the Seatopia 101 guide",
+            "recipes": "seafood-101-miso-marinade|Barramundi\nbroiled-miso-salmon-bowl-sushi-rice-avocado|Salmon\nquick-easy-broiled-branzino-with-tomatillo-salsa|Branzino"
+          }
+        },
+        "technique_10": {
+          "type": "technique",
+          "settings": {
+            "name": "Bake",
+            "slug": "bake",
+            "group": "cooked",
+            "level": "101",
+            "method": "<p>A hot oven, a sheet pan and a glaze. The most forgiving way to cook fillets for a crowd.</p>",
+            "guide_link": "/pages/fish-cooking-temperature-guide",
+            "guide_label": "Fish cooking temperatures",
+            "recipes": "honey-baked-salmon-lemon-butter-garlic|Salmon\nmaple-orange-glazed-salmon-rosemary-pomegranate|Salmon\npistachio-crusted-atlantic-salmon-pomegranate-relish|Salmon\nbarramundi-with-light-cream-and-tomato-sauce|Barramundi"
+          }
+        },
+        "technique_11": {
+          "type": "technique",
+          "settings": {
+            "name": "Air fry",
+            "slug": "air-fry",
+            "group": "cooked",
+            "level": "101",
+            "method": "<p>Dry the fish, a light coat of oil, and a hot basket. Crisp outside and tender inside in a few minutes.</p>",
+            "recipes": "air-fried-branzino-with-cherry-tomato-basil-salad|Branzino\nair-fryer-steelhead-bites-green-goddess-tzatziki|Steelhead"
+          }
+        },
+        "technique_12": {
+          "type": "technique",
+          "settings": {
+            "name": "Poach",
+            "slug": "poach",
+            "group": "cooked",
+            "level": "201",
+            "method": "<p>Fish slipped into a barely simmering broth stays tender and takes on whatever the liquid carries: bay, miso, ginger or cider.</p>",
+            "recipes": "rainbow-salad-lemon-bay-poached-king-salmon|Salmon\npoached-steelhead-in-a-miso-ginger-broth|Steelhead\napple-cider-poached-steelhead-braised-leeks|Steelhead"
+          }
+        },
+        "technique_13": {
+          "type": "technique",
+          "settings": {
+            "name": "En papillote",
+            "slug": "papillote",
+            "group": "cooked",
+            "level": "201",
+            "method": "<p>Fish, vegetables and aromatics sealed in parchment and baked, so the fish steams in its own juices. Open it at the table.</p>",
+            "recipes": "salmon-en-papillote-with-fennel-broccolini-dill|Salmon\nsteelhead-en-papillote-with-kombu-ginger|Steelhead"
+          }
+        },
+        "technique_14": {
+          "type": "technique",
+          "settings": {
+            "name": "Grill",
+            "slug": "grill",
+            "group": "cooked",
+            "level": "101",
+            "method": "<p>Oil the grates and the fish, start skin side down, and turn once.</p>",
+            "recipes": "grilled-ora-king-salmon-charred-corn-salsa|Salmon\nfrench-nicoise-steelhead-salad|Steelhead\ngrilled-branzino-with-heirloom-summer-salad|Branzino"
+          }
+        },
+        "technique_15": {
+          "type": "technique",
+          "settings": {
+            "name": "Whole fish",
+            "slug": "whole-fish",
+            "group": "cooked",
+            "level": "301",
+            "method": "<p>A whole fish asks for a little more nerve and repays it: salt-baked, roasted, or butterflied and broiled.</p>",
+            "recipes": "whole-roasted-trout-blistered-grapes-potatoes|Rainbow trout\nhow-to-salt-bake-rainbow-trout-whole-fish-recipe|Rainbow trout\nbroiled-butterfly-rainbow-trout|Rainbow trout"
+          }
+        },
+        "technique_16": {
+          "type": "technique",
+          "settings": {
+            "name": "Smoked fish, no cooking",
+            "slug": "smoked",
+            "group": "ready",
+            "level": "101",
+            "method": "<p>Smoked fish needs no cooking at all. Move a pack from freezer to fridge each night and breakfast is ready in minutes.</p>",
+            "recipes": "smoked-trout-tostadas-avocado-lime-crema|Smoked trout\nsmoked-trout-crispy-potato-breakfast-skillet|Smoked trout\nsmoked-steelhead-whipped-cream-cheese-bowl|Smoked steelhead\nsea-cuterie-board|Smoked steelhead"
+          }
+        }
+      },
+      "block_order": [
+        "technique_1",
+        "technique_2",
+        "technique_3",
+        "technique_4",
+        "technique_5",
+        "technique_6",
+        "technique_7",
+        "technique_8",
+        "technique_9",
+        "technique_10",
+        "technique_11",
+        "technique_12",
+        "technique_13",
+        "technique_14",
+        "technique_15",
+        "technique_16"
+      ],
+      "settings": {
+        "anchor": "techniques",
+        "eyebrow": "Techniques",
+        "heading": "One technique at a time",
+        "intro": "<p>Each technique is one method, with the video that shows it and the recipes built on it. Pick the fish in your box to see only its recipes.</p>",
+        "filter_label": "What's in your box?",
+        "raw_label": "Raw",
+        "cooked_label": "Cooked",
+        "ready_label": "Ready to eat",
+        "blog": "seafood-recipes",
+        "footer_label": "Browse every recipe",
+        "footer_link": "/blogs/seafood-recipes"
+      }
+    },
+    "ladder": {
+      "type": "fundamentals-ladder",
+      "blocks": {
+        "level_1": {
+          "type": "level",
+          "settings": {
+            "code": "101",
+            "name": "One technique, one fish",
+            "definition": "<p>One method, one protein and pantry seasoning, with no sauce that needs its own method. These teach handling as much as cooking.</p>",
+            "test": "Could you make it tonight with your first box and three pans?"
+          }
+        },
+        "level_2": {
+          "type": "level",
+          "settings": {
+            "code": "201",
+            "name": "A technique plus one more thing",
+            "definition": "<p>A technique plus a composed element: a pan sauce, a cure, a marinade with timing, a plated raw dish, or a bowl with three parts.</p>",
+            "test": "Does it need a second method or a timing plan?"
+          }
+        },
+        "level_3": {
+          "type": "level",
+          "settings": {
+            "code": "301",
+            "name": "Whole fish and long builds",
+            "definition": "<p>Whole fish, cures or smoking over days, pastry, or a dinner-party build.</p>",
+            "test": "Does it need a whole fish, a cure longer than a day, or a knife skill beyond slicing?"
+          }
+        },
+        "class_4": {
+          "type": "class",
+          "settings": {
+            "level": "101",
+            "name": "Handling, Defrosting & Cooking Basics",
+            "length": "30 min",
+            "outcome": "<p>What to do when your box arrives: storing, the overnight defrost, and slicing your first piece of sashimi.</p>",
+            "technique_slug": "sashimi",
+            "link": "https://calendly.com/101-seafood/defrostingbasicis",
+            "cta_label": "Book the basics"
+          }
+        },
+        "class_5": {
+          "type": "class",
+          "settings": {
+            "level": "101",
+            "name": "Perfect Crispy Skin Pan Fry",
+            "length": "30 min",
+            "outcome": "<p>Skin-on fish that releases cleanly from the pan, using parchment and patience.</p>",
+            "technique_slug": "crispy-skin",
+            "link": "https://calendly.com/101-seafood/perfectcrispyskin",
+            "cta_label": "Book crispy skin"
+          }
+        },
+        "class_6": {
+          "type": "class",
+          "settings": {
+            "level": "101",
+            "name": "Miso Marinades",
+            "length": "30 min",
+            "outcome": "<p>A miso glaze brushed on and broiled to a caramelised crust.</p>",
+            "technique_slug": "broil",
+            "link": "https://calendly.com/101-seafood/misomarinades",
+            "cta_label": "Book miso marinades"
+          }
+        },
+        "class_7": {
+          "type": "class",
+          "settings": {
+            "level": "201",
+            "name": "Poke Bowls with Tamari, Ginger & Garlic",
+            "length": "45 min",
+            "outcome": "<p>Cube, marinate and build a poke bowl from what is in your fridge.</p>",
+            "technique_slug": "poke",
+            "link": "https://calendly.com/101-seafood/poke",
+            "cta_label": "Book poke"
+          }
+        },
+        "class_8": {
+          "type": "class",
+          "settings": {
+            "level": "201",
+            "name": "Ceviche with Citrus & Herbs",
+            "length": "45 min",
+            "outcome": "<p>Dice, cure in citrus for five minutes, and serve.</p>",
+            "technique_slug": "ceviche",
+            "link": "https://calendly.com/101-seafood/ceviche-class",
+            "cta_label": "Book ceviche"
+          }
+        },
+        "class_9": {
+          "type": "class",
+          "settings": {
+            "level": "201",
+            "name": "Hand Rolls at Home",
+            "length": "45 min",
+            "outcome": "<p>Season sushi rice and roll temaki at the table.</p>",
+            "technique_slug": "hand-rolls",
+            "link": "https://calendly.com/101-seafood/hand-roll-class",
+            "cta_label": "Book hand rolls"
+          }
+        }
+      },
+      "block_order": [
+        "level_1",
+        "level_2",
+        "level_3",
+        "class_4",
+        "class_5",
+        "class_6",
+        "class_7",
+        "class_8",
+        "class_9"
+      ],
+      "settings": {
+        "levels_anchor": "levels",
+        "levels_eyebrow": "101 · 201 · 301",
+        "levels_heading": "What the numbers mean",
+        "levels_intro": "<p>Recipes on our blog carry a level. Here is what each one asks of you, so you can pick tonight's dinner by how much time you have.</p>",
+        "classes_anchor": "classes",
+        "classes_eyebrow": "Learn it live",
+        "classes_heading": "Free 1:1 classes with a Seatopia chef",
+        "classes_intro": "<p>Book a video class and cook alongside a member of our culinary team in your own kitchen. Move the fish from freezer to fridge the night before, and have a sharp knife, a cutting board and a pan ready.</p>",
+        "team_label": "Meet the culinary team",
+        "team_link": "/pages/seatopia-member-cooking-classes"
+      }
+    },
+    "library": {
+      "type": "fundamentals-library",
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "youtube_id": "BPz-Mj49OWQ",
+            "title": "The overnight defrost",
+            "caption": "Why slow is fast for sashimi-grade fish."
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "youtube_id": "AmlgAPvgwj8",
+            "title": "Defrosting scallops",
+            "caption": "A chef's tip for scallops."
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "youtube_id": "hTFXAFPCr9A",
+            "title": "Slicing salmon for sashimi",
+            "caption": "One long pull, no sawing."
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "youtube_id": "M-NP4JruDXA",
+            "title": "Slicing yellowtail sashimi",
+            "caption": "Against the grain, a quarter inch thick."
+          }
+        },
+        "video_5": {
+          "type": "video",
+          "settings": {
+            "youtube_id": "QojQs-ZGctg",
+            "title": "Crispy skin on parchment",
+            "caption": "Barramundi with shaved fennel salad."
+          }
+        },
+        "video_6": {
+          "type": "video",
+          "settings": {
+            "youtube_id": "f6C3423-n-g",
+            "title": "Salmon poke 101",
+            "caption": "Tamari, ginger and garlic."
+          }
+        },
+        "video_7": {
+          "type": "video",
+          "settings": {
+            "youtube_id": "MXRo0DU6fvY",
+            "title": "Inside a live class",
+            "caption": "Sashimi with king salmon, yellowtail and scallops."
+          }
+        },
+        "guide_8": {
+          "type": "guide",
+          "settings": {
+            "title": "Seatopia 101",
+            "text": "Six foundational techniques, each ready in 30 minutes or less, with a free e-book to keep.",
+            "link": "/pages/seatopia-101",
+            "image": "shopify://shop_images/king-salmon-poke.jpg"
+          }
+        },
+        "guide_9": {
+          "type": "guide",
+          "settings": {
+            "title": "Fish cooking temperatures",
+            "text": "Internal temperatures, doneness cues, and when to take the fish off the heat.",
+            "link": "/pages/fish-cooking-temperature-guide",
+            "image": "shopify://shop_images/Grilled_Ora_6.png"
+          }
+        },
+        "guide_10": {
+          "type": "guide",
+          "settings": {
+            "title": "Member cooking classes",
+            "text": "Meet the Seatopia culinary team and see every class.",
+            "link": "/pages/seatopia-member-cooking-classes",
+            "image": "shopify://shop_images/James_Cook_ing.jpg"
+          }
+        },
+        "guide_11": {
+          "type": "guide",
+          "settings": {
+            "title": "The Seatopia Reset",
+            "text": "A kitchen guide to putting more seafood on the table at home.",
+            "link": "/pages/seatopia-reset-guide",
+            "image": "shopify://shop_images/eudemonia-kitchen-family.jpg"
+          }
+        },
+        "guide_12": {
+          "type": "guide",
+          "settings": {
+            "title": "Omegamaxxing",
+            "text": "A practical guide to getting more omega-3s from your food.",
+            "link": "/pages/omegamaxxing",
+            "image": "shopify://shop_images/omegamaxxing-11-salmon-fillets.jpg"
+          }
+        },
+        "guide_13": {
+          "type": "guide",
+          "settings": {
+            "title": "Mercury & Sushi",
+            "text": "A guide for raw-fish lovers: what mercury is, and what we test for.",
+            "link": "/pages/mercury-detox-guide-for-sushi-lovers",
+            "image": "shopify://shop_images/hyman-uikit-hand-roll-hero.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6",
+        "video_7",
+        "guide_8",
+        "guide_9",
+        "guide_10",
+        "guide_11",
+        "guide_12",
+        "guide_13"
+      ],
+      "settings": {
+        "watch_anchor": "watch",
+        "watch_eyebrow": "Watch",
+        "watch_heading": "See it done first",
+        "guides_anchor": "guides",
+        "guides_eyebrow": "Guides",
+        "guides_heading": "Go deeper"
+      }
+    },
+    "faq": {
+      "type": "uikit-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Is this sashimi grade?",
+            "answer": "<p>There is no official or regulated definition of “sashimi-grade” or “sushi-grade” fish in the United States. Sellers use the terms to signal that fish is safe to eat raw, but they are not a certification or a legal standard. So here is ours.</p><p>All of our seafood is vacuum sealed and blast frozen to -10 °F at peak freshness, which preserves taste, texture and colour, and is processed in an accredited facility. It is lab tested for mercury and microplastics. Farmed fish raised on formulated feed are exempt from the FDA Food Code's parasite-freezing rule, and we blast-freeze at harvest anyway. That is what sashimi-grade means to us.</p><p>There is always some risk in eating anything raw or undercooked. If you are concerned or particularly sensitive, consult your doctor. The FDA conservatively suggests cooking to an internal temperature of 145 °F.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How should I defrost my fish?",
+            "answer": "<p>Plan a day ahead. For vacuum-packed fish, remove it from the packaging while still frozen, wrap in paper towels, then thaw it in the refrigerator. Swap the towel in the morning if it looks damp.</p><p>Short on time? Submerge the sealed pack in a bowl of ice water for 90 to 120 minutes, then pat it dry and keep it in the fridge until you cook.</p><p>Scallops and shrimp: rinse them under cold water in a colander for about a minute, pat dry, cover with a paper towel and finish thawing in the fridge.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Will it taste fishy?",
+            "answer": "<p>Fishy fish has a fix. Ours is blast-frozen to -10°F at harvest and vacuum sealed. Defrost it overnight, pat it dry, and keep it cold until you slice or cook it.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "How is your seafood tested?",
+            "answer": "<p>Every supplier is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "What about histamines?",
+            "answer": "<p>Histamines are naturally occurring compounds that can be a problem for people with histamine intolerance. When fish is stored at warmer temperatures, bacteria convert histidine into histamine.</p><p>To reduce that risk, Seatopia works only with farms and processing facilities that follow strict temperature control and freshness protocols, from harvest through packaging to delivery. <strong>We do not currently lab test for histamines ourselves</strong>, and it is on the list we are considering for future testing.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "What do I need for a 1:1 class?",
+            "answer": "<p>A sharp knife, a cutting board, paper towels and a pan, plus the fish you plan to cook, moved from freezer to fridge the night before.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "heading": "Questions, answered",
+        "anchor": "faq",
+        "faq_schema": true,
+        "footnote": "<p>Eating raw or undercooked seafood may increase your risk of foodborne illness. The FDA conservatively suggests cooking to an internal temperature of 145 °F.</p>"
+      }
+    },
+    "closing": {
+      "type": "uikit-text-band",
+      "settings": {
+        "eyebrow": "Ready when you are",
+        "heading": "Start with one fish and one technique.",
+        "text": "<p>Defrost tonight, cook tomorrow. If you want a hand, a Seatopia chef will cook it with you.</p>",
+        "cta_label": "Book a free 1:1 class",
+        "cta_link": "https://calendly.com/101-seafood/defrostingbasicis"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "techniques",
+    "ladder",
+    "library",
+    "faq",
+    "closing"
+  ]
+}

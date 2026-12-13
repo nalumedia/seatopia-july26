@@ -1,0 +1,254 @@
+{%- comment -%}
+  Seafood Fundamentals hub: the technique library. Each technique block is one
+  row of the technique x species matrix (hub plan §5): a level, a one-line method,
+  an optional video, an optional guide chapter, and the recipes built on it.
+
+  Recipes are a textarea, one per line: article-handle|Species
+  The article is looked up in the blog set below; a handle that does not resolve
+  (unpublished or renamed) is skipped, so a missing recipe never renders a dead link.
+  The species filter is built from the species named in those lines.
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign blog_handle = section.settings.blog | default: 'seafood-recipes'
+  assign species_all = ''
+  for block in section.blocks
+    assign lines = block.settings.recipes | newline_to_br | split: '<br />'
+    for line in lines
+      assign parts = line | strip | split: '|'
+      if parts.size == 2
+        assign sp = parts[1] | strip
+        assign species_all = species_all | append: sp | append: '~'
+      endif
+    endfor
+  endfor
+  assign species_list = species_all | split: '~' | uniq | sort_natural
+  assign groups = 'raw,cooked,ready' | split: ','
+-%}
+
+<section class="uikit uikit-section ft" id="{{ section.settings.anchor | default: 'techniques' }}" data-ft>
+  <div class="uikit-container">
+    <div class="ft-head">
+      {%- if section.settings.eyebrow != blank -%}<p class="uikit-overline">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="uikit-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.intro != blank -%}<div class="uikit-body-m uikit-prose ft-intro">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+
+    {%- if species_list.size > 1 -%}
+      <div class="ft-filter" role="group" aria-label="{{ section.settings.filter_label | escape }}">
+        <span class="uikit-label-s ft-filter__label">{{ section.settings.filter_label }}</span>
+        <button type="button" class="ft-pill is-active" data-species="all" aria-pressed="true">All fish</button>
+        {%- for sp in species_list -%}
+          <button type="button" class="ft-pill" data-species="{{ sp | handleize }}" aria-pressed="false">{{ sp }}</button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <nav class="ft-index" aria-label="Techniques">
+      {%- for block in section.blocks -%}
+        <a href="#technique-{{ block.settings.slug | default: block.settings.name | handleize }}">{{ block.settings.name }}</a>
+      {%- endfor -%}
+    </nav>
+
+    {%- for g in groups -%}
+      {%- assign in_group_count = 0 -%}
+      {%- for b in section.blocks -%}{%- if b.settings.group == g -%}{%- assign in_group_count = in_group_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      {%- if in_group_count == 0 -%}{%- continue -%}{%- endif -%}
+      {%- case g -%}
+        {%- when 'raw' -%}{%- assign g_label = section.settings.raw_label -%}
+        {%- when 'cooked' -%}{%- assign g_label = section.settings.cooked_label -%}
+        {%- else -%}{%- assign g_label = section.settings.ready_label -%}
+      {%- endcase -%}
+      <h3 class="ft-group">{{ g_label }}</h3>
+      <div class="ft-grid">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.group != g -%}{%- continue -%}{%- endif -%}
+          {%- assign slug = block.settings.slug | default: block.settings.name | handleize -%}
+          <article class="ft-card" id="technique-{{ slug }}" {{ block.shopify_attributes }}>
+            <div class="ft-card__top">
+              <span class="ft-level ft-level--{{ block.settings.level }}">Seafood {{ block.settings.level }}</span>
+              <h4 class="ft-card__name">{{ block.settings.name }}</h4>
+              {%- if block.settings.method != blank -%}<div class="uikit-body-s ft-card__method">{{ block.settings.method }}</div>{%- endif -%}
+            </div>
+
+            {%- if block.settings.video_id != blank or block.settings.guide_link != blank -%}
+              <div class="ft-card__learn">
+                {%- if block.settings.video_id != blank -%}
+                  <a class="ft-video" href="https://www.youtube.com/watch?v={{ block.settings.video_id }}" target="_blank" rel="noopener">
+                    <img src="https://i.ytimg.com/vi/{{ block.settings.video_id }}/mqdefault.jpg" alt="" width="96" height="54" loading="lazy">
+                    <span>{{ block.settings.video_label | default: 'Watch the technique' }}</span>
+                  </a>
+                {%- endif -%}
+                {%- if block.settings.guide_link != blank -%}
+                  <a class="fh-arrow ft-guide" href="{{ block.settings.guide_link }}">{{ block.settings.guide_label | default: 'Read the guide' }}</a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
+            {%- assign lines = block.settings.recipes | newline_to_br | split: '<br />' -%}
+            <ul class="ft-recipes">
+              {%- for line in lines -%}
+                {%- assign parts = line | strip | split: '|' -%}
+                {%- if parts.size != 2 -%}{%- continue -%}{%- endif -%}
+                {%- assign handle = parts[0] | strip -%}
+                {%- assign key = blog_handle | append: '/' | append: handle -%}
+                {%- assign a = articles[key] -%}
+                {%- if a == blank or a.url == blank -%}{%- continue -%}{%- endif -%}
+                {%- liquid
+                  assign title = a.title | remove: 'Seafood 101:' | remove: 'Seafood 201:' | remove: 'Seafood 301:' | remove: '| Seatopia' | strip
+                  assign title_end = title | slice: -1
+                  if title_end == ':'
+                    assign title = title | remove_last: ':'
+                  endif
+                  assign sp = parts[1] | strip
+                -%}
+                <li class="ft-recipe" data-species="{{ sp | handleize }}">
+                  <a href="{{ a.url }}">
+                    {%- if a.image -%}
+                      {{ a.image | image_url: width: 160, height: 160, crop: 'center' | image_tag: loading: 'lazy', alt: '', width: 64, height: 64 }}
+                    {%- else -%}
+                      <span class="ft-recipe__ph" aria-hidden="true"></span>
+                    {%- endif -%}
+                    <span class="ft-recipe__txt">
+                      <span class="ft-recipe__title">{{ title }}</span>
+                      <span class="ft-recipe__sp">{{ sp }}</span>
+                    </span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+            <p class="uikit-body-s ft-none" hidden>No recipe for this fish yet. Try another technique.</p>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+
+    {%- if section.settings.footer_label != blank -%}
+      <p class="ft-foot"><a class="uikit-btn uikit-btn--secondary" href="{{ section.settings.footer_link | default: '/blogs/seafood-recipes' }}">{{ section.settings.footer_label }}</a></p>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    if (!root || !root.hasAttribute('data-ft')) return;
+    var pills = root.querySelectorAll('.ft-pill');
+    function apply(sp) {
+      pills.forEach(function (p) {
+        var on = p.getAttribute('data-species') === sp;
+        p.classList.toggle('is-active', on);
+        p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      root.querySelectorAll('.ft-card').forEach(function (card) {
+        var shown = 0;
+        card.querySelectorAll('.ft-recipe').forEach(function (li) {
+          var ok = sp === 'all' || li.getAttribute('data-species') === sp;
+          li.hidden = !ok;
+          if (ok) shown++;
+        });
+        var none = card.querySelector('.ft-none');
+        if (none) none.hidden = shown > 0 || card.querySelectorAll('.ft-recipe').length === 0;
+        card.classList.toggle('is-dim', sp !== 'all' && shown === 0);
+      });
+    }
+    pills.forEach(function (p) {
+      p.addEventListener('click', function () { apply(p.getAttribute('data-species')); });
+    });
+  })();
+</script>
+
+<style>
+  .ft [id] { scroll-margin-top: 96px; }
+  .ft-head { display: grid; gap: 12px; max-width: 760px; margin-bottom: 28px; }
+  .ft-intro { color: var(--uk-heading); }
+  .ft-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .ft-filter__label { color: var(--uk-muted); margin-right: 4px; }
+  .ft-pill {
+    min-height: 36px; padding: 6px 14px; border-radius: var(--uk-radius-pill);
+    border: 1px solid var(--uk-gray-3); background: var(--uk-white); color: var(--uk-heading);
+    font: 600 14px/1 var(--uk-font-body); cursor: pointer;
+  }
+  .ft-pill.is-active { background: var(--uk-heading); border-color: var(--uk-heading); color: var(--uk-white); }
+  .ft-index { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 14px 0 4px; border-top: 1px solid var(--uk-rule); margin-bottom: 8px; }
+  .ft-index a { font-size: 14px; color: var(--uk-heading); text-decoration: none; }
+  .ft-index a:hover { text-decoration: underline; }
+  .uikit .ft-group { font-family: var(--uk-font-body); font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--uk-muted); margin: 32px 0 12px; }
+  .ft-grid { display: grid; gap: 16px; }
+  .ft-card {
+    display: grid; gap: 16px; align-content: start; padding: 22px;
+    background: var(--uk-white); border-radius: var(--uk-radius-card); transition: opacity 0.2s ease;
+  }
+  .ft-card.is-dim { opacity: 0.45; }
+  .ft-card__top { display: grid; gap: 8px; }
+  .uikit .ft-card__name { font-family: var(--uk-font-heading); font-weight: 300; font-size: 30px; line-height: 1; color: var(--uk-heading); margin: 0; }
+  .ft-card__method p { margin: 0; }
+  .ft-level { justify-self: start; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--uk-radius-pill); }
+  .ft-level--101 { background: #e8f1ec; color: #2f5a44; }
+  .ft-level--201 { background: #f3ead9; color: #7a5a24; }
+  .ft-level--301 { background: #e4eaee; color: var(--uk-deep-deep-blue); }
+  .ft-card__learn { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-block: 12px; border-block: 1px solid var(--uk-rule); }
+  .ft-video { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--uk-heading); text-decoration: none; }
+  .ft-video img { width: 72px; height: 41px; object-fit: cover; border-radius: 6px; display: block; }
+  .ft-video span::before { content: "\25B6\00a0"; font-size: 11px; }
+  .ft-recipes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ft-recipe a { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; text-decoration: none; color: inherit; }
+  .ft-recipe img, .ft-recipe__ph { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; display: block; background: var(--uk-gray-4); }
+  .ft-recipe__txt { display: grid; gap: 2px; }
+  .ft-recipe__title { font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--uk-heading); }
+  .ft-recipe a:hover .ft-recipe__title { text-decoration: underline; }
+  .ft-recipe__sp { font-size: 13px; color: var(--uk-muted); }
+  .ft .fh-arrow { font-size: 14px; font-weight: 600; color: var(--uk-heading); text-decoration: underline; text-underline-offset: 3px; }
+  .ft .fh-arrow::after { content: " \2192"; }
+  .ft-foot { margin-top: 32px; text-align: center; }
+  @media (min-width: 750px) { .ft-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .ft-grid { grid-template-columns: repeat(3, 1fr); } }
+</style>
+
+{% schema %}
+{
+  "name": "Hub — techniques",
+  "tag": "div",
+  "class": "section-fundamentals-techniques",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "default": "techniques" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Techniques" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "One technique at a time" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "filter_label", "label": "Filter label", "default": "What's in your box?" },
+    { "type": "text", "id": "raw_label", "label": "Raw group label", "default": "Raw" },
+    { "type": "text", "id": "cooked_label", "label": "Cooked group label", "default": "Cooked" },
+    { "type": "text", "id": "ready_label", "label": "Ready-to-eat group label", "default": "Ready to eat" },
+    { "type": "text", "id": "blog", "label": "Blog handle", "default": "seafood-recipes" },
+    { "type": "text", "id": "footer_label", "label": "Footer button label", "default": "Browse every recipe" },
+    { "type": "url", "id": "footer_link", "label": "Footer button link" }
+  ],
+  "blocks": [
+    {
+      "type": "technique", "name": "Technique",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "slug", "label": "Anchor slug", "info": "Recipe pages link to #technique-<slug>. Keep it stable." },
+        { "type": "select", "id": "group", "label": "Group", "default": "cooked", "options": [
+          { "value": "raw", "label": "Raw" },
+          { "value": "cooked", "label": "Cooked" },
+          { "value": "ready", "label": "Ready to eat" }
+        ]},
+        { "type": "select", "id": "level", "label": "Level", "default": "101", "options": [
+          { "value": "101", "label": "Seafood 101" },
+          { "value": "201", "label": "Seafood 201" },
+          { "value": "301", "label": "Seafood 301" }
+        ]},
+        { "type": "richtext", "id": "method", "label": "Method, in one or two sentences" },
+        { "type": "text", "id": "video_id", "label": "YouTube video ID" },
+        { "type": "text", "id": "video_label", "label": "Video label" },
+        { "type": "url", "id": "guide_link", "label": "Guide link" },
+        { "type": "text", "id": "guide_label", "label": "Guide link label" },
+        { "type": "textarea", "id": "recipes", "label": "Recipes", "info": "One per line: article-handle|Species. Check each recipe against the claims guide before adding it." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hub — techniques" }]
+}
+{% endschema %}

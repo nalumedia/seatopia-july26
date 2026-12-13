@@ -1,0 +1,157 @@
+{%- comment -%}
+  Seafood Fundamentals hub: what 101 / 201 / 301 mean (hub plan §4) and the free
+  1:1 classes, one block per bookable Calendly event. Only list a class that is
+  bookable today: an unbookable class is an offer that is not live (claims guide §3 rule 11).
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign levels = section.blocks | where: 'type', 'level'
+  assign classes = section.blocks | where: 'type', 'class'
+-%}
+
+<div class="uikit fl">
+  {%- if levels.size > 0 -%}
+    <section class="uikit-section uikit-section--tight fl-levels" id="{{ section.settings.levels_anchor | default: 'levels' }}">
+      <div class="uikit-container">
+        <div class="fl-head">
+          <p class="uikit-overline">{{ section.settings.levels_eyebrow }}</p>
+          <h2 class="uikit-h2">{{ section.settings.levels_heading }}</h2>
+          {%- if section.settings.levels_intro != blank -%}<div class="uikit-body-m uikit-prose fl-intro">{{ section.settings.levels_intro }}</div>{%- endif -%}
+        </div>
+        <div class="fl-levels__grid">
+          {%- for b in levels -%}
+            <div class="fl-level fl-level--{{ b.settings.code }}" {{ b.shopify_attributes }}>
+              <p class="fl-level__code">{{ b.settings.code }}</p>
+              <h3 class="fl-level__name">{{ b.settings.name }}</h3>
+              <div class="uikit-body-s">{{ b.settings.definition }}</div>
+              {%- if b.settings.test != blank -%}<p class="uikit-body-s fl-level__test"><strong>The test:</strong> {{ b.settings.test }}</p>{%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if classes.size > 0 -%}
+    <section class="uikit-section fl-classes" id="{{ section.settings.classes_anchor | default: 'classes' }}">
+      <div class="uikit-container fl-classes__grid">
+        <div class="fl-classes__intro">
+          <p class="uikit-overline">{{ section.settings.classes_eyebrow }}</p>
+          <h2 class="uikit-h2">{{ section.settings.classes_heading }}</h2>
+          {%- if section.settings.classes_intro != blank -%}<div class="uikit-body-m uikit-prose">{{ section.settings.classes_intro }}</div>{%- endif -%}
+          {%- if section.settings.team_label != blank -%}
+            <a class="fl-arrow" href="{{ section.settings.team_link }}">{{ section.settings.team_label }}</a>
+          {%- endif -%}
+        </div>
+        <ol class="fl-list">
+          {%- for b in classes -%}
+            <li class="fl-class" {{ b.shopify_attributes }}>
+              <div class="fl-class__meta">
+                <span class="fl-tag fl-tag--{{ b.settings.level }}">Seafood {{ b.settings.level }}</span>
+                {%- if b.settings.length != blank -%}<span class="uikit-body-s uikit-muted">{{ b.settings.length }}</span>{%- endif -%}
+              </div>
+              <h3 class="fl-class__name">{{ b.settings.name }}</h3>
+              {%- if b.settings.outcome != blank -%}<div class="uikit-body-s fl-class__outcome">{{ b.settings.outcome }}</div>{%- endif -%}
+              {%- if b.settings.technique_slug != blank -%}
+                <a class="uikit-body-s fl-class__tech" href="#technique-{{ b.settings.technique_slug }}">Read the technique first</a>
+              {%- endif -%}
+              {%- if b.settings.link != blank -%}
+                <a class="uikit-btn uikit-btn--primary uikit-btn--s fl-class__cta" href="{{ b.settings.link }}" target="_blank" rel="noopener">{{ b.settings.cta_label | default: 'Book this class' }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    </section>
+  {%- endif -%}
+</div>
+
+<style>
+  .fl [id] { scroll-margin-top: 96px; }
+  .fl-head { display: grid; gap: 12px; max-width: 760px; margin-bottom: 28px; }
+  .fl-intro { color: var(--uk-heading); }
+  .fl-levels__grid { display: grid; gap: 12px; }
+  .fl-level { display: grid; gap: 8px; align-content: start; padding: 22px; border-radius: var(--uk-radius-card); background: var(--uk-white); border-top: 4px solid var(--uk-gray-3); }
+  .fl-level--101 { border-top-color: #6f9c84; }
+  .fl-level--201 { border-top-color: var(--uk-gold); }
+  .fl-level--301 { border-top-color: var(--uk-deep-deep-blue); }
+  .fl-level__code { font-family: var(--uk-font-heading); font-size: 44px; line-height: 1; color: var(--uk-heading); }
+  .uikit .fl-level__name { font-family: var(--uk-font-body); font-size: 17px; font-weight: 600; color: var(--uk-heading); margin: 0; }
+  .fl-level__test { color: var(--uk-muted); }
+  .fl-level p { margin: 0; }
+
+  .fl-classes { background: var(--uk-white); }
+  .fl-classes__grid { display: grid; gap: 32px; }
+  .fl-classes__intro { display: grid; gap: 16px; align-content: start; }
+  .fl-arrow { font-size: 14px; font-weight: 600; color: var(--uk-heading); text-decoration: underline; text-underline-offset: 3px; }
+  .fl-arrow::after { content: " \2192"; }
+  .fl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .fl-class { display: grid; gap: 8px; padding: 20px; border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); background: var(--uk-surface); }
+  .fl-class__meta { display: flex; align-items: center; gap: 10px; }
+  .fl-tag { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--uk-radius-pill); }
+  .fl-tag--101 { background: #e8f1ec; color: #2f5a44; }
+  .fl-tag--201 { background: #f3ead9; color: #7a5a24; }
+  .fl-tag--301 { background: #e4eaee; color: var(--uk-deep-deep-blue); }
+  .uikit .fl-class__name { font-family: var(--uk-font-heading); font-weight: 300; font-size: 26px; line-height: 1.05; color: var(--uk-heading); margin: 0; }
+  .fl-class__outcome p { margin: 0; }
+  .fl-class__tech { color: var(--uk-heading); }
+  .fl-class__cta { justify-self: start; margin-top: 4px; }
+  @media (min-width: 750px) {
+    .fl-levels__grid { grid-template-columns: repeat(3, 1fr); }
+    .fl-list { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 990px) {
+    .fl-classes__grid { grid-template-columns: 1fr 2fr; gap: 56px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hub — classes",
+  "tag": "div",
+  "class": "section-fundamentals-ladder",
+  "settings": [
+    { "type": "header", "content": "Levels" },
+    { "type": "text", "id": "levels_anchor", "label": "Levels anchor ID", "default": "levels" },
+    { "type": "text", "id": "levels_eyebrow", "label": "Levels eyebrow", "default": "101 · 201 · 301" },
+    { "type": "text", "id": "levels_heading", "label": "Levels heading", "default": "What the numbers mean" },
+    { "type": "richtext", "id": "levels_intro", "label": "Levels intro" },
+    { "type": "header", "content": "Classes" },
+    { "type": "text", "id": "classes_anchor", "label": "Classes anchor ID", "default": "classes" },
+    { "type": "text", "id": "classes_eyebrow", "label": "Classes eyebrow", "default": "Learn it live" },
+    { "type": "text", "id": "classes_heading", "label": "Classes heading", "default": "Free 1:1 classes with a Seatopia chef" },
+    { "type": "richtext", "id": "classes_intro", "label": "Classes intro" },
+    { "type": "text", "id": "team_label", "label": "Team link label" },
+    { "type": "url", "id": "team_link", "label": "Team link" }
+  ],
+  "blocks": [
+    {
+      "type": "level", "name": "Level", "limit": 3,
+      "settings": [
+        { "type": "select", "id": "code", "label": "Level", "default": "101", "options": [
+          { "value": "101", "label": "101" }, { "value": "201", "label": "201" }, { "value": "301", "label": "301" }
+        ]},
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "richtext", "id": "definition", "label": "Definition" },
+        { "type": "text", "id": "test", "label": "The test" }
+      ]
+    },
+    {
+      "type": "class", "name": "Class",
+      "settings": [
+        { "type": "select", "id": "level", "label": "Level", "default": "101", "options": [
+          { "value": "101", "label": "101" }, { "value": "201", "label": "201" }, { "value": "301", "label": "301" }
+        ]},
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "length", "label": "Length" },
+        { "type": "richtext", "id": "outcome", "label": "What you will be able to do" },
+        { "type": "text", "id": "technique_slug", "label": "Technique anchor slug", "info": "Matches a technique block's slug on this page" },
+        { "type": "url", "id": "link", "label": "Booking link" },
+        { "type": "text", "id": "cta_label", "label": "Button label", "default": "Book this class" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hub — classes" }]
+}
+{% endschema %}

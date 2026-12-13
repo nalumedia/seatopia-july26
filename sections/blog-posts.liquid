@@ -13,6 +13,7 @@
   {{ 'blog.css' | asset_url | stylesheet_tag }}
 {%- endif -%}
 
+{%- if request.page_type == 'article' and article -%}{%- render 'fundamentals-crosslink', article: article -%}{%- endif -%}
 {%- assign blog = section.settings.blog -%}
 <div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}">
   <div class="page-width{% if section.settings.full_width %} page-width--full{% endif %} relative">

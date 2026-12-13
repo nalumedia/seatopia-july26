@@ -1,0 +1,153 @@
+{%- comment -%}
+  Seafood Fundamentals hub: the video shelf and the guides already on the site.
+  Videos load as a thumbnail and only fetch the YouTube player on click, so the
+  page does not pay for seven iframes up front.
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign videos = section.blocks | where: 'type', 'video'
+  assign guides = section.blocks | where: 'type', 'guide'
+-%}
+
+<div class="uikit flib">
+  {%- if videos.size > 0 -%}
+    <section class="uikit-section uikit-section--tight" id="{{ section.settings.watch_anchor | default: 'watch' }}">
+      <div class="uikit-container">
+        <div class="flib-head">
+          <p class="uikit-overline">{{ section.settings.watch_eyebrow }}</p>
+          <h2 class="uikit-h2">{{ section.settings.watch_heading }}</h2>
+        </div>
+        <div class="flib-videos">
+          {%- for b in videos -%}
+            <figure class="flib-video" {{ b.shopify_attributes }}>
+              <button type="button" class="flib-video__frame" data-yt="{{ b.settings.youtube_id }}" aria-label="Play: {{ b.settings.title | escape }}">
+                <img src="https://i.ytimg.com/vi/{{ b.settings.youtube_id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                <span class="flib-video__play" aria-hidden="true"></span>
+              </button>
+              <figcaption>
+                <span class="flib-video__title">{{ b.settings.title }}</span>
+                {%- if b.settings.caption != blank -%}<span class="uikit-body-s uikit-muted">{{ b.settings.caption }}</span>{%- endif -%}
+              </figcaption>
+            </figure>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if guides.size > 0 -%}
+    <section class="uikit-section uikit-section--tight" id="{{ section.settings.guides_anchor | default: 'guides' }}">
+      <div class="uikit-container">
+        <div class="flib-head">
+          <p class="uikit-overline">{{ section.settings.guides_eyebrow }}</p>
+          <h2 class="uikit-h2">{{ section.settings.guides_heading }}</h2>
+        </div>
+        <div class="flib-guides">
+          {%- for b in guides -%}
+            <a class="flib-guide" href="{{ b.settings.link }}" {{ b.shopify_attributes }}>
+              {%- if b.settings.image != blank -%}
+                {{ b.settings.image | image_url: width: 640 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 990px) 33vw, 100vw', widths: '320, 480, 640' }}
+              {%- endif -%}
+              <span class="flib-guide__body">
+                <span class="flib-guide__title">{{ b.settings.title }}</span>
+                {%- if b.settings.text != blank -%}<span class="uikit-body-s">{{ b.settings.text }}</span>{%- endif -%}
+                <span class="flib-guide__go">{{ b.settings.link_label | default: 'Open the guide' }}</span>
+              </span>
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+</div>
+
+<script>
+  document.querySelectorAll('.flib-video__frame[data-yt]').forEach(function (btn) {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-yt');
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      f.title = btn.getAttribute('aria-label') || 'Video';
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
+    });
+  });
+</script>
+
+<style>
+  .flib [id] { scroll-margin-top: 96px; }
+  .flib-head { display: grid; gap: 12px; margin-bottom: 24px; max-width: 760px; }
+  .flib-videos { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  .flib-video { margin: 0; display: grid; gap: 10px; }
+  .flib-video__frame, .flib-video iframe {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0;
+    border-radius: var(--uk-radius-card); overflow: hidden; background: var(--uk-dark-blue); cursor: pointer;
+  }
+  .flib-video__frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .flib-video__play {
+    position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%);
+    width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.92);
+  }
+  .flib-video__play::after {
+    content: ""; position: absolute; left: 26px; top: 20px;
+    border-style: solid; border-width: 12px 0 12px 18px; border-color: transparent transparent transparent var(--uk-heading);
+  }
+  .flib-video figcaption { display: grid; gap: 2px; }
+  .flib-video__title { font-weight: 600; color: var(--uk-heading); }
+  .flib-guides { display: grid; gap: 16px; }
+  .flib-guide { display: grid; background: var(--uk-white); border-radius: var(--uk-radius-card); overflow: hidden; text-decoration: none; color: inherit; }
+  .flib-guide img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .flib-guide__body { display: grid; gap: 8px; padding: 20px; }
+  .flib-guide__title { font-family: var(--uk-font-heading); font-weight: 300; font-size: 26px; line-height: 1.05; color: var(--uk-heading); }
+  .flib-guide__go { font-size: 14px; font-weight: 600; color: var(--uk-heading); text-decoration: underline; text-underline-offset: 3px; }
+  .flib-guide__go::after { content: " \2192"; }
+  @media (min-width: 750px) {
+    .flib-videos { grid-template-columns: repeat(2, 1fr); }
+    .flib-guides { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 990px) {
+    .flib-videos { grid-template-columns: repeat(3, 1fr); }
+    .flib-guides { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hub — library",
+  "tag": "div",
+  "class": "section-fundamentals-library",
+  "settings": [
+    { "type": "text", "id": "watch_anchor", "label": "Videos anchor ID", "default": "watch" },
+    { "type": "text", "id": "watch_eyebrow", "label": "Videos eyebrow", "default": "Watch" },
+    { "type": "text", "id": "watch_heading", "label": "Videos heading", "default": "See it done first" },
+    { "type": "text", "id": "guides_anchor", "label": "Guides anchor ID", "default": "guides" },
+    { "type": "text", "id": "guides_eyebrow", "label": "Guides eyebrow", "default": "Guides" },
+    { "type": "text", "id": "guides_heading", "label": "Guides heading", "default": "Go deeper" }
+  ],
+  "blocks": [
+    {
+      "type": "video", "name": "Video",
+      "settings": [
+        { "type": "text", "id": "youtube_id", "label": "YouTube video ID" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    },
+    {
+      "type": "guide", "name": "Guide",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "image_picker", "id": "image", "label": "Image" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hub — library" }]
+}
+{% endschema %}

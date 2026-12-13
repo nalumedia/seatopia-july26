@@ -1,0 +1,200 @@
+{%- comment -%}
+  Seafood Fundamentals hub: hero, the "start here" path and the Day 0 block.
+  Plan of record: SeatopiaAll Seafood Fundamentals hub plan (2026-12-13), §3.
+  Copy rules: brand/claims-guide.md. The fridge-thaw line is the T-048 sentence,
+  word for word; do not paraphrase it.
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign hero = section.blocks | where: 'type', 'hero' | first
+  assign steps = section.blocks | where: 'type', 'step'
+  assign day0 = section.blocks | where: 'type', 'day0' | first
+-%}
+
+<div class="uikit fh">
+  {%- if hero -%}
+    <header class="fh-hero" {{ hero.shopify_attributes }}>
+      <div class="uikit-container fh-hero__grid">
+        <div class="fh-hero__copy">
+          {%- if hero.settings.eyebrow != blank -%}<p class="uikit-overline">{{ hero.settings.eyebrow }}</p>{%- endif -%}
+          <h1 class="uikit-h1">{{ hero.settings.title }}</h1>
+          {%- if hero.settings.deck != blank -%}<div class="uikit-body-l fh-hero__deck">{{ hero.settings.deck }}</div>{%- endif -%}
+          {%- if hero.settings.chips != blank -%}
+            <nav class="fh-chips" aria-label="On this page">
+              {%- assign chip_lines = hero.settings.chips | newline_to_br | split: '<br />' -%}
+              {%- for line in chip_lines -%}
+                {%- assign parts = line | strip | split: '|' -%}
+                {%- if parts.size == 2 -%}
+                  <a class="fh-chip" href="#{{ parts[0] | strip }}">{{ parts[1] | strip }}</a>
+                {%- endif -%}
+              {%- endfor -%}
+            </nav>
+          {%- endif -%}
+        </div>
+        {%- if hero.settings.image != blank -%}
+          <div class="fh-hero__media">
+            {{ hero.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: hero.settings.image.alt | default: hero.settings.title }}
+          </div>
+        {%- endif -%}
+      </div>
+    </header>
+  {%- endif -%}
+
+  {%- if steps.size > 0 -%}
+    <section class="uikit-section uikit-section--tight fh-path" id="{{ section.settings.path_anchor | default: 'start' }}">
+      <div class="uikit-container">
+        {%- if section.settings.path_heading != blank -%}
+          <div class="fh-head">
+            <p class="uikit-overline">{{ section.settings.path_eyebrow }}</p>
+            <h2 class="uikit-h2">{{ section.settings.path_heading }}</h2>
+          </div>
+        {%- endif -%}
+        <ol class="fh-path__list">
+          {%- for step in steps -%}
+            <li class="fh-step" {{ step.shopify_attributes }}>
+              <span class="fh-step__num" aria-hidden="true">{{ forloop.index }}</span>
+              <h3 class="fh-step__title">{{ step.settings.title }}</h3>
+              <div class="uikit-body-s fh-step__text">{{ step.settings.text }}</div>
+              {%- if step.settings.link_label != blank and step.settings.link != blank -%}
+                <a class="fh-arrow" href="{{ step.settings.link }}">{{ step.settings.link_label }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if day0 -%}
+    <section class="uikit-section uikit-section--tight fh-day0" id="{{ day0.settings.anchor | default: 'box' }}" {{ day0.shopify_attributes }}>
+      <div class="uikit-container fh-day0__grid">
+        <div class="fh-day0__intro">
+          <p class="uikit-overline">{{ day0.settings.eyebrow }}</p>
+          <h2 class="uikit-h2">{{ day0.settings.heading }}</h2>
+          {%- if day0.settings.text != blank -%}<div class="uikit-body-m uikit-prose">{{ day0.settings.text }}</div>{%- endif -%}
+          {%- if day0.settings.link_label != blank -%}
+            <a class="uikit-btn uikit-btn--secondary uikit-btn--s" href="{{ day0.settings.link }}">{{ day0.settings.link_label }}</a>
+          {%- endif -%}
+        </div>
+        <ul class="fh-day0__points">
+          {%- assign point_lines = day0.settings.points | newline_to_br | split: '<br />' -%}
+          {%- for line in point_lines -%}
+            {%- assign parts = line | strip | split: '|' -%}
+            {%- if parts.size == 2 -%}
+              <li><strong class="uikit-label-m">{{ parts[0] | strip }}</strong><span class="uikit-body-s">{{ parts[1] | strip }}</span></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </section>
+  {%- endif -%}
+</div>
+
+<style>
+  .fh { scroll-behavior: smooth; }
+  .fh [id] { scroll-margin-top: 96px; }
+  .fh-head { display: grid; gap: 12px; margin-bottom: 32px; max-width: 760px; }
+  .fh-hero { padding-block: 40px 24px; }
+  .fh-hero__grid { display: grid; gap: 32px; align-items: center; }
+  .fh-hero__copy { display: grid; gap: 20px; }
+  .fh-hero__deck { color: var(--uk-heading); max-width: 560px; }
+  .fh-hero__media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--uk-radius-media); display: block; }
+  .fh-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fh-chip {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px;
+    border: 1px solid var(--uk-gray-3); border-radius: var(--uk-radius-pill);
+    font-size: 14px; font-weight: 600; color: var(--uk-heading); text-decoration: none; background: var(--uk-white);
+  }
+  .fh-chip:hover { border-color: var(--uk-heading); }
+  .fh-arrow { font-size: 14px; font-weight: 600; color: var(--uk-heading); text-decoration: underline; text-underline-offset: 3px; }
+  .fh-arrow::after { content: " \2192"; }
+
+  .fh-path__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: none; }
+  .fh-step {
+    position: relative; display: grid; gap: 8px; align-content: start;
+    padding: 20px; background: var(--uk-white); border-radius: var(--uk-radius-card);
+  }
+  .fh-step__num {
+    display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+    border-radius: 50%; background: var(--uk-heading); color: var(--uk-white); font-weight: 600; font-size: 14px;
+  }
+  .uikit .fh-step__title { font-family: var(--uk-font-heading); font-weight: 300; font-size: 26px; line-height: 1.05; color: var(--uk-heading); margin: 0; }
+  .fh-step__text p { margin: 0; }
+
+  .fh-day0 { background: var(--uk-deep-deep-blue); }
+  .fh-day0, .fh-day0 h2, .fh-day0 .uikit-overline { color: var(--uk-white); }
+  .fh-day0 .uikit-overline { opacity: 0.75; }
+  .fh-day0__grid { display: grid; gap: 32px; }
+  .fh-day0__intro { display: grid; gap: 16px; align-content: start; }
+  .fh-day0 .uikit-btn--secondary { color: var(--uk-white); border-color: rgba(255,255,255,0.6); background: transparent; justify-self: start; }
+  .fh-day0__points { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: rgba(255,255,255,0.18); border-radius: var(--uk-radius-card); overflow: hidden; }
+  .fh-day0__points li { display: grid; gap: 6px; padding: 18px 20px; background: var(--uk-deep-deep-blue); }
+
+  @media (max-width: 749px) {
+    .fh-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--uk-gutter) * -1); padding-inline: var(--uk-gutter); scrollbar-width: none; }
+    .fh-chips::-webkit-scrollbar { display: none; }
+    .fh-chip { flex: 0 0 auto; }
+    .fh-step { grid-template-columns: 32px 1fr; column-gap: 14px; row-gap: 4px; padding: 16px; }
+    .fh-step > :not(.fh-step__num) { grid-column: 2; }
+    .fh-step__num { grid-row: 1 / span 3; }
+    .uikit .fh-step__title { font-size: 22px; }
+  }
+  @media (min-width: 750px) {
+    .fh-path__list { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 990px) {
+    .fh-hero { padding-block: 64px 32px; }
+    .fh-hero__grid { grid-template-columns: 1.05fr 1fr; gap: 56px; }
+    .fh-path__list { grid-template-columns: repeat(5, 1fr); }
+    .fh-day0__grid { grid-template-columns: 1fr 1.25fr; gap: 64px; }
+    .fh-day0__points { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hub — hero",
+  "tag": "section",
+  "class": "section-fundamentals-hero",
+  "settings": [
+    { "type": "text", "id": "path_eyebrow", "label": "Path eyebrow", "default": "Start here" },
+    { "type": "text", "id": "path_heading", "label": "Path heading", "default": "From box to dinner in five steps" },
+    { "type": "text", "id": "path_anchor", "label": "Path anchor ID", "default": "start" }
+  ],
+  "blocks": [
+    {
+      "type": "hero", "name": "Hero", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Cooking Fundamentals" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Seafood Fundamentals" },
+        { "type": "richtext", "id": "deck", "label": "Deck" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "textarea", "id": "chips", "label": "Chip nav", "info": "One per line: anchor|Label" }
+      ]
+    },
+    {
+      "type": "step", "name": "Path step", "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    },
+    {
+      "type": "day0", "name": "Your box arrived", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "anchor", "label": "Anchor ID", "default": "box" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Day 0" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Your box arrived" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "textarea", "id": "points", "label": "Points", "info": "One per line: Title|Text" },
+        { "type": "text", "id": "link_label", "label": "Button label" },
+        { "type": "url", "id": "link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hub — hero" }]
+}
+{% endschema %}
