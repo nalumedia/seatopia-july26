@@ -24,11 +24,18 @@
       }
     },
     "planning": {
-      "type": "uikit-text-band",
+      "type": "uikit-plan-call",
       "settings": {
-        "heading": "Not quite sure yet what you need?",
-        "cta_label": "Book Your Free Planning Call",
-        "cta_link": "/pages/unleash-your-inner-chef",
+        "layout": "band",
+        "eyebrow": "Planning call",
+        "heading": "Not sure where to start?",
+        "text": "<p>Schedule a quick planning call with a member of our culinary team.</p>",
+        "host_photo": "shopify://shop_images/miriam-thom-headshot.jpg",
+        "host_name": "Chef Miriam Thom",
+        "host_role": "Leads the Seatopia culinary team",
+        "cta_label": "Schedule a planning call",
+        "cta_link": "https://calendly.com/101-seafood/pre-purchase-planning-call",
+        "meta": "Free · 30 minutes",
         "tight": true
       }
     },

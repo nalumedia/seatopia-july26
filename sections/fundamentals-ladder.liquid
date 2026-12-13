@@ -46,13 +46,22 @@
         </div>
         <ol class="fl-list">
           {%- for b in classes -%}
-            <li class="fl-class" {{ b.shopify_attributes }}>
+            <li class="fl-class{% if b.settings.image != blank %} fl-class--img{% endif %}" {{ b.shopify_attributes }}>
+              {%- if b.settings.image != blank -%}
+                <div class="fl-class__media">{{ b.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 380px, (min-width: 750px) 45vw, 100vw', alt: b.settings.image.alt }}</div>
+              {%- endif -%}
               <div class="fl-class__meta">
                 <span class="fl-tag fl-tag--{{ b.settings.level }}">Seafood {{ b.settings.level }}</span>
                 {%- if b.settings.length != blank -%}<span class="uikit-body-s uikit-muted">{{ b.settings.length }}</span>{%- endif -%}
               </div>
               <h3 class="fl-class__name">{{ b.settings.name }}</h3>
               {%- if b.settings.outcome != blank -%}<div class="uikit-body-s fl-class__outcome">{{ b.settings.outcome }}</div>{%- endif -%}
+              {%- if b.settings.learn != blank -%}
+                <div class="uikit-body-s fl-class__learn"><p class="fl-class__label">What you'll learn</p>{{ b.settings.learn }}</div>
+              {%- endif -%}
+              {%- if b.settings.prep != blank -%}
+                <details class="uikit-body-s fl-class__prep"><summary>Before your class</summary>{{ b.settings.prep }}</details>
+              {%- endif -%}
               {%- if b.settings.technique_slug != blank -%}
                 <a class="uikit-body-s fl-class__tech" href="#technique-{{ b.settings.technique_slug }}">Read the technique first</a>
               {%- endif -%}
@@ -95,6 +104,15 @@
   .fl-tag--301 { background: #e4eaee; color: var(--uk-deep-deep-blue); }
   .uikit .fl-class__name { font-family: var(--uk-font-heading); font-weight: 300; font-size: 26px; line-height: 1.05; color: var(--uk-heading); margin: 0; }
   .fl-class__outcome p { margin: 0; }
+  .fl-class--img { padding-top: 0; overflow: hidden; }
+  .fl-class__media { margin: 0 -20px 6px; aspect-ratio: 16 / 9; overflow: hidden; }
+  .fl-class__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fl-class__label { margin: 0 0 4px; font-weight: 600; color: var(--uk-heading); }
+  .fl-class__learn ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+  .fl-class__learn p { margin: 0; }
+  .fl-class__prep { border-top: 1px solid var(--uk-rule); padding-top: 10px; }
+  .fl-class__prep summary { cursor: pointer; font-weight: 600; color: var(--uk-heading); }
+  .fl-class__prep p { margin: 8px 0 0; }
   .fl-class__tech { color: var(--uk-heading); }
   .fl-class__cta { justify-self: start; margin-top: 4px; }
   @media (min-width: 750px) {
@@ -145,7 +163,10 @@
         ]},
         { "type": "text", "id": "name", "label": "Name" },
         { "type": "text", "id": "length", "label": "Length" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
         { "type": "richtext", "id": "outcome", "label": "What you will be able to do" },
+        { "type": "richtext", "id": "learn", "label": "What you'll learn", "info": "A short bulleted list" },
+        { "type": "richtext", "id": "prep", "label": "Before your class", "info": "Shown folded under the class" },
         { "type": "text", "id": "technique_slug", "label": "Technique anchor slug", "info": "Matches a technique block's slug on this page" },
         { "type": "url", "id": "link", "label": "Booking link" },
         { "type": "text", "id": "cta_label", "label": "Button label", "default": "Book this class" }
