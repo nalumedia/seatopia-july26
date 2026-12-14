@@ -14,7 +14,17 @@
     </div>
 
     <div class="page rte {{ section.settings.text_size }}">
-      {{- page.content -}}
+      {%- comment -%}
+        SEO: the section title above is already the page's H1 by default, and several page
+        bodies pasted from older templates carry their own <h1> (e.g. the fish temperature
+        guide), which gave those pages two H1s. Demote body H1s to H2 whenever this section
+        holds the H1. Visual size is unchanged: the body's h1 class list is kept.
+      {%- endcomment -%}
+      {%- if section.settings.heading_tag == 'h1' -%}
+        {{- page.content | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' -}}
+      {%- else -%}
+        {{- page.content -}}
+      {%- endif -%}
     </div>
   </div>
 </div>
