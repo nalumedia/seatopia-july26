@@ -37,7 +37,7 @@
   -%}
   <div class="recipe-product">
     {%- if fp.featured_image -%}
-      <a class="recipe-product__img" href="{{ fp.url }}" tabindex="-1" aria-hidden="true">{{ fp.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 44, height: 44, alt: '' }}</a>
+      <a class="recipe-product__img" href="{{ fp.url }}" tabindex="-1" aria-hidden="true">{{ fp.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 44, height: 44, alt: fp.title }}</a>
     {%- endif -%}
     <div class="recipe-product__body">
       <p class="recipe-product__made">Made with <a href="{{ fp.url }}">{{ fp.title | escape }}</a></p>

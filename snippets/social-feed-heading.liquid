@@ -50,8 +50,8 @@
       {%- if section.settings.button_label != blank or section.settings.account_name != blank or section.settings.account_avatar != blank -%}
         <div class="social-account flex items-center gap-6">
           {%- if section.settings.account_avatar != blank -%}
-            <div class="social-account__media media media--rounded media--transparent relative overflow-hidden">
-              {{- section.settings.account_avatar | image_url: width: section.settings.account_avatar.width | image_tag: loading: 'lazy', sizes: '72px', widths: '72px, 144px', class: 'image-fit' -}}
+            <div class="social-account__media media media--rounded media--transparent relative overflow-hidden" aria-hidden="true">
+              {{- section.settings.account_avatar | image_url: width: section.settings.account_avatar.width | image_tag: loading: 'lazy', sizes: '72px', widths: '72px, 144px', class: 'image-fit', alt: section.settings.account_name -}}
             </div>
           {%- endif -%}
 

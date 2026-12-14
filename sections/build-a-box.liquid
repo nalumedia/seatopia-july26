@@ -157,7 +157,7 @@
             <div class="bab__card" data-bab-card data-product="{{ product.id }}">
               <a class="bab__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
                 {%- if product.featured_image -%}
-                  {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 990px) 260px, 45vw', alt: '' }}
+                  {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 990px) 260px, 45vw', alt: product.title }}
                 {%- endif -%}
                 <span class="bab__count" data-bab-card-count hidden></span>
               </a>

@@ -139,7 +139,7 @@
               {%- for m in p.media -%}
                 {%- if m.media_type == 'image' -%}
                   <div class="uikit-cbox__slide" data-cbox-media>
-                    <img src="{{ m | image_url: width: 1200 }}" srcset="{{ m | image_url: width: 600 }} 600w, {{ m | image_url: width: 900 }} 900w, {{ m | image_url: width: 1200 }} 1200w" sizes="(min-width: 990px) 560px, 100vw" width="1200" height="1200" loading="lazy" alt="{{ m.alt | escape }}">
+                    <img src="{{ m | image_url: width: 1200 }}" srcset="{{ m | image_url: width: 600 }} 600w, {{ m | image_url: width: 900 }} 900w, {{ m | image_url: width: 1200 }} 1200w" sizes="(min-width: 990px) 560px, 100vw" width="1200" height="1200" loading="lazy" alt="{{ m.alt | default: p.title | escape }}">
                   </div>
                 {%- endif -%}
               {%- endfor -%}
@@ -214,7 +214,7 @@
               {%- for block in section.blocks -%}
                 {%- if block.type == 'style' -%}
                   <button type="button" class="uikit-cbox__style" role="radio" aria-checked="false" data-cbox-style="{{ block.settings.style_value | escape }}" {{ block.shopify_attributes }}>
-                    {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 200 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}
+                    {%- if block.settings.image != blank -%}<span style="display:contents" aria-hidden="true">{{ block.settings.image | image_url: width: 200 | image_tag: loading: 'lazy', width: 56, height: 56, alt: block.settings.style_value }}</span>{%- endif -%}
                     <span class="uikit-cbox__style-body">
                       <b>{{ block.settings.style_value }}</b>
                       <span class="uikit-cbox__style-desc">{{ block.settings.description | strip_html }}</span>

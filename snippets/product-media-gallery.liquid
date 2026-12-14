@@ -115,7 +115,8 @@
           data-media-id="{{ featured_media.id }}"
           {%- if gang_exist == true %} data-gang-option="{{ gang_option_name }}" data-gang-connect="{{ gang_connect }}"{% if gang_media_active == false %} hidden{% endif %}{% else %} data-gang-default{% endif -%}
         >
-          {%- render 'media', section_id: section_id, product_id: product_id, media: featured_media, sizes: featured_media_sizes, preload: true, autoplay: enable_video_autoplay, loop: enable_video_looping -%}
+          {%- assign preview_alt = featured_media.alt | split: '#' | first | default: product.title -%}
+          {%- render 'media', section_id: section_id, product_id: product_id, media: featured_media, media_alt: preview_alt, sizes: featured_media_sizes, preload: true, autoplay: enable_video_autoplay, loop: enable_video_looping -%}
 
           {%- if image_zoom != 'none' and featured_media.media_type == 'image' -%}
             <button type="button" class="absolute top-0 left-0 w-full h-full flex items-center justify-center" is="media-{{ image_zoom }}-button" aria-label="{{ 'products.media.open_media' | t: index: featured_media.position | escape }}" tabindex="-1">

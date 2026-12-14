@@ -59,6 +59,8 @@
 
 
   assign metafield_hover_image = product.metafields.custom.product_card_hover_image.value
+  # T-078: card images fall back to the product title when the image has no alt (the link already carries aria-label = title).
+  assign card_alt = featured_media.alt | default: product.title
 assign hover_image_type = settings.product_image_hover_type
 assign use_metafield_hover = false
 assign use_secondary_hover = false
@@ -177,7 +179,8 @@ endif
         loading: 'lazy',
         widths: '180,360,540,720,900,1080',
         class: 'w-full h-full object-cover',
-        is: 'lazy-image'
+        is: 'lazy-image',
+        alt: product.title
     }}
   </div>
 
@@ -185,8 +188,9 @@ endif
 
   <template>
     {%- for media in product_media limit: 4 -%}
+      {%- assign media_card_alt = media.alt | default: product.title -%}
       <div class="media media--height{% unless image_fill %} media--contain{% endunless %} w-full h-full overflow-hidden">
-        {{- media | image_url: width: media.width | image_tag: loading: 'lazy', widths: '180,360,540,720,900,1080', is: 'lazy-image' -}}
+        {{- media | image_url: width: media.width | image_tag: loading: 'lazy', widths: '180,360,540,720,900,1080', is: 'lazy-image', alt: media_card_alt -}}
       </div>
     {%- endfor -%}
   </template>
@@ -198,7 +202,7 @@ endif
 
  
 
-            {{- featured_media | image_url: width: featured_media.width | image_tag: loading: 'lazy', widths: '180,360,540,720,900,1080', is: 'lazy-image' -}}
+            {{- featured_media | image_url: width: featured_media.width | image_tag: loading: 'lazy', widths: '180,360,540,720,900,1080', is: 'lazy-image', alt: card_alt -}}
           {%- else -%}
             {%- render 'product-video',
               video: featured_media,

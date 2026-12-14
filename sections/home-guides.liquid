@@ -95,7 +95,8 @@
         <li class="hg-card" {{ g.shopify_attributes }}>
           <div class="hg-card__media">
             {%- if gs.image != blank -%}
-              {{ gs.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400,600,800,1000', sizes: '(min-width: 990px) 30vw, 78vw', alt: '' }}
+              {%- assign guide_alt = gs.image.alt | default: gs.title | default: gs.page.title -%}
+              {{ gs.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400,600,800,1000', sizes: '(min-width: 990px) 30vw, 78vw', alt: guide_alt }}
             {%- endif -%}
             <div class="hg-card__pills">
               <span class="hg-pill hg-pill--guide">Guide</span>
