@@ -46,6 +46,7 @@
   assign off_label = ''
   assign off_scope = ''
   assign sub_only = false
+  assign partner = ''
   case promo
     when 'EUDEMONIA26'
       assign min_cents = 20000
@@ -60,26 +61,37 @@
       assign off_label = '$50'
       assign off_scope = ' your first subscription order'
       assign sub_only = true
+      assign partner = 'ag1'
   endcase
+  capture mark
+    if partner != ''
+      echo '<span class="cart-promo__mark">'
+      render 'partner-logo', name: partner, style: 'wordmark'
+      echo '</span>'
+    endif
+  endcapture
 -%}
 {%- if plan_in_cart and applied > 0 -%}
   {%- assign both = applied | plus: 10000 -%}
-  <p class="cart-promo cart-promo--on" role="status">✓ You’re saving <strong>{{ both | money_without_trailing_zeros }}</strong>: $100 on the 3-month Eudēmonia plan and {{ applied | money_without_trailing_zeros }} with {{ promo }}.</p>
+  <p class="cart-promo cart-promo--on{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>✓ You’re saving <strong>{{ both | money_without_trailing_zeros }}</strong>: $100 on the 3-month Eudēmonia plan and {{ applied | money_without_trailing_zeros }} with {{ promo }}.</span></p>
 {%- elsif plan_in_cart -%}
-  <p class="cart-promo cart-promo--on" role="status">✓ You’re saving <strong>$100</strong> on the 3-month Eudēmonia plan.</p>
+  <p class="cart-promo cart-promo--on{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>✓ You’re saving <strong>$100</strong> on the 3-month Eudēmonia plan.</span></p>
 {%- elsif promo == '' -%}
 {%- elsif applied > 0 -%}
-  <p class="cart-promo cart-promo--on" role="status">✓ You’re saving <strong>{{ applied | money_without_trailing_zeros }}</strong> with {{ promo }}.</p>
+  <p class="cart-promo cart-promo--on{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>✓ You’re saving <strong>{{ applied | money_without_trailing_zeros }}</strong> with {{ promo }}.</span></p>
 {%- elsif min_cents > 0 and cart.items_subtotal_price < min_cents -%}
   {%- assign gap = min_cents | minus: cart.items_subtotal_price -%}
-  <p class="cart-promo" role="status">Add <strong>{{ gap | money }}</strong> more to save {{ off_label }}{% if off_scope != '' %} on{{ off_scope }}{% endif %} with {{ promo }}.</p>
+  <p class="cart-promo{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>Add <strong>{{ gap | money }}</strong> more to save {{ off_label }}{% if off_scope != '' %} on{{ off_scope }}{% endif %} with {{ promo }}.</span></p>
 {%- elsif sub_only and sub_in_cart == false -%}
-  <p class="cart-promo" role="status">Choose <strong>Subscribe &amp; Save</strong> to take {{ off_label }} off{{ off_scope }} with {{ promo }}.</p>
+  <p class="cart-promo{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>Choose <strong>Subscribe &amp; Save</strong> to take {{ off_label }} off{{ off_scope }} with {{ promo }}.</span></p>
 {%- elsif off_label != '' -%}
-  <p class="cart-promo cart-promo--on" role="status">✓ {{ promo }} is on your order: {{ off_label }} off{% if off_scope != '' %}{{ off_scope }}{% endif %} at checkout.</p>
+  <p class="cart-promo cart-promo--on{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>✓ {{ promo }} is on your order: {{ off_label }} off{% if off_scope != '' %}{{ off_scope }}{% endif %} at checkout.</span></p>
 {%- endif -%}
 <style>
   .cart-promo { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: rgba(187,143,80,.12); color: #2e4b59; font-size: 14px; line-height: 1.35; }
   .cart-promo--on { background: rgba(63,143,83,.12); color: #22543a; }
   .cart-promo strong { font-weight: 700; }
+  .cart-promo--partner { display: flex; align-items: center; gap: 12px; }
+  .cart-promo__mark { flex: none; display: inline-flex; height: 20px; padding-right: 12px; border-right: 1px solid rgba(46,75,89,.2); }
+  .cart-promo__mark img { height: 100%; width: auto; mix-blend-mode: multiply; }
 </style>
