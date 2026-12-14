@@ -36,6 +36,14 @@
   assign rating_obj = p.metafields.reviews.rating.value
   assign rating = rating_obj.rating | default: rating_obj
   assign rating_count = p.metafields.reviews.rating_count.value
+  comment
+    layout 'editorial' (Ryan, 2026-12-14, AG1 page): flat PDP-style layout from the Figma mockup. Same data, same
+    JS; only the markup branches below and the .uikit-cbox--editorial CSS differ. Default 'kit' is untouched.
+  endcomment
+  assign editorial = false
+  if s.layout == 'editorial'
+    assign editorial = true
+  endif
 -%}
 {%- capture variants_json -%}
 [
@@ -65,9 +73,9 @@
 ]
 {%- endcapture -%}
 
-<div class="uikit uikit-section uikit-cbox"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+<div class="uikit uikit-section uikit-cbox{% if editorial %} uikit-cbox--editorial{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
   <div class="uikit-container">
-    <curated-box class="uikit-cbox__app" data-min="{{ plan_min_cents }}" data-style-name="{{ style_name | escape }}" data-size-name="{{ size_name | escape }}">
+    <curated-box class="uikit-cbox__app" data-layout="{{ s.layout | default: 'kit' }}" data-min="{{ plan_min_cents }}" data-style-name="{{ style_name | escape }}" data-size-name="{{ size_name | escape }}">
       <script type="application/json" data-cbox-variants>{{ variants_json | strip_newlines }}</script>
       {%- liquid
         assign ob = shop.metafields.custom.omega_by_sku.value
@@ -136,11 +144,19 @@
                 {%- endif -%}
               {%- endfor -%}
             </div>
-            <span class="uikit-stat uikit-stat--bl" data-cbox-stat hidden><b class="uikit-stat__value" data-cbox-stat-val></b><span class="uikit-stat__label" data-cbox-stat-label></span><small class="uikit-stat__note">Values vary by sample and season.</small></span>
+            {%- unless editorial -%}<span class="uikit-stat uikit-stat--bl" data-cbox-stat hidden><b class="uikit-stat__value" data-cbox-stat-val></b><span class="uikit-stat__label" data-cbox-stat-label></span><small class="uikit-stat__note">Values vary by sample and season.</small></span>{%- endunless -%}
             <button type="button" class="uikit-cbox__arrow uikit-cbox__arrow--prev" data-cbox-scroll="-1" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button type="button" class="uikit-cbox__arrow uikit-cbox__arrow--next" data-cbox-scroll="1" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <span class="uikit-cbox__count" data-cbox-count aria-live="polite"></span>
           </div>
+          {%- if editorial -%}
+            <div class="uikit-cbox__stats" data-cbox-stats hidden>
+              <div class="uikit-cbox__stat"><b data-cbox-stat-per></b><span>EPA+DHA / portion</span></div>
+              <div class="uikit-cbox__stat"><b data-cbox-stat-portions></b><span>Portions</span></div>
+              <div class="uikit-cbox__stat"><b data-cbox-stat-pp></b><span>Per portion</span></div>
+            </div>
+            <p class="uikit-cbox__stat-sentence" data-cbox-stat-sentence></p>
+          {%- endif -%}
           <div class="uikit-cbox__inside">
             <div class="uikit-cbox__inside-head">
               <p class="uikit-overline">{{ s.contents_heading | default: "What's in the box" }}</p>
@@ -158,7 +174,19 @@
           {%- if s.show_reviews and rating != blank -%}
             <p class="uikit-body-s uikit-cbox__rating"><span class="uikit-cbox__stars" aria-hidden="true">★★★★★</span> {{ rating | round: 2 }} from {{ rating_count }} reviews of our Curated Boxes</p>
           {%- endif -%}
-          {%- if s.text != blank -%}<div class="uikit-body-m uikit-prose">{{ s.text }}</div>{%- endif -%}
+          {%- if editorial -%}
+            <p class="uikit-cbox__price-line"><b data-cbox-head-price></b> <span data-cbox-head-pp></span></p>
+          {%- endif -%}
+          {%- if s.text != blank -%}<div class="uikit-body-m uikit-prose uikit-cbox__text">{{ s.text }}</div>{%- endif -%}
+          {%- if editorial -%}
+            <ul class="uikit-cbox__checks" role="list">
+              {%- assign checks = s.checks | default: 'Third-party lab tested, Snap-frozen at harvest, Ships Tuesday & Wednesday' | split: ',' -%}
+              {%- for c in checks -%}<li>{{ c | strip }}</li>{%- endfor -%}
+              <li data-cbox-check-omega></li>
+              <li data-cbox-check-portions></li>
+              <li>Chef-curated selection</li>
+            </ul>
+          {%- endif -%}
           {%- if s.offer_title != blank -%}
             <aside class="uikit-cbox__offer" aria-label="Offer">
               {%- if s.offer_partner != blank and s.offer_partner != 'none' -%}<span class="uikit-cbox__offer-partner">{% render 'partner-logo', name: s.offer_partner, style: 'wordmark' %}</span>{%- endif -%}
@@ -190,12 +218,12 @@
           </div>
 
           <div class="uikit-cbox__step">
-            <p class="uikit-cbox__label">{{ s.size_label | default: 'Choose your size' }}</p>
+            <p class="uikit-cbox__label">{{ s.size_label | default: 'Choose your size' }}{%- if editorial -%}{%- for block in section.blocks -%}{%- if block.type == 'size' and block.settings.badge != blank -%}<span class="uikit-cbox__label-note">{{ block.settings.size_value | split: ' ' | first }} is {{ block.settings.badge | downcase }}</span>{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}</p>
             <div class="uikit-cbox__sizes" role="radiogroup" aria-label="{{ size_name | escape }}">
               {%- for block in section.blocks -%}
                 {%- if block.type == 'size' -%}
                   <button type="button" class="uikit-cbox__size" role="radio" aria-checked="false" data-cbox-size="{{ block.settings.size_value | escape }}" {{ block.shopify_attributes }}>
-                    {%- if block.settings.badge != blank -%}<span class="uikit-cbox__badge">{{ block.settings.badge }}</span>{%- endif -%}
+                    {%- if block.settings.badge != blank and editorial == false -%}<span class="uikit-cbox__badge">{{ block.settings.badge }}</span>{%- endif -%}
                     <b>{{ block.settings.size_value }}</b>
                     {%- if block.settings.tagline != blank -%}<span class="uikit-cbox__size-tag">{{ block.settings.tagline }}</span>{%- endif -%}
                     <span class="uikit-cbox__size-meta" data-cbox-size-meta="{{ block.settings.size_value | escape }}"></span>
@@ -205,6 +233,33 @@
             </div>
           </div>
 
+          {%- if editorial -%}
+          <div class="uikit-cbox__step">
+            <p class="uikit-cbox__label">Every</p>
+            <div class="uikit-cbox__freqs" role="radiogroup" aria-label="Delivery frequency" data-cbox-freq-chips data-cbox-freq-wrap></div>
+          </div>
+          <div class="uikit-cbox__step uikit-cbox__plans">
+            <button type="button" class="uikit-cbox__plan is-active" data-cbox-plan="subscribe" aria-pressed="true">
+              {%- if s.offer_badge != blank -%}<span class="uikit-cbox__badge uikit-cbox__badge--offer">{{ s.offer_badge }}</span>{%- endif -%}
+              <span class="uikit-cbox__plan-row"><i class="uikit-cbox__radio" aria-hidden="true"></i><span class="uikit-cbox__plan-name">Subscribe &amp; Save</span><span class="uikit-cbox__plan-price"><s data-cbox-price-was></s> <span data-cbox-price-sub></span></span></span>
+              <span class="uikit-cbox__how">
+                <span class="uikit-cbox__how-title">How subscriptions work</span>
+                <span class="uikit-cbox__how-line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="7" cy="18" r="1.6" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="18" r="1.6" stroke="currentColor" stroke-width="1.5"/></svg><span data-cbox-sub-days>Delivery every 30, 45 or 60 days</span></span>
+                <span class="uikit-cbox__how-line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M18 3v4h-4M6 21v-4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pause, skip or cancel anytime</span>
+                <span class="uikit-cbox__how-line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Arrives snap frozen</span>
+              </span>
+            </button>
+            <button type="button" class="uikit-cbox__plan uikit-cbox__plan--otp" data-cbox-plan="onetime" aria-pressed="false">
+              <span class="uikit-cbox__plan-row"><i class="uikit-cbox__radio" aria-hidden="true"></i><span class="uikit-cbox__plan-name">One-time purchase</span><span class="uikit-cbox__plan-price" data-cbox-price-otp></span></span>
+            </button>
+            <select data-cbox-freq aria-label="Delivery frequency" hidden></select>
+          </div>
+          <div class="uikit-cbox__cta">
+            <div class="uikit-cbox__buy">
+              <span class="uikit-cbox__qty" role="group" aria-label="Quantity"><button type="button" data-cbox-qty-dec aria-label="Fewer">−</button><b data-cbox-qty>1</b><button type="button" data-cbox-qty-inc aria-label="More">+</button></span>
+              <button type="button" class="uikit-btn uikit-btn--primary uikit-cbox__add" data-cbox-add>Add to my box</button>
+            </div>
+          {%- else -%}
           <div class="uikit-cbox__step">
             <p class="uikit-cbox__label">How would you like it delivered</p>
             <div class="uikit-cbox__toggle">
@@ -231,6 +286,7 @@
 
           <div class="uikit-cbox__cta">
             <button type="button" class="uikit-btn uikit-btn--primary uikit-cbox__add" data-cbox-add>Add to my box</button>
+          {%- endif -%}
             <p class="uikit-body-s uikit-muted" data-cbox-note>{{ s.ship_note | default: 'Arrives snap frozen. Taxes and shipping calculated at checkout.' }}</p>
             <p class="uikit-body-s uikit-cbox__error" data-cbox-error hidden></p>
           </div>
@@ -332,6 +388,84 @@
   .uikit-cbox__error { color: #a33; }
   .uikit-cbox__error[hidden] { display: none; }
   @media (max-width: 749px) { .uikit-cbox__sizes { grid-template-columns: 1fr; } .uikit-cbox__toggle { grid-template-columns: 1fr; } }
+  /* ---- editorial layout (AG1 page, Figma mockup 2026-12-14) ---- */
+  .uikit-cbox--editorial .uikit-cbox__media { gap: 14px; }
+  .uikit-cbox--editorial .uikit-cbox__gallery { border-radius: 4px; }
+  .uikit-cbox--editorial .uikit-cbox__track, .uikit-cbox--editorial .uikit-cbox__slide, .uikit-cbox--editorial .uikit-cbox__slide img { border-radius: 4px; }
+  .uikit-cbox--editorial .uikit-cbox__count { position: static; display: block; text-align: right; margin-top: 8px; padding: 0; background: none; box-shadow: none; font-size: 11px; color: var(--uk-muted); }
+  .uikit-cbox--editorial .uikit-cbox__arrow { opacity: 0; transition: opacity .15s; }
+  .uikit-cbox--editorial .uikit-cbox__gallery:hover .uikit-cbox__arrow, .uikit-cbox--editorial .uikit-cbox__arrow:focus-visible { opacity: 1; }
+  .uikit-cbox__stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 40px; font-family: var(--uk-font-body); }
+  .uikit-cbox__stats[hidden] { display: none; }
+  .uikit-cbox__stat { display: grid; gap: 2px; }
+  .uikit-cbox__stat b { font-size: 15px; font-weight: 500; color: var(--uk-heading); }
+  .uikit-cbox__stat span { font-size: 12px; color: var(--uk-muted); }
+  .uikit-cbox__stat-sentence { margin: 0; font-family: var(--uk-font-body); font-size: 13px; line-height: 1.45; color: var(--uk-text); }
+  .uikit-cbox__stat-sentence:empty { display: none; }
+  .uikit-cbox--editorial .uikit-cbox__inside { margin-top: 28px; padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; gap: 0; }
+  .uikit-cbox--editorial .uikit-cbox__inside-head { padding-bottom: 10px; border-bottom: 1px solid var(--uk-heading); margin-bottom: 0; }
+  .uikit-cbox--editorial .uikit-cbox__inside-head .uikit-overline { font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--uk-heading); }
+  .uikit-cbox--editorial .uikit-cbox__pp { font-weight: 400; color: var(--uk-muted); }
+  .uikit-cbox--editorial .uikit-cbox__items { grid-template-columns: 1fr; gap: 0; }
+  .uikit-cbox--editorial .uikit-cbox__item { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 16px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--uk-rule); border-radius: 0; background: none; }
+  .uikit-cbox--editorial .uikit-cbox__item img, .uikit-cbox--editorial .uikit-cbox__thumb-empty { width: 48px; height: 48px; border-radius: 4px; }
+  .uikit-cbox--editorial .uikit-cbox__item-body b { font-size: 14px; font-weight: 500; }
+  .uikit-cbox--editorial .uikit-cbox__item-body small { font-size: 12px; }
+  .uikit-cbox--editorial .uikit-cbox__item > em { font-style: normal; font-family: var(--uk-font-body); font-size: 13px; color: var(--uk-text); white-space: nowrap; }
+  .uikit-cbox--editorial .uikit-cbox__items-note { display: none; }
+  .uikit-cbox--editorial .uikit-cbox__inside > .uikit-body-s { margin-top: 12px; font-size: 11px; }
+  .uikit-cbox--editorial .uikit-cbox__panel { gap: 20px; }
+  .uikit-cbox--editorial .uikit-cbox__rating { order: -1; font-size: 13px; }
+  .uikit-cbox--editorial .uikit-cbox__rating .uikit-cbox__stars { font-size: 11px; letter-spacing: 0; margin-right: 4px; }
+  .uikit-cbox--editorial .uikit-cbox__heading { font-size: 40px; line-height: 1.1; max-width: 10em; margin-top: -6px; }
+  .uikit-cbox__price-line { margin: -6px 0 0; font-family: var(--uk-font-body); font-size: 15px; color: var(--uk-heading); }
+  .uikit-cbox__price-line span { margin-left: 8px; font-size: 13px; color: var(--uk-muted); }
+  .uikit-cbox--editorial .uikit-cbox__text { font-family: var(--uk-font-display); font-size: 21px; line-height: 1.3; color: var(--uk-heading); max-width: 15em; }
+  .uikit-cbox__checks { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; font-family: var(--uk-font-body); font-size: 13px; color: var(--uk-heading); }
+  .uikit-cbox__checks li { display: flex; align-items: flex-start; gap: 8px; }
+  .uikit-cbox__checks li:empty { display: none; }
+  .uikit-cbox__checks li::before { content: ""; flex: none; width: 12px; height: 12px; margin-top: 3px; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23172b3b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E"); }
+  .uikit-cbox--editorial .uikit-cbox__offer { grid-template-columns: auto 1fr; gap: 14px; padding: 14px 16px; border-radius: 4px; background: none; }
+  .uikit-cbox--editorial .uikit-cbox__offer-title { font-size: 18px; }
+  .uikit-cbox--editorial .uikit-cbox__step { gap: 12px; }
+  .uikit-cbox--editorial .uikit-cbox__label { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--uk-heading); }
+  .uikit-cbox__label-note { font-size: 12px; font-weight: 400; color: var(--uk-muted); }
+  .uikit-cbox--editorial .uikit-cbox__styles { gap: 10px; }
+  .uikit-cbox--editorial .uikit-cbox__style { grid-template-columns: 18px 48px minmax(0, 1fr); gap: 14px; padding: 14px 16px; border-radius: 4px; }
+  .uikit-cbox--editorial .uikit-cbox__style .uikit-cbox__radio { order: -1; width: 14px; height: 14px; }
+  .uikit-cbox--editorial .uikit-cbox__style img { width: 48px; height: 48px; border-radius: 4px; }
+  .uikit-cbox--editorial .uikit-cbox__style b { font-size: 15px; font-weight: 500; }
+  .uikit-cbox--editorial .uikit-cbox__style-desc { font-size: 13px; color: var(--uk-text); }
+  .uikit-cbox--editorial .uikit-cbox__style-meta { font-weight: 400; color: var(--uk-muted); font-size: 13px; }
+  .uikit-cbox--editorial .uikit-cbox__style[aria-checked="true"], .uikit-cbox--editorial .uikit-cbox__size[aria-checked="true"], .uikit-cbox--editorial .uikit-cbox__plan.is-active, .uikit-cbox--editorial .uikit-cbox__freq-chip[aria-checked="true"] { border-color: var(--uk-heading); box-shadow: none; }
+  .uikit-cbox--editorial .uikit-cbox__style[aria-checked="true"] .uikit-cbox__radio, .uikit-cbox--editorial .uikit-cbox__plan.is-active .uikit-cbox__radio { border: 4px solid var(--uk-heading); }
+  .uikit-cbox--editorial .uikit-cbox__sizes, .uikit-cbox__freqs { display: flex; flex-wrap: wrap; gap: 10px; }
+  .uikit-cbox__freqs[hidden] { display: none; }
+  .uikit-cbox--editorial .uikit-cbox__size, .uikit-cbox__freq-chip { display: inline-flex; align-items: center; gap: 4px; padding: 10px 14px; border: 1px solid var(--uk-rule); border-radius: 4px; background: var(--uk-white); font: inherit; font-family: var(--uk-font-body); font-size: 13px; color: var(--uk-heading); cursor: pointer; }
+  .uikit-cbox--editorial .uikit-cbox__size b { font-size: 13px; font-weight: 500; }
+  .uikit-cbox--editorial .uikit-cbox__size-tag { display: none; }
+  .uikit-cbox--editorial .uikit-cbox__size-meta { margin: 0; font-weight: 500; font-size: 13px; }
+  .uikit-cbox--editorial .uikit-cbox__size[disabled] { opacity: .45; cursor: default; }
+  .uikit-cbox__plans { gap: 8px; }
+  .uikit-cbox__plan { position: relative; display: grid; gap: 12px; width: 100%; padding: 12px 14px; border: 1px solid var(--uk-rule); border-radius: 4px; background: var(--uk-white); text-align: left; cursor: pointer; font: inherit; color: inherit; }
+  .uikit-cbox__plan-row { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 10px; font-family: var(--uk-font-body); font-size: 15px; color: var(--uk-heading); }
+  .uikit-cbox__plan .uikit-cbox__radio { width: 14px; height: 14px; }
+  .uikit-cbox__plan-price { font-weight: 500; }
+  .uikit-cbox__plan-price s { font-weight: 400; color: var(--uk-muted); margin-right: 6px; }
+  .uikit-cbox__plan--otp .uikit-cbox__plan-name { color: var(--uk-muted); }
+  .uikit-cbox__plan--otp.is-active .uikit-cbox__plan-name { color: var(--uk-heading); }
+  .uikit-cbox__how { display: grid; gap: 7px; padding: 12px 14px; background: var(--uk-surface, #f3f0eb); border-radius: 3px; font-family: var(--uk-font-body); font-size: 13px; color: var(--uk-heading); }
+  .uikit-cbox__plan:not(.is-active) .uikit-cbox__how { display: none; }
+  .uikit-cbox__how-title { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--uk-muted); }
+  .uikit-cbox__how-line { display: flex; align-items: center; gap: 8px; }
+  .uikit-cbox__how-line svg { flex: none; color: var(--uk-muted); }
+  .uikit-cbox__buy { display: grid; grid-template-columns: auto 1fr; gap: 2px; }
+  .uikit-cbox__qty { display: inline-grid; grid-template-columns: 28px 28px 28px; align-items: center; height: 50px; background: var(--uk-gold); color: var(--uk-white); border-radius: 4px 0 0 4px; font-family: var(--uk-font-body); }
+  .uikit-cbox__qty button { height: 100%; border: 0; background: none; color: inherit; opacity: .8; font-size: 18px; cursor: pointer; }
+  .uikit-cbox__qty b { text-align: center; font-weight: 500; font-size: 14px; }
+  .uikit-cbox--editorial .uikit-cbox__add { min-height: 50px; border-radius: 0 4px 4px 0; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+  .uikit-cbox--editorial .uikit-cbox__cta p { text-align: left; font-size: 12px; color: var(--uk-muted); margin-top: 10px; }
+  @media (max-width: 749px) { .uikit-cbox--editorial .uikit-cbox__heading { font-size: 32px; } .uikit-cbox__stats { gap: 24px; } .uikit-cbox--editorial .uikit-cbox__sizes { gap: 8px; } .uikit-cbox__checks { grid-template-columns: 1fr; } }
 </style>
 
 <script>
@@ -349,12 +483,16 @@
       this.productList = (parseJson('[data-cbox-products]', []) || []).filter(Boolean); this.omega = parseJson('[data-cbox-omega]', {});
       this.min = parseInt(this.dataset.min || '0', 10);
       const first = this.variants.find((v) => v.available) || this.variants[0] || {};
+      this.editorial = this.dataset.layout === 'editorial'; this.qty = 1;
       this.boxStyle = first.style; this.boxSize = first.size; this.plan = 'subscribe';
       this.freq = (first.plans && first.plans[0]) ? String(first.plans[0].id) : '';
       this.addEventListener('click', (e) => {
         const st = e.target.closest('[data-cbox-style]'); if (st) { this.boxStyle = st.dataset.cboxStyle; this.render(); return; }
         const sz = e.target.closest('[data-cbox-size]'); if (sz) { this.boxSize = sz.dataset.cboxSize; this.render(); return; }
         const pl = e.target.closest('[data-cbox-plan]'); if (pl) { this.plan = pl.dataset.cboxPlan; this.render(); return; }
+        const fc = e.target.closest('[data-cbox-freq-chip]'); if (fc) { this.freq = fc.dataset.cboxFreqChip; this.render(); return; }
+        if (e.target.closest('[data-cbox-qty-dec]')) { this.qty = Math.max(1, this.qty - 1); this.render(); return; }
+        if (e.target.closest('[data-cbox-qty-inc]')) { this.qty = Math.min(9, this.qty + 1); this.render(); return; }
         if (e.target.closest('[data-cbox-add]')) this.add();
       });
       this.addEventListener('change', (e) => { if (e.target.matches('[data-cbox-freq]')) { this.freq = e.target.value; this.render(); } });
@@ -406,10 +544,25 @@
         const size = String(c.name).match(/\(([^)]*)\)/)?.[1] || '';
         const pr = this.productFor(c.sku, size);
         const per = om.epaDhaMg > 0 ? `${mg(om.epaDhaMg)} mg EPA+DHA${om.servingOz ? ` per ${om.servingOz} oz` : ''}` : '';
-        return `<li class="uikit-cbox__item">${pr.img ? `<img src="${esc(pr.img)}" width="56" height="56" loading="lazy" alt="">` : '<span class="uikit-cbox__thumb-empty"></span>'}<span class="uikit-cbox__item-body"><b>${esc(shortName(c.name))}</b><small>${esc(size)}${size ? ' · ' : ''}× ${c.quantity}</small>${per ? `<em>${esc(per)}</em>` : ''}</span></li>`;
+        const thumb = pr.img ? `<img src="${esc(pr.img)}" width="56" height="56" loading="lazy" alt="">` : '<span class="uikit-cbox__thumb-empty"></span>';
+        if (this.editorial) return `<li class="uikit-cbox__item">${thumb}<span class="uikit-cbox__item-body"><b>${esc(shortName(c.name))}</b><small>${esc(size)}${size ? ' · ' : ''}× ${c.quantity}</small></span>${per ? `<em>${esc(per)}</em>` : ''}</li>`;
+        return `<li class="uikit-cbox__item">${thumb}<span class="uikit-cbox__item-body"><b>${esc(shortName(c.name))}</b><small>${esc(size)}${size ? ' · ' : ''}× ${c.quantity}</small>${per ? `<em>${esc(per)}</em>` : ''}</span></li>`;
       }).join('');
       const ppN = parseInt(v.size, 10) || v.portions || 0, ppPrice = this.plan === 'subscribe' ? subPrice : v.price;
       const pp = this.querySelector('[data-cbox-pp]'); if (pp) pp.textContent = ppN ? `${money(ppPrice / ppN)} per portion` : '';
+      /* editorial: stats row, head price line, check list */
+      const perPortion = v.portions ? v.omega / v.portions : 0;
+      const stats = this.querySelector('[data-cbox-stats]');
+      if (stats) {
+        stats.hidden = !(v.omega > 0);
+        const put = (sel, t) => { const el = this.querySelector(sel); if (el) el.textContent = t; };
+        put('[data-cbox-stat-per]', perPortion ? `${mg(perPortion)} mg` : ''); put('[data-cbox-stat-portions]', String(v.portions || ppN || ''));
+        put('[data-cbox-stat-pp]', ppN ? money(ppPrice / ppN) : '');
+        put('[data-cbox-stat-sentence]', v.omega > 0 ? `${mg(v.omega)} mg EPA+DHA across the box's ${v.portions} portions, as tested. Values vary by sample and season.` : '');
+        put('[data-cbox-head-price]', money(ppPrice)); put('[data-cbox-head-pp]', ppN ? `${money(ppPrice / ppN)} per portion` : '');
+        put('[data-cbox-check-omega]', perPortion ? `${mg(perPortion)} mg EPA+DHA` : ''); put('[data-cbox-check-portions]', ppN ? `${ppN} portions` : '');
+        const q = this.querySelector('[data-cbox-qty]'); if (q) q.textContent = String(this.qty);
+      }
       /* style cards */
       this.querySelectorAll('[data-cbox-style]').forEach((b) => b.setAttribute('aria-checked', b.dataset.cboxStyle === this.boxStyle ? 'true' : 'false'));
       this.querySelectorAll('[data-cbox-style-meta]').forEach((m) => {
@@ -425,6 +578,7 @@
         const sv = this.bySize(m.dataset.cboxSizeMeta); if (!sv) { m.textContent = ''; return; }
         const sp = (sv.plans && sv.plans[0]) ? sv.plans[0].price : sv.price;
         const n = parseInt(sv.size, 10) || sv.portions || 0;
+        if (this.editorial) { m.textContent = `· ${moneyShort(this.plan === 'subscribe' ? sp : sv.price)}`; return; }
         m.innerHTML = `${moneyShort(this.plan === 'subscribe' ? sp : sv.price)}${n ? ` <small>${money((this.plan === 'subscribe' ? sp : sv.price) / n)} per portion</small>` : ''}`;
       });
       /* delivery */
@@ -435,19 +589,22 @@
       const freqSel = this.querySelector('[data-cbox-freq]'), freqWrap = this.querySelector('[data-cbox-freq-wrap]');
       if (freqSel) { freqSel.innerHTML = (v.plans || []).map((p) => `<option value="${p.id}"${String(p.id) === this.freq ? ' selected' : ''}>${esc(p.name)}</option>`).join(''); }
       if (freqWrap) freqWrap.hidden = this.plan !== 'subscribe' || !(v.plans || []).length;
+      const chips = this.querySelector('[data-cbox-freq-chips]');
+      if (chips) chips.innerHTML = (v.plans || []).map((p) => { const d = (String(p.name).match(/(\d+)/) || [])[1]; return `<button type="button" class="uikit-cbox__freq-chip" role="radio" aria-checked="${String(p.id) === this.freq}" data-cbox-freq-chip="${p.id}">${esc(d ? d + ' days' : p.name)}</button>`; }).join('');
       const days = (v.plans || []).map((p) => (String(p.name).match(/(\d+)/) || [])[1]).filter(Boolean).filter((d, i, a) => a.indexOf(d) === i);
       const daysText = days.length > 1 ? days.slice(0, -1).join(', ') + ' or ' + days[days.length - 1] + ' days' : (days[0] ? days[0] + ' days' : '');
       const why = [saves > 0 ? `${Math.round((saves / v.price) * 100)}% off every box` : '', daysText ? `Every ${daysText}, your call` : '', 'Pause, skip or cancel anytime'].filter(Boolean);
       const whyEl = this.querySelector('[data-cbox-why]');
       if (whyEl) { whyEl.innerHTML = why.map((w) => `<li>${esc(w)}</li>`).join(''); whyEl.hidden = this.plan === 'subscribe'; }
+      set('[data-cbox-sub-days]', daysText ? `Delivery every ${daysText}` : 'Delivery on your schedule');
       set('[data-cbox-sub-note]', this.plan === 'subscribe' ? `${saves > 0 ? "You're saving " + money(saves) + '. ' : ''}${why.slice(1).join('. ')}.` : (daysText ? `Delivered every ${daysText}.` : ''));
       const add = this.querySelector('[data-cbox-add]');
-      if (add) { add.disabled = !v.available; add.textContent = v.available ? `Add to my box · ${money(this.plan === 'subscribe' ? subPrice : v.price)}` : 'Sold out'; }
+      if (add) { add.disabled = !v.available; add.textContent = v.available ? `Add to my box · ${money((this.plan === 'subscribe' ? subPrice : v.price) * this.qty)}` : 'Sold out'; }
     }
     async add() {
       const v = this.current(); if (!v) return;
       const btn = this.querySelector('[data-cbox-add]'), err = this.querySelector('[data-cbox-error]');
-      const body = { items: [{ id: v.id, quantity: 1 }] };
+      const body = { items: [{ id: v.id, quantity: this.qty || 1 }] };
       if (this.plan === 'subscribe' && this.freq) body.items[0].selling_plan = Number(this.freq);
       btn.disabled = true; const label = btn.textContent; btn.textContent = 'Adding…'; if (err) err.hidden = true;
       try {
@@ -493,6 +650,23 @@
       "default": "Size"
     },
     {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "default": "kit",
+      "info": "Editorial: the flat PDP-style layout from the Figma mockup (AG1 page).",
+      "options": [
+        {
+          "value": "kit",
+          "label": "Kit (default)"
+        },
+        {
+          "value": "editorial",
+          "label": "Editorial"
+        }
+      ]
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow"
@@ -513,6 +687,13 @@
       "id": "show_reviews",
       "label": "Show the product rating",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "checks",
+      "label": "Check list (editorial, comma-separated)",
+      "default": "Third-party lab tested, Snap-frozen at harvest, Ships Tuesday & Wednesday",
+      "info": "The tested EPA+DHA per portion, the portion count and 'Chef-curated selection' are added automatically."
     },
     {
       "type": "header",
