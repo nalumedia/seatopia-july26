@@ -1,0 +1,188 @@
+{%- comment -%}
+  T-079: first screen of /collections/curated-boxes (template collection.curated-boxes-all).
+  Google lands here, so the first 390px screen carries: the page's only H1, one line on
+  what a curated box is, proof (live Judge.me rating + count, the lab-testing line), one
+  CTA that scrolls to the box cards, and the order rules.
+
+  - Rating and count come from Judge.me's shop metafields (same source as
+    uikit-endorsements), never typed. The row hides if the count is 0.
+  - The order rules read the same theme settings as the cart drawer
+    (snippets/cart-shipping-qualify.liquid): settings.threshold_amount for the $125
+    minimum / flat-rate tier and settings.free_shipping_threshold for free overnight.
+  - The CTA scrolls to the main-collection section of this template; the href falls back
+    to the grid's own id if the script has not run.
+  - Space is reserved for every row in the markup (no late-inserted content) so the
+    trust row cannot shift the cards.
+  - The wrapper deliberately has no theme `section` class: that class opts headings and
+    text into the theme's reveal animation, which left the H1, line and trust row unpainted
+    on first load. The first screen should never fade in.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign rv_count = shop.metafields.judgeme.all_reviews_count | plus: 0
+  assign rv_rating = shop.metafields.judgeme.all_reviews_rating | plus: 0.0
+  assign rv_count_text = rv_count
+  if rv_count > 999
+    assign rv_k = rv_count | divided_by: 1000
+    assign rv_r = rv_count | modulo: 1000 | prepend: '000' | slice: -3, 3
+    assign rv_count_text = rv_k | append: ',' | append: rv_r
+  endif
+
+  assign plan_min = settings.threshold_amount | default: '125' | strip | times: 100
+  assign free_min_cents = 0
+  assign free_min = settings.free_shipping_threshold | strip
+  if free_min != blank
+    assign free_min_cents = free_min | times: 100
+  endif
+
+  assign heading = s.heading | default: collection.title
+  assign grid_id = 'shopify-section-' | append: section.id | split: '__' | first | append: '__main-collection'
+-%}
+<div class="cbi" id="cbi-{{ section.id }}">
+  <div class="page-width page-width--narrow text-center">
+    <h1 class="heading leading-none title-lg tracking-heading cbi__h1">{{ heading | escape }}</h1>
+
+    {%- if s.text != blank -%}
+      <p class="cbi__text subtext-md">{{ s.text }}</p>
+    {%- endif -%}
+
+    <ul class="cbi__trust" role="list">
+      {%- if s.show_rating and rv_count > 0 -%}
+        <li class="cbi__trust-item">
+          <a href="/pages/reviews" class="cbi__rating">
+            <span class="cbi__stars" aria-hidden="true">★★★★★</span>
+            <span><strong>{{ rv_rating | round: 1 }}</strong> from {{ rv_count_text }} reviews</span>
+          </a>
+        </li>
+      {%- endif -%}
+      {%- if s.lab_line != blank -%}
+        <li class="cbi__trust-item">{{ s.lab_line }}</li>
+      {%- endif -%}
+    </ul>
+
+    {%- if s.cta_label != blank -%}
+      <a class="button button--primary button--md cbi__cta" href="#{{ grid_id }}" data-cbi-scroll>
+        <span class="btn-fill" data-fill></span>
+        <span class="btn-text">{{ s.cta_label | escape }}</span>
+      </a>
+    {%- endif -%}
+
+    {%- if s.show_rules -%}
+      <p class="cbi__rules">
+        {{ plan_min | money_without_trailing_zeros }} order minimum
+        <span aria-hidden="true">·</span> flat-rate shipping from {{ plan_min | money_without_trailing_zeros }}
+        {%- if free_min_cents > 0 %}
+          <span aria-hidden="true">·</span> free overnight shipping at {{ free_min_cents | money_without_trailing_zeros }}
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  #cbi-{{ section.id }} { padding: {{ s.padding_top_mobile }}px 0 {{ s.padding_bottom_mobile }}px; }
+  @media (min-width: 768px) {
+    #cbi-{{ section.id }} { padding: {{ s.padding_top }}px 0 {{ s.padding_bottom }}px; }
+  }
+  .cbi__h1 { margin: 0; }
+  .cbi__text { margin: 12px auto 0; max-width: 34em; line-height: 1.4; }
+  .cbi__trust {
+    list-style: none; margin: 14px 0 0; padding: 0;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px;
+    font-size: 14px; line-height: 20px;
+  }
+  .cbi__trust-item { margin: 0; }
+  .cbi__rating { color: inherit; text-decoration: none; }
+  .cbi__rating:hover span:last-child { text-decoration: underline; }
+  .cbi__stars { color: #b8913f; letter-spacing: 1px; margin-right: 4px; }
+  .cbi__cta { margin-top: 18px; }
+  .cbi__rules { margin: 12px 0 0; font-size: 13px; line-height: 18px; opacity: .8; }
+  @media (max-width: 767px) {
+    .cbi__h1 { font-size: 34px; }
+    .cbi__text { font-size: 16px; }
+    .cbi__cta { width: 100%; max-width: 360px; }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.getElementById('cbi-{{ section.id }}');
+    if (!root) return;
+    var link = root.querySelector('[data-cbi-scroll]');
+    if (!link) return;
+    link.addEventListener('click', function (e) {
+      var target = document.getElementById('{{ grid_id }}') || document.querySelector('[id$="__main-collection"]');
+      if (!target) return;
+      e.preventDefault();
+      var header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0;
+      var y = target.getBoundingClientRect().top + window.pageYOffset - header - 8;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Curated boxes intro",
+  "class": "section-curated-boxes-intro",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "H1 (blank = collection title)"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "What a curated box is (one line)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show Judge.me rating and count",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "lab_line",
+      "label": "Lab testing line",
+      "info": "Claims guide wording only."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label (scrolls to the boxes)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rules",
+      "label": "Show order rules (from cart settings)",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0, "max": 80, "step": 4, "unit": "px", "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0, "max": 80, "step": 4, "unit": "px", "default": 8
+    }
+  ]
+}
+{% endschema %}

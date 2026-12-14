@@ -127,7 +127,8 @@
         "divider": false,
         "narrow": true,
         "rounded": false
-      }
+      },
+      "disabled": true
     },
     "main-collection": {
       "type": "main-collection",
@@ -486,13 +487,81 @@
         "padding_top": 8,
         "padding_bottom": 0
       }
+    },
+    "curated_boxes_intro": {
+      "type": "curated-boxes-intro",
+      "settings": {
+        "heading": "Curated Seafood Boxes",
+        "text": "Our pre-selected mixes of salmon, whitefish and shellfish in individually sealed, snap-frozen portions. We ship Tuesday and Wednesday.",
+        "show_rating": true,
+        "lab_line": "Third-party lab tested for nutrition, mercury and microplastics",
+        "cta_label": "Shop the boxes",
+        "show_rules": true,
+        "padding_top": 24,
+        "padding_bottom": 24,
+        "padding_top_mobile": 16,
+        "padding_bottom_mobile": 8
+      }
+    },
+    "byob_link": {
+      "type": "rich-text",
+      "blocks": {
+        "text_byob": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Prefer to choose your own? <a href=\"/collections/build-your-own-box\">Build your own box</a></p>",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_font": "body",
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        }
+      },
+      "block_order": [
+        "text_byob"
+      ],
+      "settings": {
+        "custom-class": "",
+        "text_alignment": "center",
+        "text_alignment_mobile": "center",
+        "heading": "",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_width": "small",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": true,
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 0,
+        "padding_bottom": 32,
+        "divider": false,
+        "narrow": true,
+        "rounded": false
+      }
     }
   },
   "order": [
     "main-collection-banner",
     "member_rewards_banner",
     "rich_text_zPncAL",
+    "curated_boxes_intro",
     "main-collection",
+    "byob_link",
     "images-with-text-overlay",
     "recently-viewed",
     "empty_space_DYTEwa",
