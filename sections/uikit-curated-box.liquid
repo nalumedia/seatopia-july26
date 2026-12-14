@@ -147,6 +147,16 @@
             {%- unless editorial -%}<span class="uikit-stat uikit-stat--bl" data-cbox-stat hidden><b class="uikit-stat__value" data-cbox-stat-val></b><span class="uikit-stat__label" data-cbox-stat-label></span><small class="uikit-stat__note">Values vary by sample and season.</small></span>{%- endunless -%}
             <button type="button" class="uikit-cbox__arrow uikit-cbox__arrow--prev" data-cbox-scroll="-1" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button type="button" class="uikit-cbox__arrow uikit-cbox__arrow--next" data-cbox-scroll="1" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            {%- if editorial and s.offer_title != blank -%}
+              <aside class="uikit-cbox__offer uikit-cbox__offer--over" aria-label="Offer">
+                {%- if s.offer_partner != blank and s.offer_partner != 'none' -%}<span class="uikit-cbox__offer-partner">{% render 'partner-logo', name: s.offer_partner, style: 'wordmark' %}</span>{%- endif -%}
+                <div class="uikit-cbox__offer-copy">
+                  {%- if s.offer_eyebrow != blank -%}<p class="uikit-overline uikit-cbox__offer-eyebrow">{{ s.offer_eyebrow }}</p>{%- endif -%}
+                  <p class="uikit-cbox__offer-title">{{ s.offer_title }}</p>
+                  {%- if s.offer_text != blank -%}<p class="uikit-body-s uikit-cbox__offer-text">{{ s.offer_text }}</p>{%- endif -%}
+                </div>
+              </aside>
+            {%- endif -%}
             <span class="uikit-cbox__count" data-cbox-count aria-live="polite"></span>
           </div>
           {%- if editorial -%}
@@ -187,7 +197,7 @@
               <li>Chef-curated selection</li>
             </ul>
           {%- endif -%}
-          {%- if s.offer_title != blank -%}
+          {%- if s.offer_title != blank and editorial == false -%}
             <aside class="uikit-cbox__offer" aria-label="Offer">
               {%- if s.offer_partner != blank and s.offer_partner != 'none' -%}<span class="uikit-cbox__offer-partner">{% render 'partner-logo', name: s.offer_partner, style: 'wordmark' %}</span>{%- endif -%}
               <div class="uikit-cbox__offer-copy">
@@ -425,8 +435,11 @@
   .uikit-cbox__checks li { display: flex; align-items: flex-start; gap: 8px; }
   .uikit-cbox__checks li:empty { display: none; }
   .uikit-cbox__checks li::before { content: ""; flex: none; width: 12px; height: 12px; margin-top: 3px; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23172b3b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E"); }
-  .uikit-cbox--editorial .uikit-cbox__offer { grid-template-columns: auto 1fr; gap: 14px; padding: 14px 16px; border-radius: 4px; background: none; }
-  .uikit-cbox--editorial .uikit-cbox__offer-title { font-size: 18px; }
+  .uikit-cbox__offer--over { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; grid-template-columns: auto 1fr; gap: 14px; padding: 12px 16px; border-radius: 6px; border: 1px solid rgba(201,169,106,.6); background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 6px 24px rgba(23,43,59,.10); }
+  .uikit-cbox__offer--over .uikit-cbox__offer-title { font-size: 17px; }
+  .uikit-cbox__offer--over .uikit-cbox__offer-text { font-size: 12px; line-height: 1.35; }
+  .uikit-cbox__offer--over .uikit-cbox__offer-partner { height: 22px; }
+  @media (max-width: 749px) { .uikit-cbox__offer--over { left: 10px; right: 10px; bottom: 10px; padding: 10px 12px; } .uikit-cbox__offer--over .uikit-cbox__offer-partner { height: 18px; } }
   .uikit-cbox--editorial .uikit-cbox__step { gap: 12px; }
   .uikit-cbox--editorial .uikit-cbox__label { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--uk-heading); }
   .uikit-cbox__label-note { font-size: 12px; font-weight: 400; color: var(--uk-muted); }
