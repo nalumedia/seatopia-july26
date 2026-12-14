@@ -42,7 +42,7 @@
           "type": "offer",
           "settings": {
             "featured": true,
-            "image": "shopify://shop_images/king-salmon-skin-on-sushi-grade-85oz-portions-9943955.jpg",
+            "image": "shopify://shop_images/omegamaxxing-11-salmon-fillets.jpg",
             "eyebrow": "Subscription",
             "big": "$50 off",
             "title": "Your first subscription order of $200+",
@@ -247,23 +247,12 @@
             "title": "Member support: concierge and free 1:1 chef classes",
             "text": "A real human concierge for questions, recommendations and changes. Book a free 1:1 virtual cooking class on your schedule."
           }
-        },
-        "pricing": {
-          "type": "step",
-          "settings": {
-            "stat_value": "$50 off",
-            "stat_label": "then 10% off every box",
-            "stat_note": "On your first subscription order of $200+",
-            "title": "Member pricing",
-            "text": "$50 off your first subscription order of $200 or more, then 10% off every box after, applied automatically."
-          }
         }
       },
       "block_order": [
         "access",
         "rewards",
-        "support",
-        "pricing"
+        "support"
       ]
     },
     "family": {
@@ -279,7 +268,7 @@
     "how": {
       "type": "uikit-how-it-works",
       "settings": {
-        "heading": "Four steps to your first box",
+        "heading": "Three steps to your first box",
         "style": "kit",
         "cta_label": "Claim $50 off",
         "cta_link": "#curated-box",
@@ -310,21 +299,12 @@
             "title": "Get your offer",
             "text": "Your first subscription order of $200 or more gets $50 off. Every box after gets 10% off. Add an item if you need to reach $200."
           }
-        },
-        "s4": {
-          "type": "step",
-          "settings": {
-            "image": "shopify://shop_images/omegamaxxing-14-dressing-platter-kitchen.jpg",
-            "title": "Cook with support",
-            "text": "Book a free 1:1 cooking class, or message your concierge."
-          }
         }
       },
       "block_order": [
         "s1",
         "s2",
-        "s3",
-        "s4"
+        "s3"
       ]
     },
     "curated_box": {
@@ -334,7 +314,7 @@
         "product": "seatopia-regenerative-seafood-bundle",
         "style_option_name": "Style",
         "size_option_name": "Size",
-        "eyebrow": "Step 1",
+        "eyebrow": "Curated boxes",
         "heading": "Pick your box, pick your size",
         "text": "<p>Hand-picked selections of third-party lab tested seafood, delivered snap-frozen to your door. Subscribe to unlock your 1 Club offer: $50 off this first order of $200+, then 10% off every box.</p>",
         "show_reviews": true,
@@ -594,7 +574,8 @@
       "type": "uikit-text-band",
       "settings": {
         "text": "<p>Offer available to AG1 1 Club members. Subscription orders only. $50 off applies to the first order of $200 or more. 10% off applies to each subscription box after. Cannot be combined with other offers. Seatopia is an independent AG1 partner and is not owned by AG1.</p>",
-        "tight": true
+        "tight": true,
+        "heading": ""
       }
     }
   },
