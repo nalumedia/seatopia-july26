@@ -114,60 +114,80 @@
                 "recipe_search_placeholder": "Search recipes, species, chefs…"
             }
         },
-        "newsletter_banner_6AkitK": {
-            "type": "newsletter-banner",
+        "recipes_cook_with_us": {
+            "type": "recipes-cook-with-us",
             "blocks": {
-                "heading_cKLhhn": {
-                    "type": "heading",
+                "tile_fundamentals": {
+                    "type": "tile",
                     "settings": {
-                        "heading": "Receive Seatopia recipes right to your inbox, weekly.",
-                        "heading_size": "title-lg tracking-heading",
-                        "heading_tag": "h2",
-                        "highlighted_text": "none",
-                        "highlighted_scribble": "circle"
+                        "image": "shopify://shop_images/hand_roll_prep_4_of_8.jpg",
+                        "image_alt": "Hands rolling a salmon and avocado hand roll on a wooden board",
+                        "title": "Seafood Fundamentals",
+                        "text": "Every technique our chefs teach, with the recipes to practise on.",
+                        "link": "/pages/seafood-fundamentals",
+                        "tracking_id": "fundamentals"
                     }
                 },
-                "form_Wet8NH": {
-                    "type": "form",
-                    "settings": {}
+                "tile_classes": {
+                    "type": "tile",
+                    "settings": {
+                        "image": "shopify://shop_images/miriamslicingsushi.jpg",
+                        "image_alt": "A Seatopia chef dicing raw salmon on a cutting board",
+                        "title": "Cook live with a Seatopia chef",
+                        "text": "1:1 video classes in your own kitchen, from the basics to poke and hand rolls.",
+                        "link": "/pages/seafood-fundamentals#classes",
+                        "tracking_id": "classes"
+                    }
+                },
+                "tile_watch": {
+                    "type": "tile",
+                    "settings": {
+                        "image": "shopify://shop_images/Seatopia.E-Book-22.jpg",
+                        "image_alt": "Fish fillet with crisp golden skin on a plate with rice and arugula salad",
+                        "title": "Watch a chef do it",
+                        "text": "Short videos: overnight defrost, slicing sashimi, crispy skin, poke.",
+                        "link": "/pages/seafood-fundamentals#watch",
+                        "tracking_id": "watch"
+                    }
+                },
+                "tile_seatopia_101": {
+                    "type": "tile",
+                    "disabled": true,
+                    "settings": {
+                        "image": "shopify://shop_images/king-salmon-poke.jpg",
+                        "image_alt": "Salmon poke bowl with avocado, sesame seeds and scallions",
+                        "title": "Seatopia 101",
+                        "text": "Six techniques, each ready in 30 minutes or less, plus the free e-book.",
+                        "link": "/pages/seatopia-101",
+                        "tracking_id": "seatopia-101"
+                    }
                 }
             },
             "block_order": [
-                "heading_cKLhhn",
-                "form_Wet8NH"
+                "tile_fundamentals",
+                "tile_classes",
+                "tile_watch",
+                "tile_seatopia_101"
             ],
-            "name": "t:sections.newsletter-banner.presets.name",
             "settings": {
-                "transparent_header": false,
-                "transparent_footer": false,
                 "image": "shopify://shop_images/Page_Product.png",
-                "image_height": "650px",
-                "content_width": "medium",
-                "content_position": "md:items-center md:justify-start",
-                "text_alignment": "left",
-                "image_height_mobile": "auto",
-                "content_position_mobile": "items-end justify-start",
-                "text_alignment_mobile": "left",
-                "color_text": "#ffffff",
-                "color_highlight": "#e0a580",
-                "gradient_highlight": "",
-                "color_button_text": "#171717",
-                "color_button_background": "#ffffff",
-                "color_button_gradient": "",
-                "color_overlay": "#171717",
+                "overlay_opacity": 35,
+                "eyebrow": "Cook with us",
+                "heading": "Learn to cook seafood with Seatopia chefs.",
+                "heading_size": "title-md",
+                "subcopy": "Get a new Seatopia recipe in your inbox every week, plus techniques and tips from our culinary team.",
+                "button_label": "Get weekly recipes",
+                "tiles_label": "Learn with our chefs",
+                "link_label": "Explore Cook with us",
+                "link": "/pages/seafood-fundamentals",
                 "padding_top": 0,
-                "padding_bottom": 0,
-                "divider": false,
-                "full_width": true,
-                "rounded": true,
-                "enable_parallax": false,
-                "parallax_direction": "vertical"
+                "padding_bottom": 0
             }
         }
     },
     "order": [
         "main-blog",
         "custom_main_blog_p6xCj8",
-        "newsletter_banner_6AkitK"
+        "recipes_cook_with_us"
     ]
 }

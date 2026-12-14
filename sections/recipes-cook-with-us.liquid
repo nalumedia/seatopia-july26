@@ -1,0 +1,251 @@
+{%- comment -%}
+  T-080: bottom of the recipes blog (templates/blog.seafood-recepies.json).
+  Email signup (primary) on the left, Cook With Us tiles on the right, over a
+  full-bleed photo with a dark scrim. Stacks below 990px: signup first, tiles
+  under it as full-width rows.
+
+  The signup is snippets/newsletter-form.liquid, unchanged: POST /contact,
+  form_type=customer, contact[tags]="newsletter" (no tags passed, so the
+  snippet's default applies; signups land where the old banner sent them).
+  Only the visible button text and its matching aria-label are swapped in the
+  rendered markup so the label is editable. Do not add a source tag here
+  without Ryan (Klaviyo segments on these tags).
+
+  Tracking hooks: data-cta="recipes-bottom-signup" on the signup wrapper,
+  data-cta="recipes-cwu-tile-<id>" on each tile, data-cta="recipes-cwu-explore"
+  on the text link. Keep these stable.
+
+  This is NOT the shared newsletter-banner section; that one is used by ~60
+  templates and is deliberately left alone.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign overlay = s.overlay_opacity | default: 0 | divided_by: 100.0
+  assign explore_link = s.link | default: '/pages/seafood-fundamentals'
+  assign tiles = section.blocks | where: 'type', 'tile'
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: {{ s.padding_top }}px;
+    --section-padding-bottom: {{ s.padding_bottom }}px;
+  }
+  #shopify-section-{{ section.id }} .rcw {
+    --color-foreground: 255 255 255;
+    position: relative; overflow: hidden; color: #fff;
+    border-radius: var(--rounded-block, 12px);
+    background: #171717;
+  }
+  #shopify-section-{{ section.id }} .rcw__media,
+  #shopify-section-{{ section.id }} .rcw__scrim { position: absolute; inset: 0; }
+  #shopify-section-{{ section.id }} .rcw__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #shopify-section-{{ section.id }} .rcw__scrim {
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(23,23,23,.55) 0%, rgba(23,23,23,.25) 100%),
+      rgba(23,23,23,{{ overlay }});
+  }
+  #shopify-section-{{ section.id }} .rcw__inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 80px); align-items: center;
+    padding-block: clamp(56px, 7vw, 104px);
+  }
+  #shopify-section-{{ section.id }} .rcw__eyebrow {
+    font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    margin: 0 0 14px; opacity: .9;
+  }
+  #shopify-section-{{ section.id }} .rcw__title { margin: 0; color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,.35); }
+  #shopify-section-{{ section.id }} .rcw__sub {
+    margin: 18px 0 0; max-width: 34em; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.92);
+    text-shadow: 0 1px 10px rgba(0,0,0,.4);
+  }
+  #shopify-section-{{ section.id }} .rcw__form { margin-top: 28px; max-width: 520px; --input-padding-inline: 22px; }
+  #shopify-section-{{ section.id }} .rcw__form .newsletter-form { gap: 12px; max-width: none; width: 100%; }
+  #shopify-section-{{ section.id }} .rcw__form .field { display: flex; align-items: center; gap: 8px; width: 100%; }
+  #shopify-section-{{ section.id }} .rcw__form .input {
+    flex: 1 1 auto; min-width: 0; height: 56px;
+    color: #171717; background: #fff; border: 0; border-radius: 999px;
+  }
+  #shopify-section-{{ section.id }} .rcw__form .input:focus { background: #fff; }
+  #shopify-section-{{ section.id }} .rcw__form .label.is-floating {
+    color: #4a4a4a; opacity: 1; height: 56px; padding-bottom: 0;
+  }
+  #shopify-section-{{ section.id }} .rcw__form .self-submit-button {
+    position: static; flex: 0 0 auto; transform: none; width: auto; height: 56px;
+  }
+  #shopify-section-{{ section.id }} .rcw__form button.button {
+    /* relative, not static: the theme button's hover-fill pseudo-element is absolute and would otherwise size to the whole field */
+    position: relative; width: auto; min-width: 112px; height: 56px; padding: 0 26px; margin: 0;
+    transform: none !important; white-space: nowrap; font-weight: 600;
+  }
+  #shopify-section-{{ section.id }} .rcw__form .input:focus-visible,
+  #shopify-section-{{ section.id }} .rcw__form button:focus-visible,
+  #shopify-section-{{ section.id }} .rcw__tile:focus-visible,
+  #shopify-section-{{ section.id }} .rcw__all:focus-visible {
+    outline: 3px solid #fff; outline-offset: 3px;
+  }
+
+  #shopify-section-{{ section.id }} .rcw__learn-label {
+    font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px; opacity: .9;
+  }
+  #shopify-section-{{ section.id }} .rcw__tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  #shopify-section-{{ section.id }} .rcw__tile {
+    display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center;
+    min-height: 88px; padding: 10px 18px 10px 10px; border-radius: 14px;
+    background: rgba(255,255,255,.96); color: #171717; text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  #shopify-section-{{ section.id }} .rcw__tile:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.24); }
+  #shopify-section-{{ section.id }} .rcw__thumb {
+    width: 112px; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #e9e4dc;
+  }
+  #shopify-section-{{ section.id }} .rcw__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #shopify-section-{{ section.id }} .rcw__tile-title { display: block; font-size: 17px; font-weight: 600; line-height: 1.25; }
+  #shopify-section-{{ section.id }} .rcw__tile-text { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #4a4a4a; }
+  #shopify-section-{{ section.id }} .rcw__all {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px;
+    color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
+  }
+
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .rcw__inner { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 48px; }
+    #shopify-section-{{ section.id }} .rcw__scrim {
+      background: linear-gradient(180deg, rgba(23,23,23,.55) 0%, rgba(23,23,23,.72) 40%, rgba(23,23,23,.88) 100%);
+    }
+    #shopify-section-{{ section.id }} .rcw__form { max-width: none; }
+  }
+  @media screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} .rcw__inner { padding: 40px 20px; }
+    #shopify-section-{{ section.id }} .rcw__sub { font-size: 16px; }
+    #shopify-section-{{ section.id }} .rcw__form .input,
+    #shopify-section-{{ section.id }} .rcw__form .label.is-floating,
+    #shopify-section-{{ section.id }} .rcw__form .self-submit-button,
+    #shopify-section-{{ section.id }} .rcw__form button.button { height: 48px; }
+    #shopify-section-{{ section.id }} .rcw__form { --input-padding-inline: 16px; }
+    #shopify-section-{{ section.id }} .rcw__form button.button { min-width: 96px; padding: 0 16px; font-size: 15px; }
+    #shopify-section-{{ section.id }} .rcw__tile { grid-template-columns: 88px minmax(0, 1fr); gap: 14px; padding-right: 14px; }
+    #shopify-section-{{ section.id }} .rcw__thumb { width: 88px; }
+    #shopify-section-{{ section.id }} .rcw__tile-title { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .rcw__tile { transition: none; }
+    #shopify-section-{{ section.id }} .rcw__tile:hover { transform: none; }
+  }
+</style>
+
+<div class="section section--padding section--rounded relative">
+  <div class="rcw">
+    {%- if s.image != blank -%}
+      <div class="rcw__media">
+        {{- s.image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '600,900,1200,1600,2000,2400', alt: '' -}}
+      </div>
+    {%- endif -%}
+    <span class="rcw__scrim" aria-hidden="true"></span>
+
+    <div class="page-width rcw__inner">
+      <div class="rcw__signup" data-cta="recipes-bottom-signup">
+        {%- if s.eyebrow != blank -%}<p class="rcw__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}
+          <h2 class="rcw__title heading leading-tight {{ s.heading_size }}">{{ s.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if s.subcopy != blank -%}<p class="rcw__sub">{{ s.subcopy | escape }}</p>{%- endif -%}
+        <div class="rcw__form">
+          {%- capture form_html -%}{%- render 'newsletter-form', section_id: section.id, context: 'section' -%}{%- endcapture -%}
+          {%- liquid
+            if s.button_label != blank
+              assign label_esc = s.button_label | escape
+              assign submit_aria = 'general.newsletter.submit' | t | escape
+              assign old_aria = 'aria-label="' | append: submit_aria | append: '"'
+              assign new_aria = 'aria-label="' | append: label_esc | append: '"'
+              assign new_txt = '<span class="newsletter-join-txt">' | append: label_esc | append: '</span>'
+              assign form_html = form_html | replace: '<span class="newsletter-join-txt"> Join </span>', new_txt | replace: old_aria, new_aria
+            endif
+          -%}
+          {{ form_html }}
+        </div>
+      </div>
+
+      {%- if tiles.size > 0 -%}
+        <div class="rcw__learn">
+          {%- if s.tiles_label != blank -%}<p class="rcw__learn-label">{{ s.tiles_label | escape }}</p>{%- endif -%}
+          <ul class="rcw__tiles" role="list">
+            {%- for b in tiles -%}
+              {%- liquid
+                assign bs = b.settings
+                assign tile_id = bs.tracking_id | default: forloop.index | handleize
+                assign tile_alt = bs.image_alt | default: bs.image.alt | default: bs.title
+              -%}
+              <li {{ b.shopify_attributes }}>
+                <a class="rcw__tile" href="{{ bs.link | default: explore_link }}" data-cta="recipes-cwu-tile-{{ tile_id }}">
+                  <span class="rcw__thumb">
+                    {%- if bs.image != blank -%}
+                      {{- bs.image | image_url: width: 448 | image_tag: loading: 'lazy', sizes: '112px', widths: '176,224,336,448', alt: tile_alt -}}
+                    {%- endif -%}
+                  </span>
+                  <span>
+                    <span class="rcw__tile-title">{{ bs.title | escape }}</span>
+                    {%- if bs.text != blank -%}<span class="rcw__tile-text">{{ bs.text | escape }}</span>{%- endif -%}
+                  </span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if s.link_label != blank -%}
+            <a class="rcw__all" href="{{ explore_link }}" data-cta="recipes-cwu-explore">{{ s.link_label | escape }} <span aria-hidden="true">&rarr;</span></a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Recipes: Cook with us",
+  "tag": "section",
+  "class": "section-recipes-cook-with-us",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "paragraph", "content": "Signups use the theme newsletter form and are tagged 'newsletter', same as the old banner." },
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "range", "id": "overlay_opacity", "label": "Extra dark overlay", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 35 },
+    { "type": "header", "content": "Signup" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Cook with us" },
+    { "type": "textarea", "id": "heading", "label": "Heading (H2)", "default": "Learn to cook seafood with Seatopia chefs." },
+    {
+      "type": "select", "id": "heading_size", "label": "Heading size", "default": "title-md",
+      "options": [
+        { "value": "title-sm", "label": "Small" },
+        { "value": "title-md", "label": "Medium" },
+        { "value": "title-lg", "label": "Large" }
+      ]
+    },
+    { "type": "textarea", "id": "subcopy", "label": "What subscribers get", "default": "Get a new Seatopia recipe in your inbox every week, plus techniques and tips from our culinary team." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get weekly recipes" },
+    { "type": "header", "content": "Cook with us tiles" },
+    { "type": "text", "id": "tiles_label", "label": "Tiles label", "default": "Learn with our chefs" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Explore Cook with us" },
+    { "type": "url", "id": "link", "label": "Link", "info": "Blank goes to /pages/seafood-fundamentals" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_alt", "label": "Image alt text", "info": "Describe the photo. Falls back to the file's alt, then the title." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Seafood Fundamentals" },
+        { "type": "text", "id": "text", "label": "One-line description" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "tracking_id", "label": "Tracking id", "info": "Used in data-cta=\"recipes-cwu-tile-<id>\". Keep stable." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Recipes: Cook with us" }]
+}
+{% endschema %}
