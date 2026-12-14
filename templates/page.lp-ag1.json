@@ -1,0 +1,600 @@
+{
+  "sections": {
+    "promo": {
+      "type": "uikit-promo-bar",
+      "settings": {
+        "text": "Welcome, 1 Club member. Your partner offer is unlocked: $50 off your first subscription order of $200+, then 10% off every box after.",
+        "link": "#curated-box",
+        "cart_promo": "AG1CLUB50",
+        "partner": "none",
+        "background": "#c9a96a",
+        "text_color": "#1c2427"
+      }
+    },
+    "hero": {
+      "type": "uikit-photo-band",
+      "settings": {
+        "min_height": 660,
+        "wash": 55,
+        "heading_tag": "h1",
+        "eyebrow": "AG1 1 Club member benefit",
+        "heading": "Seafood with receipts.",
+        "text": "<p>Third-party lab tested for nutrition, mercury and microplastics, with the results published. Sashimi-grade, blast-frozen at harvest, delivered on your schedule.</p>",
+        "cta_label": "Claim $50 off",
+        "cta_link": "#curated-box",
+        "image_asset": "dersu-hero.jpg",
+        "image_alt": "Slicing a fillet on a wooden board",
+        "object_position_mobile": "58% 50%"
+      }
+    },
+    "offer": {
+      "type": "uikit-offers",
+      "settings": {
+        "eyebrow": "1 Club member offer",
+        "heading": "Your partner offer, in plain terms",
+        "text": "<p>Subscription orders only. Pause up to 3 months, skip, or cancel anytime before your next billing.</p>",
+        "footnote": "",
+        "anchor": "offer",
+        "tight": false
+      },
+      "blocks": {
+        "sub": {
+          "type": "offer",
+          "settings": {
+            "featured": true,
+            "image": "shopify://shop_images/omegamaxxing-11-salmon-fillets.jpg",
+            "eyebrow": "Subscription",
+            "big": "$50 off",
+            "title": "Your first subscription order of $200+",
+            "text": "<p>Then 10% off every box after, applied automatically.</p>",
+            "code": "",
+            "terms": "Subscription orders only. Pause up to 3 months, skip, or cancel anytime before your next billing.",
+            "cta_label": "Claim $50 off",
+            "cta_link": "#curated-box"
+          }
+        },
+        "otp": {
+          "type": "offer",
+          "disabled": true,
+          "settings": {
+            "featured": false,
+            "image": "shopify://shop_images/hyman-uikit-step-delivery.jpg",
+            "eyebrow": "One-time box",
+            "big": "$50 off",
+            "title": "Don't want to commit just yet?",
+            "text": "<p>Use your $50 off on a single box of $200+ and try Seatopia first.</p>",
+            "code": "",
+            "terms": "One order per member.",
+            "cta_label": "Try one box",
+            "cta_link": "/collections/build-your-own-box"
+          }
+        }
+      },
+      "block_order": [
+        "sub",
+        "otp"
+      ]
+    },
+    "problem": {
+      "type": "uikit-text-band",
+      "settings": {
+        "eyebrow": "The Seatopia Standard",
+        "heading": "You already hold yourself to a daily standard.",
+        "text": "<p>You track what goes into your body. Seafood is the one category where that's hard to do. Labels say \"wild\" or \"fresh\" and rarely say what's in it. Seatopia puts the numbers up front.</p>",
+        "tight": false
+      }
+    },
+    "lab": {
+      "type": "uikit-photo-band",
+      "settings": {
+        "image": "shopify://shop_images/omegamaxxing-01-hero-salmon-platter.jpg",
+        "min_height": 560,
+        "wash": 60,
+        "heading_tag": "h2",
+        "heading": "We third-party lab test our seafood and show you the results.",
+        "text": "<p>Every supplier is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard. We <a href=\"/pages/why-clean-seafood-matters#lab-results\" title=\"Lab results\">publish the results</a>.</p>",
+        "footnote": "<p>Nutrient panels by Edacious; microplastics by EMSL. <a href=\"/pages/why-clean-seafood-matters#lab-results\" title=\"Certificates of Analysis\">See every Certificate of Analysis</a>.</p>",
+        "cta_label": "See the lab reports",
+        "cta_link": "/pages/why-clean-seafood-matters#lab-results"
+      },
+      "blocks": {
+        "results": {
+          "type": "results",
+          "settings": {
+            "product": "king-salmon",
+            "label": "Our King Salmon",
+            "show_epa_dha": true,
+            "show_protein": true,
+            "show_vitamin_d": true,
+            "show_selenium": false
+          }
+        },
+        "mercury": {
+          "type": "chip",
+          "settings": {
+            "title": "Tested to ≤0.1 ppm mercury, a tenth of the FDA action level"
+          }
+        },
+        "micro": {
+          "type": "chip",
+          "settings": {
+            "title": "Zero microplastics detected in third-party testing",
+            "text": "Tested down to 1 micron by EMSL"
+          }
+        },
+        "sashimi": {
+          "type": "chip",
+          "settings": {
+            "title": "Sashimi-grade",
+            "text": "Blast-frozen to -10°F at harvest, vacuum sealed"
+          }
+        }
+      },
+      "block_order": [
+        "results",
+        "mercury",
+        "micro",
+        "sashimi"
+      ]
+    },
+    "choose": {
+      "type": "uikit-text-band",
+      "settings": {
+        "eyebrow": "Choosing your seafood",
+        "heading": "The rule of thumb for omega-3s.",
+        "text": "<p>Fattier, cold-water fish such as King Salmon, Steelhead and Atlantic Salmon carry more omega-3s per ounce than lean whitefish or shellfish. If your goal is more EPA+DHA, build your week around salmon and steelhead, and treat whitefish and shellfish as flavor and variety. We publish lab-tested EPA+DHA for every product, so you can compare by the number.</p>",
+        "tight": true
+      }
+    },
+    "result": {
+      "type": "uikit-result-band",
+      "settings": {
+        "product": "king-salmon",
+        "label": "Our King Salmon",
+        "show_protein": false,
+        "show_epa_dha": true,
+        "intro": "",
+        "cta_label": "Shop King Salmon",
+        "cta_link": "/products/king-salmon"
+      }
+    },
+    "picks": {
+      "type": "uikit-box-grid",
+      "settings": {
+        "layout": "grid",
+        "anchor": "picks",
+        "heading": "Build your week around these.",
+        "text": "Sashimi-grade. Third-party lab tested for nutrition, mercury and microplastics. Published EPA+DHA on every card.",
+        "cta_label": "Shop all seafood",
+        "cta_link": "/collections/all-seafood",
+        "show_filters": false,
+        "show_omega": true,
+        "show_rating": true,
+        "default_group": ""
+      },
+      "blocks": {
+        "king": {
+          "type": "box",
+          "settings": {
+            "product": "king-salmon",
+            "default_pack": "4-Pack",
+            "title": "King Salmon",
+            "tag": "Best seller",
+            "tag_gold": true,
+            "text": "Skin-on, sashimi-grade 8.5 oz portions.",
+            "show_price": true,
+            "show_buy": true
+          }
+        },
+        "atlantic": {
+          "type": "box",
+          "settings": {
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "title": "Atlantic Salmon",
+            "text": "Skin-off, sashimi-grade 6 oz portions.",
+            "show_price": true,
+            "show_buy": true
+          }
+        },
+        "steelhead": {
+          "type": "box",
+          "settings": {
+            "product": "steelhead-sashimi-loin-12oz",
+            "title": "Steelhead Sashimi Loin",
+            "text": "Sashimi-grade 12 oz loin.",
+            "show_price": true,
+            "show_buy": true
+          }
+        }
+      },
+      "block_order": [
+        "king",
+        "atlantic",
+        "steelhead"
+      ]
+    },
+    "unlocks": {
+      "type": "uikit-how-it-works",
+      "settings": {
+        "heading": "What your 1 Club offer unlocks",
+        "style": "editorial",
+        "cta_label": "",
+        "cta_link": "",
+        "anchor": "unlocks",
+        "spacing": "default"
+      },
+      "blocks": {
+        "access": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/king-salmon-skin-on-sushi-grade-85oz-portions-9943955.jpg",
+            "title": "Member access: lab-tested seafood, monthly",
+            "text": "A box of third-party lab tested seafood at your door every 30, 45 or 60 days, with the published EPA+DHA on every product."
+          }
+        },
+        "rewards": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/DrCaseyMeans-Seatopia-29.jpg",
+            "title": "Member gifts and rewards",
+            "text": "Earn free seafood gifts and rewards for staying consistent. Recent gifts included free salmon, free caviar and free shipping. Members also get access to limited harvests."
+          }
+        },
+        "support": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hyman-uikit-step-delivery.jpg",
+            "title": "Member support: concierge and free 1:1 chef classes",
+            "text": "A real human concierge for questions, recommendations and changes. Book a free 1:1 virtual cooking class on your schedule."
+          }
+        }
+      },
+      "block_order": [
+        "access",
+        "rewards",
+        "support"
+      ]
+    },
+    "family": {
+      "type": "uikit-photo-band",
+      "settings": {
+        "image_asset": "dersu-family.jpg",
+        "image_alt": "A child reaching for a piece of salmon from a plate",
+        "min_height": 680,
+        "wash": 0,
+        "object_position_mobile": "62% 50%"
+      }
+    },
+    "how": {
+      "type": "uikit-how-it-works",
+      "settings": {
+        "heading": "Three steps to your first box",
+        "style": "kit",
+        "cta_label": "Claim $50 off",
+        "cta_link": "#curated-box",
+        "anchor": "how",
+        "spacing": "default"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/salmon-lovers-box-837422.png",
+            "title": "Pick your box",
+            "text": "Choose a curated box (Salmon Lovers, Fish & Shellfish Variety or White Fish) or build your own. Start with 12 portions, or go to 18 or 24."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/fish-shell-variety-box-700099.jpg",
+            "title": "Choose your rhythm",
+            "text": "Delivery every 30, 45 or 60 days. Orders ship Tuesday and Wednesday."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/white-fish-box-281733.jpg",
+            "title": "Get your offer",
+            "text": "Your first subscription order of $200 or more gets $50 off. Every box after gets 10% off. Add an item if you need to reach $200."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "curated_box": {
+      "type": "uikit-curated-box",
+      "settings": {
+        "anchor": "curated-box",
+        "product": "seatopia-regenerative-seafood-bundle",
+        "style_option_name": "Style",
+        "size_option_name": "Size",
+        "eyebrow": "Curated boxes",
+        "heading": "Pick your box, pick your size",
+        "text": "<p>Hand-picked selections of third-party lab tested seafood, delivered snap-frozen to your door. Subscribe to unlock your 1 Club offer: $50 off this first order of $200+, then 10% off every box.</p>",
+        "show_reviews": true,
+        "style_label": "Choose your box",
+        "size_label": "Choose your size",
+        "contents_heading": "What's in the box",
+        "contents_note": "Chef-curated selection. Exact varieties may shift slightly with the season and best available harvest.",
+        "ship_note": "Arrives snap frozen. Orders ship Tuesday and Wednesday. Flat-rate overnight shipping from $26 on orders $125-$500. Free overnight shipping over $500. Taxes calculated at checkout.",
+        "component_products": [
+          "bakkafrost-atlantic-salmon",
+          "mt-cook-alpine-salmon-7oz",
+          "caleta-bay-steelhead-sashimi-loin",
+          "caleta-bay-steelhead",
+          "esteros-lubimar-bream",
+          "esteros-lubimar-branzino-6oz-copy",
+          "australis-barramundi",
+          "tarakan-black-tiger-shrimp",
+          "atlantic-salmon-2x-6oz-portions",
+          "mt-cook-alpine-salmon-7oz-filet",
+          "steelhead-sashimi-loin-12oz",
+          "steelhead-2x-6oz-filets",
+          "bream-6oz-filets",
+          "branzino-bundle-2x-6oz-portions",
+          "barramundi-2-pack",
+          "black-tiger-shrimp-mangrove-regeneration"
+        ]
+      },
+      "blocks": {
+        "style_salmon": {
+          "type": "style",
+          "settings": {
+            "style_value": "Salmon Lovers",
+            "image": "shopify://shop_images/salmon-lovers-box-837422.png",
+            "description": "<p>Curated variety may include King Salmon, Atlantic Salmon, Steelhead, and Smoked Salmon selections.</p>"
+          }
+        },
+        "style_variety": {
+          "type": "style",
+          "settings": {
+            "style_value": "Fish & Shellfish Variety",
+            "image": "shopify://shop_images/fish-shell-variety-box-700099.jpg",
+            "description": "<p>Curated variety of salmon, whitefish, and Peruvian scallops for adventurous palates.</p>"
+          }
+        },
+        "style_white": {
+          "type": "style",
+          "settings": {
+            "style_value": "White Fish Box",
+            "image": "shopify://shop_images/white-fish-box-281733.jpg",
+            "description": "<p>Curated variety may include Sea Bream, Branzino, Yellowtail, and Barramundi.</p>"
+          }
+        },
+        "size_12": {
+          "type": "size",
+          "settings": {
+            "size_value": "12 Portions",
+            "tagline": "Perfect for you",
+            "badge": ""
+          }
+        },
+        "size_18": {
+          "type": "size",
+          "settings": {
+            "size_value": "18 Portions",
+            "tagline": "For you to share",
+            "badge": "Most Popular"
+          }
+        },
+        "size_24": {
+          "type": "size",
+          "settings": {
+            "size_value": "24 Portions",
+            "tagline": "For your family",
+            "badge": ""
+          }
+        }
+      },
+      "block_order": [
+        "style_salmon",
+        "style_variety",
+        "style_white",
+        "size_12",
+        "size_18",
+        "size_24"
+      ]
+    },
+    "reviews": {
+      "type": "uikit-reviews",
+      "blocks": {
+        "r_lori": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "The Best",
+            "quote": "The most delicious fish we have ever had. Every piece is so fresh and perfect!",
+            "name": "Lori O.",
+            "date": "11/16/2026",
+            "product": "white-fish-box",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_tpm": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Honestly best fish I’ve ever had",
+            "quote": "I’ve never been able to cook really good fish at home, and I swear this is some of the best fish I’ve ever had, at home OR in a restaurant. The quality is incredible, it tastes so fresh, and I love that it comes in individually portioned packets.",
+            "name": "T. P. M.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_rosemary": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Scallops - tender and flavorful!",
+            "quote": "I made a fresh mixed veggie/scallop stirfry with shallots, coconut aminos and sesame oil and it was heavenly. The scallops were tender...buttery and delish!",
+            "name": "Rosemary L.",
+            "date": "11/11/2026",
+            "product": "scallop-meat-16oz",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_nathan": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Best tasting",
+            "quote": "The best tasting salmon I have ever had.",
+            "name": "Nathan R.",
+            "date": "11/10/2026",
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_andrea": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "king salmon",
+            "quote": "this was the most delicious salmon, I have had in a long time. thank you!!!",
+            "name": "Andrea B.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_ora": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Incredible Salmon",
+            "quote": "I now prefer to eat salmon at home over any of the best restaurants in NYC! Wow! Delicious…and knowing that it is tested and for microplastics and carefully sourced is what keeps me coming back for more! Thanks you for making this available!",
+            "name": "Anonymous",
+            "date": "11/18/2026",
+            "product": "buy-ora-king-salmon-portion-new-zealand",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "r_lori",
+        "r_tpm",
+        "r_rosemary",
+        "r_nathan",
+        "r_andrea",
+        "r_ora"
+      ],
+      "settings": {
+        "anchor": "reviews",
+        "heading": "What other customers are saying",
+        "show_rating": true,
+        "all_reviews_link": "/pages/reviews",
+        "all_reviews_label": "Read more reviews"
+      }
+    },
+    "faq": {
+      "type": "uikit-faq",
+      "settings": {
+        "heading": "The offer, in plain terms",
+        "footnote": "",
+        "anchor": "faq",
+        "faq_schema": false
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Who can use this offer?",
+            "answer": "<p>AG1 1 Club members, on subscription orders only.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "What does the $50 apply to?",
+            "answer": "<p>Your first subscription order of $200 or more.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "What about after my first box?",
+            "answer": "<p>10% off every subscription box after, automatically.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Is the seafood tested?",
+            "answer": "<p>Yes. Every supplier is third-party lab tested for nutrition, mercury and microplastics under the Seatopia Standard, and we <a href=\"/pages/why-clean-seafood-matters#lab-results\">publish the results</a> by product.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or stop?",
+            "answer": "<p>Yes. Pause up to 3 months, skip, change your box, or cancel before your next billing cycle.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "How is it shipped?",
+            "answer": "<p>Blast-frozen at harvest and vacuum sealed, shipped overnight on Tuesdays and Wednesdays, with a <a href=\"/policies/shipping-policy\">frozen delivery guarantee</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ]
+    },
+    "closing": {
+      "type": "uikit-text-band",
+      "settings": {
+        "heading": "Start with the proof. Stay for the taste.",
+        "text": "<p>$50 off your first subscription order of $200+, then 10% off every box. Pause or cancel anytime before your next billing.</p>",
+        "cta_label": "Claim $50 off",
+        "cta_link": "#curated-box",
+        "tight": false
+      }
+    },
+    "fine_print": {
+      "type": "uikit-text-band",
+      "settings": {
+        "text": "<p>Offer available to AG1 1 Club members. Subscription orders only. $50 off applies to the first order of $200 or more. 10% off applies to each subscription box after. Cannot be combined with other offers. Seatopia is an independent AG1 partner and is not owned by AG1.</p>",
+        "tight": true,
+        "heading": ""
+      }
+    }
+  },
+  "order": [
+    "promo",
+    "hero",
+    "offer",
+    "problem",
+    "lab",
+    "choose",
+    "result",
+    "picks",
+    "unlocks",
+    "family",
+    "how",
+    "curated_box",
+    "reviews",
+    "faq",
+    "closing",
+    "fine_print"
+  ]
+}
