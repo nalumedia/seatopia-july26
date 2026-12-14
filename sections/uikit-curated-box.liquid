@@ -159,6 +159,16 @@
             <p class="uikit-body-s uikit-cbox__rating"><span class="uikit-cbox__stars" aria-hidden="true">★★★★★</span> {{ rating | round: 2 }} from {{ rating_count }} reviews of our Curated Boxes</p>
           {%- endif -%}
           {%- if s.text != blank -%}<div class="uikit-body-m uikit-prose">{{ s.text }}</div>{%- endif -%}
+          {%- if s.offer_title != blank -%}
+            <aside class="uikit-cbox__offer" aria-label="Offer">
+              {%- if s.offer_partner != blank and s.offer_partner != 'none' -%}<span class="uikit-cbox__offer-partner">{% render 'partner-logo', name: s.offer_partner, style: 'wordmark' %}</span>{%- endif -%}
+              <div class="uikit-cbox__offer-copy">
+                {%- if s.offer_eyebrow != blank -%}<p class="uikit-overline uikit-cbox__offer-eyebrow">{{ s.offer_eyebrow }}</p>{%- endif -%}
+                <p class="uikit-cbox__offer-title">{{ s.offer_title }}</p>
+                {%- if s.offer_text != blank -%}<p class="uikit-body-s uikit-cbox__offer-text">{{ s.offer_text }}</p>{%- endif -%}
+              </div>
+            </aside>
+          {%- endif -%}
 
           <div class="uikit-cbox__step">
             <p class="uikit-cbox__label">{{ s.style_label | default: 'Choose your box' }}</p>
@@ -206,6 +216,7 @@
               </button>
               <button type="button" class="uikit-cbox__opt is-active" data-cbox-plan="subscribe" aria-pressed="true">
                 <i class="uikit-cbox__radio" aria-hidden="true"></i>
+                {%- if s.offer_badge != blank -%}<span class="uikit-cbox__badge uikit-cbox__badge--offer">{{ s.offer_badge }}</span>{%- endif -%}
                 <span class="uikit-cbox__opt-name">Subscribe &amp; Save <span data-cbox-save></span></span>
                 <span class="uikit-cbox__opt-price"><span data-cbox-price-sub></span> <s data-cbox-price-was></s></span>
                 <span class="uikit-cbox__opt-note" data-cbox-sub-note></span>
@@ -293,6 +304,16 @@
   .uikit-cbox__opt .uikit-cbox__radio { width: 16px; height: 16px; margin-top: 1px; }
   .uikit-cbox__opt.is-active .uikit-cbox__radio { border-width: 4.5px; }
   .uikit-cbox__opt-name { font-family: var(--uk-font-body); font-size: 14px; font-weight: 500; line-height: 1.25; color: var(--uk-heading); }
+  .uikit-cbox__opt { position: relative; }
+  .uikit-cbox__badge--offer { background: var(--uk-gold); color: var(--uk-white); }
+  .uikit-cbox__offer { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; padding: 16px 18px; border: 1px solid var(--uk-gold); border-radius: 14px; background: color-mix(in srgb, var(--uk-gold) 9%, var(--uk-white)); }
+  .uikit-cbox__offer-partner { display: inline-flex; height: 26px; padding-right: 18px; border-right: 1px solid color-mix(in srgb, var(--uk-gold) 40%, transparent); }
+  .uikit-cbox__offer-partner img { height: 100%; width: auto; mix-blend-mode: multiply; }
+  .uikit-cbox__offer-copy { display: grid; gap: 3px; }
+  .uikit.uikit-cbox .uikit-cbox__offer-eyebrow { color: var(--uk-gold); font-size: 10px; }
+  .uikit-cbox__offer-title { margin: 0; font-family: var(--uk-font-display); font-size: 21px; line-height: 1.2; color: var(--uk-heading); }
+  .uikit-cbox__offer-text { margin: 0; color: var(--uk-muted); }
+  @media (max-width: 749px) { .uikit-cbox__offer { grid-template-columns: 1fr; gap: 10px; } .uikit-cbox__offer-partner { padding-right: 0; border-right: 0; height: 20px; } }
   .uikit-cbox__opt-price { grid-column: 2; font-family: var(--uk-font-body); font-size: 14px; font-weight: 600; color: var(--uk-heading); }
   .uikit-cbox__opt-price s { font-weight: 400; color: var(--uk-muted); margin-left: 4px; }
   .uikit-cbox__opt-note { grid-column: 2; font-family: var(--uk-font-body); font-size: 11px; line-height: 1.3; color: var(--uk-muted); }
@@ -448,33 +469,177 @@
   "name": "UI kit — curated box",
   "tag": "section",
   "settings": [
-    { "type": "text", "id": "anchor", "label": "Anchor id" },
-    { "type": "product", "id": "product", "label": "Product", "info": "One product with a Style option and a Size option." },
-    { "type": "text", "id": "style_option_name", "label": "Style option name", "default": "Style" },
-    { "type": "text", "id": "size_option_name", "label": "Size option name", "default": "Size" },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Get started with a curated box" },
-    { "type": "richtext", "id": "text", "label": "Text" },
-    { "type": "checkbox", "id": "show_reviews", "label": "Show the product rating", "default": true },
-    { "type": "text", "id": "style_label", "label": "Style step label", "default": "Choose your box" },
-    { "type": "text", "id": "size_label", "label": "Size step label", "default": "Choose your size" },
-    { "type": "text", "id": "contents_heading", "label": "Contents heading", "default": "What's in the box" },
-    { "type": "product_list", "id": "component_products", "label": "Component products", "limit": 20, "info": "The single-portion products whose variant SKUs match the box components; their photos become the tiles under the main image." },
-    { "type": "text", "id": "contents_note", "label": "Contents note" },
-    { "type": "text", "id": "ship_note", "label": "Note under the button" }
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor id"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "One product with a Style option and a Size option."
+    },
+    {
+      "type": "text",
+      "id": "style_option_name",
+      "label": "Style option name",
+      "default": "Style"
+    },
+    {
+      "type": "text",
+      "id": "size_option_name",
+      "label": "Size option name",
+      "default": "Size"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get started with a curated box"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reviews",
+      "label": "Show the product rating",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Offer card (optional, for partner landing pages)"
+    },
+    {
+      "type": "select",
+      "id": "offer_partner",
+      "label": "Partner logo",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "ag1",
+          "label": "AG1"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "offer_eyebrow",
+      "label": "Offer eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "offer_title",
+      "label": "Offer title",
+      "info": "Leave empty to hide the card."
+    },
+    {
+      "type": "text",
+      "id": "offer_text",
+      "label": "Offer text"
+    },
+    {
+      "type": "text",
+      "id": "offer_badge",
+      "label": "Badge on the Subscribe option",
+      "info": "e.g. $50 off applied at checkout"
+    },
+    {
+      "type": "text",
+      "id": "style_label",
+      "label": "Style step label",
+      "default": "Choose your box"
+    },
+    {
+      "type": "text",
+      "id": "size_label",
+      "label": "Size step label",
+      "default": "Choose your size"
+    },
+    {
+      "type": "text",
+      "id": "contents_heading",
+      "label": "Contents heading",
+      "default": "What's in the box"
+    },
+    {
+      "type": "product_list",
+      "id": "component_products",
+      "label": "Component products",
+      "limit": 20,
+      "info": "The single-portion products whose variant SKUs match the box components; their photos become the tiles under the main image."
+    },
+    {
+      "type": "text",
+      "id": "contents_note",
+      "label": "Contents note"
+    },
+    {
+      "type": "text",
+      "id": "ship_note",
+      "label": "Note under the button"
+    }
   ],
   "blocks": [
-    { "type": "style", "name": "Box style", "settings": [
-      { "type": "text", "id": "style_value", "label": "Style option value" },
-      { "type": "image_picker", "id": "image", "label": "Image" },
-      { "type": "richtext", "id": "description", "label": "Description" }
-    ]},
-    { "type": "size", "name": "Box size", "settings": [
-      { "type": "text", "id": "size_value", "label": "Size option value" },
-      { "type": "text", "id": "tagline", "label": "Tagline" },
-      { "type": "text", "id": "badge", "label": "Badge" }
-    ]}
+    {
+      "type": "style",
+      "name": "Box style",
+      "settings": [
+        {
+          "type": "text",
+          "id": "style_value",
+          "label": "Style option value"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    },
+    {
+      "type": "size",
+      "name": "Box size",
+      "settings": [
+        {
+          "type": "text",
+          "id": "size_value",
+          "label": "Size option value"
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "Tagline"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge"
+        }
+      ]
+    }
   ],
-  "presets": [{ "name": "UI kit — curated box" }]
+  "presets": [
+    {
+      "name": "UI kit — curated box"
+    }
+  ]
 }
 {% endschema %}
