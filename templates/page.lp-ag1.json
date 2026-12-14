@@ -19,14 +19,34 @@
         "heading_tag": "h1",
         "eyebrow": "1 Club member benefit",
         "heading": "Seafood with receipts.",
-        "text": "<p>Third-party lab tested for nutrition, mercury and microplastics, with the results published. Sashimi-grade, blast-frozen at harvest, delivered on your schedule.</p>",
+        "text": "<p>Third-party lab tested for nutrition, mercury and microplastics, results published. Sashimi-grade, blast-frozen at harvest, delivered on your schedule.</p><p><strong>$50 off your first subscription box of $200+, then 10% off every box.</strong></p>",
         "cta_label": "Claim $50 off",
         "cta_link": "#curated-box",
         "image_asset": "dersu-hero.jpg",
         "image_alt": "Slicing a fillet on a wooden board",
         "object_position_mobile": "58% 50%",
         "partner": "ag1"
-      }
+      },
+      "blocks": {
+        "offer": {
+          "type": "chip",
+          "settings": {
+            "title": "$50 off your first box of $200+",
+            "text": "Subscription orders. Then 10% off every box after."
+          }
+        },
+        "frozen": {
+          "type": "chip",
+          "settings": {
+            "title": "Blast-frozen, with a frozen delivery guarantee",
+            "text": "-10°F at harvest, vacuum sealed, shipped overnight Tuesday and Wednesday"
+          }
+        }
+      },
+      "block_order": [
+        "offer",
+        "frozen"
+      ]
     },
     "offer": {
       "type": "uikit-offers",
@@ -505,7 +525,7 @@
       "type": "uikit-faq",
       "settings": {
         "heading": "The offer, in plain terms",
-        "footnote": "",
+        "footnote": "<p>Prefer to taste first? Any box can be ordered one time at regular price from the box picker above. Subscribe and your first box gets the $50 off.</p>",
         "anchor": "faq",
         "faq_schema": false
       },
@@ -542,14 +562,21 @@
           "type": "question",
           "settings": {
             "question": "Can I change or stop?",
-            "answer": "<p>Yes. Pause up to 3 months, skip, change your box, or cancel before your next billing cycle.</p>"
+            "answer": "<p>Yes. You pick the rhythm (every 30, 45 or 60 days) and can pause up to 3 months, skip, change your box, or cancel before your next billing cycle, all from your account.</p>"
           }
         },
         "q6": {
           "type": "question",
           "settings": {
-            "question": "How is it shipped?",
-            "answer": "<p>Blast-frozen at harvest and vacuum sealed, shipped overnight on Tuesdays and Wednesdays, with a <a href=\"/policies/shipping-policy\">frozen delivery guarantee</a>.</p>"
+            "question": "Frozen fish, shipped to me?",
+            "answer": "<p>Blast-frozen to -10°F at harvest and vacuum sealed, then shipped overnight on Tuesdays and Wednesdays with a <a href=\"/policies/shipping-policy\">frozen delivery guarantee</a>.</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "What if something is missing or arrives thawed?",
+            "answer": "<p>Message your concierge the day it arrives. The frozen delivery guarantee, and what it covers, is in our <a href=\"/policies/shipping-policy\">shipping policy</a>.</p>"
           }
         }
       },
@@ -559,7 +586,8 @@
         "q3",
         "q4",
         "q5",
-        "q6"
+        "q6",
+        "q7"
       ]
     },
     "closing": {
@@ -579,6 +607,111 @@
         "tight": true,
         "heading": ""
       }
+    },
+    "measure": {
+      "type": "uikit-text-band",
+      "settings": {
+        "eyebrow": "Measurement, not dose",
+        "heading": "Guidelines count servings. We think you should count what's in your blood.",
+        "text": "<p>There's a finger-prick test for your omega-3 index. Take it, change one thing, retest in four months. We publish the tested EPA+DHA on every product, so the number you add is a known one.</p>",
+        "tight": true
+      }
+    },
+    "compare": {
+      "type": "uikit-omega-compare",
+      "settings": {
+        "eyebrow": "Across the Seatopia portfolio",
+        "heading": "EPA+DHA, on one basis.",
+        "text": "<p>Every supplier is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard. Here is EPA+DHA per 6 oz across the portfolio.</p>",
+        "per_oz": 6,
+        "footnote": "<p>Per 6 oz, calculated from each product's mean across Edacious samples, as tested. Values vary by sample and season. Serving sizes differ by product; the 6 oz basis is for comparison only.</p>",
+        "show_references": false,
+        "anchor": "compare"
+      },
+      "blocks": {
+        "p1": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-OKS-KGS-SHP-001",
+            "label": "King Salmon",
+            "detail": "Ora King",
+            "highlight": true
+          }
+        },
+        "p2": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-MCA-KGS-SHP-001",
+            "label": "Alpine King Salmon",
+            "detail": "Mt. Cook",
+            "highlight": false
+          }
+        },
+        "p3": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-BAK-ATS-SHP-002",
+            "label": "Atlantic Salmon",
+            "detail": "Bakkafrost",
+            "highlight": true
+          }
+        },
+        "p4": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-CLB-STT-SHP-009",
+            "label": "Steelhead",
+            "detail": "Caleta Bay",
+            "highlight": true
+          }
+        },
+        "p5": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-KFC-YLT-SHP-001",
+            "label": "Yellowtail",
+            "detail": "The Kingfish Company",
+            "highlight": false
+          }
+        },
+        "p6": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-EST-BRE-SHP-001",
+            "label": "Sea Bream",
+            "detail": "Esteros Lubimar",
+            "highlight": false
+          }
+        },
+        "p7": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-EST-BRZ-SHP-001",
+            "label": "Branzino",
+            "detail": "Esteros Lubimar",
+            "highlight": false
+          }
+        },
+        "p8": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-SEC-SCL-SHP-009",
+            "label": "Scallops",
+            "detail": "Seacorp",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ]
     }
   },
   "order": [
@@ -589,6 +722,8 @@
     "lab",
     "choose",
     "result",
+    "measure",
+    "compare",
     "picks",
     "unlocks",
     "family",
