@@ -134,7 +134,15 @@
       class="page-width{% if section.settings.narrow %} page-width--narrow{% endif %} rte text-base md:text-lg"
       itemprop="articleBody"
     >
-      {{- article.content -}}
+      {%- comment -%}
+        SEO: several article bodies carry their own <h1> (quotes, recipe names), which gave those
+        posts up to seven H1s. Demote them to H2 when this section's title is already the H1.
+      {%- endcomment -%}
+      {%- if section.settings.heading_tag == 'h1' -%}
+        {{- article.content | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' -}}
+      {%- else -%}
+        {{- article.content -}}
+      {%- endif -%}
     </div>
   </article>
 </div>
