@@ -6,7 +6,7 @@
         "text": "Welcome, 1 Club member. Your partner offer is unlocked: $50 off your first subscription order of $200+, then 10% off every box after.",
         "link": "#curated-box",
         "cart_promo": "AG1CLUB50",
-        "partner": "none",
+        "partner": "ag1",
         "background": "#c9a96a",
         "text_color": "#1c2427"
       }
@@ -17,14 +17,15 @@
         "min_height": 660,
         "wash": 55,
         "heading_tag": "h1",
-        "eyebrow": "AG1 1 Club member benefit",
+        "eyebrow": "1 Club member benefit",
         "heading": "Seafood with receipts.",
         "text": "<p>Third-party lab tested for nutrition, mercury and microplastics, with the results published. Sashimi-grade, blast-frozen at harvest, delivered on your schedule.</p>",
         "cta_label": "Claim $50 off",
         "cta_link": "#curated-box",
         "image_asset": "dersu-hero.jpg",
         "image_alt": "Slicing a fillet on a wooden board",
-        "object_position_mobile": "58% 50%"
+        "object_position_mobile": "58% 50%",
+        "partner": "ag1"
       }
     },
     "offer": {
@@ -35,7 +36,8 @@
         "text": "<p>Subscription orders only. Pause up to 3 months, skip, or cancel anytime before your next billing.</p>",
         "footnote": "",
         "anchor": "offer",
-        "tight": false
+        "tight": false,
+        "partner": "ag1"
       },
       "blocks": {
         "sub": {

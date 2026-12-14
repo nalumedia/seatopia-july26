@@ -46,6 +46,8 @@
   .uikit-promo__link { display: inline-flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
   .uikit-promo__mark { flex: none; display: inline-flex; width: 26px; height: 26px; }
   .uikit-promo__mark svg { width: 100%; height: 100%; }
+  .uikit-promo__mark:has(img) { width: auto; height: 18px; }
+  .uikit-promo__mark img { height: 100%; width: auto; mix-blend-mode: multiply; }
   .uikit-promo__link:hover { opacity: .75; }
 </style>
 
@@ -60,7 +62,7 @@
     { "type": "text", "id": "cart_promo", "label": "Apply this code to the cart", "info": "Campaign pages: the code is applied when someone lands here, and the cart shows the saving. Only a live code." },
     {
       "type": "select", "id": "partner", "label": "Partner logo", "default": "none",
-      "options": [ { "value": "none", "label": "None" }, { "value": "eudemonia", "label": "Eudēmonia" } ]
+      "options": [ { "value": "none", "label": "None" }, { "value": "eudemonia", "label": "Eudēmonia" }, { "value": "ag1", "label": "AG1" } ]
     },
     { "type": "color", "id": "background", "label": "Background", "default": "#f8f6f3" },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#2e4b59" }

@@ -69,6 +69,7 @@
   {%- unless bare -%}
   <div class="uikit-container uikit-pband__inner">
     <div class="uikit-pband__copy">
+      {%- if s.partner != blank and s.partner != 'none' -%}<span class="uikit-pband__partner">{% render 'partner-logo', name: s.partner, style: 'wordmark' %}</span>{%- endif -%}
       {%- if s.eyebrow != blank -%}<p class="uikit-overline uikit-pband__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<{{ h_tag }} class="uikit-pband__heading">{{ s.heading }}</{{ h_tag }}>{%- endif -%}
       {%- if s.text != blank -%}<div class="uikit-body-m uikit-prose uikit-pband__text">{{ s.text }}</div>{%- endif -%}
@@ -162,6 +163,8 @@
   .uikit-pband__copy { display: grid; gap: 20px; max-width: 560px; align-content: center; }
   .uikit.uikit-pband .uikit-pband__heading { margin: 0; font-family: var(--uk-font-heading); font-weight: 300; font-size: clamp(34px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -.02em; color: var(--uk-white); text-shadow: 0 1px 18px rgba(0,0,0,.25); }
   .uikit.uikit-pband .uikit-pband__eyebrow { color: var(--uk-white); opacity: .85; }
+  .uikit-pband__partner { display: inline-flex; height: 30px; }
+  .uikit-pband__partner img { height: 100%; width: auto; filter: invert(1) grayscale(1) brightness(1.6); mix-blend-mode: screen; }
   .uikit.uikit-pband .uikit-pband__text { color: var(--uk-white); max-width: 40ch; }
   .uikit.uikit-pband .uikit-pband__text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .uikit.uikit-pband .uikit-pband__foot, .uikit.uikit-pband .uikit-pband__foot p { color: var(--uk-white); }
@@ -229,52 +232,253 @@
   "tag": "section",
   "class": "section-uikit-photo-band",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile)" },
-    { "type": "text", "id": "image_asset", "label": "Theme asset image", "info": "Used when no image is picked: a file name in the theme's assets, e.g. dersu-hero.jpg." },
-    { "type": "text", "id": "image_asset_mobile", "label": "Theme asset image (mobile)" },
-    { "type": "text", "id": "image_alt", "label": "Image alt text" },
-    { "type": "text", "id": "object_position_mobile", "label": "Mobile focal point", "info": "CSS object-position for the phone crop, e.g. 65% 50%. Blank centres." },
-    { "type": "select", "id": "align", "label": "Copy alignment", "default": "left", "options": [
-      { "value": "left", "label": "Left" },
-      { "value": "center", "label": "Centre" }
-    ]},
-    { "type": "range", "id": "min_height", "label": "Minimum height (desktop)", "min": 420, "max": 760, "step": 20, "unit": "px", "default": 560 },
-    { "type": "range", "id": "wash", "label": "Dark wash strength", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 55 },
-    { "type": "select", "id": "heading_tag", "label": "Heading level", "default": "h2", "options": [
-      { "value": "h1", "label": "H1 (page hero)" },
-      { "value": "h2", "label": "H2" }
-    ]},
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
-    { "type": "text", "id": "heading", "label": "Heading" },
-    { "type": "richtext", "id": "text", "label": "Text" },
-    { "type": "text", "id": "cta_label", "label": "Button label" },
-    { "type": "url", "id": "cta_link", "label": "Button link" },
-    { "type": "richtext", "id": "footnote", "label": "Footnote" },
-    { "type": "text", "id": "caption", "label": "Photo caption", "info": "Small white line, bottom right." },
-    { "type": "text", "id": "anchor", "label": "Anchor ID", "info": "Letters, numbers and hyphens. Link to it with #your-id." }
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Image (mobile)"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Theme asset image",
+      "info": "Used when no image is picked: a file name in the theme's assets, e.g. dersu-hero.jpg."
+    },
+    {
+      "type": "text",
+      "id": "image_asset_mobile",
+      "label": "Theme asset image (mobile)"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text"
+    },
+    {
+      "type": "text",
+      "id": "object_position_mobile",
+      "label": "Mobile focal point",
+      "info": "CSS object-position for the phone crop, e.g. 65% 50%. Blank centres."
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Copy alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum height (desktop)",
+      "min": 420,
+      "max": 760,
+      "step": 20,
+      "unit": "px",
+      "default": 560
+    },
+    {
+      "type": "range",
+      "id": "wash",
+      "label": "Dark wash strength",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 55
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1 (page hero)"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "partner",
+      "label": "Partner logo",
+      "default": "none",
+      "info": "Shown above the eyebrow, in white.",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "ag1",
+          "label": "AG1"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "richtext",
+      "id": "footnote",
+      "label": "Footnote"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Photo caption",
+      "info": "Small white line, bottom right."
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID",
+      "info": "Letters, numbers and hyphens. Link to it with #your-id."
+    }
   ],
   "blocks": [
-    { "type": "results", "name": "Lab results (product)", "limit": 1, "settings": [
-      { "type": "product", "id": "product", "label": "Product", "info": "Numbers come from the nutrition_by_sku shop metafield for this product's first SKU." },
-      { "type": "text", "id": "label", "label": "Product name in the caption", "info": "Product name, not farm name (claims guide §4.E), e.g. Our King Salmon." },
-      { "type": "checkbox", "id": "show_epa_dha", "label": "EPA+DHA", "default": true },
-      { "type": "checkbox", "id": "show_protein", "label": "Protein", "default": true },
-      { "type": "checkbox", "id": "show_vitamin_d", "label": "Vitamin D (% DV on 20 mcg)", "default": true },
-      { "type": "checkbox", "id": "show_selenium", "label": "Selenium", "default": false }
-    ]},
-    { "type": "chip", "name": "Claim chip", "settings": [
-      { "type": "text", "id": "title", "label": "Title", "info": "Approved claims-guide wording only, kept whole." },
-      { "type": "text", "id": "text", "label": "Second line" }
-    ]},
-    { "type": "newsletter", "name": "Email sign-up", "limit": 1, "settings": [
-      { "type": "text", "id": "placeholder", "label": "Field placeholder", "default": "Email address" },
-      { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign up" },
-      { "type": "text", "id": "tags", "label": "Customer tags", "default": "newsletter", "info": "Comma-separated; Klaviyo picks them up as profile tags." },
-      { "type": "text", "id": "success", "label": "Success message", "default": "Thanks for signing up." },
-      { "type": "richtext", "id": "fine_print", "label": "Fine print" }
-    ]}
+    {
+      "type": "results",
+      "name": "Lab results (product)",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "Numbers come from the nutrition_by_sku shop metafield for this product's first SKU."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Product name in the caption",
+          "info": "Product name, not farm name (claims guide §4.E), e.g. Our King Salmon."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_epa_dha",
+          "label": "EPA+DHA",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_protein",
+          "label": "Protein",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_vitamin_d",
+          "label": "Vitamin D (% DV on 20 mcg)",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_selenium",
+          "label": "Selenium",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "chip",
+      "name": "Claim chip",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "info": "Approved claims-guide wording only, kept whole."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Second line"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Email sign-up",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Field placeholder",
+          "default": "Email address"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Sign up"
+        },
+        {
+          "type": "text",
+          "id": "tags",
+          "label": "Customer tags",
+          "default": "newsletter",
+          "info": "Comma-separated; Klaviyo picks them up as profile tags."
+        },
+        {
+          "type": "text",
+          "id": "success",
+          "label": "Success message",
+          "default": "Thanks for signing up."
+        },
+        {
+          "type": "richtext",
+          "id": "fine_print",
+          "label": "Fine print"
+        }
+      ]
+    }
   ],
-  "presets": [{ "name": "UI kit — photo band" }]
+  "presets": [
+    {
+      "name": "UI kit — photo band"
+    }
+  ]
 }
 {% endschema %}
