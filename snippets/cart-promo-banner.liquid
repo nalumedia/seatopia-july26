@@ -14,7 +14,11 @@
   assign promo = cart.attributes.promo | default: '' | strip | upcase
 
   assign plan_in_cart = false
+  assign sub_in_cart = false
   for item in cart.items
+    if item.selling_plan_allocation
+      assign sub_in_cart = true
+    endif
     if item.selling_plan_allocation and item.selling_plan_allocation.price > item.variant.price
       if item.product.handle == 'eudemonia-sampler-box'
         assign plan_in_cart = true
@@ -41,6 +45,7 @@
   assign min_cents = 0
   assign off_label = ''
   assign off_scope = ''
+  assign sub_only = false
   case promo
     when 'EUDEMONIA26'
       assign min_cents = 20000
@@ -49,6 +54,12 @@
       assign min_cents = 20000
       assign off_label = '$50'
       assign off_scope = ' your first order'
+    when 'AG1CLUB50'
+      comment AG1 1 Club partner offer (page.lp-ag1, 2026-12-14): $50 off the first subscription order of $200+, subscription only. endcomment
+      assign min_cents = 20000
+      assign off_label = '$50'
+      assign off_scope = ' your first subscription order'
+      assign sub_only = true
   endcase
 -%}
 {%- if plan_in_cart and applied > 0 -%}
@@ -62,6 +73,8 @@
 {%- elsif min_cents > 0 and cart.items_subtotal_price < min_cents -%}
   {%- assign gap = min_cents | minus: cart.items_subtotal_price -%}
   <p class="cart-promo" role="status">Add <strong>{{ gap | money }}</strong> more to save {{ off_label }}{% if off_scope != '' %} on{{ off_scope }}{% endif %} with {{ promo }}.</p>
+{%- elsif sub_only and sub_in_cart == false -%}
+  <p class="cart-promo" role="status">Choose <strong>Subscribe &amp; Save</strong> to take {{ off_label }} off{{ off_scope }} with {{ promo }}.</p>
 {%- elsif off_label != '' -%}
   <p class="cart-promo cart-promo--on" role="status">✓ {{ promo }} is on your order: {{ off_label }} off{% if off_scope != '' %}{{ off_scope }}{% endif %} at checkout.</p>
 {%- endif -%}
