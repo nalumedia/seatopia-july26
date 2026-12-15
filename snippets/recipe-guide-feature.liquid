@@ -1,15 +1,27 @@
 {%- comment -%}
-  "Featured in the … guide" line on recipe cards. Reads the article metafield custom.featured_in_guides
+  "Featured in the … guide" line on recipe cards (snippets/article-card.liquid) and on recipe pages
+  (sections/blog-posts.liquid, inside .recipe-guide-feature-page, above the Seafood Fundamentals crosslink). Reads the article metafield custom.featured_in_guides
   (list of pages; Content > Blog posts > the recipe > Metafields), so a recipe a guide features links back to it.
   The guide's name is its page title up to any colon: "Omegamaxxing: A Practical Guide…" shows as "Omegamaxxing".
   A leading "The" is dropped so "The Autumn Equinox" reads "Featured in the Autumn Equinox guide".
 
   Accepts:
   - article: {Object} Article Liquid object
+
+  Order is the metafield's list order; a guide listed twice shows once. Hidden (unpublished) guide pages
+  are skipped so a draft guide never renders a dead link.
+
+  To add a recipe to a guide: Content > Blog posts > the recipe > Metafields > custom.featured_in_guides,
+  add the guide page. No code change.
 {%- endcomment -%}
 {%- assign guides = article.metafields.custom.featured_in_guides.value -%}
 {%- if guides != blank -%}
+  {%- assign guide_seen = '|' -%}
   {%- for guide in guides -%}
+    {%- if guide == blank or guide.url == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign guide_key = '|' | append: guide.url | append: '|' -%}
+    {%- if guide_seen contains guide_key -%}{%- continue -%}{%- endif -%}
+    {%- assign guide_seen = guide_seen | append: guide.url | append: '|' -%}
     {%- assign guide_name = guide.title | split: ':' | first | strip -%}
     {%- assign guide_first4 = guide_name | slice: 0, 4 -%}
     {%- if guide_first4 == 'The ' -%}{%- assign guide_name = guide_name | slice: 4, 200 -%}{%- endif -%}

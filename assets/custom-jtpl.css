@@ -1427,6 +1427,11 @@ a.recipe-byline__name:hover {
 .recipe-guide-feature svg { flex: none; color: #bb8f50; }
 .recipe-guide-feature a { color: #2e4b59; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .recipe-guide-feature a:hover { color: #bb8f50; }
+/* Recipe pages (T-081): same line, rendered by sections/blog-posts.liquid above the Seafood Fundamentals crosslink (.fx) */
+.recipe-guide-feature-page { display: grid; gap: 8px; padding-top: 32px; padding-bottom: 8px; } /* .page-width sets the side gutters, so it lines up with the "More recipes" heading */
+.recipe-guide-feature-page + .fx { padding-top: 16px; }
+.recipe-guide-feature-page .recipe-guide-feature { align-items: flex-start; }
+.recipe-guide-feature-page .recipe-guide-feature svg { margin-top: 3px; }
 
 /* The standard EPA+DHA line - snippets/omega-line.liquid (product cards and anything outside the UI kit) */
 .omega-line { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; color: #6f6f6f; font-weight: 400; text-transform: none; letter-spacing: 0; }

@@ -13,7 +13,12 @@
   {{ 'blog.css' | asset_url | stylesheet_tag }}
 {%- endif -%}
 
-{%- if request.page_type == 'article' and article -%}{%- render 'fundamentals-crosslink', article: article -%}{%- endif -%}
+{%- if request.page_type == 'article' and article -%}
+  {%- comment -%} T-081: recipe page -> the guide hub(s) that feature it (custom.featured_in_guides), above the Fundamentals crosslink. {%- endcomment -%}
+  {%- capture rgf_lines -%}{%- render 'recipe-guide-feature', article: article -%}{%- endcapture -%}
+  {%- if rgf_lines != blank -%}<nav class="page-width recipe-guide-feature-page" aria-label="Guides featuring this recipe">{{ rgf_lines }}</nav>{%- endif -%}
+  {%- render 'fundamentals-crosslink', article: article -%}
+{%- endif -%}
 {%- assign blog = section.settings.blog -%}
 <div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}">
   <div class="page-width{% if section.settings.full_width %} page-width--full{% endif %} relative">
