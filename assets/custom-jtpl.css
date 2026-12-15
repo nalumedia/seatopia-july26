@@ -1438,3 +1438,15 @@ a.recipe-byline__name:hover {
 .omega-line b { font-weight: 600; color: #bb8f50; }
 .omega-line small { font-size: 11px; opacity: .85; }
 .product-card .omega-line { margin-top: 6px; } /* full card width under the title/price row (2026-12-09) */
+
+/* T-082 technique pill on recipe cards - snippets/recipe-technique.liquid (mode: card). Outlined, so it
+   reads as a link to the Seafood Fundamentals hub, not as one of the filled tag badges on the image. */
+.recipe-card-links { display: grid; gap: 8px; justify-items: start; }
+.recipe-technique-pill {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 6px 12px; border-radius: 17px;
+  border: 1px solid #cdd6da; background: #fff; color: #2e4b59; font-size: 13px; line-height: 1.25; text-decoration: none;
+}
+.recipe-technique-pill svg { flex: none; color: #bb8f50; }
+.recipe-technique-pill strong { font-weight: 600; }
+.recipe-technique-pill:hover { border-color: #2e4b59; color: #2e4b59; }
+.blog-collage .article-card:nth-child(1):not(.without-image) .recipe-technique-pill { background: rgba(255,255,255,.92); }

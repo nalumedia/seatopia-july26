@@ -148,6 +148,8 @@
     </article>
   </div>
 </div>
+{%- comment -%} T-082: technique module under the title (skipped where a Recipe Kit card carries it) {%- endcomment -%}
+{%- if request.page_type == 'article' and article -%}{%- render 'recipe-technique', article: article, mode: 'top' -%}{%- endif -%}
 
 {% schema %}
 {

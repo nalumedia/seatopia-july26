@@ -6,7 +6,12 @@
   Shows nothing until a published page with the handle below exists, so this
   can ship before the hub page does without rendering a dead link.
 
-  The technique is read from the recipe's title first, then its category tags.
+  T-082: the technique comes from the recipe's technique field (custom.technique_primary, resolved by
+  snippets/recipe-technique-data.liquid), the same source as the module near the top of the page,
+  so both always name the same technique. "none" shows the generic hub link. Only when the field is
+  empty does it fall back to the old guess: the recipe's title first, then its category tags.
+  data-technique-source on the aside says which one ran ("field", "none", "guess" or "generic"),
+  so QA can list the recipes still waiting for the field.
   Slugs must match the technique blocks' "Anchor slug" in
   templates/page.seafood-fundamentals.json.
 {%- endcomment -%}
@@ -21,8 +26,26 @@
   assign tags = article.tags | join: '~' | downcase
   assign slug = ''
   assign name = ''
+  assign level = ''
 
-  if t contains 'defrost' or t contains 'thaw'
+  capture fx_data
+    render 'recipe-technique-data', article: article
+  endcapture
+  assign fx_data = fx_data | strip
+  assign fx_source = 'guess'
+  if fx_data == 'none'
+    assign fx_source = 'none'
+  elsif fx_data != blank
+    assign fx_source = 'field'
+    assign fx_p = fx_data | split: '~' | first | split: '^'
+    assign slug = fx_p[0]
+    assign name = fx_p[1]
+    assign level = fx_p[2]
+  endif
+
+  if fx_source != 'guess'
+    # the field decided; skip the title/tag guess
+  elsif t contains 'defrost' or t contains 'thaw'
     assign slug = 'box'
     assign name = 'The overnight defrost'
   elsif t contains 'ceviche' or t contains 'aguachile'
@@ -93,8 +116,9 @@
     assign name = 'Poach'
   endif
 
-  assign level = ''
-  if t contains 'seafood 101'
+  if fx_source != 'guess'
+    # level came from the field
+  elsif t contains 'seafood 101'
     assign level = '101'
   elsif t contains 'seafood 201'
     assign level = '201'
@@ -108,6 +132,10 @@
     assign level = '301'
   endif
 
+  if fx_source == 'guess' and slug == blank
+    assign fx_source = 'generic'
+  endif
+
   assign target = hub.url
   if slug == 'box'
     assign target = hub.url | append: '#box'
@@ -116,7 +144,7 @@
   endif
 -%}
 {%- if fx_show -%}
-<aside class="fx" aria-label="Seafood Fundamentals">
+<aside class="fx" aria-label="Seafood Fundamentals" data-technique-source="{{ fx_source }}">
   <div class="fx__inner">
     <div class="fx__copy">
       <p class="fx__eyebrow">{% if level != blank %}Seafood {{ level }} · {% endif %}Seafood Fundamentals</p>

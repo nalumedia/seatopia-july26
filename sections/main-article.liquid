@@ -100,6 +100,9 @@
       {%- endif -%}
     </div>
 
+    {%- comment -%} T-082: technique module after the title/byline {%- endcomment -%}
+    {%- render 'recipe-technique', article: article, mode: 'top' -%}
+
     {%- if article_image != blank -%}
       <div class="article__media w-full media--{{ section.settings.image_height }}">
         <media-element

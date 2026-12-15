@@ -1,0 +1,120 @@
+{%- comment -%}
+  T-082. "Technique: <name> -> Learn it" on seafood-recipes articles, read from the technique field
+  through snippets/recipe-technique-data.liquid. Renders nothing when the field is empty or "none",
+  when the article is not in the seafood-recipes blog, or when the hub page does not exist.
+
+  Modes:
+  - top:  right under the title banner. Called by sections/main-article-banner.liquid and
+          sections/main-article.liquid. Skipped on templates that have a Recipe Kit card (list below),
+          because there the module sits above the card instead.
+  - kit:  just above the Recipe Kit card. Called by sections/apps.liquid when the section holds the
+          Recipe Kit app block.
+  - card: one small pill for the primary technique, in the links area of snippets/article-card.liquid
+          (shared with the T-081 "Featured in the ... guide" line).
+
+  kit_templates: article template suffixes whose Recipe Kit card is switched on (36 as of 2026-12-14).
+  A new recipe template cloned from one of these needs its suffix added here, otherwise the module
+  shows twice (under the title and above the card). It never disappears.
+
+  Accepts:
+  - article: {Object} Article Liquid object
+  - mode: {String} 'top' | 'kit' | 'card'
+{%- endcomment -%}
+{%- liquid
+  assign rt_show = false
+  assign rt_hub = pages['seafood-fundamentals']
+  if rt_hub != empty and rt_hub.url != blank and article.url contains '/blogs/seafood-recipes/'
+    assign rt_show = true
+  endif
+
+  if rt_show and mode == 'top'
+    assign kit_templates = '~air-fryer-steelhead-bites~apple-cider-poached-steelhead~black-tiger-shrimp-fresh-rolls~branzino-warm-farro-maitake-salad~brown-butter-sage-branzino~butter-pumpkin-shrimp-curry~centenarian-salmon-salad~crispy-skin-king-salmon~finnish-salmon-soup~french-nicoise-steelhead-salad~garlic-dill-baked-salmon~grilled-ora-king-charred-corn~harvest-quinoa-bowl~hot-honey-king-salmon-bowl~hot-honey-salmon-bowl~king-salmon-poke-bowls~maple-orange-glazed-salmon~miso-salmon-bento~miso-trout-cabbage~one-pan-seafood-skillet~peri-peri-salmon~persimmon-scallop-ceviche~rainbow-salad-poached-king-salmon~sashmain~scandinavian-salmon-rosti-bowl~seared-scallops-calamansi~smoked-trout-breakfast-skillet~smoked-trout-sandwich~smoked-trout-tostadas~spicy-green-salmon-crudo~strong-girl-salmon-bowl~summery-shrimp-salad~sushi-date-night~urfa-king-salmon-farro-salad~whole-roasted-trout-grapes-potatoes~yellowtail_recipe~'
+    assign rt_key = '~' | append: template.suffix | append: '~'
+    if template.suffix != blank and kit_templates contains rt_key
+      assign rt_show = false
+    endif
+  endif
+
+  if rt_show
+    capture rt_data
+      render 'recipe-technique-data', article: article
+    endcapture
+    assign rt_data = rt_data | strip
+    if rt_data == blank or rt_data == 'none'
+      assign rt_show = false
+    endif
+  endif
+
+  if rt_show
+    assign rt_items = rt_data | split: '~'
+    assign rt_p = rt_items[0] | split: '^'
+    assign rt_slug = rt_p[0]
+    assign rt_name = rt_p[1]
+    assign rt_level = rt_p[2]
+    if rt_slug == 'box'
+      assign rt_url = rt_hub.url | append: '#box'
+    else
+      assign rt_url = rt_hub.url | append: '#technique-' | append: rt_slug
+    endif
+  endif
+-%}
+{%- if rt_show -%}
+  {%- if mode == 'card' -%}
+    <a class="recipe-technique-pill" href="{{ rt_url }}">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20 15.5 8.5M13 6l5 5M15.5 3.5l5 5-2.5 2.5-5-5 2.5-2.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Technique: <strong>{{ rt_name | escape }}</strong></span>
+    </a>
+  {%- else -%}
+    <aside class="rtq rtq--{{ mode }}" aria-label="Technique for this recipe">
+      <div class="rtq__wrap{% if mode == 'top' %} page-width page-width--narrow{% endif %}">
+        <div class="rtq__inner">
+          <a class="rtq__main" href="{{ rt_url }}">
+            <span class="rtq__eyebrow">Technique<span class="rtq__sr">:</span></span>
+            <span class="rtq__name">{{ rt_name | escape }}</span>
+            {%- if rt_level != blank -%}<span class="rtq__level rtq__level--{{ rt_level | handleize }}"><span class="rtq__sr">, </span>Seafood {{ rt_level | escape }}</span>{%- endif -%}
+            <span class="rtq__cta"><span class="rtq__sr">, </span>Learn it</span>
+          </a>
+          {%- if rt_items.size > 1 -%}
+            <p class="rtq__also">
+              <span>Also uses</span>
+              {%- for rt_item in rt_items offset: 1 -%}
+                {%- assign rt_q = rt_item | split: '^' -%}
+                {%- if rt_q[0] == 'box' -%}{%- assign rt_qurl = rt_hub.url | append: '#box' -%}{%- else -%}{%- assign rt_qurl = rt_hub.url | append: '#technique-' | append: rt_q[0] -%}{%- endif -%}
+                <a href="{{ rt_qurl }}">{{ rt_q[1] | escape }}<span class="rtq__sr">, learn it</span></a>
+              {%- endfor -%}
+            </p>
+          {%- endif -%}
+        </div>
+      </div>
+    </aside>
+    <style>
+      .rtq { --rtq-ink: #2e4b59; font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #252525; }
+      .rtq--top { position: relative; z-index: 1; padding: 0; margin: 40px 0 8px; } /* clears the banner image parallax overhang (~16px) */
+      .rtq--kit { max-width: 796px; margin: 0 auto 20px; } /* Recipe Kit .rk_container width */
+      .rtq__inner { display: grid; gap: 8px; padding: 6px; border-radius: 16px; background: #f8f6f3; border: 1px solid #e9e9e9; }
+      .rtq__main {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 44px; padding: 8px 12px;
+        border-radius: 12px; color: var(--rtq-ink); text-decoration: none;
+      }
+      .rtq__main:hover { background: #fff; }
+      .rtq__eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6f6f6f; }
+      .rtq__name { font-family: "Crimson Pro", Georgia, serif; font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--rtq-ink); }
+      .rtq__level { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 1000px; background: #e8f1ec; color: #2f5a44; }
+      .rtq__level--201 { background: #f3ead9; color: #7a5a24; }
+      .rtq__level--301 { background: #e4eaee; color: #1c2427; }
+      .rtq__cta { margin-left: auto; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+      .rtq__cta::after { content: " \2192"; }
+      .rtq__main:hover .rtq__cta { color: #bb8f50; }
+      .rtq__also { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: 0; padding: 0 12px 6px; font-size: 14px; color: #5c5c5c; }
+      .rtq__also a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rtq-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+      .rtq__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      @media (max-width: 749px) {
+        .rtq--top { margin-top: 32px; }
+        .rtq__name { font-size: 22px; flex-basis: 100%; order: 1; }
+        .rtq__eyebrow { order: 0; }
+        .rtq__level { order: 2; }
+        .rtq__cta { order: 3; }
+      }
+    </style>
+  {%- endif -%}
+{%- endif -%}

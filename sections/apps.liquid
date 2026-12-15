@@ -9,6 +9,13 @@
 <div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}">
   <div class="page-width{% if section.settings.full_width %} page-width--full{% endif %} relative">
     {%- for block in section.blocks -%}
+      {%- comment -%} T-082: technique module just above the Recipe Kit card {%- endcomment -%}
+      {%- comment -%} App blocks report type '@app', so match the template's block id (recipe_kit_app_block_*) {%- endcomment -%}
+      {%- assign rk_block = false -%}
+      {%- if block.id contains 'recipe_kit' or block.type contains 'recipe-kit' -%}{%- assign rk_block = true -%}{%- endif -%}
+      {%- if rk_block and request.page_type == 'article' and article -%}
+        {%- render 'recipe-technique', article: article, mode: 'kit' -%}
+      {%- endif -%}
       {% render block %}
     {%- endfor -%}
   </div>

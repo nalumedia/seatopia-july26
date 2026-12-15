@@ -78,7 +78,13 @@
         </div>
       {%- endif -%}
 
-      {%- render 'recipe-guide-feature', article: article -%}
+      {%- comment -%} T-082 + T-081: technique pill and guide line share one links area {%- endcomment -%}
+      {%- capture card_links -%}
+        {%- render 'recipe-technique', article: article, mode: 'card' -%}
+        {%- render 'recipe-guide-feature', article: article -%}
+      {%- endcapture -%}
+      {%- assign card_links = card_links | strip -%}
+      {%- if card_links != blank -%}<div class="recipe-card-links">{{ card_links }}</div>{%- endif -%}
     </div>
 
     <p>

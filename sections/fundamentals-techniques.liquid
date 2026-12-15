@@ -7,12 +7,110 @@
   The article is looked up in the blog set below; a handle that does not resolve
   (unpublished or renamed) is skipped, so a missing recipe never renders a dead link.
   The species filter is built from the species named in those lines.
+
+  T-082: two-way with the recipes. Under each technique the card also lists every published recipe in
+  that blog whose technique field (custom.technique_primary, plus custom.techniques_secondary when
+  "Include secondary techniques" is on) names this technique's slug, resolved by
+  snippets/recipe-technique-data.liquid, the same snippet the recipe page and cards read.
+  The textarea stays as an optional pin list: its recipes come first, in its order, with its species;
+  field recipes follow, newest first, without repeating a pinned one. A field recipe's species is
+  read from its title, then its species tags. Over 8 recipes, the card shows 6 and a "Show all" button
+  (every link stays in the HTML).
 {%- endcomment -%}
 {{ 'uikit.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
   assign blog_handle = section.settings.blog | default: 'seafood-recipes'
   assign species_all = ''
+
+  # T-082: one pass over the blog builds an index of field recipes: ~slug^handle^species~ per technique
+  assign ft_index = '~'
+  assign ft_blog = blogs[blog_handle]
+  assign ft_on = false
+  if section.settings.use_field and ft_blog != blank
+    assign ft_on = true
+  endif
+-%}
+{%- if ft_on -%}
+{%- comment -%} paginate lifts the 50-article default; 250 is Shopify's page-size cap {%- endcomment -%}
+{%- paginate blogs[blog_handle].articles by 250 -%}
+{%- liquid
+      for a in blogs[blog_handle].articles
+        capture a_data
+          render 'recipe-technique-data', article: a
+        endcapture
+        assign a_data = a_data | strip
+        if a_data == blank or a_data == 'none'
+          continue
+        endif
+
+        assign at = a.title | downcase
+        assign atags = a.tags | join: '~' | downcase
+        assign asp = ''
+        if at contains 'scallop'
+          assign asp = 'Scallops'
+        elsif at contains 'shrimp' or at contains 'prawn'
+          assign asp = 'Shrimp'
+        elsif at contains 'steelhead'
+          if at contains 'smoked'
+            assign asp = 'Smoked steelhead'
+          else
+            assign asp = 'Steelhead'
+          endif
+        elsif at contains 'trout'
+          if at contains 'smoked'
+            assign asp = 'Smoked trout'
+          else
+            assign asp = 'Rainbow trout'
+          endif
+        elsif at contains 'salmon' or at contains 'lox' or at contains 'gravlax'
+          assign asp = 'Salmon'
+        elsif at contains 'branzino' or at contains 'sea bass' or at contains 'seabass'
+          assign asp = 'Branzino'
+        elsif at contains 'bream'
+          assign asp = 'Bream'
+        elsif at contains 'barramundi'
+          assign asp = 'Barramundi'
+        elsif at contains 'turbot'
+          assign asp = 'Turbot'
+        elsif at contains 'yellowtail' or at contains 'hamachi' or at contains 'kingfish' or at contains 'hiramasa' or at contains 'kanpachi' or at contains 'kampachi'
+          assign asp = 'Yellowtail'
+        elsif at contains 'halibut'
+          assign asp = 'Halibut'
+        elsif atags contains 'scallops'
+          assign asp = 'Scallops'
+        elsif atags contains 'shrimp'
+          assign asp = 'Shrimp'
+        elsif atags contains 'salmon and steelhead'
+          assign asp = 'Salmon'
+        elsif atags contains 'trout'
+          assign asp = 'Rainbow trout'
+        elsif atags contains 'branzino'
+          assign asp = 'Branzino'
+        elsif atags contains 'yellowtail'
+          assign asp = 'Yellowtail'
+        elsif atags contains 'turbot'
+          assign asp = 'Turbot'
+        elsif atags contains 'barramundi'
+          assign asp = 'Barramundi'
+        endif
+        if asp != blank
+          assign species_all = species_all | append: asp | append: '~'
+        endif
+
+        assign a_items = a_data | split: '~'
+        for a_item in a_items
+          if forloop.index > 1 and section.settings.include_secondary == false
+            break
+          endif
+          assign a_slug = a_item | split: '^' | first
+          assign ft_index = ft_index | append: a_slug | append: '^' | append: a.handle | append: '^' | append: asp | append: '~'
+        endfor
+      endfor
+-%}
+{%- endpaginate -%}
+{%- endif -%}
+{%- liquid
   for block in section.blocks
     assign lines = block.settings.recipes | newline_to_br | split: '<br />'
     for line in lines
@@ -86,12 +184,40 @@
               </div>
             {%- endif -%}
 
-            {%- assign lines = block.settings.recipes | newline_to_br | split: '<br />' -%}
-            <ul class="ft-recipes">
-              {%- for line in lines -%}
-                {%- assign parts = line | strip | split: '|' -%}
-                {%- if parts.size != 2 -%}{%- continue -%}{%- endif -%}
-                {%- assign handle = parts[0] | strip -%}
+            {%- liquid
+              # T-082: pinned textarea lines first, then field recipes for this slug, no repeats
+              assign entries = ''
+              assign seen = '~'
+              assign lines = block.settings.recipes | newline_to_br | split: '<br />'
+              for line in lines
+                assign parts = line | strip | split: '|'
+                if parts.size != 2
+                  continue
+                endif
+                assign handle = parts[0] | strip
+                assign sp = parts[1] | strip
+                assign entries = entries | append: handle | append: '^' | append: sp | append: '~'
+                assign seen = seen | append: handle | append: '~'
+              endfor
+              assign slug_head = '~' | append: slug | append: '^'
+              assign idx = ft_index | split: slug_head
+              for chunk in idx offset: 1
+                assign e = chunk | split: '~' | first | split: '^'
+                assign handle = e[0]
+                assign hkey = '~' | append: handle | append: '~'
+                if seen contains hkey
+                  continue
+                endif
+                assign entries = entries | append: handle | append: '^' | append: e[1] | append: '~'
+                assign seen = seen | append: handle | append: '~'
+              endfor
+              assign entry_list = entries | split: '~'
+              assign shown_n = 0
+            -%}
+            <ul class="ft-recipes" data-ft-list>
+              {%- for entry in entry_list -%}
+                {%- assign parts = entry | split: '^' -%}
+                {%- assign handle = parts[0] -%}
                 {%- assign key = blog_handle | append: '/' | append: handle -%}
                 {%- assign a = articles[key] -%}
                 {%- if a == blank or a.url == blank -%}{%- continue -%}{%- endif -%}
@@ -102,8 +228,9 @@
                     assign title = title | remove_last: ':'
                   endif
                   assign sp = parts[1] | strip
+                  assign shown_n = shown_n | plus: 1
                 -%}
-                <li class="ft-recipe" data-species="{{ sp | handleize }}">
+                <li class="ft-recipe{% if shown_n > 6 %} is-extra{% endif %}" data-species="{{ sp | handleize }}">
                   <a href="{{ a.url }}">
                     {%- if a.image -%}
                       {{ a.image | image_url: width: 160, height: 160, crop: 'center' | image_tag: loading: 'lazy', alt: '', width: 64, height: 64 }}
@@ -112,12 +239,15 @@
                     {%- endif -%}
                     <span class="ft-recipe__txt">
                       <span class="ft-recipe__title">{{ title }}</span>
-                      <span class="ft-recipe__sp">{{ sp }}</span>
+                      {%- if sp != blank -%}<span class="ft-recipe__sp">{{ sp }}</span>{%- endif -%}
                     </span>
                   </a>
                 </li>
               {%- endfor -%}
             </ul>
+            {%- if shown_n > 8 -%}
+              <button type="button" class="ft-more" data-ft-more aria-expanded="false" hidden>Show all {{ shown_n }} {{ block.settings.name | escape }} recipes</button>
+            {%- endif -%}
             <p class="uikit-body-s ft-none" hidden>No recipe for this fish yet. Try another technique.</p>
           </article>
         {%- endfor -%}
@@ -135,6 +265,17 @@
     var root = document.currentScript.previousElementSibling;
     if (!root || !root.hasAttribute('data-ft')) return;
     var pills = root.querySelectorAll('.ft-pill');
+    // T-082: long lists show 6 until "Show all" (links stay in the HTML; without JS every recipe shows)
+    root.querySelectorAll('[data-ft-more]').forEach(function (btn) {
+      var card = btn.closest('.ft-card');
+      card.classList.add('is-collapsed');
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        card.classList.remove('is-collapsed');
+        btn.hidden = true;
+        btn.setAttribute('aria-expanded', 'true');
+      });
+    });
     function apply(sp) {
       pills.forEach(function (p) {
         var on = p.getAttribute('data-species') === sp;
@@ -151,6 +292,12 @@
         var none = card.querySelector('.ft-none');
         if (none) none.hidden = shown > 0 || card.querySelectorAll('.ft-recipe').length === 0;
         card.classList.toggle('is-dim', sp !== 'all' && shown === 0);
+        // a species filter shows every match; "All fish" returns to the collapsed list
+        var more = card.querySelector('[data-ft-more]');
+        if (more && more.getAttribute('aria-expanded') !== 'true') {
+          card.classList.toggle('is-collapsed', sp === 'all');
+          more.hidden = sp !== 'all';
+        }
       });
     }
     pills.forEach(function (p) {
@@ -199,6 +346,13 @@
   .ft-recipe__title { font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--uk-heading); }
   .ft-recipe a:hover .ft-recipe__title { text-decoration: underline; }
   .ft-recipe__sp { font-size: 13px; color: var(--uk-muted); }
+  .ft-card.is-collapsed .ft-recipe.is-extra { display: none; }
+  .ft-more {
+    justify-self: start; min-height: 44px; padding: 8px 16px; border-radius: var(--uk-radius-pill);
+    border: 1px solid var(--uk-gray-3); background: var(--uk-white); color: var(--uk-heading);
+    font: 600 14px/1.2 var(--uk-font-body); cursor: pointer;
+  }
+  .ft-more:hover { border-color: var(--uk-heading); }
   .ft .fh-arrow { font-size: 14px; font-weight: 600; color: var(--uk-heading); text-decoration: underline; text-underline-offset: 3px; }
   .ft .fh-arrow::after { content: " \2192"; }
   .ft-foot { margin-top: 32px; text-align: center; }
@@ -221,6 +375,8 @@
     { "type": "text", "id": "cooked_label", "label": "Cooked group label", "default": "Cooked" },
     { "type": "text", "id": "ready_label", "label": "Ready-to-eat group label", "default": "Ready to eat" },
     { "type": "text", "id": "blog", "label": "Blog handle", "default": "seafood-recipes" },
+    { "type": "checkbox", "id": "use_field", "label": "List recipes from their technique field", "default": true, "info": "Adds every published recipe whose custom.technique_primary names the technique. The Recipes box below stays as a pin list shown first." },
+    { "type": "checkbox", "id": "include_secondary", "label": "Include secondary techniques", "default": true, "info": "Also list a recipe under the techniques in its custom.techniques_secondary field." },
     { "type": "text", "id": "footer_label", "label": "Footer button label", "default": "Browse every recipe" },
     { "type": "url", "id": "footer_link", "label": "Footer button link" }
   ],
@@ -245,7 +401,7 @@
         { "type": "text", "id": "video_label", "label": "Video label" },
         { "type": "url", "id": "guide_link", "label": "Guide link" },
         { "type": "text", "id": "guide_label", "label": "Guide link label" },
-        { "type": "textarea", "id": "recipes", "label": "Recipes", "info": "One per line: article-handle|Species. Check each recipe against the claims guide before adding it." }
+        { "type": "textarea", "id": "recipes", "label": "Pinned recipes", "info": "Optional. One per line: article-handle|Species. Shown first, before recipes listed by their technique field. Check each recipe against the claims guide before adding it." }
       ]
     }
   ],

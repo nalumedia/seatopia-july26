@@ -1,0 +1,110 @@
+{%- comment -%}
+  T-082. Resolves a recipe's Seafood Fundamentals technique(s) from its article metafields and
+  ECHOES them as data, no markup. Every technique surface captures this one snippet, so the recipe
+  page module, the bottom crosslink, the card pill and the hub lists always name the same technique.
+
+    capture t_data, then render 'recipe-technique-data', article: article, then endcapture
+
+  Output:
+    ""                      the field is empty (callers decide whether to fall back)
+    "none"                  the recipe deliberately has no technique (dessert, drink)
+    "slug^Name^Level~..."   primary first, then secondaries; each slug is a hub anchor
+                            (/pages/seafood-fundamentals#technique-<slug>, or #box for "box")
+
+  Fields (Content > Blog posts > the recipe > Metafields):
+    custom.technique_primary     metaobject reference to a "Seafood technique" entry (fields: name,
+                                 slug, level, group, method), or single line text holding the slug
+    custom.techniques_secondary  list of the same (or list / comma-separated single line text)
+
+  A value that is not one of the hub slugs below is ignored, so a typo never renders a dead link.
+  Names and levels come from the metaobject when it has them, otherwise from this table, which
+  mirrors the technique blocks in templates/page.seafood-fundamentals.json. Keep them in step.
+
+  Accepts:
+  - article: {Object} Article Liquid object
+{%- endcomment -%}
+{%- liquid
+  assign t_table = 'sashimi^Sashimi^101~crudo^Crudo^201~ceviche^Ceviche^101~poke^Poke^101~hand-rolls^Hand rolls and sushi night^201~cure^Cure^201~crispy-skin^Crispy skin on parchment^101~pan-sauce^Pan sauce^201~broil^Broil and miso^101~bake^Bake^101~air-fry^Air fry^101~poach^Poach^201~papillote^En papillote^201~grill^Grill^101~whole-fish^Whole fish^301~smoked^Smoked fish, no cooking^101~box^The overnight defrost^'
+  assign t_rows = t_table | split: '~'
+
+  # Gather candidates as slug^name^level (name and level only when a metaobject supplies them)
+  assign t_cands = ''
+  assign t_mf = article.metafields.custom.technique_primary
+  if t_mf != blank
+    if t_mf.type contains 'metaobject'
+      assign t_mo = t_mf.value
+      assign t_c = t_mo.slug.value | default: t_mo.handle | append: '^' | append: t_mo.name.value | append: '^' | append: t_mo.level.value
+      assign t_cands = t_cands | append: t_c | append: '~'
+    else
+      assign t_cands = t_cands | append: t_mf.value | append: '^^~'
+    endif
+  endif
+
+  assign t_mf2 = article.metafields.custom.techniques_secondary
+  if t_mf2 != blank
+    if t_mf2.type contains 'metaobject'
+      if t_mf2.type contains 'list'
+        for t_mo in t_mf2.value
+          assign t_c = t_mo.slug.value | default: t_mo.handle | append: '^' | append: t_mo.name.value | append: '^' | append: t_mo.level.value
+          assign t_cands = t_cands | append: t_c | append: '~'
+        endfor
+      else
+        assign t_mo = t_mf2.value
+        assign t_c = t_mo.slug.value | default: t_mo.handle | append: '^' | append: t_mo.name.value | append: '^' | append: t_mo.level.value
+        assign t_cands = t_cands | append: t_c | append: '~'
+      endif
+    else
+      if t_mf2.type contains 'list'
+        assign t_items = t_mf2.value
+      else
+        assign t_items = t_mf2.value | split: ','
+      endif
+      for t_it in t_items
+        assign t_cands = t_cands | append: t_it | append: '^^~'
+      endfor
+    endif
+  endif
+
+  # Resolve against the hub slugs, primary first, no duplicates
+  assign t_out = ''
+  assign t_seen = '~'
+  assign t_none = false
+  assign t_list = t_cands | split: '~'
+  for t_cand in t_list
+    assign t_p = t_cand | split: '^'
+    assign t_s = t_p[0] | strip | downcase | remove_first: '#' | remove_first: 'technique-'
+    if forloop.first and t_s == 'none'
+      assign t_none = true
+      break
+    endif
+    if t_s == blank
+      continue
+    endif
+    assign t_key = '~' | append: t_s | append: '~'
+    if t_seen contains t_key
+      continue
+    endif
+    assign t_row = ''
+    for t_r in t_rows
+      assign t_rp = t_r | split: '^'
+      if t_rp[0] == t_s
+        assign t_row = t_r
+        break
+      endif
+    endfor
+    if t_row == blank
+      continue
+    endif
+    assign t_rp = t_row | split: '^'
+    assign t_name = t_p[1] | strip | default: t_rp[1]
+    assign t_level = t_p[2] | strip | default: t_rp[2]
+    assign t_out = t_out | append: t_s | append: '^' | append: t_name | append: '^' | append: t_level | append: '~'
+    assign t_seen = t_seen | append: t_s | append: '~'
+  endfor
+
+  if t_none
+    echo 'none'
+  else
+    echo t_out
+  endif
+-%}
