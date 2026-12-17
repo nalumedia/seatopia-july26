@@ -1,0 +1,444 @@
+/*
+ * Creative Salmon farm page (page.creative-salmon). Built 2026-12-17 from Ryan's Creative Salmon copy doc,
+ * on the Dersu photo-band rhythm with the McFarland farm-page cadence. Photos are from Creative's media kit
+ * (creativesalmon.com/materials, approved for use); none carries the farm's logo or an organic claim.
+ * The word "organic" appears only inside the named facts from the copy doc: the feed sentence and the
+ * "Why we don't say organic" FAQ answer, which is kept word for word (no edits without Clark/Kyle).
+ * Feed, antibiotic, density and site facts are this farm's own, scoped to this page (claims guide 8.6).
+ * Lab figures are the Edacious means for creative-king-salmon (July 2026) at an 8 oz portion.
+ * Omega compare is left off: the Creative SKU is not in shop.metafields.custom.omega_by_sku yet.
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "uikit-photo-band",
+      "settings": {
+        "image": "shopify://shop_images/creative-salmon-clayoquot-sound-pens-aerial.jpg",
+        "image_alt": "Aerial view of Creative Salmon's net pens in Clayoquot Sound, British Columbia",
+        "min_height": 680,
+        "wash": 50,
+        "heading_tag": "h1",
+        "partner": "none",
+        "eyebrow": "Creative Salmon · Clayoquot Sound, British Columbia",
+        "heading": "A Pacific king in Pacific water.",
+        "text": "<p>Creative Salmon has raised only Chinook, the salmon native to Clayoquot Sound, off Tofino on the west coast of Vancouver Island, since 1990.</p>",
+        "cta_label": "Shop Creative king salmon",
+        "cta_link": "#shop",
+        "caption": "Clayoquot Sound, British Columbia",
+        "object_position_mobile": "60% 50%"
+      }
+    },
+    "fish": {
+      "type": "uikit-feature",
+      "settings": {
+        "image": "shopify://shop_images/creative-salmon-chinook-on-ice.jpg",
+        "image_side": "left",
+        "ratio": "4 / 3",
+        "eyebrow": "The fish",
+        "heading": "Chinook, where Chinook belong.",
+        "heading_is_quote": false,
+        "text": "<p>Pacific Chinook (<em>Oncorhynchus tshawytscha</em>) is the largest of the Pacific salmon, known for its deep red color, firm flesh, delicate texture and big flavor. It is the species native to Clayoquot Sound, and the only one Creative Salmon has farmed there since 1990, in the traditional territory of the Tla-o-qui-aht First Nation.</p>",
+        "stat_value": "1990",
+        "stat_label": "Raising only Chinook in Clayoquot Sound since"
+      }
+    },
+    "plate": {
+      "type": "uikit-photo-band",
+      "settings": {
+        "image": "shopify://shop_images/creative-salmon-chef-sashimi-plate.jpg",
+        "image_alt": "A chef presenting a plate of king salmon sashimi",
+        "min_height": 600,
+        "wash": 55,
+        "heading_tag": "h2",
+        "partner": "none",
+        "eyebrow": "On the plate",
+        "heading": "Firm, rich, deep red. Excellent raw, seared or roasted.",
+        "text": "<p>Pacific Chinook is beautiful raw as sashimi or crudo, and its firm structure holds up to pan-searing, grilling or roasting. Each 8 oz skin-on portion is third-party lab tested for nutrition, mercury and microplastics.</p>",
+        "cta_label": "See the lab results",
+        "cta_link": "#lab-panels",
+        "footnote": "<p>Nutrient panels by Edacious; microplastics by EMSL. Nutrition results describe tested samples; values vary by sample and season.</p>"
+      },
+      "blocks": {
+        "c_sashimi": {
+          "type": "chip",
+          "settings": {
+            "title": "Sashimi-grade",
+            "text": "Blast-frozen to -10°F at harvest, vacuum sealed"
+          }
+        },
+        "c_hg": {
+          "type": "chip",
+          "settings": {
+            "title": "Low mercury, tested to a tenth of the FDA action level",
+            "text": "Our limit is 0.1 ppm methylmercury"
+          }
+        },
+        "c_mp": {
+          "type": "chip",
+          "settings": {
+            "title": "Zero microplastics detected in third-party testing",
+            "text": "Tested down to 1 micron by EMSL"
+          }
+        }
+      },
+      "block_order": [
+        "c_sashimi",
+        "c_hg",
+        "c_mp"
+      ]
+    },
+    "gallery": {
+      "type": "web-gallery",
+      "settings": {
+        "height": 300,
+        "tone": "white",
+        "marquee": true,
+        "marquee_speed": 60
+      },
+      "blocks": {
+        "g1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-side-fillet-knife_bfb9ba6e-9aba-4a15-a4e0-0d6b75ba26ff.jpg"
+          }
+        },
+        "g2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-chef-holding-chinook.jpg"
+          }
+        },
+        "g3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-sunset-clayoquot-sound_1ce30d54-840b-4dfe-b1b2-f29a66b01e81.jpg"
+          }
+        },
+        "g4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-chef-slicing-fillet.jpg"
+          }
+        },
+        "g5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-fillet-closeup-lemon_3578b241-d0dd-4675-a199-040a59cc2a55.jpg"
+          }
+        },
+        "g6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-sunrise-reflection.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6"
+      ]
+    },
+    "pens": {
+      "type": "uikit-feature",
+      "settings": {
+        "image": "shopify://shop_images/creative-salmon-boat-clayoquot-sound.jpg",
+        "image_side": "right",
+        "ratio": "4 / 3",
+        "eyebrow": "The pens",
+        "heading": "Low density, rested sites.",
+        "heading_is_quote": false,
+        "text": "<p>Under a 2014 protocol agreement with the Tla-o-qui-aht First Nation, Creative keeps pen density low, typically below 8 kilograms of fish per cubic metre of water, and uses no net antifoulants or underwater night lighting. Nets are cleaned with seawater and sunlight. Only four of its six sites operate at a time, so the others can rest and the seafloor can recover.</p><p>Underwater cameras watch every meal, so the fish are fed to their appetite, never more.</p>",
+        "stat_value": "4 of 6",
+        "stat_label": "Sites in use at any one time, so the others can rest"
+      }
+    },
+    "feed": {
+      "type": "uikit-feature",
+      "settings": {
+        "image": "shopify://shop_images/creative-salmon-farmer-holding-chinook.jpg",
+        "image_side": "left",
+        "ratio": "4 / 3",
+        "eyebrow": "The feed",
+        "heading": "What Creative's fish eat.",
+        "heading_is_quote": false,
+        "text": "<p>The feed includes certified organic wheat, plus fishmeal and fish oil from FAO-compliant fisheries, calcium, natural astaxanthin from Phaffia yeast and/or Panaferd, and essential vitamins and minerals. It contains no corn, soymeal or other plant proteins besides wheat.</p><p>Creative raises its fish with no GMOs and no growth hormones, and its market fish have not been treated with antibiotics since 2001.</p>",
+        "stat_value": "Since 2001",
+        "stat_label": "No antibiotics in market fish",
+        "stat_note": "Creative Salmon's own record, for this farm only."
+      }
+    },
+    "shop": {
+      "type": "uikit-box-grid",
+      "settings": {
+        "layout": "grid",
+        "show_filters": false,
+        "show_omega": false,
+        "show_rating": false,
+        "anchor": "shop",
+        "default_group": "",
+        "heading": "Bring Creative home",
+        "text": "8 oz skin-on king salmon portions, sashimi-grade, lab tested and published below.",
+        "cta_label": "Build your own box",
+        "cta_link": "/collections/build-your-own-box"
+      },
+      "blocks": {
+        "king": {
+          "type": "box",
+          "settings": {
+            "product": "king-salmon",
+            "show_price": true,
+            "show_buy": true,
+            "default_pack": "4-Pack",
+            "title": "King Salmon",
+            "image": "shopify://shop_images/creative-salmon-fillet-portion-board_b1888275-43ac-4471-9a14-184a0edeeee1.jpg",
+            "text": "Firm, rich, deep red. Sashimi or crudo style, pan-seared, grilled or roasted."
+          }
+        }
+      },
+      "block_order": [
+        "king"
+      ]
+    },
+    "panels": {
+      "type": "uikit-panels",
+      "settings": {
+        "eyebrow": "The Seatopia Standard",
+        "anchor": "lab-panels",
+        "heading": "Creative king salmon, by the numbers",
+        "text": "<p>Every supplier is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard. Here is what the labs measured in Creative Salmon king salmon.</p>",
+        "footnote": "<p>Our limit is 0.1 ppm methylmercury, a tenth of the FDA action level. LOQ is the lowest level the lab can measure. Nutrition results describe tested samples; values vary by sample and season. <a href=\"https://app.edacious.com/app/products/b551751a-a86b-4a27-ac05-f31a69661f1e/analysis\" target=\"_blank\" rel=\"noopener\">Edacious analysis for Creative Salmon king salmon</a>. <a href=\"/pages/seatopia-testing-commitment\">Learn more about Seatopia's testing commitment</a>.</p>"
+      },
+      "blocks": {
+        "p_king": {
+          "type": "panel",
+          "settings": {
+            "name": "King Salmon",
+            "detail": "8 oz, skin-on",
+            "portion": "8 oz portion",
+            "headline_value": "2,975 mg",
+            "headline_label": "EPA+DHA",
+            "stat_1": "Protein::43 g",
+            "stat_2": "Selenium::65 mcg",
+            "stat_3": "Omega 6:3 ratio::0.37",
+            "stat_4": "Mercury::Below LOQ",
+            "stat_5": "Microplastics::None detected",
+            "note": "Means across Edacious samples tested July 2026: 1,320 mg EPA and 1,655 mg DHA per 8 oz portion. Lead, cadmium and inorganic arsenic also came back below LOQ. EMSL found zero microplastics in third-party testing, down to 1 micron.",
+            "embed_product": "creative-king-salmon",
+            "recipe": "seafood-recipes/seatopia-king-salmon-crudo",
+            "product": "king-salmon"
+          }
+        }
+      },
+      "block_order": [
+        "p_king"
+      ]
+    },
+    "recipes": {
+      "type": "uikit-offers",
+      "settings": {
+        "eyebrow": "King salmon recipes",
+        "heading": "What to make with it tonight.",
+        "tight": true
+      },
+      "blocks": {
+        "r1": {
+          "type": "offer",
+          "settings": {
+            "image_article": "seafood-recipes/seatopia-king-salmon-crudo",
+            "title": "Italian-style crudo with king salmon",
+            "text": "<p>Seafood 101: the raw cut, olive oil, citrus and salt.</p>",
+            "cta_label": "Get the recipe",
+            "cta_link": "/blogs/seafood-recipes/seatopia-king-salmon-crudo"
+          }
+        },
+        "r2": {
+          "type": "offer",
+          "settings": {
+            "image_article": "seafood-recipes/crispy-skin-king-salmon-with-snap-pea-pesto-and-roasted-broccoli",
+            "title": "Crispy skin king salmon with snap pea pesto",
+            "text": "<p>Skin-side down, pressed flat, with roasted broccoli.</p>",
+            "cta_label": "Get the recipe",
+            "cta_link": "/blogs/seafood-recipes/crispy-skin-king-salmon-with-snap-pea-pesto-and-roasted-broccoli"
+          }
+        },
+        "r3": {
+          "type": "offer",
+          "settings": {
+            "image_article": "seafood-recipes/king-salmon-poke-bowls",
+            "title": "10-minute build-your-own king salmon poke bowls",
+            "text": "<p>Cubed raw king salmon over rice, dressed at the table.</p>",
+            "cta_label": "Get the recipe",
+            "cta_link": "/blogs/seafood-recipes/king-salmon-poke-bowls"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    },
+    "faq": {
+      "type": "uikit-faq",
+      "settings": {
+        "heading": "Creative Salmon questions, answered",
+        "faq_schema": true,
+        "footnote": "<p>Nutrition results describe tested samples; values vary by sample and season.</p>"
+      },
+      "blocks": {
+        "q_what": {
+          "type": "question",
+          "settings": {
+            "question": "What is Chinook?",
+            "answer": "<p>Chinook (<em>Oncorhynchus tshawytscha</em>) is the largest of the Pacific salmon, also called king salmon. It is the species native to Clayoquot Sound, and the only one Creative Salmon has farmed since 1990.</p>"
+          }
+        },
+        "q_where": {
+          "type": "question",
+          "settings": {
+            "question": "Where is Clayoquot Sound?",
+            "answer": "<p>On the west coast of Vancouver Island, British Columbia, off the town of Tofino. The pens sit in the cold Pacific water of the Sound, in the traditional territory of the Tla-o-qui-aht First Nation, with whom Creative has held a protocol agreement since 2014.</p>"
+          }
+        },
+        "q_organic": {
+          "type": "question",
+          "settings": {
+            "question": "Why don't you say “organic”?",
+            "answer": "<p>Creative Salmon is certified to Canada's organic aquaculture standard by Pro-Cert, and the feed includes certified organic wheat. But we ship to California, and California Health &amp; Safety Code §110827 doesn't let anyone label or represent seafood as organic there until USDA or California writes an organic seafood standard. Neither has yet.</p>"
+          }
+        },
+        "q_abx": {
+          "type": "question",
+          "settings": {
+            "question": "Does Creative use antibiotics?",
+            "answer": "<p>Creative Salmon's market fish have not been treated with antibiotics since 2001, by the farm's own record. That is this farm's practice, not a statement about every farm we buy from: the answer varies by farm and species, and we say so. Read how we choose farm partners on our <a href=\"/pages/meet-our-farms\">Meet Our Farms</a> page.</p>"
+          }
+        },
+        "q_test": {
+          "type": "question",
+          "settings": {
+            "question": "How often do you test?",
+            "answer": "<p>All new species from new farms are tested before joining the Seatopia portfolio. For example, branzino is a species we buy from Esteros Lubimar, a farm. We then test multiple samples from all suppliers at random to make sure they stay compliant with the standard.</p><p>Testing random samples is the best way for us to keep products compliant today. As testing costs come down we will increase both the frequency and the number of analytes.</p>"
+          }
+        },
+        "q_mercury": {
+          "type": "question",
+          "settings": {
+            "question": "Is your seafood mercury free?",
+            "answer": "<p>Most fish naturally contain trace amounts of mercury, and it is close to impossible to find seafood that is genuinely “mercury free.” Mercury can sit below what a test can detect, so “mercury free” may not be true even when a result reads zero.</p><p>That is why we talk about mercury <strong>safe</strong> instead, and why we define it: our standard is 0.1 ppm methylmercury or below, a tenth of the FDA’s 1.0 ppm action level. Every supplier is tested against that standard before we approve them, then audited at random to make sure they stay compliant.</p><p>We also test selenium and look at the selenium-to-mercury ratio, because selenium in fish binds mercury so that less of it is absorbed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_what",
+        "q_where",
+        "q_organic",
+        "q_abx",
+        "q_test",
+        "q_mercury"
+      ]
+    },
+    "map": {
+      "type": "uikit-farm-map",
+      "settings": {
+        "eyebrow": "Where it is",
+        "heading": "Off Tofino, on the west coast of Vancouver Island.",
+        "text": "<p>Creative Salmon's pens sit in Clayoquot Sound, on the Pacific side of Vancouver Island, British Columbia. Zoom out to see where it sits in the world.</p>",
+        "coords_label": "49.15° N · 125.91° W",
+        "pin_label": "Creative Salmon",
+        "lat": "49.1530",
+        "lng": "-125.9066",
+        "api_key": "AIzaSyB_I3DlYvmrlYUbo8fKz9ABuxCbZN5PCLY",
+        "zoom_world": 2,
+        "zoom_region": 5,
+        "zoom_farm": 10,
+        "level_1": "The world",
+        "level_2": "British Columbia",
+        "level_3": "The farm",
+        "anchor": "where"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter-banner",
+      "blocks": {
+        "h_news": {
+          "type": "heading",
+          "settings": {
+            "heading": "From the Seatopia kitchen, by email",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "t_news": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Recipes, cooking temperatures and new harvests from the Seatopia kitchen &mdash; plus first word when a species comes back in season.</p>",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_font": "body",
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "f_news": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "h_news",
+        "t_news",
+        "f_news"
+      ],
+      "name": "t:sections.newsletter-banner.presets.name",
+      "settings": {
+        "transparent_header": false,
+        "transparent_footer": false,
+        "image": "shopify://shop_images/creative-salmon-sunset-clayoquot-sound_1ce30d54-840b-4dfe-b1b2-f29a66b01e81.jpg",
+        "image_height": "650px",
+        "content_width": "medium",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-start",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_highlight": "#e0a580",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical",
+        "list_tag": "newsletter,creative-salmon-page"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "fish",
+    "plate",
+    "gallery",
+    "pens",
+    "feed",
+    "shop",
+    "panels",
+    "recipes",
+    "faq",
+    "map",
+    "newsletter"
+  ]
+}
