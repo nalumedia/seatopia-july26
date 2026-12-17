@@ -907,12 +907,28 @@
         "submit_once_label": "Checkout",
         "show_reviews": false
       }
+    },
+    "creator_video": {
+      "type": "custom-liquid",
+      "settings": {
+        "section_id": "jenna-story",
+        "liquid": "<!-- Jenna's Seatopia story set, trimmed to its first 25.8 s (Video 47398523142395) and played muted on loop with no controls. Burned-in captions were read frame by frame on 2026-12-17: this cut carries only the appetizer assembly and \"the quality of the ingredients\". The full 60 s upload (Video 47398287540475) goes on to say \"responsibly sourced\", \"nutrient[-dense] seafood\" and \"healthy [fats]\" on screen, none of which is rated in brand/claims-guide.md, so it stays off the page until Clark rules (claims guide 8.13). -->\n<style>\n  .sea-vid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; align-items: center; max-width: 980px; margin: 0 auto; }\n  .sea-vid__frame { border-radius: 20px; overflow: hidden; background: #f3f1ed; aspect-ratio: 9 / 16; }\n  .sea-vid__frame video { display: block; width: 100%; height: 100%; object-fit: cover; }\n  .sea-vid__eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #bb8f50; font-weight: 600; margin: 0 0 8px; }\n  .sea-vid__heading { font-size: clamp(23px, 2.8vw, 30px); line-height: 1.15; font-weight: 600; margin: 0 0 10px; color: #171717; }\n  .sea-vid__cap { font-size: 15px; line-height: 1.55; color: #5c5c5c; margin: 0 0 14px; max-width: 46ch; }\n  .sea-vid__link { font-size: 14px; font-weight: 600; color: #171717; text-decoration: underline; text-underline-offset: 3px; }\n  @media (max-width: 749px) { .sea-vid { grid-template-columns: 1fr; gap: 18px; } .sea-vid__frame { max-width: 320px; margin: 0 auto; } }\n</style>\n<div class=\"sea-vid\">\n  <div class=\"sea-vid__frame\">\n    <video autoplay muted loop playsinline preload=\"metadata\" poster=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/preview_images/2c3a7ff99846410f8d7756e32c8b7536.thumbnail.0000000000.jpg?v=1797530115&width=800\" width=\"720\" height=\"1280\" aria-label=\"Jenna Johnson lays crackers on a white platter, spreads each with dairy-free cashew cream cheese, tops them with Seatopia cold smoked steelhead, dill and capers\">\n      <source src=\"https://cdn.shopify.com/videos/c/vp/2c3a7ff99846410f8d7756e32c8b7536/2c3a7ff99846410f8d7756e32c8b7536.HD-720p-4.5Mbps-105606671.mp4\" type=\"video/mp4\">\n    </video>\n  </div>\n  <div>\n    <p class=\"sea-vid__eyebrow\">From Jenna's kitchen</p>\n    <h2 class=\"sea-vid__heading\">Her other five-minute holiday starter.</h2>\n    <p class=\"sea-vid__cap\">Before the scallops, Jenna's go-to for a crowd: crackers, a generous layer of cream cheese (she uses a dairy-free cashew one), a fold of our cold smoked steelhead, fresh dill and capers. Looks fancy, takes five minutes, and the whole thing rests on the fish.</p>\n    <a class=\"sea-vid__link\" href=\"https://www.instagram.com/jennajohnsonliving/\" target=\"_blank\" rel=\"noopener\">Follow Jenna on Instagram</a>\n  </div>\n</div>",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "padding_top": 24,
+        "padding_bottom": 24,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
     }
   },
   "order": [
     "main-article-banner",
     "collab_card",
     "rich_text_intro",
+    "creator_video",
     "at_a_glance",
     "heat_note",
     "recipe_kit_card",
