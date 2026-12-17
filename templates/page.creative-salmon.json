@@ -7,6 +7,8 @@
  * Feed, antibiotic, density and site facts are this farm's own, scoped to this page (claims guide 8.6).
  * Lab figures are the Edacious means for creative-king-salmon (July 2026) at an 8 oz portion.
  * Omega compare is left off: the Creative SKU is not in shop.metafields.custom.omega_by_sku yet.
+ * Edacious embed is left off: eat.edacious.com answers 401 for seatopia/creative-king-salmon (not published
+ * for the embed). Add embed_product: creative-king-salmon to the panel once Edacious publishes it.
  */
 {
   "sections": {
@@ -227,8 +229,7 @@
             "stat_4": "Mercury::Below LOQ",
             "stat_5": "Microplastics::None detected",
             "note": "Means across Edacious samples tested July 2026: 1,320 mg EPA and 1,655 mg DHA per 8 oz portion. Lead, cadmium and inorganic arsenic also came back below LOQ. EMSL found zero microplastics in third-party testing, down to 1 micron.",
-            "embed_product": "creative-king-salmon",
-            "recipe": "seafood-recipes/seatopia-king-salmon-crudo",
+                        "recipe": "seafood-recipes/seatopia-king-salmon-crudo",
             "product": "king-salmon"
           }
         }
