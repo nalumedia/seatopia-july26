@@ -3,15 +3,6 @@
     "main-product": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "icon": "none",
-            "icon_width": 20,
-            "text": "{{ product.vendor }}",
-            "text_size": "text-base"
-          }
-        },
         "title": {
           "type": "title",
           "settings": {
@@ -274,18 +265,17 @@
         }
       },
       "block_order": [
-        "vendor",
         "title",
         "liquid_t041_layout",
         "box_contents",
-        "species_brief",
-        "liquid_pfaBpf",
         "countdown",
         "variant_picker",
         "inventory",
         "subscription_CThHTM",
         "stay_ai_subscription_buy_box_extended_RNpMYn",
         "buy_buttons",
+        "species_brief",
+        "liquid_pfaBpf",
         "pickup_availability",
         "complementary",
         "share",

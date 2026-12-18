@@ -12,15 +12,6 @@
     "main-product": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "icon": "none",
-            "icon_width": 20,
-            "text": "{{ product.vendor }}",
-            "text_size": "text-base"
-          }
-        },
         "title": {
           "type": "title",
           "settings": {
@@ -182,15 +173,14 @@
         }
       },
       "block_order": [
-        "vendor",
         "title",
-        "species_brief",
         "box_contents",
         "countdown",
         "variant_picker",
         "inventory",
         "subscription_CThHTM",
         "buy_buttons",
+        "species_brief",
         "product_bundle_6wW6de",
         "complementary",
         "text_Th7cYq",
