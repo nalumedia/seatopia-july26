@@ -228,6 +228,16 @@ ul.metafield-single_line_text_field-array {
         </div>
       {%- endif -%}
 
+      {%- if section.blocks | where: 'type', 'box_contents' | size > 0 -%}
+        <style>
+          /* proof cluster (species brief, Edacious, What's in the box): 12px rhythm instead of the 24px block gap */
+          #ProductInfo-{{ section.id }}-{{ product.id }} > .product__text:has(.uikit-brief--compact) + *,
+          #ProductInfo-{{ section.id }}-{{ product.id }} > .rte:has(.seatopia-edacious-block) + *,
+          #ProductInfo-{{ section.id }}-{{ product.id }} > * + .uikit-bcon--inline,
+          #ProductInfo-{{ section.id }}-{{ product.id }} > .uikit-bcon--inline + * { margin-block-start: 12px; }
+          #ProductInfo-{{ section.id }}-{{ product.id }} > .product__text:has(.uikit-brief--compact) { padding-block: 0; }
+        </style>
+      {%- endif -%}
       <product-info
         id="ProductInfo-{{ section.id }}-{{ product.id }}"
         class="fdgd product__info block{% if section.settings.enable_sticky_info %} sticky{% endif %} w-full"

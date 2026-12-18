@@ -130,7 +130,12 @@
             echo '<p class="uikit-bcon__stat uikit-bcon__stat--compact"><b>'
             echo box_mg | times: 100 | money_without_currency | remove: '.00'
             echo ' mg</b> <span>EPA+DHA in '
-            echo box_label | escape
+            if v.title != blank and v.title != 'Default Title'
+              echo 'this '
+              echo v.title | downcase | escape
+            else
+              echo 'this box'
+            endif
             echo '</span></p>'
           endcapture
         else
@@ -263,7 +268,7 @@
 
       if compact
         echo '</div>'
-        echo '<p class="uikit-bcon__note">As tested; values vary by sample and season. Farms can change with the season; this is what is packing now.</p>'
+        echo '<p class="uikit-bcon__note">As tested. Values vary by sample and season. Farm shown is what is packing now.</p>'
       else
         echo '<p class="uikit-bcon__note">EPA+DHA per serving, as tested. Values vary by sample and season.</p>'
       endif
