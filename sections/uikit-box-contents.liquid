@@ -1,19 +1,27 @@
 {%- comment -%}
-  UI kit — "What's in the box" for a curated-box product page.
+  UI kit — "What's in the box" for a product page.
 
-  The component list lives on the Curated Boxes product (handle seatopia-regenerative-seafood-bundle):
-  each of its variants carries custom.box_components ([{sku, name, quantity}]) and shares its SKU with
-  one standalone box product (e.g. SF-SEA-FSV-12-001 is both "Fish & Shellfish Variety / 12 Portions"
-  there and "12 Servings: Fish & Shellfish Variety Box" on its own page). This section looks the current
-  product's variant SKUs up on that source product and renders the same list the curated-boxes funnel
-  (sections/uikit-curated-box.liquid) draws, with the same thumbnails and the same per-serving EPA+DHA
-  from shop custom.omega_by_sku. The box total comes from shop custom.nutrition_by_sku[box SKU].
+  Two sources, in this order:
+  1. The product's own variants: custom.box_components ([{sku, name, quantity}]) set on each sellable variant
+     from the ColdTrack kit definitions (scripts/kits/build_box_components.py). This is how a single-species
+     page (King Salmon, Atlantic Salmon, Steelhead...) shows which farm's fish is packing today, so a farm
+     change is a data refresh, not a copy edit. The farm is named and linked from shop custom.farm_by_supplier
+     (supplier code = second segment of the component SKU).
+  2. The Curated Boxes product (handle seatopia-regenerative-seafood-bundle): its variants carry the same
+     metafield and share SKUs with the standalone box products (SF-SEA-FSV-12-001 is both "Fish & Shellfish
+     Variety / 12 Portions" there and "12 Servings: Fish & Shellfish Variety Box" on its own page).
 
-  Renders nothing when no variant matches, so it is safe inside the default product template.
+  Thumbnails come from the listed component products (exact SKU, then species code + size, then species code,
+  then the product's own image). Per-serving EPA+DHA comes from shop custom.omega_by_sku; the box total is the
+  sum of component figures for own kits (never the catalog-based nutrition_by_sku, which can lag a farm swap),
+  and nutrition_by_sku[box SKU] for curated boxes.
 
-  Claims guide §4.E / §8.8: every figure is a published test result in the three-part format, in one
-  visual unit: the product (the box) is named, the number carries its unit and basis ("across the box",
-  "per 6 oz"), and the variance note sits beside it at the same weight. Figures are read as supplied.
+  Renders nothing when no variant has components, so it is safe inside any product template.
+
+  Claims guide §4.E / §8.8: every figure is a published test result in the three-part format, in one visual
+  unit: the product is named, the number carries its unit and basis ("across this 4-pack", "per 8 oz"), and
+  the variance note sits beside it at the same weight. §8.8 row 1: the total is stated against the product's
+  catalogue name, not the farm. Figures are read as supplied.
 {%- endcomment -%}
 
 {{ 'uikit.css' | asset_url | stylesheet_tag }}
@@ -34,146 +42,240 @@
     per portion, because some boxes carry more tested servings than sold portions (shrimp counts as four).
   endcomment
 
+  assign farms = shop.metafields.custom.farm_by_supplier.value
+
   assign matched = 0
   capture panels
     for v in product.variants
       if v.sku == blank
         continue
       endif
-      for sv in src.variants
-        if sv.sku != v.sku
-          continue
-        endif
-        assign comps = sv.metafields.custom.box_components.value
-        if comps == blank or comps.size == 0
-          continue
-        endif
-        assign matched = matched | plus: 1
 
-        assign portions = 0
-        assign title_words = v.title | append: ' ' | append: product.title | split: ' '
-        for w in title_words
-          assign n = w | plus: 0
-          if n > 0
-            assign portions = n
+      comment
+        Source 1: the variant's own components. Source 2: the Curated Boxes variant with the same SKU.
+      endcomment
+      assign own = false
+      assign comps = v.metafields.custom.box_components.value
+      if comps != blank and comps.size > 0
+        assign own = true
+      else
+        assign comps = blank
+        for sv in src.variants
+          if sv.sku == v.sku
+            assign comps = sv.metafields.custom.box_components.value
             break
           endif
         endfor
-        assign box_mg = 0
-        if nb and nb[v.sku] and nb[v.sku].epaDhaMg
-          assign box_mg = nb[v.sku].epaDhaMg | round
-        endif
+      endif
+      if comps == blank or comps.size == 0
+        continue
+      endif
+      assign matched = matched | plus: 1
 
-        echo '<div class="uikit-bcon__panel" data-bcon-variant="'
-        echo v.id
-        echo '"'
-        if v.id != current_variant.id
-          echo ' hidden'
+      assign portions = 0
+      assign title_words = v.title | append: ' ' | append: product.title | split: ' '
+      for w in title_words
+        assign n = w | plus: 0
+        if n > 0
+          assign portions = n
+          break
         endif
-        echo '>'
+      endfor
 
-        echo '<div class="uikit-bcon__head"><p class="uikit-overline">'
-        echo s.heading | default: "What's in the box" | escape
-        echo '</p>'
-        if portions > 0 and s.show_per_portion
-          assign pp = v.price | divided_by: portions
-          echo '<span class="uikit-bcon__pp">'
-          echo pp | money
-          echo ' per portion</span>'
-        endif
-        echo '</div>'
-
-        if box_mg > 0 and s.show_total
-          echo '<p class="uikit-bcon__stat"><b>'
-          echo box_mg | times: 100 | money_without_currency | remove: '.00'
-          echo ' mg</b> <span>EPA+DHA across the '
-          echo product.title | split: ':' | last | strip | downcase | escape
-          echo ', as tested. Values vary by sample and season.</span></p>'
-        endif
-
-        echo '<ul class="uikit-bcon__items" role="list">'
+      comment
+        Box total. Own kits: sum of the component figures (only when every component has one).
+        Curated boxes: the published box total from nutrition_by_sku.
+      endcomment
+      assign box_mg = 0
+      if own
+        assign sum_ok = true
         for c in comps
-          assign cname = c.name | split: ' (' | first
-          assign csize = ''
-          if c.name contains '('
-            assign csize = c.name | split: '(' | last | split: ')' | first
+          if ob and ob[c.sku] and ob[c.sku].epaDhaMg
+            assign part = ob[c.sku].epaDhaMg | times: c.quantity
+            assign box_mg = box_mg | plus: part
+          else
+            assign sum_ok = false
           endif
-          assign csize_key = csize | replace: ' ', '' | downcase
-          assign code = c.sku | split: '-' | slice: 2, 1 | first
+        endfor
+        unless sum_ok
+          assign box_mg = 0
+        endunless
+        assign box_mg = box_mg | round
+      elsif nb and nb[v.sku] and nb[v.sku].epaDhaMg
+        assign box_mg = nb[v.sku].epaDhaMg | round
+      endif
 
-          comment
-            Thumbnail: exact SKU on a listed component product first, then same species code + size, then same species code.
-          endcomment
-          assign thumb = blank
-          assign fallback = blank
-          assign fallback_any = blank
-          for cp in s.component_products
-            if cp.featured_image == blank
-              continue
-            endif
-            for cv in cp.variants
-              if cv.sku == c.sku
-                assign thumb = cp.featured_image
-                break
-              endif
-              assign cv_code = cv.sku | split: '-' | slice: 2, 1 | first
-              if cv_code == code and cv_code != blank
-                assign hay = cp.title | append: ' ' | append: cp.handle | replace: ' ', '' | downcase
-                if csize_key != blank and hay contains csize_key and fallback == blank
-                  assign fallback = cp.featured_image
-                elsif fallback_any == blank
-                  assign fallback_any = cp.featured_image
-                endif
-              endif
-            endfor
-            if thumb != blank
+      if own
+        if v.title == 'Default Title'
+          assign box_label = 'this box'
+        else
+          assign box_label = 'this ' | append: v.title | downcase
+        endif
+        assign box_label = box_label | append: ' of ' | append: product.title
+      else
+        assign box_label = 'the ' | append: product.title | split: ':' | last | strip | downcase
+      endif
+
+      echo '<div class="uikit-bcon__panel" data-bcon-variant="'
+      echo v.id
+      echo '"'
+      if v.id != current_variant.id
+        echo ' hidden'
+      endif
+      echo '>'
+
+      echo '<div class="uikit-bcon__head"><p class="uikit-overline">'
+      echo s.heading | default: "What's in the box" | escape
+      echo '</p>'
+      if portions > 0 and s.show_per_portion
+        assign pp = v.price | divided_by: portions
+        echo '<span class="uikit-bcon__pp">'
+        echo pp | money
+        echo ' per portion</span>'
+      endif
+      echo '</div>'
+
+      if box_mg > 0 and s.show_total
+        echo '<p class="uikit-bcon__stat"><b>'
+        echo box_mg | times: 100 | money_without_currency | remove: '.00'
+        echo ' mg</b> <span>EPA+DHA across '
+        echo box_label | escape
+        echo ', as tested. Values vary by sample and season.</span></p>'
+      endif
+
+      echo '<ul class="uikit-bcon__items" role="list">'
+      for c in comps
+        assign oname = c.name
+        if ob and ob[c.sku] and ob[c.sku].name
+          assign oname = ob[c.sku].name
+        endif
+        assign cname = oname | split: ' (' | first
+        assign csize = ''
+        if oname contains '('
+          assign csize = oname | split: '(' | last | split: ')' | first
+        endif
+        assign csize_key = csize | replace: ' ', '' | downcase
+        assign code = c.sku | split: '-' | slice: 2, 1 | first
+
+        comment
+          Thumbnail: exact SKU on a listed component product first, then same species code + size, then same
+          species code, then (own kits) the product's own image.
+        endcomment
+        assign thumb = blank
+        assign fallback = blank
+        assign fallback_any = blank
+        for cp in s.component_products
+          if cp.featured_image == blank
+            continue
+          endif
+          for cv in cp.variants
+            if cv.sku == c.sku
+              assign thumb = cp.featured_image
               break
             endif
-          endfor
-          if thumb == blank
-            assign thumb = fallback | default: fallback_any
-          endif
-
-          echo '<li class="uikit-bcon__item">'
-          if thumb != blank
-            echo thumb | image_url: width: 160 | image_tag: width: 56, height: 56, loading: 'lazy', alt: cname
-          else
-            echo '<span class="uikit-bcon__thumb-empty" aria-hidden="true"></span>'
-          endif
-          echo '<span class="uikit-bcon__item-body"><b>'
-          echo cname | escape
-          echo '</b><small>'
-          if csize != blank
-            echo csize | escape
-            echo ' · '
-          endif
-          echo '× '
-          echo c.quantity
-          echo '</small>'
-          if ob and ob[c.sku] and ob[c.sku].epaDhaMg
-            assign o = ob[c.sku]
-            echo '<em>'
-            echo o.epaDhaMg | round | times: 100 | money_without_currency | remove: '.00'
-            echo ' mg EPA+DHA'
-            if o.servingOz
-              echo ' per '
-              echo o.servingOz | round: 1 | replace: '.0', ''
-              echo ' oz'
+            assign cv_code = cv.sku | split: '-' | slice: 2, 1 | first
+            if cv_code == code and cv_code != blank
+              assign hay = cp.title | append: ' ' | append: cp.handle | replace: ' ', '' | downcase
+              if csize_key != blank and hay contains csize_key and fallback == blank
+                assign fallback = cp.featured_image
+              elsif fallback_any == blank
+                assign fallback_any = cp.featured_image
+              endif
             endif
-            echo '</em>'
+          endfor
+          if thumb != blank
+            break
           endif
-          echo '</span></li>'
         endfor
-        echo '</ul>'
-        echo '<p class="uikit-bcon__note">EPA+DHA per serving, as tested. Values vary by sample and season.</p>'
-        if s.note != blank
+        if thumb == blank
+          assign thumb = fallback | default: fallback_any
+        endif
+        if thumb == blank and own
+          assign thumb = product.featured_image
+        endif
+
+        echo '<li class="uikit-bcon__item">'
+        if thumb != blank
+          echo thumb | image_url: width: 160 | image_tag: width: 56, height: 56, loading: 'lazy', alt: cname
+        else
+          echo '<span class="uikit-bcon__thumb-empty" aria-hidden="true"></span>'
+        endif
+        echo '<span class="uikit-bcon__item-body"><b>'
+        echo cname | escape
+        echo '</b><small>'
+        if csize != blank
+          echo csize | escape
+          echo ' · '
+        endif
+        echo '× '
+        echo c.quantity
+        echo '</small>'
+        if ob and ob[c.sku] and ob[c.sku].epaDhaMg
+          assign o = ob[c.sku]
+          echo '<em>'
+          echo o.epaDhaMg | round | times: 100 | money_without_currency | remove: '.00'
+          echo ' mg EPA+DHA'
+          if o.servingOz
+            echo ' per '
+            echo o.servingOz | round: 1 | replace: '.0', ''
+            echo ' oz'
+          endif
+          echo '</em>'
+        endif
+        echo '</span></li>'
+      endfor
+      echo '</ul>'
+
+      if own
+        comment
+          The farm packing this kit, from shop custom.farm_by_supplier; one line per distinct supplier code.
+        endcomment
+        assign seen = ''
+        for c in comps
+          assign sup = c.sku | split: '-' | slice: 1, 1 | first
+          assign sup_key = '|' | append: sup | append: '|'
+          if seen contains sup_key
+            continue
+          endif
+          assign seen = seen | append: sup_key
+          assign farm = blank
+          if farms and farms[sup]
+            assign farm = farms[sup]
+          endif
+          assign farm_name = ''
+          if farm != blank and farm.name != blank
+            assign farm_name = farm.name
+          elsif c.name contains ','
+            assign farm_name = c.name | split: ',' | first | strip
+          endif
+          if farm_name == blank
+            continue
+          endif
+          echo '<p class="uikit-bcon__farm">From <b>'
+          echo farm_name | escape
+          echo '</b>'
+          if farm != blank and farm.handle != blank
+            echo ' <a href="/pages/'
+            echo farm.handle | escape
+            echo '">Meet the farm</a>'
+          endif
+          echo '</p>'
+        endfor
+      endif
+
+      echo '<p class="uikit-bcon__note">EPA+DHA per serving, as tested. Values vary by sample and season.</p>'
+      if own
+        if s.note_single != blank
           echo '<p class="uikit-body-s uikit-muted uikit-bcon__fine">'
-          echo s.note
+          echo s.note_single
           echo '</p>'
         endif
-        echo '</div>'
-        break
-      endfor
+      elsif s.note != blank
+        echo '<p class="uikit-body-s uikit-muted uikit-bcon__fine">'
+        echo s.note
+        echo '</p>'
+      endif
+      echo '</div>'
     endfor
   endcapture
 -%}
@@ -203,6 +305,9 @@
   .uikit-bcon__item-body b { font-size: 14px; font-weight: 600; line-height: 1.25; color: var(--uk-heading); }
   .uikit-bcon__item-body small { font-size: 12px; color: var(--uk-muted); }
   .uikit-bcon__item-body em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--uk-gold); }
+  .uikit-bcon__farm { margin: 14px 0 0; font-family: var(--uk-font-body); font-size: 14px; color: var(--uk-text); }
+  .uikit-bcon__farm b { font-weight: 600; color: var(--uk-heading); }
+  .uikit-bcon__farm a { margin-left: 8px; color: var(--uk-deep-blue); text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
   .uikit-bcon__note { margin: 14px 0 0; font-family: var(--uk-font-body); font-size: 12px; color: var(--uk-muted); }
   .uikit-bcon__fine { margin: 6px 0 0; }
   @media (max-width: 989px) { .uikit-bcon__items { grid-template-columns: repeat(2, minmax(0, 1fr)); } .uikit-bcon__card { padding: 22px 20px 20px; } }
@@ -238,13 +343,14 @@
   "tag": "section",
   "enabled_on": { "templates": ["product"] },
   "settings": [
-    { "type": "paragraph", "content": "Lists the components of a curated box, with thumbnails and the published EPA+DHA per serving, exactly as the curated-boxes funnel does. Renders only when one of this product's variant SKUs matches a variant of the source product that carries custom.box_components." },
+    { "type": "paragraph", "content": "Lists what is packed in the box, with thumbnails and the published EPA+DHA per serving. Reads the product's own variant metafield custom.box_components first (single-species packs, synced from ColdTrack kits, with the farm named and linked from shop custom.farm_by_supplier), then the source product's variant with the same SKU (curated boxes). Renders nothing when neither has components." },
     { "type": "product", "id": "source_product", "label": "Source product", "info": "The product whose variants carry custom.box_components. Leave empty for Curated Boxes (seatopia-regenerative-seafood-bundle)." },
     { "type": "product_list", "id": "component_products", "label": "Component products", "info": "Used for thumbnails: matched by exact SKU, then by species code and size.", "limit": 24 },
     { "type": "text", "id": "heading", "label": "Heading", "default": "What's in the box" },
     { "type": "checkbox", "id": "show_total", "label": "Show the box's total EPA+DHA", "default": true },
     { "type": "checkbox", "id": "show_per_portion", "label": "Show price per portion", "default": true },
-    { "type": "text", "id": "note", "label": "Note", "default": "Chef-curated selection. Exact varieties may shift slightly with the season and best available harvest." },
+    { "type": "text", "id": "note", "label": "Note (curated boxes)", "default": "Chef-curated selection. Exact varieties may shift slightly with the season and best available harvest." },
+    { "type": "text", "id": "note_single", "label": "Note (single-species packs)", "default": "Farms can change with the season. This list shows what is packing now." },
     { "type": "text", "id": "anchor", "label": "Anchor id" },
     { "type": "select", "id": "spacing", "label": "Vertical spacing", "default": "tight", "options": [ { "value": "default", "label": "Default" }, { "value": "tight", "label": "Tight" } ] }
   ],

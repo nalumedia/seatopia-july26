@@ -1557,10 +1557,42 @@
         "full_width": false,
         "rounded": false
       }
+    },
+    "box-contents": {
+      "type": "uikit-box-contents",
+      "settings": {
+        "source_product": "seatopia-regenerative-seafood-bundle",
+        "component_products": [
+          "creative-salmon-king-salmon-single",
+          "ora-king-king-salmon-7-5oz",
+          "mt-cook-alpine-salmon-7oz",
+          "bakkafrost-atlantic-salmon",
+          "caleta-bay-steelhead",
+          "caleta-bay-steelhead-sashimi-loin",
+          "seacorp-peruvian-half-shell-scallops-16oz-copy",
+          "esteros-lubimar-branzino-6oz-copy",
+          "esteros-lubimar-bream",
+          "australis-barramundi",
+          "tarakan-black-tiger-shrimp",
+          "smoke-in-chimneys-whole-trout-12oz",
+          "smoke-in-chimneys-smoked-trout-filets",
+          "mcfarland-springs-rainbow-trout-single",
+          "mcfarland-springs-trout-dogs",
+          "add-on-first-harvest-salmon-roe-30g"
+        ],
+        "heading": "What's in the box",
+        "show_total": true,
+        "show_per_portion": true,
+        "note": "Chef-curated selection. Exact varieties may shift slightly with the season and best available harvest.",
+        "note_single": "Farms can change with the season. This list shows what is packing now.",
+        "anchor": "whats-in-the-box",
+        "spacing": "tight"
+      }
     }
   },
   "order": [
     "main-product",
+    "box-contents",
     "help-drawer",
     "video_with_text_overlay_jH8bXm",
     "images_with_text_VJAmP4",
