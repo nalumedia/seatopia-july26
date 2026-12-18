@@ -85,7 +85,7 @@
 
         if box_mg > 0 and s.show_total
           echo '<p class="uikit-bcon__stat"><b>'
-          echo box_mg | number_with_delimiter: ','
+          echo box_mg | times: 100 | money_without_currency | remove: '.00'
           echo ' mg</b> <span>EPA+DHA across the '
           echo product.title | split: ':' | last | strip | downcase | escape
           echo ', as tested. Values vary by sample and season.</span></p>'
@@ -153,7 +153,7 @@
           if ob and ob[c.sku] and ob[c.sku].epaDhaMg
             assign o = ob[c.sku]
             echo '<em>'
-            echo o.epaDhaMg | round | number_with_delimiter: ','
+            echo o.epaDhaMg | round | times: 100 | money_without_currency | remove: '.00'
             echo ' mg EPA+DHA'
             if o.servingOz
               echo ' per '
@@ -236,7 +236,6 @@
 {
   "name": "UI kit: What's in the box",
   "tag": "section",
-  "class": "section",
   "enabled_on": { "templates": ["product"] },
   "settings": [
     { "type": "paragraph", "content": "Lists the components of a curated box, with thumbnails and the published EPA+DHA per serving, exactly as the curated-boxes funnel does. Renders only when one of this product's variant SKUs matches a variant of the source product that carries custom.box_components." },
