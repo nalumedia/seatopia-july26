@@ -1,0 +1,818 @@
+/*
+ * Creative Salmon king salmon PDP (templates/product.creative-salmon.json), built 2026-12-17 for Ryan's swap of the
+ * King Salmon product (handle king-salmon) off the Ora King template. Panel-first, same cadence as product.mcfarland-trout
+ * with the Dersu photo band and media-kit gallery from page.creative-salmon. Sources: Ryan's "Creative Salmon - Product
+ * Page Copy & Notes" (2026-12-17), seatopia-context operations/coa-results.md (creative-king-salmon, 4 Edacious samples
+ * July 2026) and brand/claims-guide.md. Product title, description, SEO, tags and metafields come from the product itself.
+ *
+ * Figures per 8 oz skin-on portion (Edacious means): 2,975 mg EPA+DHA (1,320 EPA, 1,655 DHA), 43 g protein, 65 mcg
+ * selenium, omega 6:3 0.37, mercury/lead/cadmium/inorganic arsenic below LOQ. Microplastics "None detected" is from Ryan's
+ * doc; the EMSL COA is not in the context repo yet.
+ *
+ * Deliberately not here: the feed notes (claims guide 8.6 keeps feed detail on the farm's own page; the farm block links
+ * there), the word "organic" outside the §110827 FAQ answer which is word for word from Ryan's doc (claims guide 4.0),
+ * live omega blocks keyed by the product's pack SKUs (those still carry Ora King numbers in nutrition_by_sku), and the
+ * Ora King-era review. The omega comparison needs SF-CSO-KGS-SHP-001 in shop custom.omega_by_sku (hand-added 2026-12-17).
+ */
+{
+  "sections": {
+    "main-product": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "text": "{{ product.vendor }}",
+            "text_size": "text-base"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "product-title-md",
+            "title_size_mobile": "product-title-md",
+            "show_price": true,
+            "show_rating": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "text_size": "text-base"
+          }
+        },
+        "countdown": {
+          "type": "countdown",
+          "settings": {
+            "heading": "Hurry up!",
+            "subheading": "Sale end in:",
+            "color_text": "#ee1c25",
+            "color_background": "#fdd4cd",
+            "gradient_background": ""
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "show_variant_labels": true,
+            "picker_type": "button",
+            "enable_color_swatches": true,
+            "color_swatch_type": "color",
+            "size_chart": ""
+          }
+        },
+        "inventory": {
+          "type": "inventory",
+          "settings": {
+            "inventory_threshold": 15,
+            "show_inventory_transfer": true,
+            "show_inventory_quantity": "low",
+            "color_scheme": "accent-1"
+          }
+        },
+        "subscription_CThHTM": {
+          "type": "subscription",
+          "settings": {
+            "subscription-title": "",
+            "hide_product_id": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_price": true,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "enable_back_in_stock": true,
+            "show_back_in_stock_name": false,
+            "show_back_in_stock_phone": false
+          }
+        },
+        "product_bundle_6wW6de": {
+          "type": "product_bundle",
+          "settings": {
+            "icon": "heart",
+            "icon_width": 20,
+            "heading": "Add these favorites to your box",
+            "products": [
+              "mcfarland-springs-rainbow-trout",
+              "lab-tested-salmon-roe-caviar",
+              "atlantic-salmon-2x-6oz-portions"
+            ],
+            "metafield": "",
+            "opened": true,
+            "clickable": true
+          }
+        },
+        "complementary": {
+          "type": "complementary",
+          "settings": {
+            "heading": "Pairs well with",
+            "product_limit": 4,
+            "show_vendor": false,
+            "show_price": true
+          }
+        },
+        "text_Th7cYq": {
+          "type": "text",
+          "settings": {
+            "icon": "truck",
+            "icon_width": 20,
+            "text": "Blast-frozen, with a frozen delivery guarantee",
+            "text_size": "text-base"
+          }
+        },
+        "text_fTFEKp": {
+          "type": "text",
+          "settings": {
+            "icon": "check_mark",
+            "icon_width": 20,
+            "text": "Every supplier is third-party tested for nutrition, mercury and microplastics",
+            "text_size": "text-base"
+          }
+        },
+        "text_Fwgp7Y": {
+          "type": "text",
+          "settings": {
+            "icon": "support",
+            "icon_width": 20,
+            "text": "FREE virtual cooking class with every order",
+            "text_size": "text-base"
+          }
+        },
+        "icon_list_xPzcE7": {
+          "type": "icon_list",
+          "settings": {
+            "heading": "Lab testing results",
+            "enable_carousel": false,
+            "show_below_media": true
+          }
+        },
+        "sticky_buy_button": {
+          "type": "sticky_buy_button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "description",
+        "countdown",
+        "variant_picker",
+        "inventory",
+        "subscription_CThHTM",
+        "buy_buttons",
+        "product_bundle_6wW6de",
+        "complementary",
+        "text_Th7cYq",
+        "text_fTFEKp",
+        "text_Fwgp7Y",
+        "icon_list_xPzcE7",
+        "sticky_buy_button"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_sticky_info": true,
+        "media_size": 60,
+        "gallery_layout": "thumbnail",
+        "thumbnail_position": "beside",
+        "image_ratio": "adapt_first",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "mobile_layout": "full_width",
+        "image_ratio_mobile": "adapt_first",
+        "mobile_thumbnail": false,
+        "padding_top": 0,
+        "padding_bottom": 84,
+        "divider": false,
+        "full_width": true,
+        "rounded": false
+      }
+    },
+    "plate": {
+      "type": "uikit-photo-band",
+      "settings": {
+        "image": "shopify://shop_images/creative-salmon-chef-sashimi-plate.jpg",
+        "image_alt": "A chef presenting a plate of king salmon sashimi",
+        "min_height": 600,
+        "wash": 55,
+        "heading_tag": "h2",
+        "partner": "none",
+        "eyebrow": "Creative Salmon · Clayoquot Sound, British Columbia",
+        "heading": "Firm, rich, deep red. Excellent raw, seared or roasted.",
+        "text": "<p>Pacific Chinook is the largest of the Pacific salmon, raised by Creative Salmon in the cold water of Clayoquot Sound, off Tofino. It is beautiful raw as sashimi or crudo, and firm enough to pan-sear, grill or roast. Each 8 oz skin-on portion is third-party lab tested for nutrition, mercury and microplastics.</p>",
+        "cta_label": "See the lab results",
+        "cta_link": "#lab-panels",
+        "footnote": "<p>Nutrient panels by Edacious; microplastics by EMSL. Nutrition results describe tested samples; values vary by sample and season.</p>"
+      },
+      "blocks": {
+        "c_sashimi": {
+          "type": "chip",
+          "settings": {
+            "title": "Sashimi-grade",
+            "text": "Blast-frozen to -10°F at harvest, vacuum sealed"
+          }
+        },
+        "c_hg": {
+          "type": "chip",
+          "settings": {
+            "title": "Low mercury, tested to a tenth of the FDA action level",
+            "text": "Our limit is 0.1 ppm methylmercury"
+          }
+        },
+        "c_mp": {
+          "type": "chip",
+          "settings": {
+            "title": "Zero microplastics detected in third-party testing",
+            "text": "Tested down to 1 micron by EMSL"
+          }
+        }
+      },
+      "block_order": [
+        "c_sashimi",
+        "c_hg",
+        "c_mp"
+      ]
+    },
+    "panels": {
+      "type": "uikit-panels",
+      "settings": {
+        "eyebrow": "The Seatopia Standard",
+        "anchor": "lab-panels",
+        "heading": "Our King Salmon, by the numbers",
+        "text": "<p>Every supplier is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard. Here is what the labs measured in our King Salmon from Creative Salmon, per 8 oz skin-on portion.</p>",
+        "footnote": "<p>Our limit is 0.1 ppm methylmercury, a tenth of the FDA action level. LOQ is the lowest level the lab can measure. Nutrition results describe tested samples; values vary by sample and season. <a href=\"https://app.edacious.com/app/products/b551751a-a86b-4a27-ac05-f31a69661f1e/analysis\" target=\"_blank\" rel=\"noopener\">Edacious analysis for Creative Salmon king salmon</a>. <a href=\"/pages/seatopia-testing-commitment\">Learn more about Seatopia's testing commitment</a>.</p>"
+      },
+      "blocks": {
+        "p_king": {
+          "type": "panel",
+          "settings": {
+            "name": "King Salmon",
+            "detail": "8 oz, skin-on",
+            "portion": "8 oz portion",
+            "headline_value": "2,975 mg",
+            "headline_label": "EPA+DHA",
+            "stat_1": "Protein::43 g",
+            "stat_2": "Selenium::65 mcg",
+            "stat_3": "Omega 6:3 ratio::0.37",
+            "stat_4": "Mercury::Below LOQ",
+            "stat_5": "Microplastics::None detected",
+            "embed_product": "creative-king-salmon",
+            "note": "Means across Edacious samples tested July 2026: 1,320 mg EPA and 1,655 mg DHA per 8 oz portion. Lead, cadmium and inorganic arsenic also came back below LOQ. EMSL found zero microplastics in third-party testing, down to 1 micron.",
+            "recipe": "seafood-recipes/seatopia-king-salmon-crudo"
+          }
+        }
+      },
+      "block_order": [
+        "p_king"
+      ]
+    },
+    "compare": {
+      "type": "uikit-omega-compare",
+      "settings": {
+        "eyebrow": "Across the Seatopia portfolio",
+        "heading": "How it stacks up.",
+        "text": "<p>Every supplier is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard. Here is EPA+DHA on one basis, 8 oz, for this king salmon beside the rest of the portfolio.</p>",
+        "per_oz": 8,
+        "footnote": "<p>Per 8 oz, calculated from each product's mean across Edacious samples, as tested. Values vary by sample and season. Serving sizes differ by product; the 8 oz basis is for comparison only.</p>",
+        "show_references": false,
+        "anchor": "compare"
+      },
+      "blocks": {
+        "p1": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-CSO-KGS-SHP-001",
+            "label": "King Salmon",
+            "detail": "Creative Salmon",
+            "highlight": true
+          }
+        },
+        "p2": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-OKS-KGS-SHP-001",
+            "label": "King Salmon",
+            "detail": "Ora King",
+            "highlight": false
+          }
+        },
+        "p3": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-MCA-KGS-SHP-001",
+            "label": "Alpine King Salmon",
+            "detail": "Mt. Cook",
+            "highlight": false
+          }
+        },
+        "p4": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-BAK-ATS-SHP-002",
+            "label": "Atlantic Salmon",
+            "detail": "Bakkafrost",
+            "highlight": false
+          }
+        },
+        "p5": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-CLB-STT-SHP-009",
+            "label": "Steelhead",
+            "detail": "Caleta Bay",
+            "highlight": false
+          }
+        },
+        "p6": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-MCF-RBT-SHP-001",
+            "label": "Trout Fillets",
+            "detail": "McFarland Springs",
+            "highlight": false
+          }
+        },
+        "p7": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-MCF-RBT-BLK-001",
+            "label": "Rainbow Trout Hot Dogs",
+            "detail": "McFarland Springs",
+            "highlight": false
+          }
+        },
+        "p8": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-SIC-RBT-BLK-005",
+            "label": "Smoked Trout Fillets",
+            "detail": "Smoke in Chimneys",
+            "highlight": false
+          }
+        },
+        "p9": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-EST-BRE-SHP-001",
+            "label": "Sea Bream",
+            "detail": "Esteros Lubimar",
+            "highlight": false
+          }
+        },
+        "p10": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-EST-BRZ-SHP-001",
+            "label": "Branzino",
+            "detail": "Esteros Lubimar",
+            "highlight": false
+          }
+        },
+        "p11": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-KFC-YLT-SHP-001",
+            "label": "Yellowtail",
+            "detail": "The Kingfish Company",
+            "highlight": false
+          }
+        },
+        "p12": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-AUS-BRM-SHP-001",
+            "label": "Barramundi",
+            "detail": "Australis",
+            "highlight": false
+          }
+        },
+        "p13": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-SEC-SCL-SHP-009",
+            "label": "Scallops",
+            "detail": "Seacorp",
+            "highlight": false
+          }
+        },
+        "p14": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-TAR-BTS-SHP-001",
+            "label": "Black Tiger Shrimp",
+            "detail": "Tarakan",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14"
+      ]
+    },
+    "steps": {
+      "type": "uikit-how-it-works",
+      "settings": {
+        "heading": "Crisp skin, about twelve minutes.",
+        "style": "kit",
+        "cta_label": "Or serve it raw: Italian-style crudo",
+        "cta_link": "/blogs/seafood-recipes/seatopia-king-salmon-crudo",
+        "anchor": "cook"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-fillet-skin-side-board.jpg",
+            "title": "Thaw it in the fridge",
+            "text": "For vacuum-packed fish, remove it from the packaging while still frozen, wrap in paper towels, then thaw it in the refrigerator. Overnight is right for an 8 oz portion. Never on the counter or in the sealed packaging."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-fillet-portion-board_b1888275-43ac-4471-9a14-184a0edeeee1.jpg",
+            "title": "Pat dry, salt, skin side down",
+            "text": "Pat the skin dry, salt both sides, and lay it skin side down in a hot, lightly oiled pan. Press it flat for ten seconds so the skin crisps evenly. Six to seven minutes for a thick king portion, until the flesh turns opaque most of the way up."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-fillet-closeup-lemon_3578b241-d0dd-4675-a199-040a59cc2a55.jpg",
+            "title": "Flip for a minute, then rest",
+            "text": "Turn it for the last minute or two, rest it for three, and finish with lemon, flaky salt or brown butter. The FDA conservatively suggests cooking to an internal temperature of 145 °F."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "farm": {
+      "type": "uikit-feature",
+      "settings": {
+        "image": "shopify://shop_images/creative-salmon-clayoquot-sound-pens-aerial.jpg",
+        "image_side": "left",
+        "ratio": "4 / 3",
+        "eyebrow": "The farm",
+        "heading": "A Pacific king in Pacific water.",
+        "heading_is_quote": false,
+        "stat_value": "1990",
+        "stat_label": "Raising only Chinook in Clayoquot Sound since",
+        "text": "<p>Creative Salmon raises only Chinook, the salmon native to Clayoquot Sound, in the traditional territory of the Tla-o-qui-aht First Nation. Under a 2014 protocol agreement with the Nation, Creative keeps pen density low and uses no net antifoulants or underwater night lighting. Only four of its six sites operate at a time, so the others can rest and the seafloor can recover. Underwater cameras watch every meal, so the fish are fed to their appetite, never more.</p><p>What the fish eat, and why the farm does it that way, is on the farm page, with the lab panels.</p>",
+        "cta_label": "Visit Creative Salmon",
+        "cta_link": "shopify://pages/creative-king-salmon"
+      }
+    },
+    "gallery": {
+      "type": "web-gallery",
+      "settings": {
+        "height": 300,
+        "tone": "white",
+        "marquee": true,
+        "marquee_speed": 60
+      },
+      "blocks": {
+        "g1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-side-fillet-knife_bfb9ba6e-9aba-4a15-a4e0-0d6b75ba26ff.jpg"
+          }
+        },
+        "g2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-chef-holding-chinook.jpg"
+          }
+        },
+        "g3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-sunset-clayoquot-sound_1ce30d54-840b-4dfe-b1b2-f29a66b01e81.jpg"
+          }
+        },
+        "g4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-chef-slicing-fillet.jpg"
+          }
+        },
+        "g5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-fillet-closeup-lemon_3578b241-d0dd-4675-a199-040a59cc2a55.jpg"
+          }
+        },
+        "g6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/creative-salmon-sunrise-reflection.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6"
+      ]
+    },
+    "doctors": {
+      "type": "uikit-trust",
+      "settings": {
+        "heading": "Trusted by doctors and thousands of subscribers",
+        "text": "What the doctors who eat it say.",
+        "stat_1": "54,000+::orders delivered",
+        "stat_2": "Thousands::of subscribers",
+        "stat_3": "140+::analytes on our lab panel"
+      },
+      "blocks": {
+        "d_hyman": {
+          "type": "doctor",
+          "settings": {
+            "image": "shopify://shop_images/05212021_Mark_Hyman9087-Edit.jpg",
+            "face_x": 51,
+            "face_y": 31,
+            "face_size": 20,
+            "name": "Dr. Mark Hyman, MD",
+            "role": "Functional medicine physician",
+            "disclosure": "Paid partner",
+            "quote": "“That’s why Seatopia is always in my freezer. I can thaw exactly what I need to help meet my goal of eating fatty fish 3–4 times a week.”",
+            "link": "shopify://pages/mark-hyman",
+            "link_label": "Why he supports Seatopia"
+          }
+        },
+        "d_norwitz": {
+          "type": "doctor",
+          "settings": {
+            "image": "shopify://shop_images/Nick_1.webp",
+            "face_x": 39,
+            "face_y": 23,
+            "face_size": 35,
+            "name": "Dr. Nick Norwitz, MD PhD",
+            "role": "Physician and researcher",
+            "disclosure": "Paid partner",
+            "quote": "“Given how much seafood I eat, quality matters. Seatopia delivers on nutrient density and purity, while proving that exceptional nutrition and regenerative aquaculture can go hand in hand.”",
+            "link": "/pages/nick-norwitz-seatopia",
+            "link_label": "Why he supports Seatopia"
+          }
+        },
+        "d_means": {
+          "type": "doctor",
+          "settings": {
+            "image": "shopify://shop_images/DrCaseyMeans-Seatopia-33.jpg",
+            "face_x": 35,
+            "face_y": 18,
+            "face_size": 24,
+            "name": "Dr. Casey Means, MD",
+            "role": "Physician and author",
+            "disclosure": "",
+            "quote": "“Regenerative aquaculture is seafood production that enhances, rather than depletes, the oceans.”",
+            "link": "/pages/casey-means-good-energy",
+            "link_label": "Why she supports Seatopia"
+          }
+        }
+      },
+      "block_order": [
+        "d_hyman",
+        "d_norwitz",
+        "d_means"
+      ]
+    },
+    "faq": {
+      "type": "uikit-faq",
+      "settings": {
+        "heading": "King salmon questions, answered",
+        "faq_schema": false,
+        "footnote": "<p>Nutrition results describe tested samples; values vary by sample and season. Dr. Mark Hyman and Dr. Nick Norwitz are paid partners. <a href=\"/policies/shipping-policy\">Frozen delivery guarantee terms</a>.</p>"
+      },
+      "blocks": {
+        "q_what": {
+          "type": "question",
+          "settings": {
+            "question": "What is Chinook?",
+            "answer": "<p>Chinook (<em>Oncorhynchus tshawytscha</em>) is the largest of the Pacific salmon, also called king salmon. It is the species native to Clayoquot Sound, British Columbia, and the only one Creative Salmon has farmed there since 1990. Ours arrives as 8 oz skin-on portions, blast-frozen to -10°F at harvest and vacuum sealed.</p>"
+          }
+        },
+        "q_cook": {
+          "type": "question",
+          "settings": {
+            "question": "How do I cook a king salmon portion?",
+            "answer": "<p>Thaw it overnight in the fridge, out of the vacuum packaging and wrapped in paper towels. Pat the skin dry and salt both sides. Lay it skin side down in a hot, lightly oiled pan and press it flat for ten seconds. Keep the heat up and don’t move it. After six to seven minutes, when the flesh has turned opaque most of the way up, turn it for a final minute or two and rest it for three.</p><p>Firm and rich, it takes lemon, flaky salt, brown butter or a quick pan sauce, and it is just as good raw as sashimi or crudo. The FDA conservatively suggests cooking to an internal temperature of 145 °F.</p>"
+          }
+        },
+        "q_serving": {
+          "type": "question",
+          "settings": {
+            "question": "How much is one portion?",
+            "answer": "<p>Each piece is an 8 oz skin-on portion.</p><p>We consider one portion to be 4 to 6 ounces of cooked fish, which matches the FDA’s definition of a serving of seafood. That is the guideline behind how much fish by weight goes into a box described in servings. Some of our fish, such as king salmon, come in larger pieces of 7.5 to 8.5 oz, so a single piece can be two nutritional servings.</p><p>Many of our members work with a nutritionist or practitioner, or use an app, to decide what they should be eating for protein, fats or specific nutrients. The right amount and frequency for you is personal, and our job is to give you the data that makes the decision easy.</p>"
+          }
+        },
+        "q_raw": {
+          "type": "question",
+          "settings": {
+            "question": "Is this sashimi-grade?",
+            "answer": "<p>There is no official or regulated definition of “sashimi-grade” or “sushi-grade” fish in the United States. Sellers use the terms to signal that fish is safe to eat raw, but they are not a certification or a legal standard. So here is ours.</p><p>All of our seafood is vacuum sealed and blast frozen to -10 °F at peak freshness, which preserves taste, texture and colour, and is processed in an accredited facility. It is lab tested for mercury and microplastics. Farmed fish raised on formulated feed are exempt from the FDA Food Code’s parasite-freezing rule, and we blast-freeze at harvest anyway. That is what sashimi-grade means to us.</p><p>There is always some risk in eating anything raw or undercooked. If you are concerned or particularly sensitive, consult your doctor. The FDA conservatively suggests cooking to an internal temperature of 145 °F.</p>"
+          }
+        },
+        "q_organic": {
+          "type": "question",
+          "settings": {
+            "question": "Why don't you say “organic”?",
+            "answer": "<p>Creative Salmon is certified to Canada's organic aquaculture standard by Pro-Cert, and the feed includes certified organic wheat. But we ship to California, and California Health &amp; Safety Code §110827 doesn't let anyone label or represent seafood as organic there until USDA or California writes an organic seafood standard. Neither has yet.</p>"
+          }
+        },
+        "q_test": {
+          "type": "question",
+          "settings": {
+            "question": "How often do you test?",
+            "answer": "<p>All new species from new farms are tested before joining the Seatopia portfolio. For example, branzino is a species we buy from Esteros Lubimar, a farm. We then test multiple samples from all suppliers at random to make sure they stay compliant with the standard.</p><p>Testing random samples is the best way for us to keep products compliant today. As testing costs come down we will increase both the frequency and the number of analytes.</p>"
+          }
+        },
+        "q_mercury": {
+          "type": "question",
+          "settings": {
+            "question": "Is your seafood mercury free?",
+            "answer": "<p>Most fish naturally contain trace amounts of mercury, and it is close to impossible to find seafood that is genuinely “mercury free.” Mercury can sit below what a test can detect, so “mercury free” may not be true even when a result reads zero.</p><p>That is why we talk about mercury <strong>safe</strong> instead, and why we define it: our standard is 0.1 ppm methylmercury or below, a tenth of the FDA’s 1.0 ppm action level. Every supplier is tested against that standard before we approve them, then audited at random to make sure they stay compliant.</p><p>We also test selenium and look at the selenium-to-mercury ratio, because selenium in fish binds mercury so that less of it is absorbed.</p><p>FDA and EPA recommend 2 to 3 servings a week, 4 oz each, from their “Best Choices” list for people who are pregnant or breastfeeding. Salmon is on that list.</p>"
+          }
+        },
+        "q_micro": {
+          "type": "question",
+          "settings": {
+            "question": "Is it microplastic free?",
+            "answer": "<p><strong>We do not claim to be “microplastic free.”</strong> As with mercury, particles could exist below what a test can detect, and some scientists think nanoparticles may be everywhere on earth.</p><p>What we can say is that samples from every farm in the Seatopia portfolio have been tested and no microplastics were detected, which means no particles showed up down to 1 micron: a thousandth of a millimetre. We ship samples straight from our warehouse to the lab, so it is the same fish that gets shipped to you, already cut, blast frozen and vacuum sealed in its packaging.</p><p>Our fish is vacuum-sealed for freshness and safety, and the best available science suggests microplastics come more from what is inside the fish than from what it is wrapped in. Microplastics usually enter a fish through the food chain, when it eats contaminated prey or feed. That is why we lab test the edible portion of the fish itself. If a sample does not pass our microplastic threshold, we do not sell that fish.</p>"
+          }
+        },
+        "q_ship": {
+          "type": "question",
+          "settings": {
+            "question": "How is it shipped?",
+            "answer": "<p>Every portion is individually vacuum sealed and blast-frozen to -10°F at harvest, then shipped frozen nationwide with a frozen delivery guarantee. Orders received by Tuesday 12pm EST ship that week and arrive 1–3 days after shipment. <a href=\"/policies/shipping-policy\">Frozen delivery guarantee terms</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_what",
+        "q_cook",
+        "q_serving",
+        "q_raw",
+        "q_organic",
+        "q_test",
+        "q_mercury",
+        "q_micro",
+        "q_ship"
+      ]
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "product_limit": 6,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "More from our farm partners",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "#fafafa",
+        "color_button_background": "#1c2427",
+        "color_button_gradient": "",
+        "padding_top": 68,
+        "padding_bottom": 64,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
+    },
+    "reviews": {
+      "type": "uikit-reviews",
+      "blocks": {
+        "r_lori": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "The Best",
+            "quote": "The most delicious fish we have ever had. Every piece is so fresh and perfect!",
+            "name": "Lori O.",
+            "date": "11/16/2026",
+            "product": "white-fish-box",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_tpm": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Honestly best fish I’ve ever had",
+            "quote": "I’ve never been able to cook really good fish at home, and I swear this is some of the best fish I’ve ever had, at home OR in a restaurant. The quality is incredible, it tastes so fresh, and I love that it comes in individually portioned packets.",
+            "name": "T. P. M.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_rosemary": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Scallops - tender and flavorful!",
+            "quote": "I made a fresh mixed veggie/scallop stirfry with shallots, coconut aminos and sesame oil and it was heavenly. The scallops were tender...buttery and delish!",
+            "name": "Rosemary L.",
+            "date": "11/11/2026",
+            "product": "scallop-meat-16oz",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_nathan": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Best tasting",
+            "quote": "The best tasting salmon I have ever had.",
+            "name": "Nathan R.",
+            "date": "11/10/2026",
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_andrea": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "king salmon",
+            "quote": "this was the most delicious salmon, I have had in a long time. thank you!!!",
+            "name": "Andrea B.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "r_lori",
+        "r_tpm",
+        "r_rosemary",
+        "r_nathan",
+        "r_andrea"
+      ],
+      "settings": {
+        "anchor": "customer-reviews",
+        "heading": "What people are saying",
+        "show_rating": true,
+        "all_reviews_link": "/pages/reviews",
+        "all_reviews_label": "Read all reviews"
+      }
+    }
+  },
+  "order": [
+    "main-product",
+    "plate",
+    "panels",
+    "compare",
+    "steps",
+    "farm",
+    "gallery",
+    "doctors",
+    "faq",
+    "product-recommendations",
+    "reviews"
+  ]
+}
