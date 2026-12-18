@@ -72,20 +72,32 @@
                   <p class="uikit-overline">{{ b.eyebrow | default: 'From Seatopia' }}</p>
                   <h3 class="uikit-prizes__title">{{ b.title | default: p.title }}</h3>
                   {%- if comps != blank and comps.size > 0 -%}
-                    <p class="uikit-body-m uikit-prizes__text">
-                      {%- assign names = '' -%}
-                      {%- for c in comps -%}
-                        {%- assign nm = c.name | split: ' (' | first | split: ', ' | last -%}
-                        {%- unless names contains nm -%}
-                          {%- if forloop.first -%}{%- assign names = nm -%}{%- else -%}{%- assign names = names | append: '|' | append: nm -%}{%- endif -%}
-                        {%- endunless -%}
-                      {%- endfor -%}
-                      {%- assign arr = names | split: '|' -%}
-                      {{ b.contents_lead | default: 'Our curated mix of' }}
-                      {%- for nm in arr -%}
-                        {%- if forloop.last and forloop.length > 1 %} and {% elsif forloop.first %} {% else %}, {% endif -%}{{ nm | downcase | replace: 'a&i steelhead loin', 'steelhead' | replace: 'steelhead loin', 'steelhead' }}
-                      {%- endfor -%}.
-                    </p>
+                    {%- liquid
+                      assign names = ''
+                      for c in comps
+                        assign nm = c.name | split: ' (' | first | split: ', ' | last | replace: 'A&I Steelhead Loin', 'Steelhead' | replace: 'Steelhead Loin', 'Steelhead'
+                        unless names contains nm
+                          if names == ''
+                            assign names = nm
+                          else
+                            assign names = names | append: '|' | append: nm
+                          endif
+                        endunless
+                      endfor
+                      assign arr = names | split: '|'
+                      capture joined
+                        for nm in arr
+                          if forloop.first
+                            echo nm
+                          elsif forloop.last
+                            echo ' and ' | append: nm
+                          else
+                            echo ', ' | append: nm
+                          endif
+                        endfor
+                      endcapture
+                    -%}
+                    <p class="uikit-body-m uikit-prizes__text">{{ b.contents_lead | default: 'Our curated mix of' }} {{ joined }}.</p>
                     <ul class="uikit-body-s uikit-prizes__list" role="list">
                       {%- for c in comps -%}<li>{{ c.quantity }} &times; {{ c.name }}</li>{%- endfor -%}
                     </ul>
