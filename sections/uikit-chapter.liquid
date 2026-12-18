@@ -13,6 +13,7 @@
   assign tone = s.tone | default: 'light'
   assign pos_a = s.image_a_pos | default: '50% 50%'
   assign pos_b = s.image_b_pos | default: '50% 50%'
+  assign slots = 'a,b' | split: ','
 -%}
 <div class="uikit uikit-section uikit-chapter uikit-chapter--{{ tone }}{% if s.media_side == 'left' %} uikit-chapter--flip{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
   <div class="uikit-container uikit-chapter__grid">
@@ -23,7 +24,7 @@
       {%- if s.cta_label != blank -%}<div><a class="uikit-btn uikit-btn--primary" href="{{ s.cta_link | default: '#' }}">{{ s.cta_label }}</a></div>{%- endif -%}
     </div>
     <div class="uikit-chapter__media">
-      {%- for slot in 'a,b' | split: ',' -%}
+      {%- for slot in slots -%}
         {%- liquid
           if slot == 'a'
             assign img = s.image_a
