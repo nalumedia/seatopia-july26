@@ -12,15 +12,6 @@
     "main-product": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "icon": "none",
-            "icon_width": 20,
-            "text": "{{ product.vendor }}",
-            "text_size": "text-base"
-          }
-        },
         "title": {
           "type": "title",
           "settings": {
@@ -149,7 +140,8 @@
             "descriptor": "skin-on",
             "standards": "<p>Low mercury, tested to a tenth of the FDA action level. Zero microplastics detected in third-party testing, down to 1 micron. Third-party Certificates of Analysis from Edacious and EMSL, against the <a href=\"/pages/why-clean-seafood-matters\">Seatopia Standard™</a> for purity and nutrient density.</p>",
             "show_source": true,
-            "text_size": "text-base"
+            "text_size": "text-base",
+            "compact": true
           }
         },
         "box_contents": {
@@ -181,15 +173,14 @@
         }
       },
       "block_order": [
-        "vendor",
         "title",
-        "species_brief",
         "box_contents",
         "countdown",
         "variant_picker",
         "inventory",
         "subscription_CThHTM",
         "buy_buttons",
+        "species_brief",
         "product_bundle_6wW6de",
         "complementary",
         "text_Th7cYq",

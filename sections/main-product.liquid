@@ -228,6 +228,17 @@ ul.metafield-single_line_text_field-array {
         </div>
       {%- endif -%}
 
+      {%- assign bcon_blocks = section.blocks | where: 'type', 'box_contents' -%}
+      {%- if bcon_blocks.size > 0 -%}
+        <style>
+          /* proof cluster (species brief, Edacious, What's in the box): 12px rhythm instead of the 24px block gap */
+          #ProductInfo-{{ section.id }}-{{ product.id }} > .product__text:has(.uikit-brief--compact) + *,
+          #ProductInfo-{{ section.id }}-{{ product.id }} > .rte:has(.seatopia-edacious-block) + *,
+          #ProductInfo-{{ section.id }}-{{ product.id }} > * + .uikit-bcon--inline,
+          #ProductInfo-{{ section.id }}-{{ product.id }} > .uikit-bcon--inline + * { margin-block-start: 12px; }
+          #ProductInfo-{{ section.id }}-{{ product.id }} > .product__text:has(.uikit-brief--compact) { padding-block: 0; }
+        </style>
+      {%- endif -%}
       <product-info
         id="ProductInfo-{{ section.id }}-{{ product.id }}"
         class="fdgd product__info block{% if section.settings.enable_sticky_info %} sticky{% endif %} w-full"
@@ -326,7 +337,7 @@ ul.metafield-single_line_text_field-array {
 
             {%- when 'species_brief' -%}
               <div class="product__text rte {{ block.settings.text_size }}" {{ block.shopify_attributes }}>
-                {%- render 'uikit-species-brief', product: product, lead: block.settings.lead, descriptor: block.settings.descriptor, standards: block.settings.standards, show_source: block.settings.show_source -%}
+                {%- render 'uikit-species-brief', product: product, lead: block.settings.lead, descriptor: block.settings.descriptor, standards: block.settings.standards, show_source: block.settings.show_source, compact: block.settings.compact -%}
               </div>
 
             {%- when 'box_contents' -%}
@@ -2400,6 +2411,7 @@ ul.metafield-single_line_text_field-array {
         { "type": "text", "id": "descriptor", "label": "Portion descriptor", "info": "Between the size and the word portion, e.g. skin-on, sashimi-grade" },
         { "type": "richtext", "id": "standards", "label": "Standards paragraph", "default": "<p>Low mercury, tested to a tenth of the FDA action level. Zero microplastics detected in third-party testing, down to 1 micron. Third-party Certificates of Analysis from Edacious and EMSL, against the <a href=\"/pages/why-clean-seafood-matters\">Seatopia Standard™</a> for purity and nutrient density.</p>" },
         { "type": "checkbox", "id": "show_source", "label": "Show the Sourced from line", "default": true },
+        { "type": "checkbox", "id": "compact", "label": "Compact: one paragraph, standards behind a disclosure", "default": true },
         { "type": "select", "id": "text_size", "label": "t:sections.global.settings.text_size.label", "default": "text-base", "options": [ { "value": "text-sm", "label": "t:sections.global.settings.text_size.options__1.label" }, { "value": "text-base", "label": "t:sections.global.settings.text_size.options__2.label" }, { "value": "text-base lg:text-lg", "label": "t:sections.global.settings.text_size.options__3.label" } ] }
       ]
     },

@@ -12,15 +12,6 @@
     "main-product": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "icon": "none",
-            "icon_width": 20,
-            "text": "{{ product.vendor }}",
-            "text_size": "text-base"
-          }
-        },
         "title": {
           "type": "title",
           "settings": {
@@ -34,7 +25,7 @@
           "type": "liquid",
           "name": "Light Labs",
           "settings": {
-            "liquid": "<div class=\"seatopia-edacious-block\">\n  <div\n    data-edacious-product='{\"brand\":\"seatopia\",\"product\":\"esteros-lubimar-branzino-fillet\",\"config\":\"1cbnnf\"}'\n  ></div>\n\n  <button\n    type=\"button\"\n    class=\"seatopia-coa-link\"\n    aria-label=\"View the Certificate of Analysis for Esteros Lubimar Branzino\"\n    onclick=\"window.open('https://cdn.shopify.com/s/files/1/0222/9882/0682/files/MP-Esteros_Lubimar-Branzino-Lot_BZ_EST_0001.pdf?v=1783785282','_blank','noopener,noreferrer');\"\n  >\n    <span class=\"seatopia-coa-claim\">✓ Zero microplastics detected</span>\n    <span class=\"seatopia-coa-action\">View Certificate of Analysis →</span>\n  </button>\n</div>\n\n<style>\n  .seatopia-edacious-block {\n    width: 100%;\n  }\n\n  .seatopia-coa-link {\n    appearance: none !important;\n    -webkit-appearance: none !important;\n    display: flex !important;\n    flex-direction: column !important;\n    align-items: flex-start !important;\n    width: auto !important;\n    min-width: 0 !important;\n    gap: 4px !important;\n    margin: 12px 0 0 !important;\n    padding: 0 !important;\n    font-family: inherit !important;\n    color: #27485b !important;\n    text-align: left !important;\n    text-decoration: none !important;\n    background: transparent !important;\n    background-image: none !important;\n    border: 0 !important;\n    border-bottom: 0 !important;\n    border-radius: 0 !important;\n    box-shadow: none !important;\n    cursor: pointer !important;\n  }\n\n  .seatopia-coa-link::before,\n  .seatopia-coa-link::after {\n    content: none !important;\n    display: none !important;\n  }\n\n  .seatopia-coa-claim,\n  .seatopia-coa-action {\n    display: block !important;\n    margin: 0 !important;\n    padding: 0 !important;\n    color: inherit !important;\n    text-decoration: none !important;\n    background: transparent !important;\n    background-image: none !important;\n    border: 0 !important;\n    border-bottom: 0 !important;\n    box-shadow: none !important;\n  }\n\n  .seatopia-coa-claim::before,\n  .seatopia-coa-claim::after,\n  .seatopia-coa-action::before,\n  .seatopia-coa-action::after {\n    content: none !important;\n    display: none !important;\n  }\n\n  .seatopia-coa-claim {\n    font-size: 15px !important;\n    font-weight: 600 !important;\n    line-height: 1.3 !important;\n  }\n\n  .seatopia-coa-action {\n    font-size: 13px !important;\n    font-weight: 400 !important;\n    line-height: 1.3 !important;\n  }\n\n  .seatopia-coa-link:hover {\n    opacity: 0.8;\n  }\n\n  .seatopia-coa-link:focus-visible {\n    outline: 2px solid currentColor !important;\n    outline-offset: 4px !important;\n  }\n</style>"
+            "liquid": "<div class=\"seatopia-edacious-block\">\n  <div\n    data-edacious-product='{\"brand\":\"seatopia\",\"product\":\"esteros-lubimar-branzino-fillet\",\"config\":\"1cbnnf\"}'\n  ></div>\n\n  <button\n    type=\"button\"\n    class=\"seatopia-coa-link\"\n    aria-label=\"View the Certificate of Analysis for Esteros Lubimar Branzino\"\n    onclick=\"window.open('https://cdn.shopify.com/s/files/1/0222/9882/0682/files/MP-Esteros_Lubimar-Branzino-Lot_BZ_EST_0001.pdf?v=1783785282','_blank','noopener,noreferrer');\"\n  >\n    <span class=\"seatopia-coa-claim\">✓ Zero microplastics detected</span>\n    <span class=\"seatopia-coa-action\">View Certificate of Analysis →</span>\n  </button>\n</div>\n\n<style>\n  .seatopia-edacious-block {\n    width: 100%;\n    margin-top: -8px;\n  }\n  .seatopia-edacious-block [data-edacious-product] { line-height: 0; }\n\n  .seatopia-edacious-block .seatopia-coa-link {\n    appearance: none !important;\n    -webkit-appearance: none !important;\n    display: flex !important;\n    width: auto !important;\n    min-width: 0 !important;\n    flex-direction: row !important;\n    flex-wrap: wrap !important;\n    align-items: baseline !important;\n    gap: 2px 10px !important;\n    margin: 6px 0 0 !important;\n    padding: 0 !important;\n    font-family: inherit !important;\n    color: #27485b !important;\n    text-align: left !important;\n    text-decoration: none !important;\n    background: transparent !important;\n    background-image: none !important;\n    border: 0 !important;\n    border-bottom: 0 !important;\n    border-radius: 0 !important;\n    box-shadow: none !important;\n    cursor: pointer !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-link::before,\n  .seatopia-edacious-block .seatopia-coa-link::after {\n    content: none !important;\n    display: none !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-claim,\n  .seatopia-edacious-block .seatopia-coa-action {\n    display: block !important;\n    margin: 0 !important;\n    padding: 0 !important;\n    color: inherit !important;\n    text-decoration: none !important;\n    background: transparent !important;\n    background-image: none !important;\n    border: 0 !important;\n    border-bottom: 0 !important;\n    box-shadow: none !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-claim::before,\n  .seatopia-edacious-block .seatopia-coa-claim::after,\n  .seatopia-edacious-block .seatopia-coa-action::before,\n  .seatopia-edacious-block .seatopia-coa-action::after {\n    content: none !important;\n    display: none !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-claim {\n    font-size: 14px !important;\n    font-weight: 600 !important;\n    line-height: 1.3 !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-action {\n    font-size: 13px !important;\n    font-weight: 400 !important;\n    line-height: 1.3 !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-link:hover {\n    opacity: 0.8;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-link:focus-visible {\n    outline: 2px solid currentColor !important;\n    outline-offset: 4px !important;\n  }\n</style>"
           }
         },
         "countdown": {
@@ -243,7 +234,8 @@
             "descriptor": "skin-on, sashimi-grade",
             "standards": "<p>Low mercury, tested to a tenth of the FDA action level. Zero microplastics detected in third-party testing, down to 1 micron. Third-party Certificates of Analysis from Edacious and EMSL, against the <a href=\"/pages/why-clean-seafood-matters\">Seatopia Standard™</a> for purity and nutrient density.</p>",
             "show_source": true,
-            "text_size": "text-base"
+            "text_size": "text-base",
+            "compact": true
           }
         },
         "box_contents": {
@@ -275,10 +267,7 @@
         }
       },
       "block_order": [
-        "vendor",
         "title",
-        "species_brief",
-        "liquid_pfaBpf",
         "box_contents",
         "countdown",
         "variant_picker",
@@ -286,6 +275,8 @@
         "subscription_CThHTM",
         "stay_ai_subscription_buy_box_extended_RNpMYn",
         "buy_buttons",
+        "species_brief",
+        "liquid_pfaBpf",
         "product_bundle_6wW6de",
         "pickup_availability",
         "complementary",
