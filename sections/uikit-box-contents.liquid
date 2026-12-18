@@ -101,7 +101,9 @@
           assign csize_key = csize | replace: ' ', '' | downcase
           assign code = c.sku | split: '-' | slice: 2, 1 | first
 
-          comment Thumbnail: exact SKU on a listed component product first, then same species code + size, then same species code. endcomment
+          comment
+            Thumbnail: exact SKU on a listed component product first, then same species code + size, then same species code.
+          endcomment
           assign thumb = blank
           assign fallback = blank
           assign fallback_any = blank
