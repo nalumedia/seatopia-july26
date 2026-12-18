@@ -9,6 +9,9 @@
  * Omega compare is left off: the Creative SKU is not in shop.metafields.custom.omega_by_sku yet.
  * Edacious embed (creative-king-salmon) is on the panel at Ryan's request; eat.edacious.com answered 401 for it
  * on 2026-12-17, so the card shows an error until the product is published for the embed on the Edacious side.
+ * 2026-12-17: uikit-omega-compare added after panels (Ryan). SF-CSO-KGS-SHP-001 was added by hand to the shop
+ * metafield custom.omega_by_sku (2,975 mg per 8 oz, July 2026 Edacious means); a metafield refresh from the context repo
+ * drops that key until Creative is exported there, and this section then skips the row silently.
  */
 {
   "sections": {
@@ -230,7 +233,7 @@
             "stat_5": "Microplastics::None detected",
             "embed_product": "creative-king-salmon",
             "note": "Means across Edacious samples tested July 2026: 1,320 mg EPA and 1,655 mg DHA per 8 oz portion. Lead, cadmium and inorganic arsenic also came back below LOQ. EMSL found zero microplastics in third-party testing, down to 1 micron.",
-                        "recipe": "seafood-recipes/seatopia-king-salmon-crudo",
+            "recipe": "seafood-recipes/seatopia-king-salmon-crudo",
             "product": "king-salmon"
           }
         }
@@ -427,6 +430,162 @@
         "parallax_direction": "vertical",
         "list_tag": "newsletter,creative-salmon-page"
       }
+    },
+    "compare": {
+      "type": "uikit-omega-compare",
+      "settings": {
+        "eyebrow": "Across the Seatopia portfolio",
+        "heading": "How Creative king salmon stacks up.",
+        "text": "<p>Every supplier is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard. Here is EPA+DHA on one basis, 8 oz, for Creative's king salmon beside the rest of the portfolio.</p>",
+        "per_oz": 8,
+        "footnote": "<p>Per 8 oz, calculated from each product's mean across Edacious samples, as tested. Values vary by sample and season. Serving sizes differ by product; the 8 oz basis is for comparison only.</p>",
+        "show_references": false,
+        "anchor": "compare"
+      },
+      "blocks": {
+        "p1": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-CSO-KGS-SHP-001",
+            "label": "King Salmon",
+            "detail": "Creative Salmon",
+            "highlight": true
+          }
+        },
+        "p2": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-OKS-KGS-SHP-001",
+            "label": "King Salmon",
+            "detail": "Ora King",
+            "highlight": false
+          }
+        },
+        "p3": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-MCA-KGS-SHP-001",
+            "label": "Alpine King Salmon",
+            "detail": "Mt. Cook",
+            "highlight": false
+          }
+        },
+        "p4": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-BAK-ATS-SHP-002",
+            "label": "Atlantic Salmon",
+            "detail": "Bakkafrost",
+            "highlight": false
+          }
+        },
+        "p5": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-CLB-STT-SHP-009",
+            "label": "Steelhead",
+            "detail": "Caleta Bay",
+            "highlight": false
+          }
+        },
+        "p6": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-MCF-RBT-SHP-001",
+            "label": "Trout Fillets",
+            "detail": "McFarland Springs",
+            "highlight": false
+          }
+        },
+        "p7": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-MCF-RBT-BLK-001",
+            "label": "Rainbow Trout Hot Dogs",
+            "detail": "McFarland Springs",
+            "highlight": false
+          }
+        },
+        "p8": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-SIC-RBT-BLK-005",
+            "label": "Smoked Trout Fillets",
+            "detail": "Smoke in Chimneys",
+            "highlight": false
+          }
+        },
+        "p9": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-EST-BRE-SHP-001",
+            "label": "Sea Bream",
+            "detail": "Esteros Lubimar",
+            "highlight": false
+          }
+        },
+        "p10": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-EST-BRZ-SHP-001",
+            "label": "Branzino",
+            "detail": "Esteros Lubimar",
+            "highlight": false
+          }
+        },
+        "p11": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-KFC-YLT-SHP-001",
+            "label": "Yellowtail",
+            "detail": "The Kingfish Company",
+            "highlight": false
+          }
+        },
+        "p12": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-AUS-BRM-SHP-001",
+            "label": "Barramundi",
+            "detail": "Australis",
+            "highlight": false
+          }
+        },
+        "p13": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-SEC-SCL-SHP-009",
+            "label": "Scallops",
+            "detail": "Seacorp",
+            "highlight": false
+          }
+        },
+        "p14": {
+          "type": "product",
+          "settings": {
+            "sku": "SF-TAR-BTS-SHP-001",
+            "label": "Black Tiger Shrimp",
+            "detail": "Tarakan",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14"
+      ]
     }
   },
   "order": [
@@ -438,6 +597,7 @@
     "feed",
     "shop",
     "panels",
+    "compare",
     "recipes",
     "faq",
     "map",
