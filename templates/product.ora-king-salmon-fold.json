@@ -1,18 +1,9 @@
-/* Challenger: King Salmon buy column with the species brief and Edacious proof moved under the buy button so Add to cart sits above the fold. Compare with product.ora-king-salmon.json via ?view=ora-king-salmon-fold. */
+/* Challenger: King Salmon buy column with the species brief and Edacious proof moved under the buy button, and no vendor line, so Add to cart sits at the fold on a 1440x900 desktop. Compare with product.ora-king-salmon.json via ?view=ora-king-salmon-fold. */
 {
   "sections": {
     "main-product": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "icon": "none",
-            "icon_width": 20,
-            "text": "{{ product.vendor }}",
-            "text_size": "text-base"
-          }
-        },
         "title": {
           "type": "title",
           "settings": {
@@ -268,7 +259,6 @@
         }
       },
       "block_order": [
-        "vendor",
         "title",
         "box_contents",
         "countdown",
