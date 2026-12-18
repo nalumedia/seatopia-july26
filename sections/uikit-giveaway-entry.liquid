@@ -1,0 +1,260 @@
+{%- comment -%}
+  UI kit — giveaway entry. The entry form for a co-branded giveaway (first use: Seatopia x Jono Pandolfi,
+  Winter Solstice 2026, page.lp-solstice-giveaway). A full-bleed photo with a dark wash, copy on the left,
+  the white form card on the right.
+
+  The form collects email + mobile and four consents: email and SMS for each brand. Without JavaScript it
+  posts as Shopify's contact form (the entry lands in the store inbox). With "Send to" = Klaviyo and a public
+  key, the script intercepts it and sends one event (the metric below) carrying every consent, writes the same
+  consents to the profile as properties, and, when a list id is set, subscribes the profile to that list with
+  email marketing consent and, if the Seatopia text box is ticked, SMS marketing consent. The partner brand's
+  consents travel as properties only; nothing is pushed to the partner's systems from the page.
+
+  Claims guide: the form makes no product claim. The fine print and the legal paragraph are richtext settings
+  so the dates, region and Official Rules link are filled before the page goes live (rule 11: never promote an
+  offer that is not live).
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+{%- liquid
+  assign s = section.settings
+  assign form_id = 'UkGiveaway-' | append: section.id
+  assign req = ''
+  if s.require_all
+    assign req = ' required'
+  endif
+  assign brand_a = s.brand_a | default: shop.name
+  assign brand_b = s.brand_b
+-%}
+<div class="uikit uikit-gw" style="--gw-pos: {{ s.image_pos | default: '50% 50%' }}; --gw-pos-m: {{ s.image_pos_mobile | default: s.image_pos | default: '50% 50%' }};"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="uikit-gw__media" aria-hidden="true">
+    {%- if s.image != blank -%}
+      {{ s.image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '900,1400,2000,2400', sizes: '100vw', alt: '' }}
+    {%- elsif s.image_asset != blank -%}
+      <img src="{{ s.image_asset | asset_url }}" alt="" loading="lazy" width="1800" height="2700">
+    {%- endif -%}
+  </div>
+  <div class="uikit-container uikit-gw__inner">
+    <div class="uikit-gw__copy">
+      {%- if s.eyebrow != blank -%}<p class="uikit-overline uikit-gw__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="uikit-gw__heading">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="uikit-body-m uikit-prose uikit-gw__text">{{ s.text }}</div>{%- endif -%}
+      {%- if s.closing_line != blank -%}<p class="uikit-label-m uikit-gw__closing">{{ s.closing_line }}</p>{%- endif -%}
+    </div>
+    <div class="uikit-gw__card-wrap">
+      {%- form 'contact', id: form_id, class: 'uikit-gw__card' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="uikit-gw__ok" role="status">
+            {%- if s.success_eyebrow != blank -%}<p class="uikit-overline">{{ s.success_eyebrow }}</p>{%- endif -%}
+            <h3 class="uikit-gw__ok-heading">{{ s.success_heading | default: "You're in. Good luck." }}</h3>
+            {%- if s.success_text != blank -%}<div class="uikit-body-m uikit-prose">{{ s.success_text }}</div>{%- endif -%}
+            {%- if s.success_cta_label != blank -%}<div><a class="uikit-btn uikit-btn--primary" href="{{ s.success_cta_link | default: routes.root_url }}">{{ s.success_cta_label }}</a></div>{%- endif -%}
+          </div>
+        {%- else -%}
+          <input type="hidden" name="contact[page]" value="{{ page.title | default: request.path | escape }}">
+          <input type="hidden" name="contact[giveaway]" value="{{ s.giveaway_name | escape }}">
+          <h3 class="uikit-gw__card-heading">{{ s.form_heading | default: 'Enter the giveaway' }}</h3>
+          {%- if form.errors -%}<p class="uikit-body-s uikit-gw__err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+          <div class="uikit-gw__row">
+            <label class="uikit-gw__field"><span class="uikit-label-s">{{ s.email_label | default: 'Email address' }}</span><input type="email" name="contact[email]" autocomplete="email" autocapitalize="off" autocorrect="off" placeholder="you@example.com" required></label>
+            <label class="uikit-gw__field"><span class="uikit-label-s">{{ s.phone_label | default: 'Mobile number' }}</span><input type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" placeholder="(555) 555-0123"{% if s.require_phone %} required{% endif %}></label>
+          </div>
+          <fieldset class="uikit-gw__consents">
+            <legend class="uikit-label-s">{{ s.consent_legend | default: 'To enter, give both brands permission to contact you' }}</legend>
+            <div class="uikit-gw__brand">
+              <p class="uikit-gw__brand-name">{{ brand_a }}</p>
+              <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_a | handleize }}_email]" value="yes" data-gw-consent="a_email"{{ req }}><span>{{ s.brand_a_email_label | default: 'Email me recipes, news and offers.' }}</span></label>
+              <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_a | handleize }}_sms]" value="yes" data-gw-consent="a_sms"{{ req }}><span>{{ s.brand_a_sms_label | default: 'Text me.' }}{% if s.brand_a_sms_terms != blank %}<span class="uikit-gw__terms">{{ s.brand_a_sms_terms }}</span>{% endif %}</span></label>
+            </div>
+            {%- if brand_b != blank -%}
+            <div class="uikit-gw__brand">
+              <p class="uikit-gw__brand-name">{{ brand_b }}</p>
+              <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_b | handleize }}_email]" value="yes" data-gw-consent="b_email"{{ req }}><span>{{ s.brand_b_email_label | default: 'Email me news and offers.' }}</span></label>
+              <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_b | handleize }}_sms]" value="yes" data-gw-consent="b_sms"{{ req }}><span>{{ s.brand_b_sms_label | default: 'Text me.' }}{% if s.brand_b_sms_terms != blank %}<span class="uikit-gw__terms">{{ s.brand_b_sms_terms }}</span>{% endif %}</span></label>
+            </div>
+            {%- endif -%}
+          </fieldset>
+          <p class="uikit-body-s uikit-gw__err" role="alert" data-gw-err hidden>{{ s.error_text | default: 'Something went wrong and your entry was not saved. Please try again in a moment.' }}</p>
+          <button type="submit" class="uikit-btn uikit-btn--primary uikit-gw__submit">{{ s.button_label | default: 'Enter to win' }}</button>
+          {%- if s.fine_print != blank -%}<div class="uikit-gw__fine">{{ s.fine_print }}</div>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+      <div class="uikit-gw__ok uikit-gw__ok--js" role="status" data-gw-ok hidden>
+        {%- if s.success_eyebrow != blank -%}<p class="uikit-overline">{{ s.success_eyebrow }}</p>{%- endif -%}
+        <h3 class="uikit-gw__ok-heading">{{ s.success_heading | default: "You're in. Good luck." }}</h3>
+        {%- if s.success_text != blank -%}<div class="uikit-body-m uikit-prose">{{ s.success_text }}</div>{%- endif -%}
+        {%- if s.success_cta_label != blank -%}<div><a class="uikit-btn uikit-btn--primary" href="{{ s.success_cta_link | default: routes.root_url }}">{{ s.success_cta_label }}</a></div>{%- endif -%}
+      </div>
+    </div>
+  </div>
+  {%- if s.legal != blank -%}
+    <div class="uikit-gw__legal">
+      <div class="uikit-container uikit-body-s uikit-prose">{{ s.legal }}</div>
+    </div>
+  {%- endif -%}
+</div>
+<style>
+  .uikit-gw { position: relative; background: var(--uk-dark-blue); color: #fff; overflow: hidden; }
+  .uikit-gw__media { position: absolute; inset: 0; }
+  .uikit-gw__media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--gw-pos, 50% 50%); display: block; }
+  .uikit-gw__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,28,24,.1) 0%, rgba(30,28,24,.3) 40%, rgba(30,28,24,.72) 68%, rgba(30,28,24,.82) 100%); }
+  .uikit-gw__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 48px; align-items: start; padding-block: 96px; }
+  .uikit-gw__copy { display: grid; gap: 18px; align-self: center; max-width: 520px; }
+  .uikit-gw__eyebrow { color: rgba(255,255,255,.85); }
+  .uikit.uikit-gw .uikit-gw__heading { margin: 0; font-family: var(--uk-font-heading); font-weight: 300; font-size: clamp(36px, 4vw, 56px); line-height: 1.05; letter-spacing: -.02em; color: #fff; text-shadow: 0 1px 18px rgba(0,0,0,.25); }
+  .uikit.uikit-gw .uikit-gw__text { color: #fff; max-width: 44ch; }
+  .uikit-gw__closing { color: #fff; }
+  .uikit-gw__card { display: grid; gap: 20px; background: #fff; color: var(--uk-text); border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card); padding: 28px; }
+  .uikit.uikit-gw .uikit-gw__card-heading, .uikit.uikit-gw .uikit-gw__ok-heading { margin: 0; font-family: var(--uk-font-heading); font-weight: 400; font-size: 30px; line-height: 1.1; letter-spacing: -.02em; color: var(--uk-heading); }
+  .uikit-gw__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .uikit-gw__field { display: grid; gap: 6px; color: var(--uk-heading); }
+  .uikit-gw__field input { height: 48px; padding: 0 14px; border: 1px solid var(--uk-gray-2); border-radius: 8px; font: inherit; font-size: 16px; color: var(--uk-text); background: #fff; width: 100%; }
+  .uikit-gw__field input:focus-visible { outline: 2px solid var(--uk-deep-blue); outline-offset: 1px; }
+  .uikit-gw__consents { margin: 0; padding: 0; border: 0; display: grid; gap: 14px; }
+  .uikit-gw__consents legend { padding: 0 0 6px; color: var(--uk-heading); }
+  .uikit-gw__brand { border-top: 1px solid var(--uk-rule); padding-top: 12px; display: grid; gap: 8px; }
+  .uikit-gw__brand-name { margin: 0; font-family: var(--uk-font-heading); font-size: 20px; color: var(--uk-heading); }
+  .uikit-gw__check { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.4; cursor: pointer; }
+  .uikit-gw__check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--uk-deep-blue); }
+  .uikit-gw__terms { display: block; font-size: 12px; line-height: 1.5; color: var(--uk-muted); margin-top: 4px; }
+  .uikit-gw__terms a, .uikit-gw__fine a, .uikit-gw__legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .uikit-gw__err { margin: 0; padding: 10px 12px; background: #fbe7e1; border-radius: 8px; color: #8a2e17; }
+  .uikit-gw__err[hidden] { display: none; }
+  .uikit-gw__submit { width: 100%; height: 56px; }
+  .uikit-gw__fine { font-size: 12px; line-height: 1.5; color: var(--uk-muted); }
+  .uikit-gw__fine p { margin: 0; }
+  .uikit-gw__ok { display: grid; gap: 14px; background: var(--uk-deep-blue); color: #fff; border-radius: var(--uk-radius-card); padding: 36px 28px; }
+  .uikit.uikit-gw .uikit-gw__ok .uikit-gw__ok-heading, .uikit.uikit-gw .uikit-gw__ok .uikit-overline { color: #fff; }
+  .uikit-gw__ok--js[hidden], .uikit-gw__card[hidden] { display: none; }
+  .uikit-gw__legal { position: relative; background: var(--uk-background); color: var(--uk-muted); padding-block: 28px 36px; }
+  .uikit-gw__legal p { margin: 0; max-width: 90ch; }
+  .uikit-gw__legal strong { color: var(--uk-text); }
+  @media (max-width: 989px) {
+    .uikit-gw__inner { grid-template-columns: 1fr; gap: 28px; padding-block: 64px 56px; }
+    .uikit-gw__media img { object-position: var(--gw-pos-m, 50% 50%); }
+    .uikit-gw__media::after { background: linear-gradient(180deg, rgba(30,28,24,.35) 0%, rgba(30,28,24,.75) 45%, rgba(30,28,24,.85) 100%); }
+    .uikit-gw__card { padding: 22px 18px; }
+    .uikit-gw__row { grid-template-columns: 1fr; }
+  }
+</style>
+{%- if s.destination == 'klaviyo' and s.klaviyo_key != blank -%}
+<script>
+  (function () {
+    var root = document.getElementById('shopify-section-{{ section.id }}');
+    var form = root && root.querySelector('form');
+    if (!form) return;
+    var KEY = {{ s.klaviyo_key | json }}, LIST = {{ s.klaviyo_list | json }}, METRIC = {{ s.klaviyo_metric | default: 'Giveaway Entry Submitted' | json }};
+    var GIVEAWAY = {{ s.giveaway_name | json }}, BRAND_A = {{ brand_a | json }}, BRAND_B = {{ brand_b | json }};
+    var SOURCE = {{ s.klaviyo_source | default: 'Giveaway landing page' | json }};
+    var slug = function (t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); };
+    var post = function (path, body) {
+      return fetch('https://a.klaviyo.com/client/' + path + '/?company_id=' + encodeURIComponent(KEY), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/vnd.api+json', 'revision': '2024-10-15' },
+        body: JSON.stringify(body)
+      }).then(function (r) { if (!r.ok) throw new Error('klaviyo ' + r.status); });
+    };
+    var e164 = function (raw) {
+      var d = String(raw || '').replace(/\D/g, '');
+      if (!d) return '';
+      if (d.length === 10) return '+1' + d;
+      if (d.length === 11 && d.charAt(0) === '1') return '+' + d;
+      return String(raw).trim().charAt(0) === '+' ? '+' + d : '';
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var f = new FormData(form);
+      var email = String(f.get('contact[email]') || '').trim();
+      var phone = e164(f.get('contact[phone]'));
+      var c = {};
+      root.querySelectorAll('[data-gw-consent]').forEach(function (el) { c[el.dataset.gwConsent] = el.checked; });
+      var props = {};
+      props['giveaway'] = GIVEAWAY;
+      props['giveaway_entered_at'] = new Date().toISOString();
+      props[slug(BRAND_A) + '_email_consent'] = !!c.a_email;
+      props[slug(BRAND_A) + '_sms_consent'] = !!c.a_sms;
+      if (BRAND_B) { props[slug(BRAND_B) + '_email_consent'] = !!c.b_email; props[slug(BRAND_B) + '_sms_consent'] = !!c.b_sms; }
+      var profileAttrs = { email: email, properties: props };
+      if (phone) profileAttrs.phone_number = phone;
+      var btn = form.querySelector('[type="submit"]'), err = form.querySelector('[data-gw-err]');
+      if (btn) btn.disabled = true;
+      if (err) err.hidden = true;
+      var event = post('events', { data: { type: 'event', attributes: {
+        properties: Object.assign({ giveaway: GIVEAWAY, source: SOURCE, phone_given: !!phone }, props),
+        metric: { data: { type: 'metric', attributes: { name: METRIC } } },
+        profile: { data: { type: 'profile', attributes: profileAttrs } }
+      } } });
+      var subscribe = function (withSms) {
+        if (!LIST || !c.a_email) return Promise.resolve();
+        var attrs = { email: email, properties: props, subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } } };
+        if (withSms && phone && c.a_sms) { attrs.phone_number = phone; attrs.subscriptions.sms = { marketing: { consent: 'SUBSCRIBED' } }; }
+        return post('subscriptions', { data: { type: 'subscription', attributes: {
+          custom_source: SOURCE,
+          profile: { data: { type: 'profile', attributes: attrs } }
+        }, relationships: { list: { data: { type: 'list', id: LIST } } } } });
+      };
+      event.then(function () { return subscribe(true).catch(function () { return subscribe(false); }); }).then(function () {
+        form.hidden = true;
+        var ok = root.querySelector('[data-gw-ok]'); if (ok) { ok.hidden = false; ok.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      }).catch(function () {
+        if (btn) btn.disabled = false;
+        if (err) err.hidden = false;
+      });
+    });
+  })();
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "UI kit — giveaway entry",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "enter" },
+    { "type": "text", "id": "giveaway_name", "label": "Giveaway name", "info": "Stored with every entry.", "default": "Winter Solstice giveaway" },
+    { "type": "header", "content": "Photo" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Theme asset" },
+    { "type": "text", "id": "image_pos", "label": "Focal point (desktop)", "default": "35% 68%" },
+    { "type": "text", "id": "image_pos_mobile", "label": "Focal point (mobile)" },
+    { "type": "header", "content": "Copy" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Enter the giveaway" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Set your own solstice table." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "closing_line", "label": "Closing line", "info": "e.g. Entries close December 20 at 11:59 pm PT. Blank hides it." },
+    { "type": "header", "content": "Form" },
+    { "type": "text", "id": "form_heading", "label": "Form heading", "default": "Enter the giveaway" },
+    { "type": "text", "id": "email_label", "label": "Email label", "default": "Email address" },
+    { "type": "text", "id": "phone_label", "label": "Mobile label", "default": "Mobile number" },
+    { "type": "checkbox", "id": "require_phone", "label": "Mobile number required", "default": true },
+    { "type": "text", "id": "consent_legend", "label": "Consent legend", "default": "To enter, give both brands permission to contact you" },
+    { "type": "checkbox", "id": "require_all", "label": "All consent boxes required to enter", "default": true },
+    { "type": "text", "id": "brand_a", "label": "Brand A name", "default": "Seatopia" },
+    { "type": "text", "id": "brand_a_email_label", "label": "Brand A email consent", "default": "Email me Seatopia recipes, news and offers." },
+    { "type": "text", "id": "brand_a_sms_label", "label": "Brand A SMS consent", "default": "Text me from Seatopia." },
+    { "type": "richtext", "id": "brand_a_sms_terms", "label": "Brand A SMS terms" },
+    { "type": "text", "id": "brand_b", "label": "Brand B name" },
+    { "type": "text", "id": "brand_b_email_label", "label": "Brand B email consent" },
+    { "type": "text", "id": "brand_b_sms_label", "label": "Brand B SMS consent" },
+    { "type": "richtext", "id": "brand_b_sms_terms", "label": "Brand B SMS terms" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Enter to win" },
+    { "type": "richtext", "id": "fine_print", "label": "Fine print under the button" },
+    { "type": "text", "id": "error_text", "label": "Error message", "default": "Something went wrong and your entry was not saved. Please try again in a moment." },
+    { "type": "header", "content": "After entering" },
+    { "type": "text", "id": "success_eyebrow", "label": "Eyebrow", "default": "Entry received" },
+    { "type": "text", "id": "success_heading", "label": "Heading", "default": "You're in. Good luck." },
+    { "type": "richtext", "id": "success_text", "label": "Text" },
+    { "type": "text", "id": "success_cta_label", "label": "Button label", "default": "Explore Seatopia" },
+    { "type": "url", "id": "success_cta_link", "label": "Button link" },
+    { "type": "header", "content": "Legal" },
+    { "type": "richtext", "id": "legal", "label": "Legal paragraph under the band" },
+    { "type": "header", "content": "Destination" },
+    { "type": "select", "id": "destination", "label": "Send to", "default": "shopify", "options": [ { "value": "shopify", "label": "Store contact email" }, { "value": "klaviyo", "label": "Klaviyo (event + list)" } ] },
+    { "type": "text", "id": "klaviyo_key", "label": "Klaviyo public API key" },
+    { "type": "text", "id": "klaviyo_list", "label": "Klaviyo list ID" },
+    { "type": "text", "id": "klaviyo_metric", "label": "Klaviyo event name", "default": "Giveaway Entry Submitted" },
+    { "type": "text", "id": "klaviyo_source", "label": "Klaviyo custom source", "default": "Giveaway landing page" }
+  ],
+  "presets": [ { "name": "UI kit — giveaway entry" } ]
+}
+{% endschema %}

@@ -1,0 +1,246 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "promo": {
+      "type": "uikit-promo-bar",
+      "settings": {
+        "text": "A Winter Solstice giveaway with Jono Pandolfi: one winner takes home the whole solstice table.",
+        "link": "#enter",
+        "cart_promo": "",
+        "partner": "none",
+        "background": "#335566",
+        "text_color": "#ffffff"
+      }
+    },
+    "hero": {
+      "type": "uikit-photo-band",
+      "settings": {
+        "image_asset": "gw-solstice-hero.jpg",
+        "image_alt": "A moonlit night over dark trees and a cabin whose windows glow with a candlelit dinner inside",
+        "object_position": "50% 88%",
+        "object_position_mobile": "50% 92%",
+        "min_height": 760,
+        "wash": 45,
+        "heading_tag": "h1",
+        "eyebrow": "Seatopia × Jono Pandolfi",
+        "heading": "The longest night, the warmest table.",
+        "text": "<p>Win Seatopia's 12 Servings: Salmon Lovers Box and a Jono Pandolfi Coupe 4-Piece Place Setting in Blue Band, everything you need to host a solstice table of your own.</p>",
+        "cta_label": "Enter the giveaway",
+        "cta_link": "#enter"
+      }
+    },
+    "quote": {
+      "type": "uikit-text-band",
+      "settings": {
+        "eyebrow": "From Seatopia's Winter Solstice Guide",
+        "heading": "“The dark is where renewal begins.”",
+        "text": "<p>The solstice is the turning point. From here the days grow longer again, and for centuries people have met it the same way: with fire, good food and the people they love. This year, one household gets everything they need to set that table.</p>",
+        "cta_label": "Read the Solstice guide",
+        "cta_link": "shopify://pages/winter-solstice"
+      }
+    },
+    "ch1": {
+      "type": "uikit-chapter",
+      "settings": {
+        "eyebrow": "I. Before the light goes",
+        "heading": "Set the table slowly.",
+        "text": "<p>Linen, taper candles and a handwritten name tag tied to every glass. A sprig of red berries on each plate. Underneath it all, Jono Pandolfi's Blue Band coupe plates: the same setting that's in this giveaway.</p>",
+        "tone": "light",
+        "media_side": "right",
+        "image_a_asset": "gw-solstice-host.jpg",
+        "image_a_alt": "The host smiles as she tucks a sprig of red berries into a linen napkin on a Blue Band plate",
+        "image_a_pos": "50% 40%",
+        "image_b_asset": "gw-solstice-setting.jpg",
+        "image_b_alt": "A place setting of stacked coupe plates with a knotted napkin, red berries, glassware and a lit candle",
+        "image_b_pos": "50% 60%"
+      }
+    },
+    "ch2": {
+      "type": "uikit-chapter",
+      "settings": {
+        "eyebrow": "II. Light the fire",
+        "heading": "Warm something to share.",
+        "text": "<p>The night starts outside, around a fire, with a pot of mulled wassail. Everyone writes down what they're ready to let go of and what they hope to plant, then hands the card to the flames. Then the candlelight comes inside.</p>",
+        "tone": "dark",
+        "media_side": "left",
+        "image_a_asset": "gw-solstice-wassail.jpg",
+        "image_a_alt": "A pot of mulled wassail with clementines and cranberries beside a bottle of bourbon, ceramic cups and a candle",
+        "image_a_pos": "50% 55%",
+        "image_b_asset": "gw-solstice-lantern.jpg",
+        "image_b_alt": "A small candle lantern hanging in a flowering tree at dusk",
+        "image_b_pos": "50% 50%"
+      }
+    },
+    "ch3": {
+      "type": "uikit-photo-band",
+      "settings": {
+        "image_asset": "gw-solstice-toast.jpg",
+        "image_alt": "Friends raise their glasses over a long candlelit table set with stoneware plates",
+        "object_position": "50% 42%",
+        "object_position_mobile": "50% 45%",
+        "min_height": 720,
+        "wash": 55,
+        "heading_tag": "h2",
+        "eyebrow": "III. The longest night",
+        "heading": "Gather everyone close.",
+        "text": "<p>Seven courses, one long table and every glass raised to the turn of the year.</p>"
+      }
+    },
+    "ch4": {
+      "type": "uikit-chapter",
+      "settings": {
+        "eyebrow": "IV. Pass the salmon",
+        "heading": "The course everyone remembers.",
+        "text": "<p><a href=\"/blogs/seafood-recipes/pistachio-crusted-atlantic-salmon-pomegranate-relish\">Pistachio-Crusted Atlantic Salmon with Pomegranate Relish</a>, served on a Blue Band entrée plate. Sashimi-grade salmon from Seatopia, handmade stoneware from Jono Pandolfi: the two things on this plate are the two things you could win.</p>",
+        "cta_label": "See the prize",
+        "cta_link": "#prizes",
+        "tone": "light",
+        "media_side": "right",
+        "image_a_asset": "gw-solstice-salmon.jpg",
+        "image_a_alt": "Pistachio-crusted salmon with pomegranate relish and braised leeks on a Blue Band plate, beside a glass of wine and a candle",
+        "image_a_pos": "50% 70%",
+        "image_b_asset": "gw-solstice-menu.jpg",
+        "image_b_alt": "A handwritten Winter Solstice tasting menu on black card, lit by a single candle",
+        "image_b_pos": "50% 55%"
+      }
+    },
+    "prizes": {
+      "type": "uikit-prizes",
+      "settings": {
+        "eyebrow": "One winner gets",
+        "heading": "What you could win",
+        "show_total": true,
+        "total_label": "Total value",
+        "anchor": "prizes"
+      },
+      "blocks": {
+        "box": {
+          "type": "product",
+          "settings": {
+            "product": "salmon-lovers-box-12-servings",
+            "eyebrow": "From Seatopia",
+            "contents_lead": "Twelve portions of",
+            "text": "<p>Sashimi-grade and blast-frozen at harvest. Every supplier is third-party tested for nutrition, mercury and microplastics. Perfect for crudo, searing, roasting and everything in between.</p>",
+            "image_pos": "50% 50%"
+          }
+        },
+        "coupe": {
+          "type": "partner",
+          "settings": {
+            "eyebrow": "From Jono Pandolfi",
+            "title": "Coupe 4-Piece Place Setting in Blue Band",
+            "text": "<p>Jono's most popular setting, the same dishes used at Girl &amp; The Goat in LA and Lilia in Brooklyn:</p>",
+            "items": "10.5\" Coupe Entrée Plate\n8.5\" Coupe Salad Plate\n8.5\" Coupe Alaska Bowl\n5.75\" Coupe Cereal Bowl",
+            "image_asset": "gw-solstice-coupe.jpg",
+            "image_alt": "Jono Pandolfi Coupe place setting in Blue Band: entrée plate, salad plate, Alaska bowl and cereal bowl, with onions and radishes",
+            "image_pos": "50% 70%",
+            "value": 211
+          }
+        }
+      },
+      "block_order": [
+        "box",
+        "coupe"
+      ]
+    },
+    "how": {
+      "type": "uikit-how-it-works",
+      "settings": {
+        "heading": "How to enter",
+        "style": "editorial",
+        "anchor": "how-to-enter",
+        "spacing": "default",
+        "note": "<p>The winner is chosen at random after entries close and contacted by DM from our official accounts only. We'll never ask for payment details.</p>"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Follow both brands",
+            "text": "Follow @seatopia and @jonopandolfi on Instagram."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Like and tag",
+            "text": "Like the giveaway post and tag a friend you'd set a place for."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Sign up on this page",
+            "text": "Submit your email and mobile number, and tick all four boxes so both brands can reach you."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "enter": {
+      "type": "uikit-giveaway-entry",
+      "settings": {
+        "anchor": "enter",
+        "giveaway_name": "Seatopia x Jono Pandolfi Winter Solstice giveaway",
+        "image_asset": "gw-solstice-table.jpg",
+        "image_pos": "30% 68%",
+        "image_pos_mobile": "50% 70%",
+        "eyebrow": "Enter the giveaway",
+        "heading": "Set your own solstice table.",
+        "text": "<p>One winner takes home Seatopia's 12 Servings: Salmon Lovers Box and a Jono Pandolfi Coupe 4-Piece Place Setting in Blue Band.</p>",
+        "closing_line": "",
+        "form_heading": "Enter the giveaway",
+        "email_label": "Email address",
+        "phone_label": "Mobile number",
+        "require_phone": true,
+        "consent_legend": "To enter, give both brands permission to contact you",
+        "require_all": true,
+        "brand_a": "Seatopia",
+        "brand_a_email_label": "Email me Seatopia recipes, news and offers.",
+        "brand_a_sms_label": "Text me from Seatopia.",
+        "brand_a_sms_terms": "<p>I agree to receive recurring automated marketing texts from Seatopia at the number above. Consent is not a condition of purchase. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to cancel, HELP for help. <a href=\"/policies/terms-of-service\">Terms</a> &amp; <a href=\"/policies/privacy-policy\">Privacy</a>.</p>",
+        "brand_b": "Jono Pandolfi",
+        "brand_b_email_label": "Email me Jono Pandolfi news, new collections and offers.",
+        "brand_b_sms_label": "Text me from Jono Pandolfi.",
+        "brand_b_sms_terms": "<p>I agree to receive recurring automated marketing texts from Jono Pandolfi at the number above. Consent is not a condition of purchase. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to cancel, HELP for help.</p>",
+        "button_label": "Enter to win",
+        "fine_print": "<p>No purchase necessary. Open to legal residents of the United States, 18+. One entry per person.</p>",
+        "success_eyebrow": "Entry received",
+        "success_heading": "You're in. Good luck.",
+        "success_text": "<p>Make sure you've also followed both accounts and tagged a friend on the Instagram post. Check your inbox for a welcome note from each brand.</p>",
+        "success_cta_label": "Explore Seatopia",
+        "success_cta_link": "shopify://collections/all",
+        "legal": "<p><strong>NO PURCHASE NECESSARY.</strong> Open to legal residents of the United States, 18 years or older. Void where prohibited. One entry per person. Odds of winning depend on the number of eligible entries. This promotion is in no way sponsored, endorsed, administered by or associated with Instagram. See the <a href=\"/policies/privacy-policy\">Seatopia Privacy Policy</a>.</p>",
+        "destination": "klaviyo",
+        "klaviyo_key": "UzEgpY",
+        "klaviyo_list": "Tbd7Mc",
+        "klaviyo_metric": "Giveaway Entry Submitted",
+        "klaviyo_source": "Winter Solstice giveaway page"
+      }
+    }
+  },
+  "order": [
+    "promo",
+    "hero",
+    "quote",
+    "ch1",
+    "ch2",
+    "ch3",
+    "ch4",
+    "prizes",
+    "how",
+    "enter"
+  ]
+}
