@@ -992,10 +992,41 @@
         "full_width": false,
         "rounded": false
       }
+    },
+    "box-contents": {
+      "type": "uikit-box-contents",
+      "settings": {
+        "source_product": "seatopia-regenerative-seafood-bundle",
+        "component_products": [
+          "bakkafrost-atlantic-salmon",
+          "mt-cook-alpine-salmon-7oz",
+          "caleta-bay-steelhead-sashimi-loin",
+          "caleta-bay-steelhead",
+          "esteros-lubimar-bream",
+          "esteros-lubimar-branzino-6oz-copy",
+          "australis-barramundi",
+          "tarakan-black-tiger-shrimp",
+          "atlantic-salmon-2x-6oz-portions",
+          "mt-cook-alpine-salmon-7oz-filet",
+          "steelhead-sashimi-loin-12oz",
+          "steelhead-2x-6oz-filets",
+          "bream-6oz-filets",
+          "branzino-bundle-2x-6oz-portions",
+          "barramundi-2-pack",
+          "black-tiger-shrimp-mangrove-regeneration"
+        ],
+        "heading": "What's in the box",
+        "show_total": true,
+        "show_per_portion": true,
+        "note": "Chef-curated selection. Exact varieties may shift slightly with the season and best available harvest.",
+        "anchor": "whats-in-the-box",
+        "spacing": "tight"
+      }
     }
   },
   "order": [
     "main-product",
+    "box-contents",
     "177160596145a347bb",
     "help-drawer",
     "video_with_text_overlay_jH8bXm",
