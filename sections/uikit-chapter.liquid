@@ -1,0 +1,99 @@
+{%- comment -%}
+  UI kit — chapter. An editorial split for storytelling pages (first used on the Seatopia x Jono Pandolfi
+  Winter Solstice giveaway, page.lp-solstice-giveaway): a numbered eyebrow, a serif heading and a short
+  paragraph beside two portrait photos. "Tone" paints the band dark (black sand) and "Media side" flips it.
+
+  Images: an image_picker (Shopify Files) wins; otherwise "Theme asset" names a file in assets/, the way
+  uikit-photo-band does for the Dersu photos. Copy makes no claim of its own; claims live in the template.
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+{%- liquid
+  assign s = section.settings
+  assign tone = s.tone | default: 'light'
+  assign pos_a = s.image_a_pos | default: '50% 50%'
+  assign pos_b = s.image_b_pos | default: '50% 50%'
+-%}
+<div class="uikit uikit-section uikit-chapter uikit-chapter--{{ tone }}{% if s.media_side == 'left' %} uikit-chapter--flip{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="uikit-container uikit-chapter__grid">
+    <div class="uikit-chapter__copy">
+      {%- if s.eyebrow != blank -%}<p class="uikit-overline uikit-chapter__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="uikit-h2 uikit-chapter__heading">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="uikit-body-m uikit-prose uikit-chapter__text">{{ s.text }}</div>{%- endif -%}
+      {%- if s.cta_label != blank -%}<div><a class="uikit-btn uikit-btn--primary" href="{{ s.cta_link | default: '#' }}">{{ s.cta_label }}</a></div>{%- endif -%}
+    </div>
+    <div class="uikit-chapter__media">
+      {%- for slot in 'a,b' | split: ',' -%}
+        {%- liquid
+          if slot == 'a'
+            assign img = s.image_a
+            assign asset = s.image_a_asset
+            assign alt = s.image_a_alt
+            assign pos = pos_a
+          else
+            assign img = s.image_b
+            assign asset = s.image_b_asset
+            assign alt = s.image_b_alt
+            assign pos = pos_b
+          endif
+        -%}
+        {%- if img != blank or asset != blank -%}
+          <figure class="uikit-chapter__fig" style="--ch-pos: {{ pos }};">
+            {%- if img != blank -%}
+              {{ img | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500,800,1200', sizes: '(min-width: 990px) 32vw, 50vw', alt: alt | default: img.alt }}
+            {%- else -%}
+              <img src="{{ asset | asset_url }}" alt="{{ alt | escape }}" loading="lazy" width="1200" height="1800">
+            {%- endif -%}
+          </figure>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+<style>
+  .uikit-chapter--dark { background: var(--uk-black-sand); --uk-heading: #f7efe6; --uk-text: #e9e1d6; --uk-muted: #c9c0b4; color: var(--uk-text); }
+  .uikit-chapter__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+  .uikit-chapter--flip .uikit-chapter__copy { order: 2; }
+  .uikit-chapter__copy { display: grid; gap: 18px; max-width: 480px; }
+  .uikit-chapter__eyebrow { color: var(--uk-gold); }
+  .uikit.uikit-chapter .uikit-chapter__heading { text-wrap: balance; }
+  .uikit-chapter__text { color: var(--uk-text); }
+  .uikit-chapter__text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .uikit-chapter__media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .uikit-chapter__fig { margin: 0; aspect-ratio: 3 / 4; border-radius: var(--uk-radius-media); overflow: hidden; background: var(--uk-gray-4); }
+  .uikit-chapter__fig img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--ch-pos, 50% 50%); }
+  .uikit-chapter__media:has(.uikit-chapter__fig:only-child) { grid-template-columns: 1fr; }
+  @media (max-width: 989px) {
+    .uikit-chapter__grid { grid-template-columns: 1fr; gap: 32px; }
+    .uikit-chapter--flip .uikit-chapter__copy { order: 0; }
+    .uikit-chapter__copy { max-width: none; }
+    .uikit-chapter__media { gap: 10px; }
+  }
+</style>
+{% schema %}
+{
+  "name": "UI kit — chapter",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "I. Before the light goes" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Set the table slowly." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "select", "id": "tone", "label": "Tone", "default": "light", "options": [ { "value": "light", "label": "Light" }, { "value": "dark", "label": "Dark" } ] },
+    { "type": "select", "id": "media_side", "label": "Media side", "default": "right", "options": [ { "value": "right", "label": "Photos right" }, { "value": "left", "label": "Photos left" } ] },
+    { "type": "header", "content": "Photo A" },
+    { "type": "image_picker", "id": "image_a", "label": "Image" },
+    { "type": "text", "id": "image_a_asset", "label": "Theme asset", "info": "Used when no image is picked, e.g. gw-solstice-host.jpg" },
+    { "type": "text", "id": "image_a_alt", "label": "Alt text" },
+    { "type": "text", "id": "image_a_pos", "label": "Focal point", "info": "CSS object-position, e.g. 50% 40%" },
+    { "type": "header", "content": "Photo B" },
+    { "type": "image_picker", "id": "image_b", "label": "Image" },
+    { "type": "text", "id": "image_b_asset", "label": "Theme asset" },
+    { "type": "text", "id": "image_b_alt", "label": "Alt text" },
+    { "type": "text", "id": "image_b_pos", "label": "Focal point" },
+    { "type": "text", "id": "anchor", "label": "Anchor id" }
+  ],
+  "presets": [ { "name": "UI kit — chapter" } ]
+}
+{% endschema %}

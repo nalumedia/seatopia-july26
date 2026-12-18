@@ -39,8 +39,9 @@
     assign bare = true
   endif
   assign pos_m = s.object_position_mobile | default: '50% 50%'
+  assign pos_d = s.object_position | default: '50% 50%'
 -%}
-<div class="uikit uikit-pband{% if has_blocks %} uikit-pband--chips{% endif %}{% if s.align == 'center' %} uikit-pband--center{% endif %}{% if bare %} uikit-pband--bare{% endif %}" style="--pband-min: {{ s.min_height }}px; --pband-wash: {{ s.wash | divided_by: 100.0 }}; --pband-pos-m: {{ pos_m }};"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+<div class="uikit uikit-pband{% if has_blocks %} uikit-pband--chips{% endif %}{% if s.align == 'center' %} uikit-pband--center{% endif %}{% if bare %} uikit-pband--bare{% endif %}" style="--pband-min: {{ s.min_height }}px; --pband-wash: {{ s.wash | divided_by: 100.0 }}; --pband-pos-m: {{ pos_m }}; --pband-pos: {{ pos_d }};"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
   <div class="uikit-pband__media">
     {%- if img == blank and s.image_asset != blank -%}
       {%- liquid
@@ -157,7 +158,7 @@
 <style>
   .uikit-pband { position: relative; display: flex; align-items: center; min-height: var(--pband-min, 560px); overflow: hidden; background: var(--uk-dark-blue); color: var(--uk-white); }
   .uikit-pband__media { position: absolute; inset: 0; }
-  .uikit-pband__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .uikit-pband__media img { width: 100%; height: 100%; object-fit: cover; display: block; object-position: var(--pband-pos, 50% 50%); }
   .uikit-pband__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28,36,39, var(--pband-wash, .55)) 0%, rgba(28,36,39, calc(var(--pband-wash, .55) * .6)) 45%, rgba(28,36,39, 0) 75%); }
   .uikit-pband__inner { position: relative; width: 100%; display: grid; gap: 32px; padding-block: 72px 40px; }
   .uikit-pband__copy { display: grid; gap: 20px; max-width: 560px; align-content: center; }
@@ -257,6 +258,12 @@
       "type": "text",
       "id": "image_alt",
       "label": "Image alt text"
+    },
+    {
+      "type": "text",
+      "id": "object_position",
+      "label": "Desktop focal point",
+      "info": "CSS object-position for the desktop crop, e.g. 50% 90%. Blank centres."
     },
     {
       "type": "text",

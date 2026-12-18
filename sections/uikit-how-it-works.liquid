@@ -26,12 +26,14 @@
           {%- if hiw_style == 'editorial' -%}
             <span class="uikit-steps__num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
           {%- endif -%}
+          {%- if block.settings.image != blank or block.settings.stat_value != blank -%}
           <span class="uikit-media uikit-steps__media" style="--uk-ratio: 4 / 3;">
             {%- if block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 373px, 100vw', widths: '400,600,900', alt: block.settings.image.alt }}
             {%- endif -%}
             {%- render 'uikit-stat', value: block.settings.stat_value, label: block.settings.stat_label, note: block.settings.stat_note -%}
           </span>
+          {%- endif -%}
           {%- if hiw_style != 'editorial' -%}
             <span class="uikit-overline">{{ forloop.index | prepend: '0' }}</span>
           {%- endif -%}
@@ -40,6 +42,9 @@
         </li>
       {%- endfor -%}
     </ol>
+    {%- if section.settings.note != blank -%}
+      <div class="uikit-body-s uikit-muted uikit-prose uikit-steps__note">{{ section.settings.note }}</div>
+    {%- endif -%}
   </div>
 </div>
 
@@ -49,6 +54,7 @@
   .uikit-steps__item { display: flex; flex-direction: column; gap: 10px; }
   .uikit-steps__media { aspect-ratio: 4 / 3; margin-bottom: 8px; }
   .uikit-steps__name { color: var(--uk-heading); }
+  .uikit-steps__note { margin-top: 36px; max-width: 70ch; }
   @media (max-width: 989px) { .uikit-steps { grid-template-columns: 1fr; gap: 40px; } }
   /* heading row with CTA */
   .uikit-steps__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
@@ -90,6 +96,7 @@
     { "type": "text", "id": "cta_label", "label": "Button label" },
     { "type": "url", "id": "cta_link", "label": "Button link" },
     { "type": "text", "id": "anchor", "label": "Anchor id", "info": "Lets links jump to this section, e.g. how-it-works." },
+    { "type": "richtext", "id": "note", "label": "Note under the steps" },
     {
       "type": "select", "id": "spacing", "label": "Vertical spacing", "default": "default",
       "options": [ { "value": "default", "label": "Default" }, { "value": "tight", "label": "Tight (half)" } ]
