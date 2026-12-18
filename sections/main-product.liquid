@@ -326,7 +326,7 @@ ul.metafield-single_line_text_field-array {
 
             {%- when 'species_brief' -%}
               <div class="product__text rte {{ block.settings.text_size }}" {{ block.shopify_attributes }}>
-                {%- render 'uikit-species-brief', product: product, lead: block.settings.lead, descriptor: block.settings.descriptor, standards: block.settings.standards, show_source: block.settings.show_source -%}
+                {%- render 'uikit-species-brief', product: product, lead: block.settings.lead, descriptor: block.settings.descriptor, standards: block.settings.standards, show_source: block.settings.show_source, compact: block.settings.compact -%}
               </div>
 
             {%- when 'box_contents' -%}
@@ -2400,6 +2400,7 @@ ul.metafield-single_line_text_field-array {
         { "type": "text", "id": "descriptor", "label": "Portion descriptor", "info": "Between the size and the word portion, e.g. skin-on, sashimi-grade" },
         { "type": "richtext", "id": "standards", "label": "Standards paragraph", "default": "<p>Low mercury, tested to a tenth of the FDA action level. Zero microplastics detected in third-party testing, down to 1 micron. Third-party Certificates of Analysis from Edacious and EMSL, against the <a href=\"/pages/why-clean-seafood-matters\">Seatopia Standard™</a> for purity and nutrient density.</p>" },
         { "type": "checkbox", "id": "show_source", "label": "Show the Sourced from line", "default": true },
+        { "type": "checkbox", "id": "compact", "label": "Compact (lead + figures in one paragraph; standards and sourcing behind a disclosure)", "default": true },
         { "type": "select", "id": "text_size", "label": "t:sections.global.settings.text_size.label", "default": "text-base", "options": [ { "value": "text-sm", "label": "t:sections.global.settings.text_size.options__1.label" }, { "value": "text-base", "label": "t:sections.global.settings.text_size.options__2.label" }, { "value": "text-base lg:text-lg", "label": "t:sections.global.settings.text_size.options__3.label" } ] }
       ]
     },

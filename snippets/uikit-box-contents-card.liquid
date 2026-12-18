@@ -123,12 +123,23 @@
       endif
       echo '</div>'
 
+      assign stat_html = ''
       if box_mg > 0 and show_total
-        echo '<p class="uikit-bcon__stat"><b>'
-        echo box_mg | times: 100 | money_without_currency | remove: '.00'
-        echo ' mg</b> <span>EPA+DHA across '
-        echo box_label | escape
-        echo ', as tested. Values vary by sample and season.</span></p>'
+        if compact
+          capture stat_html
+            echo '<p class="uikit-bcon__stat uikit-bcon__stat--compact"><b>'
+            echo box_mg | times: 100 | money_without_currency | remove: '.00'
+            echo ' mg</b> <span>EPA+DHA in '
+            echo box_label | escape
+            echo '</span></p>'
+          endcapture
+        else
+          echo '<p class="uikit-bcon__stat"><b>'
+          echo box_mg | times: 100 | money_without_currency | remove: '.00'
+          echo ' mg</b> <span>EPA+DHA across '
+          echo box_label | escape
+          echo ', as tested. Values vary by sample and season.</span></p>'
+        endif
       endif
 
       echo '<ul class="uikit-bcon__items" role="list">'
@@ -210,6 +221,12 @@
       endfor
       echo '</ul>'
 
+      if compact
+        echo '<div class="uikit-bcon__foot">'
+        echo stat_html
+        assign stat_html = ''
+      endif
+
       if own
         assign seen = ''
         for c in comps
@@ -244,7 +261,15 @@
         endfor
       endif
 
-      echo '<p class="uikit-bcon__note">EPA+DHA per serving, as tested. Values vary by sample and season.</p>'
+      if compact
+        echo '</div>'
+        echo '<p class="uikit-bcon__note">As tested; values vary by sample and season. Farms can change with the season; this is what is packing now.</p>'
+      else
+        echo '<p class="uikit-bcon__note">EPA+DHA per serving, as tested. Values vary by sample and season.</p>'
+      endif
+      if compact
+        assign note_single = blank
+      endif
       if own
         if note_single != blank
           echo '<p class="uikit-body-s uikit-muted uikit-bcon__fine">'
@@ -269,7 +294,7 @@
 <style>
   .uikit-bcon { padding-top: 0; }
   .uikit-bcon--tight { padding-bottom: 24px; }
-  .uikit-bcon--inline { padding: 0; margin: 0 0 var(--sp-6, 24px); background: none; }
+  .uikit-bcon--inline { padding: 0; margin: 0 0 var(--sp-4, 16px); background: none; }
   .uikit-bcon__card { display: block; background: #fff; border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card, 20px); padding: 28px 32px 24px; }
   .uikit-bcon__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
   .uikit-bcon__head .uikit-overline { margin: 0; }
@@ -288,17 +313,23 @@
   .uikit-bcon__farm a { margin-left: 8px; color: var(--uk-deep-blue); text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
   .uikit-bcon__note { margin: 14px 0 0; font-family: var(--uk-font-body); font-size: 12px; color: var(--uk-muted); }
   .uikit-bcon__fine { margin: 6px 0 0; }
-  /* compact: inside the product buy column */
-  .uikit-bcon__card--compact { padding: 18px 20px 16px; border-radius: 16px; }
-  .uikit-bcon__card--compact .uikit-bcon__head { margin-bottom: 10px; }
-  .uikit-bcon__card--compact .uikit-bcon__stat { margin-bottom: 12px; font-size: 13px; }
-  .uikit-bcon__card--compact .uikit-bcon__stat b { font-size: 22px; }
-  .uikit-bcon__card--compact .uikit-bcon__items { grid-template-columns: 1fr; gap: 8px; }
-  .uikit-bcon__card--compact .uikit-bcon__item { grid-template-columns: 48px minmax(0, 1fr); padding: 8px 10px; }
-  .uikit-bcon__card--compact .uikit-bcon__item img, .uikit-bcon__card--compact .uikit-bcon__thumb-empty { width: 48px; height: 48px; border-radius: 8px; }
-  .uikit-bcon__card--compact .uikit-bcon__farm { margin-top: 10px; font-size: 13px; }
-  .uikit-bcon__card--compact .uikit-bcon__note { margin-top: 10px; font-size: 11px; }
-  .uikit-bcon__card--compact .uikit-bcon__fine { font-size: 12px; }
+  /* compact: inside the product buy column, kept to a few lines so the buy button stays near the fold */
+  .uikit-bcon__card--compact { padding: 12px 14px 10px; border-radius: 12px; }
+  .uikit-bcon__card--compact .uikit-bcon__head { margin-bottom: 8px; }
+  .uikit-bcon__card--compact .uikit-bcon__head .uikit-overline { font-size: 11px; }
+  .uikit-bcon__card--compact .uikit-bcon__pp { font-size: 13px; }
+  .uikit-bcon__card--compact .uikit-bcon__items { grid-template-columns: 1fr; gap: 6px; }
+  .uikit-bcon__card--compact .uikit-bcon__item { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; padding: 6px 8px; border-radius: 10px; }
+  .uikit-bcon__card--compact .uikit-bcon__item img, .uikit-bcon__card--compact .uikit-bcon__thumb-empty { width: 40px; height: 40px; border-radius: 8px; }
+  .uikit-bcon__card--compact .uikit-bcon__item-body { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 0; }
+  .uikit-bcon__card--compact .uikit-bcon__item-body b { font-size: 13px; }
+  .uikit-bcon__card--compact .uikit-bcon__item-body small, .uikit-bcon__card--compact .uikit-bcon__item-body em { font-size: 12px; }
+  .uikit-bcon__card--compact .uikit-bcon__stat--compact { display: inline; margin: 0 10px 0 0; font-size: 13px; }
+  .uikit-bcon__card--compact .uikit-bcon__stat--compact b { font-size: 16px; font-family: var(--uk-font-body); font-weight: 700; margin-right: 3px; }
+  .uikit-bcon__card--compact .uikit-bcon__farm { display: inline; margin: 0; font-size: 13px; }
+  .uikit-bcon__card--compact .uikit-bcon__farm a { margin-left: 6px; font-size: 12px; }
+  .uikit-bcon__card--compact .uikit-bcon__foot { margin-top: 8px; line-height: 1.4; }
+  .uikit-bcon__card--compact .uikit-bcon__note { margin-top: 4px; font-size: 11px; line-height: 1.35; }
   @media (max-width: 989px) { .uikit-bcon__items { grid-template-columns: repeat(2, minmax(0, 1fr)); } .uikit-bcon__card:not(.uikit-bcon__card--compact) { padding: 22px 20px 20px; } }
   @media (max-width: 479px) { .uikit-bcon__items { grid-template-columns: 1fr; } .uikit-bcon__head { flex-direction: column; gap: 4px; } }
 </style>

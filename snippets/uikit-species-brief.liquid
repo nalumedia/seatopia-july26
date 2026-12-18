@@ -17,7 +17,9 @@
   shared box-contents element. Falls back to product.description when no variant carries components or
   no lab row exists for the component, so nothing stale is ever shown.
 
-  Params: product, lead, descriptor, standards, show_source.
+  Params: product, lead, descriptor, standards, show_source, compact.
+  compact: lead and figures in one short paragraph, standards + sourcing folded into a <details> line, so the
+  buy button stays near the fold.
 {%- endcomment -%}
 {%- liquid
   assign nb = shop.metafields.custom.nutrition_by_sku.value
@@ -89,13 +91,22 @@
       endunless
       echo '>'
 
-      echo '<p><strong>'
-      echo lead
-      echo '</strong></p>'
+      if compact
+        echo '<p class="uikit-brief__lead"><strong>'
+        echo lead
+        echo '</strong> '
+      else
+        echo '<p><strong>'
+        echo lead
+        echo '</strong></p>'
+      endif
 
       if ps != blank and ps.epaDhaMg
         assign total = ps.epaDhaMg | round | times: 100 | money_without_currency | remove: '.00'
-        echo '<p>Our '
+        unless compact
+          echo '<p>'
+        endunless
+        echo 'Our '
         echo product.title | escape
         echo ' tested at '
         if ps.epaMg and ps.dhaMg
@@ -148,6 +159,12 @@
           endif
         endif
         echo '. Values vary by sample and season.</p>'
+      elsif compact
+        echo '</p>'
+      endif
+
+      if compact
+        echo '<details class="uikit-brief__more"><summary>Lab standards and sourcing</summary><div class="uikit-brief__more-body">'
       endif
 
       if standards != blank
@@ -172,12 +189,29 @@
         echo '. Farms named, panels published.</p>'
       endif
 
+      if compact
+        echo '</div></details>'
+      endif
+
       echo '</div>'
     endfor
   endcapture
 -%}
 {%- if panel_count > 0 -%}
-<box-contents class="uikit-brief" data-product-id="{{ product.id }}">{{ panels }}</box-contents>
+<box-contents class="uikit-brief{% if compact %} uikit-brief--compact{% endif %}" data-product-id="{{ product.id }}">{{ panels }}</box-contents>
+{%- if compact -%}
+<style>
+  .uikit-brief--compact .uikit-brief__lead { margin: 0; font-size: 15px; line-height: 1.5; }
+  .uikit-brief__more { margin: 6px 0 0; font-size: 14px; line-height: 1.5; }
+  .uikit-brief__more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #27485b; }
+  .uikit-brief__more summary::-webkit-details-marker { display: none; }
+  .uikit-brief__more summary::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+  .uikit-brief__more[open] summary::after { transform: rotate(-135deg) translateY(2px); }
+  .uikit-brief__more-body { padding-top: 8px; }
+  .uikit-brief__more-body p { margin: 0 0 8px; font-size: 14px; }
+  .uikit-brief__more-body p:last-child { margin-bottom: 0; }
+</style>
+{%- endif -%}
 {%- render 'uikit-box-contents-js' -%}
 {%- else -%}
 {{ product.description }}
