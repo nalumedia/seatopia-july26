@@ -26,7 +26,7 @@ rounded here; display rounding is the template's job. Claims guide §8.8 governs
 import csv, json, re, sys, os, subprocess, datetime
 from pathlib import Path
 
-CTX = Path(os.path.expanduser('~/dev/seatopia-context'))
+CTX = Path(os.path.expanduser(os.environ.get('SEATOPIA_CONTEXT', '~/dev/seatopia-context')))
 NUT = CTX / 'data/nutrition'
 OUT = Path(__file__).with_name('nutrition_by_sku.json')
 
@@ -45,6 +45,39 @@ products = {}
 with open(NUT / 'products/nutrition_products.csv', newline='', encoding='utf-8') as f:
     for r in csv.DictReader(f):
         products[r['SKU'].strip()] = r
+
+# Component SKUs whose lab-slug link is not yet on the context repo's main branch
+# (scripts/nutrition/pending_components.json). Each entry names the Edacious slug, serving size and
+# servings per package; the per-serving figures are derived from the slug's per-100 g summary row
+# exactly as build_summary.py does. "remap" points front-end SKUs at a different component than the
+# catalog CSV says (e.g. the King Salmon packs now ship Creative Salmon). Delete an entry once its
+# context PR merges and the catalog carries it.
+PENDING = Path(__file__).with_name('pending_components.json')
+pending = json.loads(PENDING.read_text()) if PENDING.exists() else {}
+remap = pending.pop('remap', {})
+OZ_G = 28.3495
+for sku, pc in pending.items():
+    if sku.startswith('_'):
+        continue
+    # slug-only rows share an empty SKU, so read the CSV again rather than the SKU-keyed dict
+    with open(NUT / 'summary/product_nutrition_summary.csv', newline='', encoding='utf-8') as f:
+        row = next((r for r in csv.DictReader(f) if (r.get('product_slug') or '').strip() == pc['slug']), None)
+    if not row:
+        print(f'  pending {sku}: no summary row for slug {pc["slug"]}', file=sys.stderr); continue
+    g = pc['serving_oz'] * OZ_G
+    def per(col, scale):  # per-100g -> per serving
+        v = num(row.get(col)); return None if v is None else v * g / 100 * scale
+    syn = dict(row)
+    syn.update({'sku': sku, 'product': pc['name'], 'serving_oz': str(pc['serving_oz']), 'serving_g': f'{g:.1f}',
+                'epa_mg_per_serving': f'{round(per("epa_per100g", 1000))}',
+                'dha_mg_per_serving': f'{round(per("dha_per100g", 1000))}',
+                'epa_dha_mg_per_serving': f'{round(per("epa_dha_per100g_g", 1000))}',
+                'protein_g_per_serving': f'{per("protein_per100g", 1):.1f}' if per('protein_per100g', 1) is not None else '',
+                'vitamin_d_mcg_per_serving': f'{per("vitamin_d_per100g", 1):.1f}' if per('vitamin_d_per100g', 1) is not None else '',
+                'selenium_mcg_per_serving': f'{per("selenium_per100g", 1):.1f}' if per('selenium_per100g', 1) is not None else ''})
+    summary[sku] = syn
+    products[sku] = {'SKU': sku, 'Servings per package': str(pc.get('servings_per_package', 1))}
+    print(f'  pending component {sku} <- {pc["slug"]} ({pc.get("source", "")})')
 
 def component_record(sku):
     s = summary.get(sku)
@@ -86,6 +119,8 @@ with open(NUT / 'products/catalog_what_we_sell.csv', newline='', encoding='utf-8
         sku = r['SKU'].strip(); comp = (r.get('Component SKU') or '').strip(); name = (r.get('Front-end Product Name') or '').strip()
         if not sku or sku in by_sku:
             continue
+        if sku in remap:
+            comp = remap[sku]
         if ';' in comp or comp in ('', 'N/A'):
             skipped.append((sku, name, 'multi-component or none')); continue
         rec = component_record(comp)
@@ -141,7 +176,7 @@ for sku, rec in by_sku.items():
     # per-serving analytes for surfaces that show the panel in brief (uikit-analytes); boxes have none
     ps = rec.get('perServing')
     if ps and ps.get('epaDhaMg') is not None:
-        slim[sku]['perServing'] = {k: ps.get(k) for k in ('epaDhaMg', 'proteinG', 'vitaminDMcg', 'seleniumMcg', 'mercuryPpm')}
+        slim[sku]['perServing'] = {k: ps.get(k) for k in ('epaMg', 'dhaMg', 'epaDhaMg', 'proteinG', 'vitaminDMcg', 'seleniumMcg', 'mercuryPpm')}
         slim[sku]['n'] = rec.get('n')
 SLIM = OUT.with_name('shop_metafields.json')
 SLIM.write_text(json.dumps({'nutrition_by_sku': slim, 'omega_by_sku': omega}, ensure_ascii=False) + '\n', encoding='utf-8')

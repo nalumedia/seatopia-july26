@@ -171,7 +171,10 @@ ul.metafield-single_line_text_field-array {
               echo icon_list_render
             endif
           -%}
-{% if product.metafields.custom.about_the_farm != blank %}    
+{%- capture farm_notes_html -%}{%- render 'uikit-farm-notes', product: product -%}{%- endcapture -%}
+{%- if farm_notes_html contains 'uikit-farmnotes' -%}
+{{ farm_notes_html }}
+{%- elsif product.metafields.custom.about_the_farm != blank -%}
 <div class="cstm-jtpl-main-items-list">
   <div class="cstm-pdp-chef-conrainer product__highlights with-heading flex flex-col gap-5 relative">
         <p class="product__text rte ">
@@ -320,6 +323,17 @@ ul.metafield-single_line_text_field-array {
               <div class="product__text rte {{ block.settings.text_size }}" {{ block.shopify_attributes }}>
                 {{- product.description -}}
               </div>
+
+            {%- when 'species_brief' -%}
+              <div class="product__text rte {{ block.settings.text_size }}" {{ block.shopify_attributes }}>
+                {%- render 'uikit-species-brief', product: product, lead: block.settings.lead, descriptor: block.settings.descriptor, standards: block.settings.standards, show_source: block.settings.show_source -%}
+              </div>
+
+            {%- when 'box_contents' -%}
+              {%- capture bcon_card -%}{%- render 'uikit-box-contents-card', product: product, component_products: block.settings.component_products, heading: block.settings.heading, show_total: block.settings.show_total, show_per_portion: block.settings.show_per_portion, note_single: block.settings.note_single, compact: true -%}{%- endcapture -%}
+              {%- if bcon_card contains 'uikit-bcon__card' -%}
+                <div class="uikit uikit-bcon uikit-bcon--inline" {{ block.shopify_attributes }}>{{ bcon_card }}</div>
+              {%- endif -%}
 
             {%- when 'title' -%}
               {%- liquid
@@ -1142,6 +1156,10 @@ ul.metafield-single_line_text_field-array {
         {%- endfor -%}
 
 
+{%- capture farm_notes_mb -%}{%- render 'uikit-farm-notes', product: product, mobile: true -%}{%- endcapture -%}
+{%- if farm_notes_mb contains 'uikit-farmnotes' -%}
+{{ farm_notes_mb }}
+{%- else -%}
 <div class="cstm-pdp-chef-mb cstm-jtpl-main-items-list">
   <div class="cstm-pdp-chef-conrainer product__highlights with-heading flex flex-col gap-5 relative">
     <p class="product__text rte">Chef Notes</p>
@@ -1193,6 +1211,7 @@ ul.metafield-single_line_text_field-array {
 
   </div>
 </div>
+{%- endif -%}
 
 
 
@@ -2369,6 +2388,32 @@ ul.metafield-single_line_text_field-array {
           "default": "text-base",
           "label": "t:sections.global.settings.text_size.label"
         }
+      ]
+    },
+    {
+      "type": "species_brief",
+      "name": "Species brief (data-driven description)",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Replaces the description with four data-driven paragraphs: lead, the lab figures for the component SKU packed today (shop nutrition_by_sku, by the variant's box_components), the standards paragraph, and the farm from the Farm metaobject. Falls back to the product description when the product has no box components." },
+        { "type": "text", "id": "lead", "label": "Lead sentence", "default": "Third-party lab tested for nutrition, mercury and microplastics." },
+        { "type": "text", "id": "descriptor", "label": "Portion descriptor", "info": "Between the size and the word portion, e.g. skin-on, sashimi-grade" },
+        { "type": "richtext", "id": "standards", "label": "Standards paragraph", "default": "<p>Low mercury, tested to a tenth of the FDA action level. Zero microplastics detected in third-party testing, down to 1 micron. Third-party Certificates of Analysis from Edacious and EMSL, against the <a href=\"/pages/why-clean-seafood-matters\">Seatopia Standard™</a> for purity and nutrient density.</p>" },
+        { "type": "checkbox", "id": "show_source", "label": "Show the Sourced from line", "default": true },
+        { "type": "select", "id": "text_size", "label": "t:sections.global.settings.text_size.label", "default": "text-base", "options": [ { "value": "text-sm", "label": "t:sections.global.settings.text_size.options__1.label" }, { "value": "text-base", "label": "t:sections.global.settings.text_size.options__2.label" }, { "value": "text-base lg:text-lg", "label": "t:sections.global.settings.text_size.options__3.label" } ] }
+      ]
+    },
+    {
+      "type": "box_contents",
+      "name": "What's in the box (buy column)",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Compact card of what is packed in the selected pack, from the variant's custom.box_components (ColdTrack kits), with the farm named and linked. Renders nothing when the product has no components." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "What's in the box" },
+        { "type": "product_list", "id": "component_products", "label": "Component products (thumbnails)", "limit": 24 },
+        { "type": "checkbox", "id": "show_total", "label": "Show total EPA+DHA", "default": true },
+        { "type": "checkbox", "id": "show_per_portion", "label": "Show price per portion", "default": true },
+        { "type": "text", "id": "note_single", "label": "Note", "default": "Farms can change with the season. This list shows what is packing now." }
       ]
     },
         {

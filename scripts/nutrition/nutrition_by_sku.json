@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-01",
- "contextCommit": "651ca01",
+ "generated": "2026-12-18",
+ "contextCommit": "e02312a",
  "basis": "Per-serving means from Edacious samples (product_nutrition_summary.csv); values vary by sample and season.",
  "nutrition_by_sku": {
   "SF-OKS-KGS-SHP-001": {
@@ -485,6 +485,28 @@
    "servings": 1.0,
    "perUnit": {
     "epaDhaMg": 1005.0
+   }
+  },
+  "SF-CSO-KGS-SHP-001": {
+   "name": "Creative Salmon, King Salmon (8oz)",
+   "slug": "creative-king-salmon",
+   "servingOz": 8.0,
+   "servingsPerPackage": 1.0,
+   "perServing": {
+    "epaMg": 1321.0,
+    "dhaMg": 1654.0,
+    "epaDhaMg": 2975.0,
+    "proteinG": 43.0,
+    "vitaminDMcg": 5.8,
+    "seleniumMcg": 65.4,
+    "mercuryPpm": "<LOQ"
+   },
+   "n": 3,
+   "source": "Edacious",
+   "component": "SF-CSO-KGS-SHP-001",
+   "servings": 1.0,
+   "perUnit": {
+    "epaDhaMg": 2975.0
    }
   },
   "SF-SEA-ATS-SHP-001": {
@@ -1232,97 +1254,97 @@
    "frontName": "Hot Smoked Trout - 8-Pack"
   },
   "SF-SEA-KGS-SHP-001": {
-   "name": "Ora King, King Salmon (8.5oz)",
-   "slug": "ora-king-salmon",
-   "servingOz": 8.5,
+   "name": "Creative Salmon, King Salmon (8oz)",
+   "slug": "creative-king-salmon",
+   "servingOz": 8.0,
    "servingsPerPackage": 1.0,
    "perServing": {
-    "epaMg": 1371.0,
-    "dhaMg": 2655.0,
-    "epaDhaMg": 4026.0,
-    "proteinG": 46.8,
-    "vitaminDMcg": 42.4,
-    "seleniumMcg": 61.0,
-    "mercuryPpm": 0.0173
+    "epaMg": 1321.0,
+    "dhaMg": 1654.0,
+    "epaDhaMg": 2975.0,
+    "proteinG": 43.0,
+    "vitaminDMcg": 5.8,
+    "seleniumMcg": 65.4,
+    "mercuryPpm": "<LOQ"
    },
-   "n": 5,
+   "n": 3,
    "source": "Edacious",
-   "component": "SF-OKS-KGS-SHP-001",
+   "component": "SF-CSO-KGS-SHP-001",
    "servings": 2.0,
    "perUnit": {
-    "epaDhaMg": 8052.0
+    "epaDhaMg": 5950.0
    },
    "packs": 2,
    "frontName": "King Salmon - 2-Pack"
   },
   "SF-SEA-KGS-SHP-002": {
-   "name": "Ora King, King Salmon (8.5oz)",
-   "slug": "ora-king-salmon",
-   "servingOz": 8.5,
+   "name": "Creative Salmon, King Salmon (8oz)",
+   "slug": "creative-king-salmon",
+   "servingOz": 8.0,
    "servingsPerPackage": 1.0,
    "perServing": {
-    "epaMg": 1371.0,
-    "dhaMg": 2655.0,
-    "epaDhaMg": 4026.0,
-    "proteinG": 46.8,
-    "vitaminDMcg": 42.4,
-    "seleniumMcg": 61.0,
-    "mercuryPpm": 0.0173
+    "epaMg": 1321.0,
+    "dhaMg": 1654.0,
+    "epaDhaMg": 2975.0,
+    "proteinG": 43.0,
+    "vitaminDMcg": 5.8,
+    "seleniumMcg": 65.4,
+    "mercuryPpm": "<LOQ"
    },
-   "n": 5,
+   "n": 3,
    "source": "Edacious",
-   "component": "SF-OKS-KGS-SHP-001",
+   "component": "SF-CSO-KGS-SHP-001",
    "servings": 4.0,
    "perUnit": {
-    "epaDhaMg": 16104.0
+    "epaDhaMg": 11900.0
    },
    "packs": 4,
    "frontName": "King Salmon - 4-Pack"
   },
   "SF-SEA-KGS-SHP-003": {
-   "name": "Ora King, King Salmon (8.5oz)",
-   "slug": "ora-king-salmon",
-   "servingOz": 8.5,
+   "name": "Creative Salmon, King Salmon (8oz)",
+   "slug": "creative-king-salmon",
+   "servingOz": 8.0,
    "servingsPerPackage": 1.0,
    "perServing": {
-    "epaMg": 1371.0,
-    "dhaMg": 2655.0,
-    "epaDhaMg": 4026.0,
-    "proteinG": 46.8,
-    "vitaminDMcg": 42.4,
-    "seleniumMcg": 61.0,
-    "mercuryPpm": 0.0173
+    "epaMg": 1321.0,
+    "dhaMg": 1654.0,
+    "epaDhaMg": 2975.0,
+    "proteinG": 43.0,
+    "vitaminDMcg": 5.8,
+    "seleniumMcg": 65.4,
+    "mercuryPpm": "<LOQ"
    },
-   "n": 5,
+   "n": 3,
    "source": "Edacious",
-   "component": "SF-OKS-KGS-SHP-001",
+   "component": "SF-CSO-KGS-SHP-001",
    "servings": 8.0,
    "perUnit": {
-    "epaDhaMg": 32208.0
+    "epaDhaMg": 23800.0
    },
    "packs": 8,
    "frontName": "King Salmon - 8-Pack"
   },
   "SF-SEA-KGS-SHP-004": {
-   "name": "Ora King, King Salmon (8.5oz)",
-   "slug": "ora-king-salmon",
-   "servingOz": 8.5,
+   "name": "Creative Salmon, King Salmon (8oz)",
+   "slug": "creative-king-salmon",
+   "servingOz": 8.0,
    "servingsPerPackage": 1.0,
    "perServing": {
-    "epaMg": 1371.0,
-    "dhaMg": 2655.0,
-    "epaDhaMg": 4026.0,
-    "proteinG": 46.8,
-    "vitaminDMcg": 42.4,
-    "seleniumMcg": 61.0,
-    "mercuryPpm": 0.0173
+    "epaMg": 1321.0,
+    "dhaMg": 1654.0,
+    "epaDhaMg": 2975.0,
+    "proteinG": 43.0,
+    "vitaminDMcg": 5.8,
+    "seleniumMcg": 65.4,
+    "mercuryPpm": "<LOQ"
    },
-   "n": 5,
+   "n": 3,
    "source": "Edacious",
-   "component": "SF-OKS-KGS-SHP-001",
+   "component": "SF-CSO-KGS-SHP-001",
    "servings": 12.0,
    "perUnit": {
-    "epaDhaMg": 48312.0
+    "epaDhaMg": 35700.0
    },
    "packs": 12,
    "frontName": "King Salmon - 12-Pack"
@@ -2670,6 +2692,11 @@
    "name": "Smoke in Chimneys, Smoked Trout Fillet (5.5oz)",
    "servingOz": 5.5,
    "epaDhaMg": 1005.0
+  },
+  "SF-CSO-KGS-SHP-001": {
+   "name": "Creative Salmon, King Salmon (8oz)",
+   "servingOz": 8.0,
+   "epaDhaMg": 2975.0
   }
  }
 }

@@ -1,0 +1,42 @@
+{%- comment -%}
+  Resolves a ColdTrack supplier code (second SKU segment, e.g. CSO) to the farm that packs it.
+  Source 1: the Farm metaobject (shop.metaobjects.farm, handle = code lowercased), edited in
+  Content > Metaobjects > Farm. Source 2 (fallback): shop.metafields.custom.farm_by_supplier JSON.
+
+  Usage: {% render 'uikit-farm-lookup', code: 'CSO', fallback_name: 'Creative Salmon' %} then read
+  the pipe-separated result: name|url|region|farm_notes|chef_notes|feed_notes are NOT returned (a
+  render cannot return variables). Instead this snippet ECHOES a small JSON-free string:
+    name ^ url ^ region
+  Callers split on '^'. Notes are read directly from the metaobject by the caller when needed.
+{%- endcomment -%}
+{%- liquid
+  assign fm_name = ''
+  assign fm_url = ''
+  assign fm_region = ''
+  assign handle_key = code | downcase
+  assign fm = shop.metaobjects.farm[handle_key]
+  if fm != blank and fm.name.value != blank
+    assign fm_name = fm.name.value
+    if fm.page.value != blank
+      assign fm_url = fm.page.value.url
+    endif
+    if fm.region.value != blank
+      assign fm_region = fm.region.value
+    endif
+  else
+    assign farms = shop.metafields.custom.farm_by_supplier.value
+    if farms and farms[code]
+      assign fj = farms[code]
+      if fj.name != blank
+        assign fm_name = fj.name
+      endif
+      if fj.handle != blank
+        assign fm_url = '/pages/' | append: fj.handle
+      endif
+    endif
+  endif
+  if fm_name == blank and fallback_name != blank
+    assign fm_name = fallback_name
+  endif
+  echo fm_name | append: '^' | append: fm_url | append: '^' | append: fm_region
+-%}

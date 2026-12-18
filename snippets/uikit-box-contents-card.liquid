@@ -1,0 +1,306 @@
+{%- comment -%}
+  UI kit — "What's in the box" card for a product. Rendered by sections/uikit-box-contents.liquid
+  (full-width, curated boxes) and by the main-product `box_contents` block (compact, in the buy column).
+
+  Params: product, source_product (fallback: Curated Boxes), component_products (thumbnails), heading,
+  show_total, show_per_portion, note (curated boxes), note_single (single-species packs), compact.
+
+  Two sources, in this order:
+  1. The product's own variants: custom.box_components ([{sku, name, quantity}]) set on each sellable variant
+     from the ColdTrack kit definitions (scripts/kits/build_box_components.py). This is how a single-species
+     page (King Salmon, Atlantic Salmon, Steelhead...) shows which farm's fish is packing today, so a farm
+     change is a data refresh, not a copy edit. The farm is named and linked through snippets/uikit-farm-lookup
+     (Farm metaobject by supplier code, then shop custom.farm_by_supplier).
+  2. The Curated Boxes product (handle seatopia-regenerative-seafood-bundle): its variants carry the same
+     metafield and share SKUs with the standalone box products.
+
+  Per-serving EPA+DHA comes from shop custom.omega_by_sku; the box total is the sum of component figures for
+  own kits (never the catalog-based nutrition_by_sku, which can lag a farm swap), and nutrition_by_sku[box SKU]
+  for curated boxes. Outputs nothing when no variant has components.
+
+  Claims guide §4.E / §8.8: every figure is a published test result in the three-part format, in one visual
+  unit: the product is named, the number carries its unit and basis ("across this 4-pack", "per 8 oz"), and
+  the variance note sits beside it at the same weight. §8.8 row 1: the total is stated against the product's
+  catalogue name, not the farm. Figures are read as supplied.
+{%- endcomment -%}
+
+{%- liquid
+  assign src = source_product
+  if src == blank
+    assign src = all_products['seatopia-regenerative-seafood-bundle']
+  endif
+  assign ob = shop.metafields.custom.omega_by_sku.value
+  assign nb = shop.metafields.custom.nutrition_by_sku.value
+  assign current_variant = product.selected_or_first_available_variant
+  if heading == blank
+    assign heading = "What's in the box"
+  endif
+
+  assign matched = 0
+  capture panels
+    for v in product.variants
+      if v.sku == blank
+        continue
+      endif
+      assign own = false
+      assign comps = v.metafields.custom.box_components.value
+      if comps != blank and comps.size > 0
+        assign own = true
+      else
+        assign comps = blank
+        for sv in src.variants
+          if sv.sku == v.sku
+            assign comps = sv.metafields.custom.box_components.value
+            break
+          endif
+        endfor
+      endif
+      if comps == blank or comps.size == 0
+        continue
+      endif
+      assign matched = matched | plus: 1
+
+      comment
+        Portions for the per-portion price: the first number in the variant title ("4-Pack") or product
+        title ("12 Servings: ..."), which is how the box is sold.
+      endcomment
+      assign portions = 0
+      assign title_words = v.title | append: ' ' | append: product.title | split: ' '
+      for w in title_words
+        assign n = w | plus: 0
+        if n > 0
+          assign portions = n
+          break
+        endif
+      endfor
+
+      assign box_mg = 0
+      if own
+        assign sum_ok = true
+        for c in comps
+          if ob and ob[c.sku] and ob[c.sku].epaDhaMg
+            assign part = ob[c.sku].epaDhaMg | times: c.quantity
+            assign box_mg = box_mg | plus: part
+          else
+            assign sum_ok = false
+          endif
+        endfor
+        unless sum_ok
+          assign box_mg = 0
+        endunless
+        assign box_mg = box_mg | round
+      elsif nb and nb[v.sku] and nb[v.sku].epaDhaMg
+        assign box_mg = nb[v.sku].epaDhaMg | round
+      endif
+
+      if own
+        if v.title == 'Default Title'
+          assign box_label = 'this box'
+        else
+          assign box_label = 'this ' | append: v.title | downcase
+        endif
+        assign box_label = box_label | append: ' of ' | append: product.title
+      else
+        assign box_label = 'the ' | append: product.title | split: ':' | last | strip | downcase
+      endif
+
+      echo '<div class="uikit-bcon__panel" data-bcon-variant="'
+      echo v.id
+      echo '"'
+      if v.id != current_variant.id
+        echo ' hidden'
+      endif
+      echo '>'
+
+      echo '<div class="uikit-bcon__head"><p class="uikit-overline">'
+      echo heading | escape
+      echo '</p>'
+      if portions > 0 and show_per_portion
+        assign pp = v.price | divided_by: portions
+        echo '<span class="uikit-bcon__pp">'
+        echo pp | money
+        echo ' per portion</span>'
+      endif
+      echo '</div>'
+
+      if box_mg > 0 and show_total
+        echo '<p class="uikit-bcon__stat"><b>'
+        echo box_mg | times: 100 | money_without_currency | remove: '.00'
+        echo ' mg</b> <span>EPA+DHA across '
+        echo box_label | escape
+        echo ', as tested. Values vary by sample and season.</span></p>'
+      endif
+
+      echo '<ul class="uikit-bcon__items" role="list">'
+      for c in comps
+        assign oname = c.name
+        if ob and ob[c.sku] and ob[c.sku].name
+          assign oname = ob[c.sku].name
+        endif
+        assign cname = oname | split: ' (' | first
+        assign csize = ''
+        if oname contains '('
+          assign csize = oname | split: '(' | last | split: ')' | first
+        endif
+        assign csize_key = csize | replace: ' ', '' | downcase
+        assign code = c.sku | split: '-' | slice: 2, 1 | first
+
+        assign thumb = blank
+        assign fallback = blank
+        assign fallback_any = blank
+        for cp in component_products
+          if cp.featured_image == blank
+            continue
+          endif
+          for cv in cp.variants
+            if cv.sku == c.sku
+              assign thumb = cp.featured_image
+              break
+            endif
+            assign cv_code = cv.sku | split: '-' | slice: 2, 1 | first
+            if cv_code == code and cv_code != blank
+              assign hay = cp.title | append: ' ' | append: cp.handle | replace: ' ', '' | downcase
+              if csize_key != blank and hay contains csize_key and fallback == blank
+                assign fallback = cp.featured_image
+              elsif fallback_any == blank
+                assign fallback_any = cp.featured_image
+              endif
+            endif
+          endfor
+          if thumb != blank
+            break
+          endif
+        endfor
+        if thumb == blank
+          assign thumb = fallback | default: fallback_any
+        endif
+        if thumb == blank and own
+          assign thumb = product.featured_image
+        endif
+
+        echo '<li class="uikit-bcon__item">'
+        if thumb != blank
+          echo thumb | image_url: width: 160 | image_tag: width: 56, height: 56, loading: 'lazy', alt: cname
+        else
+          echo '<span class="uikit-bcon__thumb-empty" aria-hidden="true"></span>'
+        endif
+        echo '<span class="uikit-bcon__item-body"><b>'
+        echo cname | escape
+        echo '</b><small>'
+        if csize != blank
+          echo csize | escape
+          echo ' · '
+        endif
+        echo '× '
+        echo c.quantity
+        echo '</small>'
+        if ob and ob[c.sku] and ob[c.sku].epaDhaMg
+          assign o = ob[c.sku]
+          echo '<em>'
+          echo o.epaDhaMg | round | times: 100 | money_without_currency | remove: '.00'
+          echo ' mg EPA+DHA'
+          if o.servingOz
+            echo ' per '
+            echo o.servingOz | round: 1 | replace: '.0', ''
+            echo ' oz'
+          endif
+          echo '</em>'
+        endif
+        echo '</span></li>'
+      endfor
+      echo '</ul>'
+
+      if own
+        assign seen = ''
+        for c in comps
+          assign sup = c.sku | split: '-' | slice: 1, 1 | first
+          assign sup_key = '|' | append: sup | append: '|'
+          if seen contains sup_key
+            continue
+          endif
+          assign seen = seen | append: sup_key
+          assign fb_name = ''
+          if c.name contains ','
+            assign fb_name = c.name | split: ',' | first | strip
+          endif
+          capture fl
+            render 'uikit-farm-lookup', code: sup, fallback_name: fb_name
+          endcapture
+          assign fl_parts = fl | strip | split: '^'
+          assign farm_name = fl_parts[0]
+          assign farm_url = fl_parts[1]
+          if farm_name == blank
+            continue
+          endif
+          echo '<p class="uikit-bcon__farm">From <b>'
+          echo farm_name | escape
+          echo '</b>'
+          if farm_url != blank
+            echo ' <a href="'
+            echo farm_url
+            echo '">Meet the farm</a>'
+          endif
+          echo '</p>'
+        endfor
+      endif
+
+      echo '<p class="uikit-bcon__note">EPA+DHA per serving, as tested. Values vary by sample and season.</p>'
+      if own
+        if note_single != blank
+          echo '<p class="uikit-body-s uikit-muted uikit-bcon__fine">'
+          echo note_single
+          echo '</p>'
+        endif
+      elsif note != blank
+        echo '<p class="uikit-body-s uikit-muted uikit-bcon__fine">'
+        echo note
+        echo '</p>'
+      endif
+      echo '</div>'
+    endfor
+  endcapture
+-%}
+
+{%- if matched > 0 -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+<box-contents class="uikit-bcon__card{% if compact %} uikit-bcon__card--compact{% endif %}" data-product-id="{{ product.id }}">
+  {{ panels }}
+</box-contents>
+<style>
+  .uikit-bcon { padding-top: 0; }
+  .uikit-bcon--tight { padding-bottom: 24px; }
+  .uikit-bcon--inline { padding: 0; margin: 0 0 var(--sp-6, 24px); background: none; }
+  .uikit-bcon__card { display: block; background: #fff; border: 1px solid var(--uk-rule); border-radius: var(--uk-radius-card, 20px); padding: 28px 32px 24px; }
+  .uikit-bcon__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .uikit-bcon__head .uikit-overline { margin: 0; }
+  .uikit-bcon__pp { font-family: var(--uk-font-body); font-size: 15px; font-weight: 600; color: var(--uk-heading); white-space: nowrap; }
+  .uikit-bcon__stat { margin: 0 0 18px; font-family: var(--uk-font-body); font-size: 14px; color: var(--uk-muted); line-height: 1.45; }
+  .uikit-bcon__stat b { font-family: var(--uk-font-heading); font-weight: 400; font-size: 26px; color: var(--uk-gold); margin-right: 6px; line-height: 1; }
+  .uikit-bcon__items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .uikit-bcon__item { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--uk-rule); border-radius: 12px; background: var(--uk-surface, #f8f6f3); }
+  .uikit-bcon__item img, .uikit-bcon__thumb-empty { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: var(--uk-rule); display: block; }
+  .uikit-bcon__item-body { display: grid; gap: 2px; min-width: 0; font-family: var(--uk-font-body); }
+  .uikit-bcon__item-body b { font-size: 14px; font-weight: 600; line-height: 1.25; color: var(--uk-heading); }
+  .uikit-bcon__item-body small { font-size: 12px; color: var(--uk-muted); }
+  .uikit-bcon__item-body em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--uk-gold); }
+  .uikit-bcon__farm { margin: 14px 0 0; font-family: var(--uk-font-body); font-size: 14px; color: var(--uk-text); }
+  .uikit-bcon__farm b { font-weight: 600; color: var(--uk-heading); }
+  .uikit-bcon__farm a { margin-left: 8px; color: var(--uk-deep-blue); text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
+  .uikit-bcon__note { margin: 14px 0 0; font-family: var(--uk-font-body); font-size: 12px; color: var(--uk-muted); }
+  .uikit-bcon__fine { margin: 6px 0 0; }
+  /* compact: inside the product buy column */
+  .uikit-bcon__card--compact { padding: 18px 20px 16px; border-radius: 16px; }
+  .uikit-bcon__card--compact .uikit-bcon__head { margin-bottom: 10px; }
+  .uikit-bcon__card--compact .uikit-bcon__stat { margin-bottom: 12px; font-size: 13px; }
+  .uikit-bcon__card--compact .uikit-bcon__stat b { font-size: 22px; }
+  .uikit-bcon__card--compact .uikit-bcon__items { grid-template-columns: 1fr; gap: 8px; }
+  .uikit-bcon__card--compact .uikit-bcon__item { grid-template-columns: 48px minmax(0, 1fr); padding: 8px 10px; }
+  .uikit-bcon__card--compact .uikit-bcon__item img, .uikit-bcon__card--compact .uikit-bcon__thumb-empty { width: 48px; height: 48px; border-radius: 8px; }
+  .uikit-bcon__card--compact .uikit-bcon__farm { margin-top: 10px; font-size: 13px; }
+  .uikit-bcon__card--compact .uikit-bcon__note { margin-top: 10px; font-size: 11px; }
+  .uikit-bcon__card--compact .uikit-bcon__fine { font-size: 12px; }
+  @media (max-width: 989px) { .uikit-bcon__items { grid-template-columns: repeat(2, minmax(0, 1fr)); } .uikit-bcon__card:not(.uikit-bcon__card--compact) { padding: 22px 20px 20px; } }
+  @media (max-width: 479px) { .uikit-bcon__items { grid-template-columns: 1fr; } .uikit-bcon__head { flex-direction: column; gap: 4px; } }
+</style>
+{%- render 'uikit-box-contents-js' -%}
+{%- endif -%}

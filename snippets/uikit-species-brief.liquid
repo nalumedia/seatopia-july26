@@ -1,0 +1,184 @@
+{%- comment -%}
+  Data-driven product description for a single-species page. Replaces the hand-written description
+  block so that a farm change (ColdTrack re-sourcing a SKU) needs no copy edit. Same four paragraphs the
+  live descriptions use:
+
+    1. Lead (block setting; default is the claims guide's core claim, GREEN).
+    2. The figures: "Our <Product> tested at <EPA> mg EPA and <DHA> mg DHA, <EPA+DHA> mg of marine omega-3s
+       combined, plus <protein> g protein, <selenium> mcg selenium and <vitamin D> mcg vitamin D per <oz> oz
+       <descriptor> portion. Values vary by sample and season." Read from shop custom.nutrition_by_sku by the
+       COMPONENT SKU in the variant's custom.box_components (what is actually packed), never by the catalogue
+       name. Claims guide §8.8: product name, number with unit and basis, variance note, one visual unit.
+    3. Standards paragraph (block richtext; default is the live wording, all GREEN phrases).
+    4. "Sourced from <Farm>, <Region>. Farms named, panels published." Farm and region from the Farm
+       metaobject via snippets/uikit-farm-lookup.
+
+  One panel per distinct component SKU across the product's variants (normally one), switched with the
+  shared box-contents element. Falls back to product.description when no variant carries components or
+  no lab row exists for the component, so nothing stale is ever shown.
+
+  Params: product, lead, descriptor, standards, show_source.
+{%- endcomment -%}
+{%- liquid
+  assign nb = shop.metafields.custom.nutrition_by_sku.value
+  if lead == blank
+    assign lead = 'Third-party lab tested for nutrition, mercury and microplastics.'
+  endif
+  assign seen = ''
+  assign panel_count = 0
+  assign current_variant = product.selected_or_first_available_variant
+
+  capture panels
+    for v in product.variants
+      assign comps = v.metafields.custom.box_components.value
+      if comps == blank or comps.size == 0
+        continue
+      endif
+      assign c = comps | first
+      assign key = '|' | append: c.sku | append: '|'
+      if seen contains key
+        continue
+      endif
+      assign seen = seen | append: key
+
+      assign ids = ''
+      assign is_current = false
+      for v2 in product.variants
+        assign comps2 = v2.metafields.custom.box_components.value
+        if comps2 != blank and comps2.size > 0
+          assign c2 = comps2 | first
+          if c2.sku == c.sku
+            assign ids = ids | append: v2.id | append: ' '
+            if v2.id == current_variant.id
+              assign is_current = true
+            endif
+          endif
+        endif
+      endfor
+      assign ids = ids | strip
+
+      assign rec = blank
+      if nb and nb[c.sku] and nb[c.sku].perServing
+        assign rec = nb[c.sku]
+      endif
+      assign ps = rec.perServing
+
+      assign sup = c.sku | split: '-' | slice: 1, 1 | first
+      assign fb_name = ''
+      if c.name contains ','
+        assign fb_name = c.name | split: ',' | first | strip
+      endif
+      capture fl
+        render 'uikit-farm-lookup', code: sup, fallback_name: fb_name
+      endcapture
+      assign fl_parts = fl | strip | split: '^'
+      assign farm_name = fl_parts[0]
+      assign farm_url = fl_parts[1]
+      assign farm_region = fl_parts[2]
+
+      if ps == blank and farm_name == blank
+        continue
+      endif
+      assign panel_count = panel_count | plus: 1
+
+      echo '<div class="uikit-brief__panel" data-bcon-variant="'
+      echo ids
+      echo '"'
+      unless is_current
+        echo ' hidden'
+      endunless
+      echo '>'
+
+      echo '<p><strong>'
+      echo lead
+      echo '</strong></p>'
+
+      if ps != blank and ps.epaDhaMg
+        assign total = ps.epaDhaMg | round | times: 100 | money_without_currency | remove: '.00'
+        echo '<p>Our '
+        echo product.title | escape
+        echo ' tested at '
+        if ps.epaMg and ps.dhaMg
+          echo ps.epaMg | round | times: 100 | money_without_currency | remove: '.00'
+          echo ' mg EPA and '
+          echo ps.dhaMg | round | times: 100 | money_without_currency | remove: '.00'
+          echo ' mg DHA, '
+          echo total
+          echo ' mg of marine omega-3s combined'
+        else
+          echo total
+          echo ' mg of marine omega-3s (EPA+DHA)'
+        endif
+        assign extras = ''
+        if ps.proteinG
+          assign extras = extras | append: '|' | append: ps.proteinG | append: ' g protein'
+        endif
+        if ps.seleniumMcg
+          assign extras = extras | append: '|' | append: ps.seleniumMcg | append: ' mcg selenium'
+        endif
+        if ps.vitaminDMcg
+          assign extras = extras | append: '|' | append: ps.vitaminDMcg | append: ' mcg vitamin D'
+        endif
+        assign extra_list = extras | remove_first: '|' | replace: '.0 ', ' ' | split: '|'
+        if extra_list.size > 0
+          echo ', plus '
+          for x in extra_list
+            if forloop.first == false
+              if forloop.last
+                echo ' and '
+              else
+                echo ', '
+              endif
+            endif
+            echo x
+          endfor
+        endif
+        if rec.servingOz
+          echo ' per '
+          echo rec.servingOz | round: 1 | replace: '.0', ''
+          echo ' oz '
+          if descriptor != blank
+            echo descriptor | escape
+            echo ' '
+          endif
+          if rec.servings > 1
+            echo 'serving'
+          else
+            echo 'portion'
+          endif
+        endif
+        echo '. Values vary by sample and season.</p>'
+      endif
+
+      if standards != blank
+        echo standards
+      endif
+
+      if show_source and farm_name != blank
+        echo '<p>Sourced from '
+        if farm_url != blank
+          echo '<a href="'
+          echo farm_url
+          echo '">'
+          echo farm_name | escape
+          echo '</a>'
+        else
+          echo farm_name | escape
+        endif
+        if farm_region != blank
+          echo ', '
+          echo farm_region | escape
+        endif
+        echo '. Farms named, panels published.</p>'
+      endif
+
+      echo '</div>'
+    endfor
+  endcapture
+-%}
+{%- if panel_count > 0 -%}
+<box-contents class="uikit-brief" data-product-id="{{ product.id }}">{{ panels }}</box-contents>
+{%- render 'uikit-box-contents-js' -%}
+{%- else -%}
+{{ product.description }}
+{%- endif -%}

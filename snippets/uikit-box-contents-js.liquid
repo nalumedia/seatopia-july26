@@ -1,0 +1,30 @@
+{%- comment -%}
+  Variant switcher shared by the UI kit box-contents card, the species brief and the farm notes.
+  Each panel carries data-bcon-variant="<variant id> [<variant id> ...]" and is shown when the
+  selected variant is one of them. Defined once per page.
+{%- endcomment -%}
+<script>
+  (function () {
+    if (customElements.get('box-contents')) return;
+    class BoxContents extends HTMLElement {
+      connectedCallback() {
+        const show = (id) => {
+          if (!id) return;
+          id = String(id);
+          this.querySelectorAll('[data-bcon-variant]').forEach((p) => { p.hidden = !String(p.dataset.bconVariant).split(' ').includes(id); });
+        };
+        const fromUrl = () => { const id = new URLSearchParams(location.search).get('variant'); if (id) show(id); };
+        if (window.theme && theme.pubsub && theme.pubsub.subscribe) {
+          theme.pubsub.subscribe(theme.pubsub.PUB_SUB_EVENTS.variantChange, (e) => {
+            const d = e && e.data; if (!d || String(d.productId) !== this.dataset.productId) return;
+            if (d.variant && d.variant.id) show(d.variant.id);
+          });
+        }
+        document.addEventListener('variant:change', (e) => { const v = e.detail && e.detail.variant; if (v && v.id) show(v.id); });
+        window.addEventListener('popstate', fromUrl);
+        fromUrl();
+      }
+    }
+    customElements.define('box-contents', BoxContents);
+  })();
+</script>

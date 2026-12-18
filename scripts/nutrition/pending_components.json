@@ -1,0 +1,16 @@
+{
+ "_note": "Component SKUs not yet linked to their lab slug on the context repo's main branch, and front-end SKUs that pack a different component than catalog_what_we_sell.csv says. Applied by build_nutrition_by_sku.py. Remove each entry when the matching context PR merges.",
+ "SF-CSO-KGS-SHP-001": {
+  "name": "Creative Salmon, King Salmon (8oz)",
+  "slug": "creative-king-salmon",
+  "serving_oz": 8.0,
+  "servings_per_package": 1,
+  "source": "context repo PR #9 (2026-12-17); ColdTrack kit definitions"
+ },
+ "remap": {
+  "SF-SEA-KGS-SHP-001": "SF-CSO-KGS-SHP-001",
+  "SF-SEA-KGS-SHP-002": "SF-CSO-KGS-SHP-001",
+  "SF-SEA-KGS-SHP-003": "SF-CSO-KGS-SHP-001",
+  "SF-SEA-KGS-SHP-004": "SF-CSO-KGS-SHP-001"
+ }
+}

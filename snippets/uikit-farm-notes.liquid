@@ -1,0 +1,112 @@
+{%- comment -%}
+  "Chef Notes" panel driven by the farm that packs the selected variant today. Reads the supplier code
+  from the variant's custom.box_components (ColdTrack kits) and the Farm metaobject
+  (shop.metaobjects.farm[code], Content > Metaobjects > Farm) for farm notes and feed notes. The chef
+  note is the farm's when it has one, otherwise the product's own custom.chef_notes (how to cook this
+  cut, which does not change with the farm). Outputs nothing when no farm with notes is found, so
+  sections/main-product.liquid falls back to the product-metafield markup.
+
+  Params: product, mobile (adds the mobile wrapper class).
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign seen = ''
+  assign count = 0
+  capture panels
+    for v in product.variants
+      assign comps = v.metafields.custom.box_components.value
+      if comps == blank or comps.size == 0
+        continue
+      endif
+      assign c = comps | first
+      assign sup = c.sku | split: '-' | slice: 1, 1 | first
+      assign key = '|' | append: sup | append: '|'
+      if seen contains key
+        continue
+      endif
+      assign seen = seen | append: key
+      assign hk = sup | downcase
+      assign fm = shop.metaobjects.farm[hk]
+      if fm == blank or fm.name.value == blank
+        continue
+      endif
+      assign farm_text = fm.farm_notes.value
+      assign feed_text = fm.feed_notes.value
+      if farm_text == blank and feed_text == blank
+        continue
+      endif
+      assign chef_html = ''
+      if fm.chef_notes.value != blank
+        assign chef_html = '<p>' | append: fm.chef_notes.value | append: '</p>' | newline_to_br
+      elsif product.metafields.custom.chef_notes != blank
+        assign chef_html = product.metafields.custom.chef_notes | metafield_tag
+      endif
+      assign farm_url = ''
+      if fm.page.value != blank
+        assign farm_url = fm.page.value.url
+      endif
+
+      assign ids = ''
+      assign is_current = false
+      for v2 in product.variants
+        assign comps2 = v2.metafields.custom.box_components.value
+        if comps2 != blank and comps2.size > 0
+          assign c2 = comps2 | first
+          assign sup2 = c2.sku | split: '-' | slice: 1, 1 | first
+          if sup2 == sup
+            assign ids = ids | append: v2.id | append: ' '
+            if v2.id == current_variant.id
+              assign is_current = true
+            endif
+          endif
+        endif
+      endfor
+      assign count = count | plus: 1
+
+      echo '<div class="product-card__spec w-full max-w-full overflow-x-auto overflow-y-hidden" data-bcon-variant="'
+      echo ids | strip
+      echo '"'
+      unless is_current
+        echo ' hidden'
+      endunless
+      echo '><div class="cstm-card product-card__icons flex flex-nowrap lg:flex-wrap gap-4"><div class="cstm-product-card__icon product-card__icon shrink-0"><div class="cstm-content-outer flex flex-col items-center md:flex-row md:items-start gap-2">'
+      if farm_text != blank
+        echo '<div class="cstm-content-inner flex flex-col items-center md:items-start gap-1 text-center md:text-left text-sm font-medium leading-none"><p class="uikit-farmnotes__label">The farm</p><p>'
+        echo farm_text | newline_to_br
+        echo '</p></div>'
+      endif
+      if chef_html != blank
+        echo '<div class="cstm-content-inner flex flex-col items-center md:items-start gap-1 text-center md:text-left text-sm font-medium leading-none"><p class="uikit-farmnotes__label">In the kitchen</p>'
+        echo chef_html
+        echo '</div>'
+      endif
+      if feed_text != blank
+        echo '<div class="cstm-content-inner flex flex-col items-center md:items-start gap-1 text-center md:text-left text-sm font-medium leading-none"><p class="uikit-farmnotes__label">The feed</p><p>'
+        echo feed_text | newline_to_br
+        echo '</p></div>'
+      endif
+      echo '</div>'
+      if farm_url != blank
+        echo '<a href="'
+        echo farm_url
+        echo '"><p class="text-opacity font-normal text-xs leading-tight">Learn more about '
+        echo fm.name.value | escape
+        echo '</p></a>'
+      endif
+      echo '</div></div></div>'
+    endfor
+  endcapture
+-%}
+{%- if count > 0 -%}
+<div class="uikit-farmnotes cstm-jtpl-main-items-list{% if mobile %} cstm-pdp-chef-mb{% endif %}">
+  <div class="cstm-pdp-chef-conrainer product__highlights with-heading flex flex-col gap-5 relative">
+    <p class="product__text rte">Chef Notes</p>
+    <box-contents data-product-id="{{ product.id }}">{{ panels }}</box-contents>
+  </div>
+</div>
+<style>
+  .uikit-farmnotes__label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #6f6f6f; margin: 0 0 4px; font-weight: 600; }
+  .uikit-farmnotes [data-bcon-variant][hidden] { display: none; }
+</style>
+{%- render 'uikit-box-contents-js' -%}
+{%- endif -%}
