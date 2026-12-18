@@ -228,7 +228,8 @@ ul.metafield-single_line_text_field-array {
         </div>
       {%- endif -%}
 
-      {%- if section.blocks | where: 'type', 'box_contents' | size > 0 -%}
+      {%- assign bcon_blocks = section.blocks | where: 'type', 'box_contents' -%}
+      {%- if bcon_blocks.size > 0 -%}
         <style>
           /* proof cluster (species brief, Edacious, What's in the box): 12px rhythm instead of the 24px block gap */
           #ProductInfo-{{ section.id }}-{{ product.id }} > .product__text:has(.uikit-brief--compact) + *,
