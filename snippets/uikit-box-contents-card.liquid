@@ -112,16 +112,53 @@
       endif
       echo '>'
 
-      echo '<div class="uikit-bcon__head"><p class="uikit-overline">'
-      echo heading | escape
-      echo '</p>'
-      if portions > 0 and show_per_portion
-        assign pp = v.price | divided_by: portions
-        echo '<span class="uikit-bcon__pp">'
-        echo pp | money
-        echo ' per portion</span>'
+      if compact
+        assign qty_total = 0
+        assign first_size = ''
+        for c in comps
+          assign qty_total = qty_total | plus: c.quantity
+          if first_size == '' and c.name contains ','
+            assign nm = c.name | split: ',' | last | remove: '(' | remove: ')' | strip
+            assign sz = nm | split: ' ' | last
+            if sz contains 'oz' or sz contains 'lb'
+              assign first_size = sz | replace: 'oz', ' oz' | replace: 'lb', ' lb' | replace: '  ', ' '
+            endif
+          endif
+        endfor
+        echo '<p class="uikit-bcon__pricerow"><b>'
+        echo v.price | money
+        echo '</b>'
+        if v.title != blank and v.title != 'Default Title'
+          echo '<span class="uikit-bcon__sep">|</span><span>'
+          echo v.title | escape
+          if qty_total > 0 and first_size != ''
+            echo ' &middot; '
+            echo qty_total
+            echo ' &times; '
+            echo first_size | escape
+          endif
+          echo '</span>'
+        endif
+        if portions > 0 and show_per_portion
+          assign pp = v.price | divided_by: portions
+          echo '<span class="uikit-bcon__sep">|</span><span class="uikit-bcon__pp">'
+          echo pp | money
+          echo ' per portion</span>'
+        endif
+        echo '</p>'
+        echo '<div class="uikit-bcon__box">'
+      else
+        echo '<div class="uikit-bcon__head"><p class="uikit-overline">'
+        echo heading | escape
+        echo '</p>'
+        if portions > 0 and show_per_portion
+          assign pp = v.price | divided_by: portions
+          echo '<span class="uikit-bcon__pp">'
+          echo pp | money
+          echo ' per portion</span>'
+        endif
+        echo '</div>'
       endif
-      echo '</div>'
 
       assign stat_html = ''
       if box_mg > 0 and show_total
@@ -285,6 +322,9 @@
         echo '<p class="uikit-body-s uikit-muted uikit-bcon__fine">'
         echo note
         echo '</p>'
+      endif
+      if compact
+        echo '</div>'
       endif
       echo '</div>'
     endfor
