@@ -711,6 +711,9 @@ ul.metafield-single_line_text_field-array {
                 section_id: section.id,
                 product_form_id: product_form_id
               -%}
+              {%- if bcon_blocks.size > 0 and block.settings.show_dynamic_checkout -%}
+                <p class="uikit-pdp__shoppay">Shop Pay and more payment options at checkout.</p>
+              {%- endif -%}
 
             {%- when 'pickup_availability' -%}
               {%- render 'pickup-availability',

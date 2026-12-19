@@ -128,15 +128,11 @@
         echo '<p class="uikit-bcon__pricerow"><b>'
         echo v.price | money
         echo '</b>'
-        if v.title != blank and v.title != 'Default Title'
+        if qty_total > 0 and first_size != ''
           echo '<span class="uikit-bcon__sep">|</span><span>'
-          echo v.title | escape
-          if qty_total > 0 and first_size != ''
-            echo ' &middot; '
-            echo qty_total
-            echo ' &times; '
-            echo first_size | escape
-          endif
+          echo qty_total
+          echo ' &times; '
+          echo first_size | escape
           echo '</span>'
         endif
         if portions > 0 and show_per_portion
@@ -239,14 +235,17 @@
         endif
         echo '<span class="uikit-bcon__item-body"><b>'
         echo cname | escape
-        echo '</b><small>'
-        if csize != blank
-          echo csize | escape
-          echo ' · '
-        endif
-        echo '× '
-        echo c.quantity
-        echo '</small>'
+        echo '</b>'
+        unless compact
+          echo '<small>'
+          if csize != blank
+            echo csize | escape
+            echo ' · '
+          endif
+          echo '× '
+          echo c.quantity
+          echo '</small>'
+        endunless
         if ob and ob[c.sku] and ob[c.sku].epaDhaMg
           assign o = ob[c.sku]
           echo '<em>'
@@ -291,15 +290,23 @@
           if farm_name == blank
             continue
           endif
-          echo '<p class="uikit-bcon__farm">From <b>'
-          echo farm_name | escape
-          echo '</b>'
-          if farm_url != blank
-            echo ' <a href="'
-            echo farm_url
-            echo '">Meet the farm</a>'
+          if compact
+            if farm_url != blank
+              echo '<p class="uikit-bcon__farm"><a href="'
+              echo farm_url
+              echo '">Meet the farm</a></p>'
+            endif
+          else
+            echo '<p class="uikit-bcon__farm">From <b>'
+            echo farm_name | escape
+            echo '</b>'
+            if farm_url != blank
+              echo ' <a href="'
+              echo farm_url
+              echo '">Meet the farm</a>'
+            endif
+            echo '</p>'
           endif
-          echo '</p>'
         endfor
       endif
 
