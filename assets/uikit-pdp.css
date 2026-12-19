@@ -67,6 +67,11 @@
 .uikit-pdp .rtx-subscription .cstm-purchaseTypeSubscription .subscription-content li { font-size: 13px; line-height: 1.4; color: var(--uk-text, #252525); padding-left: 20px; }
 .uikit-pdp .rtx-subscription .rtx-prepaid { margin-top: 12px; }
 .uikit-pdp .rtx-subscription .rtx-membership-link { margin-top: 10px !important; }
+/* One-time selected: the subscribe label loses .is-selected; its benefits list stays visible as what the order gives up */
+.uikit-pdp .rtx-subscription .cstm-purchaseTypeSubscription:not(.is-selected) .subscription-content::before { content: 'Not included with a one-time purchase'; grid-column: 1 / -1; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--uk-muted, #6f6f6f); }
+.uikit-pdp .rtx-subscription .cstm-purchaseTypeSubscription:not(.is-selected) .subscription-content li { color: var(--uk-muted, #6f6f6f); text-decoration: line-through; text-decoration-color: var(--uk-gray-2, #c3c3c3); }
+.uikit-pdp .rtx-subscription .cstm-purchaseTypeSubscription:not(.is-selected) .subscription-content li:after { background: none; content: '\00d7'; width: auto; height: auto; top: -1px; font-size: 14px; line-height: 1.4; color: var(--uk-gray-2, #c3c3c3); }
+.uikit-pdp .rtx-subscription .cstm-purchaseTypeSubscription:not(.is-selected) .subscription-content::after { content: 'Switch to Subscribe and Save to keep them.'; grid-column: 1 / -1; font-size: 13px; color: var(--uk-heading, #2e4b59); }
 @media (max-width: 479px) { .uikit-pdp .rtx-subscription .cstm-purchaseTypeSubscription .subscription-content { grid-template-columns: 1fr; } }
 
 /* Buy row; Shop Pay's buy-now button skips the cart and lands on the $125 minimum error, so it becomes a line */
