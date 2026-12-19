@@ -1,6 +1,6 @@
 /*
  * Creative Salmon king salmon PDP (templates/product.creative-salmon.json), built 2026-12-17 for Ryan's swap of the
- * King Salmon product (handle king-salmon) off the Ora King template. Panel-first, same cadence as product.mcfarland-trout
+ * King Salmon product (handle king-salmon) off the Ora King template. Kit buy column (2026-12-18, same blocks as the other single-species PDPs, no Edacious block until Creative's embed is published); panel-first below, same cadence as product.mcfarland-trout
  * with the Dersu photo band and media-kit gallery from page.creative-salmon. Sources: Ryan's "Creative Salmon - Product
  * Page Copy & Notes" (2026-12-17), seatopia-context operations/coa-results.md (creative-king-salmon, 4 Edacious samples
  * July 2026) and brand/claims-guide.md. Product title, description, SEO, tags and metafields come from the product itself.
@@ -19,15 +19,6 @@
     "main-product": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "icon": "none",
-            "icon_width": 20,
-            "text": "{{ product.vendor }}",
-            "text_size": "text-base"
-          }
-        },
         "title": {
           "type": "title",
           "settings": {
@@ -37,20 +28,38 @@
             "show_rating": true
           }
         },
-        "description": {
-          "type": "description",
+        "species_summary": {
+          "type": "species_summary",
           "settings": {
-            "text_size": "text-base"
+            "lead": "Third-party lab tested for nutrition, mercury and microplastics.",
+            "descriptor": "skin-on, sashimi-grade"
           }
         },
-        "countdown": {
-          "type": "countdown",
+        "box_contents": {
+          "type": "box_contents",
           "settings": {
-            "heading": "Hurry up!",
-            "subheading": "Sale end in:",
-            "color_text": "#ee1c25",
-            "color_background": "#fdd4cd",
-            "gradient_background": ""
+            "heading": "What's in the box",
+            "component_products": [
+              "creative-salmon-king-salmon-single",
+              "ora-king-king-salmon-7-5oz",
+              "mt-cook-alpine-salmon-7oz",
+              "bakkafrost-atlantic-salmon",
+              "caleta-bay-steelhead",
+              "caleta-bay-steelhead-sashimi-loin",
+              "seacorp-peruvian-half-shell-scallops-16oz-copy",
+              "esteros-lubimar-branzino-6oz-copy",
+              "esteros-lubimar-bream",
+              "australis-barramundi",
+              "tarakan-black-tiger-shrimp",
+              "smoke-in-chimneys-whole-trout-12oz",
+              "smoke-in-chimneys-smoked-trout-filets",
+              "mcfarland-springs-rainbow-trout-single",
+              "mcfarland-springs-trout-dogs",
+              "add-on-first-harvest-salmon-roe-30g"
+            ],
+            "show_total": true,
+            "show_per_portion": true,
+            "note_single": "Farms can change with the season. This list shows what is packing now."
           }
         },
         "variant_picker": {
@@ -91,6 +100,26 @@
             "show_back_in_stock_phone": false
           }
         },
+        "uikit_note": {
+          "type": "uikit_note",
+          "settings": {
+            "line_1": "Blast-frozen, with a frozen delivery guarantee.",
+            "link_label": "Shipping terms",
+            "link_url": "shopify://policies/shipping-policy",
+            "line_2": "Free 1:1 cooking class with every order."
+          }
+        },
+        "species_brief": {
+          "type": "species_brief",
+          "settings": {
+            "lead": "Third-party lab tested for nutrition, mercury and microplastics.",
+            "descriptor": "skin-on, sashimi-grade",
+            "standards": "<p>Low mercury, tested to a tenth of the FDA action level. Zero microplastics detected in third-party testing, down to 1 micron. Third-party Certificates of Analysis from Edacious and EMSL, against the <a href=\"/pages/why-clean-seafood-matters\">Seatopia Standard™</a> for purity and nutrient density.</p>",
+            "show_source": true,
+            "text_size": "text-base",
+            "layout": "accordion"
+          }
+        },
         "product_bundle_6wW6de": {
           "type": "product_bundle",
           "settings": {
@@ -116,76 +145,38 @@
             "show_price": true
           }
         },
-        "text_Th7cYq": {
-          "type": "text",
-          "settings": {
-            "icon": "truck",
-            "icon_width": 20,
-            "text": "Blast-frozen, with a frozen delivery guarantee",
-            "text_size": "text-base"
-          }
-        },
-        "text_fTFEKp": {
-          "type": "text",
-          "settings": {
-            "icon": "check_mark",
-            "icon_width": 20,
-            "text": "Every supplier is third-party tested for nutrition, mercury and microplastics",
-            "text_size": "text-base"
-          }
-        },
-        "text_Fwgp7Y": {
-          "type": "text",
-          "settings": {
-            "icon": "support",
-            "icon_width": 20,
-            "text": "FREE virtual cooking class with every order",
-            "text_size": "text-base"
-          }
-        },
-        "icon_list_xPzcE7": {
-          "type": "icon_list",
-          "settings": {
-            "heading": "Lab testing results",
-            "enable_carousel": false,
-            "show_below_media": true
-          }
-        },
         "sticky_buy_button": {
           "type": "sticky_buy_button",
           "settings": {}
         }
       },
       "block_order": [
-        "vendor",
         "title",
-        "description",
-        "countdown",
+        "species_summary",
+        "box_contents",
         "variant_picker",
         "inventory",
         "subscription_CThHTM",
         "buy_buttons",
+        "uikit_note",
+        "species_brief",
         "product_bundle_6wW6de",
         "complementary",
-        "text_Th7cYq",
-        "text_fTFEKp",
-        "text_Fwgp7Y",
-        "icon_list_xPzcE7",
         "sticky_buy_button"
       ],
       "custom_css": [],
       "settings": {
         "enable_sticky_info": true,
-        "media_size": 60,
-        "gallery_layout": "thumbnail",
+        "media_size": 66,
+        "gallery_layout": "scroll",
         "thumbnail_position": "beside",
-        "image_ratio": "adapt_first",
+        "image_ratio": "adapt",
         "image_zoom": "lightbox",
         "hide_variants": false,
         "enable_video_autoplay": true,
         "enable_video_looping": true,
         "mobile_layout": "full_width",
-        "image_ratio_mobile": "adapt_first",
+        "image_ratio_mobile": "adapt",
         "mobile_thumbnail": false,
         "padding_top": 0,
         "padding_bottom": 84,
