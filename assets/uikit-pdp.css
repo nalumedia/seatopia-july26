@@ -113,6 +113,12 @@
 .uikit-pdp .buy-buttons .quantity::after { content: ''; position: absolute; right: 0; top: 10px; bottom: 10px; width: 1px; background: rgba(255, 255, 255, .45); }
 .uikit-pdp .buy-buttons .quantity .quantity__button { color: #fff; background: none; border: 0; width: 34px; }
 .uikit-pdp .buy-buttons .quantity .quantity__button svg { display: none; }
+/* Kit PDPs: cadence is chosen in the cart drawer, so the widget shows a sentence instead of the dropdown. The select stays in the DOM (name=selling_plan) so the form still submits the default plan. */
+.rtx-subscription-plain { display: none; }
+.uikit-pdp .rtx-subscription-box .rtx-subscription-dropdown,
+.uikit-pdp .rtx-subscription-box .rtx-subscription-single-label { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; opacity: 0 !important; pointer-events: none !important; margin: 0 !important; }
+.uikit-pdp .rtx-subscription-box { position: relative; }
+.uikit-pdp .rtx-subscription-plain { display: block; font-family: var(--pk-sans, inherit); font-size: 14px; line-height: 1.5; color: var(--pk-ink-soft, #6d818b); }
 .uikit-pdp .buy-buttons .product-form__submit::after { content: none !important; display: none !important; }
 .uikit-pdp .buy-buttons .product-form__submit .btn-fill { background: #c08f47 !important; }
 .uikit-pdp .buy-buttons .quantity .quantity__button::before { content: '+'; font-size: 20px; font-weight: 300; line-height: 1; color: #fff; }
