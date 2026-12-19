@@ -1,0 +1,131 @@
+{%- comment -%}
+  Kit PDP proof grid (Paper design 2026-12-19): the homepage value band folded into the buy column.
+  Four cells with the Figma icons (assets/uikit-icon-*.svg): Omega-3s quantified (the published EPA+DHA
+  result for the component SKU packed today, from shop custom.nutrition_by_sku by the variant's
+  box_components, per-variant panels), the mercury standard, microplastics, the mangrove. Then a footer
+  line carrying the lab names and the variance note, so the number above sits in the §8.8 three-part
+  format inside one visual unit.
+
+  Copy is block settings whose defaults are claims-guide GREEN rows (§4.A-C, §4.E, §8.8) or the live
+  homepage band (templates/index.json multicolumn_with_icons_WdipEA). Params: product, block, descriptor.
+{%- endcomment -%}
+{%- liquid
+  assign nb = shop.metafields.custom.nutrition_by_sku.value
+  assign current_variant = product.selected_or_first_available_variant
+  assign seen = ''
+  assign s = block.settings
+
+  assign sum_title = product.title
+  if sum_title contains ','
+    assign sum_title = sum_title | split: ',' | last | strip
+  endif
+
+  capture omega_panels
+    for v in product.variants
+      assign comps = v.metafields.custom.box_components.value
+      if comps == blank or comps.size == 0
+        continue
+      endif
+      assign c = comps | first
+      assign key = '|' | append: c.sku | append: '|'
+      if seen contains key
+        continue
+      endif
+      assign seen = seen | append: key
+
+      assign ids = ''
+      assign is_current = false
+      for v2 in product.variants
+        assign comps2 = v2.metafields.custom.box_components.value
+        if comps2 != blank and comps2.size > 0
+          assign c2 = comps2 | first
+          if c2.sku == c.sku
+            assign ids = ids | append: v2.id | append: ' '
+            if v2.id == current_variant.id
+              assign is_current = true
+            endif
+          endif
+        endif
+      endfor
+      assign ids = ids | strip
+
+      assign rec = blank
+      if nb and nb[c.sku] and nb[c.sku].perServing
+        assign rec = nb[c.sku]
+      endif
+      assign ps = rec.perServing
+
+      echo '<p class="uikit-proof__detail" data-bcon-variant="'
+      echo ids
+      echo '"'
+      unless is_current
+        echo ' hidden'
+      endunless
+      echo '>'
+      if ps != blank and ps.epaDhaMg
+        assign total = ps.epaDhaMg | round | times: 100 | money_without_currency | remove: '.00'
+        echo sum_title | escape
+        echo ' tested at '
+        echo total
+        echo ' mg EPA+DHA'
+        if rec.servingOz
+          echo ' per '
+          echo rec.servingOz | round: 1 | replace: '.0', ''
+          echo ' oz '
+          if descriptor != blank
+            echo descriptor | escape
+            echo ' '
+          endif
+          if rec.servings > 1
+            echo 'serving'
+          else
+            echo 'portion'
+          endif
+        endif
+        echo '.'
+      else
+        echo s.omega_text
+      endif
+      echo '</p>'
+    endfor
+  endcapture
+  if omega_panels == blank
+    assign omega_panels = '<p class="uikit-proof__detail">' | append: s.omega_text | append: '</p>'
+  endif
+-%}
+<div class="uikit-proof" {{ block.shopify_attributes }}>
+  <ul class="uikit-proof__grid">
+    <li class="uikit-proof__cell">
+      <span class="uikit-proof__icon" aria-hidden="true">{{ 'uikit-icon-omega3.svg' | inline_asset_content }}</span>
+      <div>
+        <p class="uikit-proof__title">{{ s.omega_title }}</p>
+        <box-contents data-product-id="{{ product.id }}">{{ omega_panels }}</box-contents>
+      </div>
+    </li>
+    <li class="uikit-proof__cell">
+      <span class="uikit-proof__icon" aria-hidden="true">{{ 'uikit-icon-thermometer.svg' | inline_asset_content }}</span>
+      <div>
+        <p class="uikit-proof__title">{{ s.mercury_title }}</p>
+        <p class="uikit-proof__detail">{{ s.mercury_text }}</p>
+      </div>
+    </li>
+    <li class="uikit-proof__cell">
+      <span class="uikit-proof__icon" aria-hidden="true">{{ 'uikit-icon-microplastic.svg' | inline_asset_content }}</span>
+      <div>
+        <p class="uikit-proof__title">{{ s.micro_title }}</p>
+        <p class="uikit-proof__detail">{{ s.micro_text }}</p>
+      </div>
+    </li>
+    <li class="uikit-proof__cell">
+      <span class="uikit-proof__icon" aria-hidden="true">{{ 'uikit-icon-ocean.svg' | inline_asset_content }}</span>
+      <div>
+        <p class="uikit-proof__title">{%- if s.ocean_link != blank -%}<a href="{{ s.ocean_link }}">{{ s.ocean_title }}</a>{%- else -%}{{ s.ocean_title }}{%- endif -%}</p>
+        <p class="uikit-proof__detail">{{ s.ocean_text }}</p>
+      </div>
+    </li>
+  </ul>
+  {%- if s.foot != blank -%}
+  <p class="uikit-proof__foot"><svg class="uikit-proof__check" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.25" stroke="currentColor" stroke-width="1.5"/><path d="M4.75 8.25l2.1 2.1 4.4-4.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ s.foot }}</span></p>
+  {%- endif -%}
+</div>
+{%- render 'uikit-box-contents-js' -%}

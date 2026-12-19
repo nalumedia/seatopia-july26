@@ -1,0 +1,127 @@
+{%- comment -%}
+  Kit PDP intro (Paper "Seatopia — Product detail pages", 2026-12-19): the lines between the title and
+  the pack picker. Sourced-from line (Farm metaobject via the variant's first box_components SKU, so a
+  farm swap is a data refresh), the price row for the selected pack ("$56.00  $28.00 per portion ·
+  2-pack"), the species lead (serif) and the "Great for" line. Price and farm are per-variant panels
+  switched by snippets/uikit-box-contents-js (data-bcon-variant).
+
+  Params: product, lead, great_for, show_source.
+  Copy note: lead and great_for are sensory / usage descriptors set per template; the claims guide has no
+  ruling on them (flagged to Clark 2026-12-19). Nothing here states a nutrition, safety or test result.
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign seen = ''
+
+  capture source_panels
+    for v in product.variants
+      assign comps = v.metafields.custom.box_components.value
+      if comps == blank or comps.size == 0
+        continue
+      endif
+      assign c = comps | first
+      assign sup = c.sku | split: '-' | slice: 1, 1 | first
+      assign key = '|' | append: sup | append: '|'
+      if seen contains key
+        continue
+      endif
+      assign seen = seen | append: key
+
+      assign ids = ''
+      assign is_current = false
+      for v2 in product.variants
+        assign comps2 = v2.metafields.custom.box_components.value
+        if comps2 != blank and comps2.size > 0
+          assign c2 = comps2 | first
+          assign sup2 = c2.sku | split: '-' | slice: 1, 1 | first
+          if sup2 == sup
+            assign ids = ids | append: v2.id | append: ' '
+            if v2.id == current_variant.id
+              assign is_current = true
+            endif
+          endif
+        endif
+      endfor
+      assign ids = ids | strip
+
+      assign fb_name = ''
+      if c.name contains ','
+        assign fb_name = c.name | split: ',' | first | strip
+      endif
+      capture fl
+        render 'uikit-farm-lookup', code: sup, fallback_name: fb_name
+      endcapture
+      assign fl_parts = fl | strip | split: '^'
+      assign farm_name = fl_parts[0]
+      assign farm_url = fl_parts[1]
+      assign farm_region = fl_parts[2]
+      if farm_name == blank
+        continue
+      endif
+      if farm_region contains farm_name
+        assign farm_region = farm_region | remove_first: farm_name | remove_first: ',' | strip
+      endif
+
+      echo '<p class="uikit-intro__source" data-bcon-variant="'
+      echo ids
+      echo '"'
+      unless is_current
+        echo ' hidden'
+      endunless
+      echo '>Sourced from '
+      if farm_url != blank
+        echo '<a href="'
+        echo farm_url
+        echo '">'
+        echo farm_name | escape
+        echo '</a>'
+      else
+        echo farm_name | escape
+      endif
+      if farm_region != blank
+        echo ' <span class="uikit-intro__dot">&middot;</span> '
+        echo farm_region | escape
+      endif
+      echo '</p>'
+    endfor
+  endcapture
+
+  capture price_panels
+    for v in product.variants
+      assign portions = 0
+      assign title_words = v.title | split: ' '
+      for w in title_words
+        assign n = w | plus: 0
+        if n > 0
+          assign portions = n
+          break
+        endif
+      endfor
+      echo '<p class="uikit-intro__price" data-bcon-variant="'
+      echo v.id
+      echo '"'
+      if v.id != current_variant.id
+        echo ' hidden'
+      endif
+      echo '><b>'
+      echo v.price | money
+      echo '</b>'
+      if portions > 1
+        assign pp = v.price | divided_by: portions
+        echo '<span class="uikit-intro__pp">'
+        echo pp | money
+        echo ' per portion <span class="uikit-intro__dot">&middot;</span> '
+        echo v.title | downcase | escape
+        echo '</span>'
+      endif
+      echo '</p>'
+    endfor
+  endcapture
+-%}
+<box-contents class="uikit-intro" data-product-id="{{ product.id }}">
+  {%- if show_source != false and source_panels != blank -%}{{ source_panels }}{%- endif -%}
+  {{ price_panels }}
+  {%- if lead != blank -%}<p class="uikit-intro__lead">{{ lead }}</p>{%- endif -%}
+  {%- if great_for != blank -%}<p class="uikit-intro__great"><b>Great for</b> {{ great_for }}</p>{%- endif -%}
+</box-contents>
+{%- render 'uikit-box-contents-js' -%}

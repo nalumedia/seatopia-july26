@@ -56,7 +56,13 @@
         >
           <legend class="sr-only">{{ option.name }}</legend>
 					<div class="form__label flex items-center justify-between gap-2 w-full">
-						{%- if block.settings.show_variant_labels -%}
+						{%- if kit -%}
+							<div class="flex gap-2 uikit-pack__label">
+								Pack size
+								<span class="font-medium sr-only" id="{{ section_id }}-{{ product_id }}-option{{ option.position }}">{{ option.selected_value }}</span>
+							</div>
+							{%- if kit_note != blank -%}<span class="uikit-pack__note">{{ kit_note | escape }}</span>{%- endif -%}
+						{%- elsif block.settings.show_variant_labels -%}
 							<div class="flex gap-2">
 								{{- option.name -}}:
 								<span class="font-medium" id="{{ section_id }}-{{ product_id }}-option{{ option.position }}">{{ option.selected_value }}</span>
@@ -95,6 +101,33 @@
 							</div>
 						{%- endif -%}
 					</div>
+					{%- if kit -%}
+						{%- liquid
+							comment
+								Kit chips: "2-pack · $56" over "$28.00 / portion", and from the second pack on the saving per
+								portion against the first pack. Portions = the first number in the variant title.
+							endcomment
+							assign kit_base_pp = 0
+							assign kit_first = option.values.first
+							for variant in product.variants
+								if variant.options[option_index_0] == kit_first.name
+									assign kb_port = 0
+									assign kb_words = variant.title | split: ' '
+									for w in kb_words
+										assign n = w | plus: 0
+										if n > 0
+											assign kb_port = n
+											break
+										endif
+									endfor
+									if kb_port > 0
+										assign kit_base_pp = variant.price | divided_by: kb_port
+									endif
+									break
+								endif
+							endfor
+						-%}
+					{%- endif -%}
 					<ul class="swatches swatches--{{ settings.rounded_swatch }}{% if block.settings.color_swatch_type == 'variant' %} swatches--variant{% endif %} flex items-start flex-wrap gap-4">
 						{%- for value in option.values -%}
 							<li>
@@ -181,13 +214,83 @@
                       class="label-swatch inline-block text-sm font-medium leading-none cursor-pointer relative"
                       title="{{ value | escape }}"
                     >
-                      {{- value -}}
+                      {%- if kit -%}
+                        {%- liquid
+                          assign kv = blank
+                          for variant in product.variants
+                            if variant.options[option_index_0] == value.name
+                              assign kv = variant
+                              break
+                            endif
+                          endfor
+                          assign k_port = 0
+                          if kv != blank
+                            assign k_words = kv.title | split: ' '
+                            for w in k_words
+                              assign n = w | plus: 0
+                              if n > 0
+                                assign k_port = n
+                                break
+                              endif
+                            endfor
+                          endif
+                        -%}
+                        {%- if k_port > 0 -%}
+                          {%- assign k_pp = kv.price | divided_by: k_port -%}
+                          <span class="uikit-pack__name">{{ value.name | replace: 'Pack', 'pack' | escape }} <span class="uikit-pack__dot">&middot;</span> {{ kv.price | money | remove: '.00' }}</span>
+                          {%- if kit_base_pp > k_pp -%}
+                            {%- assign k_save = kit_base_pp | minus: k_pp -%}
+                            <span class="uikit-pack__sub">Save {{ k_save | money }} / portion</span>
+                          {%- else -%}
+                            <span class="uikit-pack__sub">{{ k_pp | money }} / portion</span>
+                          {%- endif -%}
+                        {%- else -%}
+                          {{- value -}}
+                        {%- endif -%}
+                      {%- else -%}
+                        {{- value -}}
+                      {%- endif -%}
                     </label>
 									{%- endif -%}
 								</magnet-element>
 							</li>
 						{%- endfor -%}
 					</ul>
+					{%- if kit -%}
+						{%- capture kit_detail -%}
+							{%- for variant in product.variants -%}
+								{%- liquid
+									assign k_port = 0
+									assign k_words = variant.title | split: ' '
+									for w in k_words
+										assign n = w | plus: 0
+										if n > 0
+											assign k_port = n
+											break
+										endif
+									endfor
+									assign k_oz = 0
+									assign k_comps = variant.metafields.custom.box_components.value
+									if k_comps != blank and k_comps.size > 0
+										assign k_c = k_comps | first
+										if k_c.name contains '('
+											assign k_sz = k_c.name | split: '(' | last | remove: ')' | downcase | strip
+											if k_sz contains 'oz'
+												assign k_oz = k_sz | remove: 'oz' | strip | plus: 0
+											endif
+										endif
+									endif
+								-%}
+								{%- if k_port > 0 -%}
+									<p data-bcon-variant="{{ variant.id }}"{% unless variant.id == product.selected_or_first_available_variant.id %} hidden{% endunless %}>{{ k_port }} portions{% if k_oz > 0 %} <span class="uikit-pack__dot">&middot;</span> {{ k_port | times: k_oz | round: 1 | replace: '.0', '' }} oz total{% endif %}</p>
+								{%- endif -%}
+							{%- endfor -%}
+						{%- endcapture -%}
+						{%- if kit_detail != blank -%}
+							<box-contents class="uikit-pack__detail" data-product-id="{{ product.id }}">{{ kit_detail }}</box-contents>
+							{%- render 'uikit-box-contents-js' -%}
+						{%- endif -%}
+					{%- endif -%}
         </fieldset>
       {%- else -%}
         {%- liquid

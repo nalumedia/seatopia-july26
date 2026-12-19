@@ -17,7 +17,8 @@
   shared box-contents element. Falls back to product.description when no variant carries components or
   no lab row exists for the component, so nothing stale is ever shown.
 
-  Params: product, lead, descriptor, standards, show_source, layout.
+  Params: product, lead, descriptor, standards, show_source, layout, farm_acc (accordion: Meet the farm row from the
+  Farm metaobject), storage (accordion: Storage & preparation richtext).
   layout: standard (four paragraphs) | compact (lead + figures in one paragraph, standards + sourcing behind a
   disclosure) | accordion (whole brief minus the lead inside a 'Nutrition facts and lab results' details row) |
   summary (one line under the title: descriptor + species + farm + lead).
@@ -78,6 +79,7 @@
       assign ps = rec.perServing
 
       assign sup = c.sku | split: '-' | slice: 1, 1 | first
+      assign sup_handle = sup | downcase
       assign fb_name = ''
       if c.name contains ','
         assign fb_name = c.name | split: ',' | first | strip
@@ -244,12 +246,37 @@
         echo '</div></details>'
       endif
 
+      if accordion and farm_acc and farm_name != blank
+        assign fm_acc = shop.metaobjects.farm[sup_handle]
+        echo '<details class="uikit-brief__acc"><summary>Meet the farm</summary><div class="uikit-brief__acc-body">'
+        echo '<p><strong>'
+        echo farm_name | escape
+        if farm_region != blank
+          echo '</strong>, '
+          echo farm_region | escape
+        else
+          echo '</strong>'
+        endif
+        echo '</p>'
+        if fm_acc != blank and fm_acc.farm_notes.value != blank
+          echo '<p>'
+          echo fm_acc.farm_notes.value | newline_to_br
+          echo '</p>'
+        endif
+        if farm_url != blank
+          echo '<p><a href="'
+          echo farm_url
+          echo '">Visit the farm page &rarr;</a></p>'
+        endif
+        echo '</div></details>'
+      endif
+
       echo '</div>'
     endfor
   endcapture
 -%}
 {%- if panel_count > 0 -%}
-<box-contents class="uikit-brief{% if accordion %} uikit-brief--accordion{% elsif compact %} uikit-brief--compact{% elsif summary %} uikit-brief--summary{% endif %}" data-product-id="{{ product.id }}">{{ panels }}</box-contents>
+<box-contents class="uikit-brief{% if accordion %} uikit-brief--accordion{% elsif compact %} uikit-brief--compact{% elsif summary %} uikit-brief--summary{% endif %}" data-product-id="{{ product.id }}">{{ panels }}{%- if accordion and storage != blank -%}<details class="uikit-brief__acc uikit-brief__acc--storage"><summary>Storage &amp; preparation</summary><div class="uikit-brief__acc-body">{{ storage }}</div></details>{%- endif -%}</box-contents>
 {%- if compact and accordion == false -%}
 <style>
   .uikit-brief--compact .uikit-brief__lead { margin: 0; font-size: 14px; line-height: 1.5; }

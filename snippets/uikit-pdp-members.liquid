@@ -1,0 +1,27 @@
+{%- comment -%}
+  Kit PDP membership block (Paper design 2026-12-19): caption, up to five check items in two columns, two
+  links. Replaces the subscription widget's own bullet list, which uikit-pdp.css hides on kit pages.
+  Params: block (settings item_1..item_5, link_1_label/url, link_2_label/url, caption).
+{%- endcomment -%}
+{%- liquid
+  assign items = ''
+  for i in (1..5)
+    assign key = 'item_' | append: i
+    assign t = block.settings[key]
+    if t != blank
+      assign items = items | append: '<li>' | append: t | append: '</li>'
+    endif
+  endfor
+-%}
+{%- if items != blank -%}
+<div class="uikit-members" {{ block.shopify_attributes }}>
+  {%- if block.settings.caption != blank -%}<p class="uikit-members__caption">{{ block.settings.caption | escape }}</p>{%- endif -%}
+  <ul class="uikit-members__list">{{ items }}</ul>
+  {%- if block.settings.link_1_label != blank or block.settings.link_2_label != blank -%}
+  <p class="uikit-members__links">
+    {%- if block.settings.link_1_label != blank and block.settings.link_1_url != blank -%}<a href="{{ block.settings.link_1_url }}">{{ block.settings.link_1_label | escape }} &rarr;</a>{%- endif -%}
+    {%- if block.settings.link_2_label != blank and block.settings.link_2_url != blank -%}<a href="{{ block.settings.link_2_url }}">{{ block.settings.link_2_label | escape }} &rarr;</a>{%- endif -%}
+  </p>
+  {%- endif -%}
+</div>
+{%- endif -%}

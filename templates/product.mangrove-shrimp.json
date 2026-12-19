@@ -21,11 +21,12 @@
             "show_rating": true
           }
         },
-        "liquid_pfaBpf": {
-          "type": "liquid",
-          "name": "Light Labs",
+        "pdp_intro": {
+          "type": "pdp_intro",
           "settings": {
-            "liquid": "<div class=\"seatopia-edacious-block\">\n  <div\n    data-edacious-product='{\"brand\":\"seatopia\",\"product\":\"mangrove-black-tiger-shrimp\",\"config\":\"8ufvay\"}'\n  ></div>\n\n  <button\n    type=\"button\"\n    class=\"seatopia-coa-link\"\n    aria-label=\"View the Certificate of Analysis for Mangrove Black Tiger Shrimp\"\n    onclick=\"window.open('https://cdn.shopify.com/s/files/1/0222/9882/0682/files/Tarakan_Monodan_ShellOff.pdf?v=1783784622','_blank','noopener,noreferrer');\"\n  >\n    <span class=\"seatopia-coa-claim\">✓ Zero microplastics detected</span>\n    <span class=\"seatopia-coa-action\">View Certificate of Analysis →</span>\n  </button>\n</div>\n\n<style>\n  .seatopia-edacious-block {\n    width: 100%;\n    margin-top: -8px;\n  }\n  .seatopia-edacious-block [data-edacious-product] { line-height: 0; }\n\n  .seatopia-edacious-block .seatopia-coa-link {\n    appearance: none !important;\n    -webkit-appearance: none !important;\n    display: flex !important;\n    width: auto !important;\n    min-width: 0 !important;\n    flex-direction: row !important;\n    flex-wrap: wrap !important;\n    align-items: baseline !important;\n    gap: 2px 10px !important;\n    margin: 6px 0 0 !important;\n    padding: 0 !important;\n    font-family: inherit !important;\n    color: #27485b !important;\n    text-align: left !important;\n    text-decoration: none !important;\n    background: transparent !important;\n    background-image: none !important;\n    border: 0 !important;\n    border-bottom: 0 !important;\n    border-radius: 0 !important;\n    box-shadow: none !important;\n    cursor: pointer !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-link::before,\n  .seatopia-edacious-block .seatopia-coa-link::after {\n    content: none !important;\n    display: none !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-claim,\n  .seatopia-edacious-block .seatopia-coa-action {\n    display: block !important;\n    margin: 0 !important;\n    padding: 0 !important;\n    color: inherit !important;\n    text-decoration: none !important;\n    background: transparent !important;\n    background-image: none !important;\n    border: 0 !important;\n    border-bottom: 0 !important;\n    box-shadow: none !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-claim::before,\n  .seatopia-edacious-block .seatopia-coa-claim::after,\n  .seatopia-edacious-block .seatopia-coa-action::before,\n  .seatopia-edacious-block .seatopia-coa-action::after {\n    content: none !important;\n    display: none !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-claim {\n    font-size: 14px !important;\n    font-weight: 600 !important;\n    line-height: 1.3 !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-action {\n    font-size: 13px !important;\n    font-weight: 400 !important;\n    line-height: 1.3 !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-link:hover {\n    opacity: 0.8;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-link:focus-visible {\n    outline: 2px solid currentColor !important;\n    outline-offset: 4px !important;\n  }\n</style>"
+            "show_source": true,
+            "lead": "Sweet, snappy and clean, raised among mangroves.",
+            "great_for": "grilling · sautéing · curries · ceviche"
           }
         },
         "countdown": {
@@ -45,7 +46,31 @@
             "picker_type": "button",
             "enable_color_swatches": true,
             "color_swatch_type": "color",
-            "size_chart": ""
+            "size_chart": "",
+            "kit_note": "16 oz bags, raw, easy-peel"
+          }
+        },
+        "pdp_proof": {
+          "type": "pdp_proof",
+          "settings": {
+            "descriptor": "raw, easy-peel",
+            "omega_title": "Omega-3s quantified",
+            "omega_text": "We test and publish omega-3, protein, selenium, vitamin D and B12, product by product.",
+            "mercury_title": "≤ 0.1 ppm mercury",
+            "mercury_text": "Tested to a tenth of the FDA action level.",
+            "micro_title": "No microplastics detected",
+            "micro_text": "In third-party testing, down to 1 micron.",
+            "ocean_title": "A mangrove for every order",
+            "ocean_text": "Every box ordered plants one mangrove tree in Tarakan, Indonesia.",
+            "ocean_link": "/pages/our-regenerative-impact",
+            "foot": "Third-party Certificates of Analysis from Edacious and EMSL. Values vary by sample and season."
+          }
+        },
+        "liquid_pfaBpf": {
+          "type": "liquid",
+          "name": "Light Labs",
+          "settings": {
+            "liquid": "<div class=\"seatopia-edacious-block\">\n  <div\n    data-edacious-product='{\"brand\":\"seatopia\",\"product\":\"mangrove-black-tiger-shrimp\",\"config\":\"8ufvay\"}'\n  ></div>\n\n  <button\n    type=\"button\"\n    class=\"seatopia-coa-link\"\n    aria-label=\"View the Certificate of Analysis for Mangrove Black Tiger Shrimp\"\n    onclick=\"window.open('https://cdn.shopify.com/s/files/1/0222/9882/0682/files/Tarakan_Monodan_ShellOff.pdf?v=1783784622','_blank','noopener,noreferrer');\"\n  >\n    <span class=\"seatopia-coa-claim\">✓ Zero microplastics detected</span>\n    <span class=\"seatopia-coa-action\">View Certificate of Analysis →</span>\n  </button>\n</div>\n\n<style>\n  .seatopia-edacious-block {\n    width: 100%;\n    margin-top: -8px;\n  }\n  .seatopia-edacious-block [data-edacious-product] { line-height: 0; }\n\n  .seatopia-edacious-block .seatopia-coa-link {\n    appearance: none !important;\n    -webkit-appearance: none !important;\n    display: flex !important;\n    width: auto !important;\n    min-width: 0 !important;\n    flex-direction: row !important;\n    flex-wrap: wrap !important;\n    align-items: baseline !important;\n    gap: 2px 10px !important;\n    margin: 6px 0 0 !important;\n    padding: 0 !important;\n    font-family: inherit !important;\n    color: #27485b !important;\n    text-align: left !important;\n    text-decoration: none !important;\n    background: transparent !important;\n    background-image: none !important;\n    border: 0 !important;\n    border-bottom: 0 !important;\n    border-radius: 0 !important;\n    box-shadow: none !important;\n    cursor: pointer !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-link::before,\n  .seatopia-edacious-block .seatopia-coa-link::after {\n    content: none !important;\n    display: none !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-claim,\n  .seatopia-edacious-block .seatopia-coa-action {\n    display: block !important;\n    margin: 0 !important;\n    padding: 0 !important;\n    color: inherit !important;\n    text-decoration: none !important;\n    background: transparent !important;\n    background-image: none !important;\n    border: 0 !important;\n    border-bottom: 0 !important;\n    box-shadow: none !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-claim::before,\n  .seatopia-edacious-block .seatopia-coa-claim::after,\n  .seatopia-edacious-block .seatopia-coa-action::before,\n  .seatopia-edacious-block .seatopia-coa-action::after {\n    content: none !important;\n    display: none !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-claim {\n    font-size: 14px !important;\n    font-weight: 600 !important;\n    line-height: 1.3 !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-action {\n    font-size: 13px !important;\n    font-weight: 400 !important;\n    line-height: 1.3 !important;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-link:hover {\n    opacity: 0.8;\n  }\n\n  .seatopia-edacious-block .seatopia-coa-link:focus-visible {\n    outline: 2px solid currentColor !important;\n    outline-offset: 4px !important;\n  }\n</style>"
           }
         },
         "inventory": {
@@ -104,6 +129,43 @@
             "enable_back_in_stock": true,
             "show_back_in_stock_name": false,
             "show_back_in_stock_phone": false
+          }
+        },
+        "uikit_note": {
+          "type": "uikit_note",
+          "settings": {
+            "line_1": "Blast-frozen, with a frozen delivery guarantee.",
+            "link_label": "Shipping terms",
+            "link_url": "shopify://policies/shipping-policy",
+            "line_2": "Taxes and shipping calculated at checkout."
+          }
+        },
+        "pdp_members": {
+          "type": "pdp_members",
+          "settings": {
+            "caption": "Membership",
+            "item_1": "Free member gifts, rewards and access to exclusive products",
+            "item_2": "Free 1:1 cooking classes with our chefs",
+            "item_3": "Manage everything in your member portal. Pause, skip or cancel anytime.",
+            "item_4": "Every box ordered plants a mangrove tree in Tarakan, Indonesia",
+            "item_5": "Make lab-tested seafood a regular part of how you eat",
+            "link_1_label": "What membership includes",
+            "link_1_url": "/pages/seatopia-membership",
+            "link_2_label": "Our regenerative impact",
+            "link_2_url": "/pages/our-regenerative-impact"
+          }
+        },
+        "species_brief": {
+          "type": "species_brief",
+          "settings": {
+            "lead": "Third-party lab tested for nutrition, mercury and microplastics.",
+            "descriptor": "raw, easy-peel",
+            "standards": "<p>Low mercury, tested to a tenth of the FDA action level. Zero microplastics detected in third-party testing, down to 1 micron. Third-party Certificates of Analysis from Edacious and EMSL, against the <a href=\"/pages/why-clean-seafood-matters\">Seatopia Standard™</a> for purity and nutrient density.</p>",
+            "show_source": true,
+            "text_size": "text-base",
+            "layout": "accordion",
+            "farm_acc": true,
+            "storage": "<p>For vacuum-packed fish, remove it from the packaging while still frozen, wrap in paper towels, then thaw it in the refrigerator.</p><p>Blast-frozen, with a frozen delivery guarantee. Keep frozen until the day you cook.</p>"
           }
         },
         "pickup_availability": {
@@ -199,75 +261,22 @@
         "sticky_buy_button": {
           "type": "sticky_buy_button",
           "settings": {}
-        },
-        "species_brief": {
-          "type": "species_brief",
-          "settings": {
-            "lead": "Third-party lab tested for nutrition, mercury and microplastics.",
-            "descriptor": "raw, easy-peel",
-            "standards": "<p>Low mercury, tested to a tenth of the FDA action level. Zero microplastics detected in third-party testing, down to 1 micron. Third-party Certificates of Analysis from Edacious and EMSL, against the <a href=\"/pages/why-clean-seafood-matters\">Seatopia Standard™</a> for purity and nutrient density.</p>",
-            "show_source": true,
-            "text_size": "text-base",
-            "layout": "accordion"
-          }
-        },
-        "box_contents": {
-          "type": "box_contents",
-          "settings": {
-            "heading": "What's in the box",
-            "component_products": [
-              "creative-salmon-king-salmon-single",
-              "ora-king-king-salmon-7-5oz",
-              "mt-cook-alpine-salmon-7oz",
-              "bakkafrost-atlantic-salmon",
-              "caleta-bay-steelhead",
-              "caleta-bay-steelhead-sashimi-loin",
-              "seacorp-peruvian-half-shell-scallops-16oz-copy",
-              "esteros-lubimar-branzino-6oz-copy",
-              "esteros-lubimar-bream",
-              "australis-barramundi",
-              "tarakan-black-tiger-shrimp",
-              "smoke-in-chimneys-whole-trout-12oz",
-              "smoke-in-chimneys-smoked-trout-filets",
-              "mcfarland-springs-rainbow-trout-single",
-              "mcfarland-springs-trout-dogs",
-              "add-on-first-harvest-salmon-roe-30g"
-            ],
-            "show_total": true,
-            "show_per_portion": true,
-            "note_single": "Farms can change with the season. This list shows what is packing now."
-          }
-        },
-        "species_summary": {
-          "type": "species_summary",
-          "settings": {
-            "lead": "Third-party lab tested for nutrition, mercury and microplastics.",
-            "descriptor": "raw, easy-peel"
-          }
-        },
-        "uikit_note": {
-          "type": "uikit_note",
-          "settings": {
-            "line_1": "Blast-frozen, with a frozen delivery guarantee.",
-            "link_label": "Shipping terms",
-            "link_url": "shopify://policies/shipping-policy",
-            "line_2": "Free 1:1 cooking class with every order."
-          }
         }
       },
       "block_order": [
         "title",
-        "species_summary",
-        "box_contents",
+        "pdp_intro",
         "countdown",
         "variant_picker",
+        "pdp_proof",
+        "liquid_pfaBpf",
         "inventory",
         "subscription_CThHTM",
         "stay_ai_subscription_buy_box_extended_RNpMYn",
         "buy_buttons",
         "uikit_note",
+        "pdp_members",
         "species_brief",
-        "liquid_pfaBpf",
         "pickup_availability",
         "complementary",
         "share",

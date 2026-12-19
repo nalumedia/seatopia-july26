@@ -28,38 +28,12 @@
             "show_rating": true
           }
         },
-        "species_summary": {
-          "type": "species_summary",
+        "pdp_intro": {
+          "type": "pdp_intro",
           "settings": {
-            "lead": "Third-party lab tested for nutrition, mercury and microplastics.",
-            "descriptor": "skin-on, sashimi-grade"
-          }
-        },
-        "box_contents": {
-          "type": "box_contents",
-          "settings": {
-            "heading": "What's in the box",
-            "component_products": [
-              "creative-salmon-king-salmon-single",
-              "ora-king-king-salmon-7-5oz",
-              "mt-cook-alpine-salmon-7oz",
-              "bakkafrost-atlantic-salmon",
-              "caleta-bay-steelhead",
-              "caleta-bay-steelhead-sashimi-loin",
-              "seacorp-peruvian-half-shell-scallops-16oz-copy",
-              "esteros-lubimar-branzino-6oz-copy",
-              "esteros-lubimar-bream",
-              "australis-barramundi",
-              "tarakan-black-tiger-shrimp",
-              "smoke-in-chimneys-whole-trout-12oz",
-              "smoke-in-chimneys-smoked-trout-filets",
-              "mcfarland-springs-rainbow-trout-single",
-              "mcfarland-springs-trout-dogs",
-              "add-on-first-harvest-salmon-roe-30g"
-            ],
-            "show_total": true,
-            "show_per_portion": true,
-            "note_single": "Farms can change with the season. This list shows what is packing now."
+            "show_source": true,
+            "lead": "Rich, velvety and buttery, with a clean finish.",
+            "great_for": "sashimi · crudo · baking · slow roasting · crispy-skin searing"
           }
         },
         "variant_picker": {
@@ -69,7 +43,24 @@
             "picker_type": "button",
             "enable_color_swatches": true,
             "color_swatch_type": "color",
-            "size_chart": ""
+            "size_chart": "",
+            "kit_note": "8 oz skin-on, sashimi-grade portions"
+          }
+        },
+        "pdp_proof": {
+          "type": "pdp_proof",
+          "settings": {
+            "descriptor": "skin-on, sashimi-grade",
+            "omega_title": "Omega-3s quantified",
+            "omega_text": "We test and publish omega-3, protein, selenium, vitamin D and B12, product by product.",
+            "mercury_title": "≤ 0.1 ppm mercury",
+            "mercury_text": "Tested to a tenth of the FDA action level.",
+            "micro_title": "No microplastics detected",
+            "micro_text": "In third-party testing, down to 1 micron.",
+            "ocean_title": "A mangrove for every order",
+            "ocean_text": "Every box ordered plants one mangrove tree in Tarakan, Indonesia.",
+            "ocean_link": "/pages/our-regenerative-impact",
+            "foot": "Third-party Certificates of Analysis from Edacious and EMSL. Values vary by sample and season."
           }
         },
         "inventory": {
@@ -106,7 +97,22 @@
             "line_1": "Blast-frozen, with a frozen delivery guarantee.",
             "link_label": "Shipping terms",
             "link_url": "shopify://policies/shipping-policy",
-            "line_2": "Free 1:1 cooking class with every order."
+            "line_2": "Taxes and shipping calculated at checkout."
+          }
+        },
+        "pdp_members": {
+          "type": "pdp_members",
+          "settings": {
+            "caption": "Membership",
+            "item_1": "Free member gifts, rewards and access to exclusive products",
+            "item_2": "Free 1:1 cooking classes with our chefs",
+            "item_3": "Manage everything in your member portal. Pause, skip or cancel anytime.",
+            "item_4": "Every box ordered plants a mangrove tree in Tarakan, Indonesia",
+            "item_5": "Make lab-tested seafood a regular part of how you eat",
+            "link_1_label": "What membership includes",
+            "link_1_url": "/pages/seatopia-membership",
+            "link_2_label": "Our regenerative impact",
+            "link_2_url": "/pages/our-regenerative-impact"
           }
         },
         "species_brief": {
@@ -117,7 +123,9 @@
             "standards": "<p>Low mercury, tested to a tenth of the FDA action level. Zero microplastics detected in third-party testing, down to 1 micron. Third-party Certificates of Analysis from Edacious and EMSL, against the <a href=\"/pages/why-clean-seafood-matters\">Seatopia Standard™</a> for purity and nutrient density.</p>",
             "show_source": true,
             "text_size": "text-base",
-            "layout": "accordion"
+            "layout": "accordion",
+            "farm_acc": true,
+            "storage": "<p>For vacuum-packed fish, remove it from the packaging while still frozen, wrap in paper towels, then thaw it in the refrigerator.</p><p>Blast-frozen, with a frozen delivery guarantee. Keep frozen until the day you cook.</p>"
           }
         },
         "product_bundle_6wW6de": {
@@ -152,13 +160,14 @@
       },
       "block_order": [
         "title",
-        "species_summary",
-        "box_contents",
+        "pdp_intro",
         "variant_picker",
+        "pdp_proof",
         "inventory",
         "subscription_CThHTM",
         "buy_buttons",
         "uikit_note",
+        "pdp_members",
         "species_brief",
         "product_bundle_6wW6de",
         "complementary",

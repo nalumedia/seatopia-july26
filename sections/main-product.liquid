@@ -228,13 +228,20 @@ ul.metafield-single_line_text_field-array {
         </div>
       {%- endif -%}
 
-      {%- assign bcon_blocks = section.blocks | where: 'type', 'box_contents' -%}
-      {%- if bcon_blocks.size > 0 -%}
+      {%- liquid
+        assign bcon_blocks = section.blocks | where: 'type', 'box_contents'
+        assign kit_blocks = section.blocks | where: 'type', 'pdp_intro'
+        assign kit_mode = false
+        if bcon_blocks.size > 0 or kit_blocks.size > 0
+          assign kit_mode = true
+        endif
+      -%}
+      {%- if kit_mode -%}
         {{ 'uikit-pdp.css' | asset_url | stylesheet_tag }}
       {%- endif -%}
       <product-info
         id="ProductInfo-{{ section.id }}-{{ product.id }}"
-        class="fdgd product__info block{% if section.settings.enable_sticky_info %} sticky{% endif %} w-full{% if bcon_blocks.size > 0 %} uikit-pdp{% endif %}"
+        class="fdgd product__info block{% if section.settings.enable_sticky_info %} sticky{% endif %} w-full{% if kit_mode %} uikit-pdp{% endif %}{% if kit_blocks.size > 0 %} uikit-pdp--v2{% endif %}"
         data-animate="fade-up"
         data-immediate
         data-section-id="{{ section.id }}"
@@ -332,6 +339,14 @@ ul.metafield-single_line_text_field-array {
               <div class="uikit-pdp__summary" {{ block.shopify_attributes }}>
                 {%- render 'uikit-species-brief', product: product, lead: block.settings.lead, descriptor: block.settings.descriptor, layout: 'summary' -%}
               </div>
+            {%- when 'pdp_intro' -%}
+              <div class="uikit-pdp__intro" {{ block.shopify_attributes }}>
+                {%- render 'uikit-pdp-intro', product: product, lead: block.settings.lead, great_for: block.settings.great_for, show_source: block.settings.show_source -%}
+              </div>
+            {%- when 'pdp_proof' -%}
+              {%- render 'uikit-pdp-proof', product: product, block: block, descriptor: block.settings.descriptor -%}
+            {%- when 'pdp_members' -%}
+              {%- render 'uikit-pdp-members', block: block -%}
             {%- when 'uikit_note' -%}
               <div class="uikit-pdp__note" {{ block.shopify_attributes }}>
                 {%- if block.settings.line_1 != blank -%}<p><b>{{ block.settings.line_1 }}</b>{%- if block.settings.link_label != blank and block.settings.link_url != blank %} <a href="{{ block.settings.link_url }}">{{ block.settings.link_label }}</a>{%- endif -%}</p>{%- endif -%}
@@ -339,7 +354,7 @@ ul.metafield-single_line_text_field-array {
               </div>
             {%- when 'species_brief' -%}
               <div class="product__text rte {{ block.settings.text_size }}" {{ block.shopify_attributes }}>
-                {%- render 'uikit-species-brief', product: product, lead: block.settings.lead, descriptor: block.settings.descriptor, standards: block.settings.standards, show_source: block.settings.show_source, layout: block.settings.layout -%}
+                {%- render 'uikit-species-brief', product: product, lead: block.settings.lead, descriptor: block.settings.descriptor, standards: block.settings.standards, show_source: block.settings.show_source, layout: block.settings.layout, farm_acc: block.settings.farm_acc, storage: block.settings.storage -%}
               </div>
 
             {%- when 'box_contents' -%}
@@ -692,7 +707,9 @@ ul.metafield-single_line_text_field-array {
                 product_form_id: product_form_id,
                 image_ratio: section.settings.image_ratio,
                 image_ratio_mobile: section.settings.image_ratio_mobile,
-                image_fill: settings.product_image_fill
+                image_fill: settings.product_image_fill,
+                kit: kit_mode,
+                kit_note: block.settings.kit_note
               -%}
 
             {%- when 'product_variations' -%}
@@ -711,7 +728,7 @@ ul.metafield-single_line_text_field-array {
                 section_id: section.id,
                 product_form_id: product_form_id
               -%}
-              {%- if bcon_blocks.size > 0 and block.settings.show_dynamic_checkout -%}
+              {%- if kit_mode and block.settings.show_dynamic_checkout -%}
                 <p class="uikit-pdp__shoppay">Shop Pay and more payment options at checkout.</p>
               {%- endif -%}
 
@@ -2232,7 +2249,8 @@ ul.metafield-single_line_text_field-array {
           "type": "page",
           "id": "size_chart",
           "label": "t:sections.main-product.blocks.variant_picker.settings.size_chart.label"
-        }
+        },
+        { "type": "text", "id": "kit_note", "label": "Kit pages: portion note beside Pack size", "info": "e.g. 8 oz skin-on portions" }
       ]
     },
     {
@@ -2416,6 +2434,53 @@ ul.metafield-single_line_text_field-array {
       ]
     },
     {
+      "type": "pdp_intro",
+      "name": "Kit intro",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Under the title: Sourced from <farm> (Farm metaobject, by the pack's box_components), the price row for the selected pack, the species lead and the Great for line." },
+        { "type": "checkbox", "id": "show_source", "label": "Show the Sourced from line", "default": true },
+        { "type": "text", "id": "lead", "label": "Species lead", "info": "Sensory, e.g. Rich, velvety and buttery, with a clean finish." },
+        { "type": "text", "id": "great_for", "label": "Great for", "info": "e.g. sashimi · crudo · baking · slow roasting · crispy-skin searing" }
+      ]
+    },
+    {
+      "type": "pdp_proof",
+      "name": "Kit proof grid",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "The homepage value band in the buy column. The omega cell prints the published EPA+DHA result for the pack's component SKU (shop nutrition_by_sku); the footer carries the variance note. Defaults are claims-guide GREEN rows." },
+        { "type": "text", "id": "descriptor", "label": "Portion descriptor", "info": "e.g. skin-on" },
+        { "type": "text", "id": "omega_title", "label": "Omega cell title", "default": "Omega-3s quantified" },
+        { "type": "text", "id": "omega_text", "label": "Omega cell text when no lab row", "default": "We test and publish omega-3, protein, selenium, vitamin D and B12, product by product." },
+        { "type": "text", "id": "mercury_title", "label": "Mercury cell title", "default": "≤ 0.1 ppm mercury" },
+        { "type": "text", "id": "mercury_text", "label": "Mercury cell text", "default": "Tested to a tenth of the FDA action level." },
+        { "type": "text", "id": "micro_title", "label": "Microplastics cell title", "default": "No microplastics detected" },
+        { "type": "text", "id": "micro_text", "label": "Microplastics cell text", "default": "In third-party testing, down to 1 micron." },
+        { "type": "text", "id": "ocean_title", "label": "Mangrove cell title", "default": "A mangrove for every order" },
+        { "type": "text", "id": "ocean_text", "label": "Mangrove cell text", "default": "Every box ordered plants one mangrove tree in Tarakan, Indonesia." },
+        { "type": "url", "id": "ocean_link", "label": "Mangrove cell link" },
+        { "type": "text", "id": "foot", "label": "Footer line", "default": "Third-party Certificates of Analysis from Edacious and EMSL. Values vary by sample and season." }
+      ]
+    },
+    {
+      "type": "pdp_members",
+      "name": "Kit membership",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "caption", "label": "Caption", "default": "Membership" },
+        { "type": "text", "id": "item_1", "label": "Item 1", "default": "Free member gifts, rewards and access to exclusive products" },
+        { "type": "text", "id": "item_2", "label": "Item 2", "default": "Free 1:1 cooking classes with our chefs" },
+        { "type": "text", "id": "item_3", "label": "Item 3", "default": "Manage everything in your member portal. Pause, skip or cancel anytime." },
+        { "type": "text", "id": "item_4", "label": "Item 4", "default": "Every box ordered plants a mangrove tree in Tarakan, Indonesia" },
+        { "type": "text", "id": "item_5", "label": "Item 5", "default": "Make lab-tested seafood a regular part of how you eat" },
+        { "type": "text", "id": "link_1_label", "label": "Link 1 label", "default": "What membership includes" },
+        { "type": "url", "id": "link_1_url", "label": "Link 1" },
+        { "type": "text", "id": "link_2_label", "label": "Link 2 label", "default": "Our regenerative impact" },
+        { "type": "url", "id": "link_2_url", "label": "Link 2" }
+      ]
+    },
+    {
       "type": "uikit_note",
       "name": "Kit note box",
       "limit": 1,
@@ -2436,6 +2501,8 @@ ul.metafield-single_line_text_field-array {
         { "type": "text", "id": "descriptor", "label": "Portion descriptor", "info": "Between the size and the word portion, e.g. skin-on, sashimi-grade" },
         { "type": "richtext", "id": "standards", "label": "Standards paragraph", "default": "<p>Low mercury, tested to a tenth of the FDA action level. Zero microplastics detected in third-party testing, down to 1 micron. Third-party Certificates of Analysis from Edacious and EMSL, against the <a href=\"/pages/why-clean-seafood-matters\">Seatopia Standard™</a> for purity and nutrient density.</p>" },
         { "type": "checkbox", "id": "show_source", "label": "Show the Sourced from line", "default": true },
+        { "type": "checkbox", "id": "farm_acc", "label": "Accordion layout: add a Meet the farm row", "default": false, "info": "Farm name, region and notes from the Farm metaobject" },
+        { "type": "richtext", "id": "storage", "label": "Accordion layout: Storage & preparation row", "info": "Leave empty to hide the row" },
         { "type": "select", "id": "layout", "label": "Layout", "default": "compact", "options": [ { "value": "standard", "label": "Standard paragraphs" }, { "value": "compact", "label": "Compact" }, { "value": "accordion", "label": "Accordion (Nutrition facts and lab results)" } ] },
         { "type": "select", "id": "text_size", "label": "t:sections.global.settings.text_size.label", "default": "text-base", "options": [ { "value": "text-sm", "label": "t:sections.global.settings.text_size.options__1.label" }, { "value": "text-base", "label": "t:sections.global.settings.text_size.options__2.label" }, { "value": "text-base lg:text-lg", "label": "t:sections.global.settings.text_size.options__3.label" } ] }
       ]
