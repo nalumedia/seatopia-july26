@@ -104,18 +104,33 @@
       echo '>'
 
       if summary
+        comment
+          "SeaCorp, Peruvian Half-Shell Scallops" + farm SeaCorp -> drop the farm prefix from the title;
+          farm "Tarakan" + region "Tarakan, Indonesia" -> drop the repeated farm from the region.
+        endcomment
+        assign sum_title = product.title
+        assign sum_region = farm_region
+        if farm_name != blank
+          assign farm_prefix = farm_name | append: ','
+          if sum_title contains farm_prefix
+            assign sum_title = sum_title | remove_first: farm_prefix | strip
+          endif
+          if sum_region contains farm_name
+            assign sum_region = sum_region | remove_first: farm_name | remove_first: ',' | strip
+          endif
+        endif
         echo '<p class="uikit-brief__summary-line">'
         if descriptor != blank
           echo descriptor | capitalize | escape
           echo ' '
         endif
-        echo product.title | escape
+        echo sum_title | escape
         if farm_name != blank
           echo ' from '
           echo farm_name | escape
-          if farm_region != blank
+          if sum_region != blank
             echo ', '
-            echo farm_region | escape
+            echo sum_region | escape
           endif
         endif
         echo '. '
