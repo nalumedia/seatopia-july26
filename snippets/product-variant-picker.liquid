@@ -105,21 +105,16 @@
 						{%- liquid
 							comment
 								Kit chips: "2-pack · $56" over "$28.00 / portion", and from the second pack on the saving per
-								portion against the first pack. Portions = the first number in the variant title.
+								portion against the first pack. Portions and ounces come from the variant's box_components (snippets/uikit-pack-portions).
 							endcomment
 							assign kit_base_pp = 0
 							assign kit_first = option.values.first
 							for variant in product.variants
 								if variant.options[option_index_0] == kit_first.name
-									assign kb_port = 0
-									assign kb_words = variant.title | split: ' '
-									for w in kb_words
-										assign n = w | plus: 0
-										if n > 0
-											assign kb_port = n
-											break
-										endif
-									endfor
+									capture kb_pf
+										render 'uikit-pack-portions', variant: variant
+									endcapture
+									assign kb_port = kb_pf | split: '^' | first | plus: 0
 									if kb_port > 0
 										assign kit_base_pp = variant.price | divided_by: kb_port
 									endif
@@ -225,14 +220,10 @@
                           endfor
                           assign k_port = 0
                           if kv != blank
-                            assign k_words = kv.title | split: ' '
-                            for w in k_words
-                              assign n = w | plus: 0
-                              if n > 0
-                                assign k_port = n
-                                break
-                              endif
-                            endfor
+                            capture k_pf
+                              render 'uikit-pack-portions', variant: kv
+                            endcapture
+                            assign k_port = k_pf | split: '^' | first | plus: 0
                           endif
                         -%}
                         {%- if k_port > 0 -%}
@@ -240,9 +231,9 @@
                           <span class="uikit-pack__name">{{ value.name | replace: 'Pack', 'pack' | escape }} <span class="uikit-pack__dot">&middot;</span> {{ kv.price | money | remove: '.00' }}</span>
                           {%- if kit_base_pp > k_pp -%}
                             {%- assign k_save = kit_base_pp | minus: k_pp -%}
-                            <span class="uikit-pack__sub">Save {{ k_save | money }} <span class="uikit-pack__per">per portion</span></span>
+                            <span class="uikit-pack__sub">Save {{ k_save | money }} <span class="uikit-pack__per">per {{ kit_unit | default: 'portion' }}</span></span>
                           {%- else -%}
-                            <span class="uikit-pack__sub">{{ k_pp | money }} <span class="uikit-pack__per">per portion</span></span>
+                            <span class="uikit-pack__sub">{{ k_pp | money }} <span class="uikit-pack__per">per {{ kit_unit | default: 'portion' }}</span></span>
                           {%- endif -%}
                         {%- else -%}
                           {{- value -}}
@@ -260,29 +251,15 @@
 						{%- capture kit_detail -%}
 							{%- for variant in product.variants -%}
 								{%- liquid
-									assign k_port = 0
-									assign k_words = variant.title | split: ' '
-									for w in k_words
-										assign n = w | plus: 0
-										if n > 0
-											assign k_port = n
-											break
-										endif
-									endfor
-									assign k_oz = 0
-									assign k_comps = variant.metafields.custom.box_components.value
-									if k_comps != blank and k_comps.size > 0
-										assign k_c = k_comps | first
-										if k_c.name contains '('
-											assign k_sz = k_c.name | split: '(' | last | remove: ')' | downcase | strip
-											if k_sz contains 'oz'
-												assign k_oz = k_sz | remove: 'oz' | strip | plus: 0
-											endif
-										endif
-									endif
+									capture k_pf
+										render 'uikit-pack-portions', variant: variant
+									endcapture
+									assign k_pf = k_pf | split: '^'
+									assign k_port = k_pf | first | plus: 0
+									assign k_oz_total = k_pf | last | times: 1.0
 								-%}
 								{%- if k_port > 0 -%}
-									<p data-bcon-variant="{{ variant.id }}"{% unless variant.id == product.selected_or_first_available_variant.id %} hidden{% endunless %}>{{ k_port }} portions{% if k_oz > 0 %} <span class="uikit-pack__dot">&middot;</span> {{ k_port | times: k_oz | round: 1 | replace: '.0', '' }} oz total{% endif %}</p>
+									<p data-bcon-variant="{{ variant.id }}"{% unless variant.id == product.selected_or_first_available_variant.id %} hidden{% endunless %}>{{ k_port }} {{ kit_unit | default: 'portion' }}{% if k_port != 1 %}s{% endif %}{% if k_oz_total > 0 %} <span class="uikit-pack__dot">&middot;</span> {{ k_oz_total | round: 1 | replace: '.0', '' }} oz total{% endif %}</p>
 								{%- endif -%}
 							{%- endfor -%}
 						{%- endcapture -%}

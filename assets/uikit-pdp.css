@@ -113,6 +113,8 @@
 .uikit-pdp .buy-buttons .quantity::after { content: ''; position: absolute; right: 0; top: 10px; bottom: 10px; width: 1px; background: rgba(255, 255, 255, .45); }
 .uikit-pdp .buy-buttons .quantity .quantity__button { color: #fff; background: none; border: 0; width: 34px; }
 .uikit-pdp .buy-buttons .quantity .quantity__button svg { display: none; }
+.uikit-pdp .buy-buttons .product-form__submit::after { content: none !important; display: none !important; }
+.uikit-pdp .buy-buttons .product-form__submit .btn-fill { background: #c08f47 !important; }
 .uikit-pdp .buy-buttons .quantity .quantity__button::before { content: '+'; font-size: 20px; font-weight: 300; line-height: 1; color: #fff; }
 .uikit-pdp .buy-buttons .quantity .quantity__button[name="minus"]::before { content: '\2212'; }
 .uikit-pdp .product__rating .rating-text::after, .uikit-pdp .product__rating .rating-star::after { content: none !important; }

@@ -1,0 +1,41 @@
+{%- comment -%}
+  Pack facts for one variant, from what ColdTrack packs (variant custom.box_components:
+  [{sku, name "Farm, Species (8oz)", quantity}]). Echoes "<portions>^<total oz>" where portions is the
+  sum of component quantities and total oz the sum of quantity × the size in each component name.
+  Falls back to the first number in the variant title (e.g. "2-Pack") when the pack data is missing,
+  with 0 oz. Params: variant.
+{%- endcomment -%}
+{%- liquid
+  assign pp_port = 0
+  assign pp_oz = 0
+  assign pp_comps = variant.metafields.custom.box_components.value
+  if pp_comps != blank and pp_comps.size > 0
+    for pp_c in pp_comps
+      assign pp_q = pp_c.quantity | plus: 0
+      if pp_q <= 0
+        assign pp_q = 1
+      endif
+      assign pp_port = pp_port | plus: pp_q
+      if pp_c.name contains '('
+        assign pp_sz = pp_c.name | split: '(' | last | remove: ')' | downcase | strip
+        if pp_sz contains 'oz'
+          assign pp_unit = pp_sz | remove: 'oz' | strip | times: 1.0
+          assign pp_oz = pp_unit | times: pp_q | plus: pp_oz
+        endif
+      endif
+    endfor
+  endif
+  if pp_port == 0
+    assign pp_words = variant.title | split: ' '
+    for pp_w in pp_words
+      assign pp_n = pp_w | plus: 0
+      if pp_n > 0
+        assign pp_port = pp_n
+        break
+      endif
+    endfor
+  endif
+  echo pp_port
+  echo '^'
+  echo pp_oz | round: 1 | replace: '.0', ''
+-%}

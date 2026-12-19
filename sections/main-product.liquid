@@ -341,7 +341,7 @@ ul.metafield-single_line_text_field-array {
               </div>
             {%- when 'pdp_intro' -%}
               <div class="uikit-pdp__intro" {{ block.shopify_attributes }}>
-                {%- render 'uikit-pdp-intro', product: product, lead: block.settings.lead, great_for: block.settings.great_for, show_source: block.settings.show_source -%}
+                {%- render 'uikit-pdp-intro', product: product, lead: block.settings.lead, great_for: block.settings.great_for, show_source: block.settings.show_source, unit: block.settings.unit -%}
               </div>
             {%- when 'pdp_proof' -%}
               {%- render 'uikit-pdp-proof', product: product, block: block, descriptor: block.settings.descriptor -%}
@@ -709,7 +709,8 @@ ul.metafield-single_line_text_field-array {
                 image_ratio_mobile: section.settings.image_ratio_mobile,
                 image_fill: settings.product_image_fill,
                 kit: kit_mode,
-                kit_note: block.settings.kit_note
+                kit_note: block.settings.kit_note,
+                kit_unit: kit_blocks.first.settings.unit
               -%}
 
             {%- when 'product_variations' -%}
@@ -2441,7 +2442,8 @@ ul.metafield-single_line_text_field-array {
         { "type": "paragraph", "content": "Under the title: Sourced from <farm> (Farm metaobject, by the pack's box_components), the price row for the selected pack, the species lead and the Great for line." },
         { "type": "checkbox", "id": "show_source", "label": "Show the Sourced from line", "default": true },
         { "type": "text", "id": "lead", "label": "Species lead", "info": "Sensory, e.g. Rich, velvety and buttery, with a clean finish." },
-        { "type": "text", "id": "great_for", "label": "Great for", "info": "e.g. sashimi · crudo · baking · slow roasting · crispy-skin searing" }
+        { "type": "text", "id": "great_for", "label": "Great for", "info": "e.g. sashimi · crudo · baking · slow roasting · crispy-skin searing" },
+        { "type": "text", "id": "unit", "label": "Pack unit word", "default": "portion", "info": "Singular: portion, bag, fillet. Used in the price row, pack chips and detail line." }
       ]
     },
     {

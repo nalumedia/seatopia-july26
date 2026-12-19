@@ -5,7 +5,7 @@
   2-pack"), the species lead (serif) and the "Great for" line. Price and farm are per-variant panels
   switched by snippets/uikit-box-contents-js (data-bcon-variant).
 
-  Params: product, lead, great_for, show_source.
+  Params: product, lead, great_for, show_source, unit (singular pack unit word, default portion).
   Copy note: lead and great_for are sensory / usage descriptors set per template; the claims guide has no
   ruling on them (flagged to Clark 2026-12-19). Nothing here states a nutrition, safety or test result.
 {%- endcomment -%}
@@ -86,17 +86,13 @@
     endfor
   endcapture
 
+  assign unit_word = unit | default: 'portion'
   capture price_panels
     for v in product.variants
-      assign portions = 0
-      assign title_words = v.title | split: ' '
-      for w in title_words
-        assign n = w | plus: 0
-        if n > 0
-          assign portions = n
-          break
-        endif
-      endfor
+      capture pf
+        render 'uikit-pack-portions', variant: v
+      endcapture
+      assign portions = pf | split: '^' | first | plus: 0
       echo '<p class="uikit-intro__price" data-bcon-variant="'
       echo v.id
       echo '"'
@@ -110,7 +106,9 @@
         assign pp = v.price | divided_by: portions
         echo '<span class="uikit-intro__pp">'
         echo pp | money
-        echo ' per portion <span class="uikit-intro__dot">&middot;</span> '
+        echo ' per '
+        echo unit_word
+        echo ' <span class="uikit-intro__dot">&middot;</span> '
         echo v.title | downcase | escape
         echo '</span>'
       endif
