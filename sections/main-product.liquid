@@ -230,18 +230,11 @@ ul.metafield-single_line_text_field-array {
 
       {%- assign bcon_blocks = section.blocks | where: 'type', 'box_contents' -%}
       {%- if bcon_blocks.size > 0 -%}
-        <style>
-          /* proof cluster (species brief, Edacious, What's in the box): 12px rhythm instead of the 24px block gap */
-          #ProductInfo-{{ section.id }}-{{ product.id }} > .product__text:has(.uikit-brief--compact) + *,
-          #ProductInfo-{{ section.id }}-{{ product.id }} > .rte:has(.seatopia-edacious-block) + *,
-          #ProductInfo-{{ section.id }}-{{ product.id }} > * + .uikit-bcon--inline,
-          #ProductInfo-{{ section.id }}-{{ product.id }} > .uikit-bcon--inline + * { margin-block-start: 12px; }
-          #ProductInfo-{{ section.id }}-{{ product.id }} > .product__text:has(.uikit-brief--compact) { padding-block: 0; }
-        </style>
+        {{ 'uikit-pdp.css' | asset_url | stylesheet_tag }}
       {%- endif -%}
       <product-info
         id="ProductInfo-{{ section.id }}-{{ product.id }}"
-        class="fdgd product__info block{% if section.settings.enable_sticky_info %} sticky{% endif %} w-full"
+        class="fdgd product__info block{% if section.settings.enable_sticky_info %} sticky{% endif %} w-full{% if bcon_blocks.size > 0 %} uikit-pdp{% endif %}"
         data-animate="fade-up"
         data-immediate
         data-section-id="{{ section.id }}"
@@ -335,9 +328,18 @@ ul.metafield-single_line_text_field-array {
                 {{- product.description -}}
               </div>
 
+            {%- when 'species_summary' -%}
+              <div class="uikit-pdp__summary" {{ block.shopify_attributes }}>
+                {%- render 'uikit-species-brief', product: product, lead: block.settings.lead, descriptor: block.settings.descriptor, layout: 'summary' -%}
+              </div>
+            {%- when 'uikit_note' -%}
+              <div class="uikit-pdp__note" {{ block.shopify_attributes }}>
+                {%- if block.settings.line_1 != blank -%}<p><b>{{ block.settings.line_1 }}</b>{%- if block.settings.link_label != blank and block.settings.link_url != blank %} <a href="{{ block.settings.link_url }}">{{ block.settings.link_label }}</a>{%- endif -%}</p>{%- endif -%}
+                {%- if block.settings.line_2 != blank -%}<p>{{ block.settings.line_2 }}</p>{%- endif -%}
+              </div>
             {%- when 'species_brief' -%}
               <div class="product__text rte {{ block.settings.text_size }}" {{ block.shopify_attributes }}>
-                {%- render 'uikit-species-brief', product: product, lead: block.settings.lead, descriptor: block.settings.descriptor, standards: block.settings.standards, show_source: block.settings.show_source, compact: block.settings.compact -%}
+                {%- render 'uikit-species-brief', product: product, lead: block.settings.lead, descriptor: block.settings.descriptor, standards: block.settings.standards, show_source: block.settings.show_source, layout: block.settings.layout -%}
               </div>
 
             {%- when 'box_contents' -%}
@@ -2402,6 +2404,26 @@ ul.metafield-single_line_text_field-array {
       ]
     },
     {
+      "type": "species_summary",
+      "name": "Species summary",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "lead", "label": "Lead claim", "default": "Third-party lab tested for nutrition, mercury and microplastics." },
+        { "type": "text", "id": "descriptor", "label": "Portion descriptor", "info": "e.g. skin-on, sashimi-grade" }
+      ]
+    },
+    {
+      "type": "uikit_note",
+      "name": "Kit note box",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "line_1", "label": "Line 1 (bold)", "default": "Blast-frozen, with a frozen delivery guarantee." },
+        { "type": "text", "id": "link_label", "label": "Line 1 link label", "default": "Shipping terms" },
+        { "type": "url", "id": "link_url", "label": "Line 1 link" },
+        { "type": "text", "id": "line_2", "label": "Line 2", "default": "Free 1:1 cooking class with every order." }
+      ]
+    },
+    {
       "type": "species_brief",
       "name": "Species brief",
       "limit": 1,
@@ -2411,7 +2433,7 @@ ul.metafield-single_line_text_field-array {
         { "type": "text", "id": "descriptor", "label": "Portion descriptor", "info": "Between the size and the word portion, e.g. skin-on, sashimi-grade" },
         { "type": "richtext", "id": "standards", "label": "Standards paragraph", "default": "<p>Low mercury, tested to a tenth of the FDA action level. Zero microplastics detected in third-party testing, down to 1 micron. Third-party Certificates of Analysis from Edacious and EMSL, against the <a href=\"/pages/why-clean-seafood-matters\">Seatopia Standard™</a> for purity and nutrient density.</p>" },
         { "type": "checkbox", "id": "show_source", "label": "Show the Sourced from line", "default": true },
-        { "type": "checkbox", "id": "compact", "label": "Compact: one paragraph, standards behind a disclosure", "default": true },
+        { "type": "select", "id": "layout", "label": "Layout", "default": "compact", "options": [ { "value": "standard", "label": "Standard paragraphs" }, { "value": "compact", "label": "Compact" }, { "value": "accordion", "label": "Accordion (Nutrition facts and lab results)" } ] },
         { "type": "select", "id": "text_size", "label": "t:sections.global.settings.text_size.label", "default": "text-base", "options": [ { "value": "text-sm", "label": "t:sections.global.settings.text_size.options__1.label" }, { "value": "text-base", "label": "t:sections.global.settings.text_size.options__2.label" }, { "value": "text-base lg:text-lg", "label": "t:sections.global.settings.text_size.options__3.label" } ] }
       ]
     },

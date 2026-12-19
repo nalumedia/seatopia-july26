@@ -147,33 +147,6 @@
             "help_page": ""
           }
         },
-        "text_Th7cYq": {
-          "type": "text",
-          "settings": {
-            "icon": "truck",
-            "icon_width": 20,
-            "text": "Arrives snap frozen guaranteed",
-            "text_size": "text-base"
-          }
-        },
-        "text_fTFEKp": {
-          "type": "text",
-          "settings": {
-            "icon": "check_mark",
-            "icon_width": 20,
-            "text": "Lab tested to ensure it's low mercury and zero microplastics detected in third-party testing",
-            "text_size": "text-base"
-          }
-        },
-        "text_Fwgp7Y": {
-          "type": "text",
-          "settings": {
-            "icon": "support",
-            "icon_width": 20,
-            "text": "FREE virtual cooking class",
-            "text_size": "text-base"
-          }
-        },
         "icon_list_xPzcE7": {
           "type": "icon_list",
           "settings": {
@@ -235,7 +208,7 @@
             "standards": "<p>Low mercury, tested to a tenth of the FDA action level. Zero microplastics detected in third-party testing, down to 1 micron. Third-party Certificates of Analysis from Edacious and EMSL, against the <a href=\"/pages/why-clean-seafood-matters\">Seatopia Standard™</a> for purity and nutrient density.</p>",
             "show_source": true,
             "text_size": "text-base",
-            "compact": true
+            "layout": "accordion"
           }
         },
         "box_contents": {
@@ -264,10 +237,27 @@
             "show_per_portion": true,
             "note_single": "Farms can change with the season. This list shows what is packing now."
           }
+        },
+        "species_summary": {
+          "type": "species_summary",
+          "settings": {
+            "lead": "Third-party lab tested for nutrition, mercury and microplastics.",
+            "descriptor": "skin-off, sashimi-grade"
+          }
+        },
+        "uikit_note": {
+          "type": "uikit_note",
+          "settings": {
+            "line_1": "Blast-frozen, with a frozen delivery guarantee.",
+            "link_label": "Shipping terms",
+            "link_url": "shopify://policies/shipping-policy",
+            "line_2": "Free 1:1 cooking class with every order."
+          }
         }
       },
       "block_order": [
         "title",
+        "species_summary",
         "box_contents",
         "countdown",
         "variant_picker",
@@ -275,15 +265,13 @@
         "subscription_CThHTM",
         "stay_ai_subscription_buy_box_extended_RNpMYn",
         "buy_buttons",
+        "uikit_note",
         "species_brief",
         "liquid_pfaBpf",
         "product_bundle_6wW6de",
         "pickup_availability",
         "complementary",
         "share",
-        "text_Th7cYq",
-        "text_fTFEKp",
-        "text_Fwgp7Y",
         "icon_list_xPzcE7",
         "chef_heading_qUWnUL",
         "chef_text_wp9dD9",
