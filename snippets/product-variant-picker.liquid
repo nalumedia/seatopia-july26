@@ -240,9 +240,9 @@
                           <span class="uikit-pack__name">{{ value.name | replace: 'Pack', 'pack' | escape }} <span class="uikit-pack__dot">&middot;</span> {{ kv.price | money | remove: '.00' }}</span>
                           {%- if kit_base_pp > k_pp -%}
                             {%- assign k_save = kit_base_pp | minus: k_pp -%}
-                            <span class="uikit-pack__sub">Save {{ k_save | money }} / portion</span>
+                            <span class="uikit-pack__sub">Save {{ k_save | money }} <span class="uikit-pack__per">per portion</span></span>
                           {%- else -%}
-                            <span class="uikit-pack__sub">{{ k_pp | money }} / portion</span>
+                            <span class="uikit-pack__sub">{{ k_pp | money }} <span class="uikit-pack__per">per portion</span></span>
                           {%- endif -%}
                         {%- else -%}
                           {{- value -}}
