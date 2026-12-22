@@ -42,49 +42,32 @@
       {%- if s.closing_line != blank -%}<p class="uikit-label-m uikit-gw__closing">{{ s.closing_line }}</p>{%- endif -%}
     </div>
     <div class="uikit-gw__card-wrap">
-      {%- form 'contact', id: form_id, class: 'uikit-gw__card' -%}
-        {%- if form.posted_successfully? -%}
-          <div class="uikit-gw__ok" role="status">
-            {%- if s.success_eyebrow != blank -%}<p class="uikit-overline">{{ s.success_eyebrow }}</p>{%- endif -%}
-            <h3 class="uikit-gw__ok-heading">{{ s.success_heading | default: "You're in. Good luck." }}</h3>
-            {%- if s.success_text != blank -%}<div class="uikit-body-m uikit-prose">{{ s.success_text }}</div>{%- endif -%}
-            {%- if s.success_follow_1_url != blank or s.success_follow_2_url != blank -%}
-              <div class="uikit-gw__follow">
-                {%- if s.success_follow_1_url != blank -%}<a class="uikit-gw__follow-link" href="{{ s.success_follow_1_url }}" target="_blank" rel="noopener">{% render 'icon-brand', icon: 'instagram', size: 'sm' %}<span>{{ s.success_follow_1_label | default: 'Follow on Instagram' }}</span></a>{%- endif -%}
-                {%- if s.success_follow_2_url != blank -%}<a class="uikit-gw__follow-link" href="{{ s.success_follow_2_url }}" target="_blank" rel="noopener">{% render 'icon-brand', icon: 'instagram', size: 'sm' %}<span>{{ s.success_follow_2_label | default: 'Follow on Instagram' }}</span></a>{%- endif -%}
-              </div>
-            {%- endif -%}
-            {%- if s.success_cta_label != blank -%}<div><a class="uikit-btn uikit-btn--primary" href="{{ s.success_cta_link | default: routes.root_url }}">{{ s.success_cta_label }}</a></div>{%- endif -%}
+      {%- comment -%} Not a Shopify contact form on purpose (Mikaella, 2026-12-22): entries go to Klaviyo only, never to the helpdesk inbox. The inline return false guards against a native submit if the script ever fails to load. {%- endcomment -%}
+      <form id="{{ form_id }}" class="uikit-gw__card" action="#enter" method="post" onsubmit="return false">
+        <h3 class="uikit-gw__card-heading">{{ s.form_heading | default: 'Enter the giveaway' }}</h3>
+        <div class="uikit-gw__row">
+          <label class="uikit-gw__field"><span class="uikit-label-s">{{ s.email_label | default: 'Email address' }}</span><input type="email" name="contact[email]" autocomplete="email" autocapitalize="off" autocorrect="off" placeholder="you@example.com" required></label>
+          <label class="uikit-gw__field"><span class="uikit-label-s">{{ s.phone_label | default: 'Mobile number' }}</span><input type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" placeholder="(555) 555-0123"{% if s.require_phone %} required{% endif %}></label>
+        </div>
+        <fieldset class="uikit-gw__consents">
+          <legend class="uikit-label-s">{{ s.consent_legend | default: 'To enter, give both brands permission to contact you' }}</legend>
+          <div class="uikit-gw__brand">
+            <p class="uikit-gw__brand-name">{% if s.brand_a_url != blank %}<a href="{{ s.brand_a_url }}" target="_blank" rel="noopener">{{ brand_a }}</a>{% else %}{{ brand_a }}{% endif %}</p>
+            <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_a | handleize }}_email]" value="yes" data-gw-consent="a_email"{{ req }}><span>{{ s.brand_a_email_label | default: 'Email me recipes, news and offers.' }}</span></label>
+            <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_a | handleize }}_sms]" value="yes" data-gw-consent="a_sms"{{ req }}><span>{{ s.brand_a_sms_label | default: 'Text me.' }}{% if s.brand_a_sms_terms != blank %}<span class="uikit-gw__terms">{{ s.brand_a_sms_terms }}</span>{% endif %}</span></label>
           </div>
-        {%- else -%}
-          <input type="hidden" name="contact[page]" value="{{ page.title | default: request.path | escape }}">
-          <input type="hidden" name="contact[giveaway]" value="{{ s.giveaway_name | escape }}">
-          <h3 class="uikit-gw__card-heading">{{ s.form_heading | default: 'Enter the giveaway' }}</h3>
-          {%- if form.errors -%}<p class="uikit-body-s uikit-gw__err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
-          <div class="uikit-gw__row">
-            <label class="uikit-gw__field"><span class="uikit-label-s">{{ s.email_label | default: 'Email address' }}</span><input type="email" name="contact[email]" autocomplete="email" autocapitalize="off" autocorrect="off" placeholder="you@example.com" required></label>
-            <label class="uikit-gw__field"><span class="uikit-label-s">{{ s.phone_label | default: 'Mobile number' }}</span><input type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" placeholder="(555) 555-0123"{% if s.require_phone %} required{% endif %}></label>
+          {%- if brand_b != blank -%}
+          <div class="uikit-gw__brand">
+            <p class="uikit-gw__brand-name">{% if s.brand_b_url != blank %}<a href="{{ s.brand_b_url }}" target="_blank" rel="noopener">{{ brand_b }}</a>{% else %}{{ brand_b }}{% endif %}</p>
+            <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_b | handleize }}_email]" value="yes" data-gw-consent="b_email"{{ req }}><span>{{ s.brand_b_email_label | default: 'Email me news and offers.' }}</span></label>
+            <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_b | handleize }}_sms]" value="yes" data-gw-consent="b_sms"{{ req }}><span>{{ s.brand_b_sms_label | default: 'Text me.' }}{% if s.brand_b_sms_terms != blank %}<span class="uikit-gw__terms">{{ s.brand_b_sms_terms }}</span>{% endif %}</span></label>
           </div>
-          <fieldset class="uikit-gw__consents">
-            <legend class="uikit-label-s">{{ s.consent_legend | default: 'To enter, give both brands permission to contact you' }}</legend>
-            <div class="uikit-gw__brand">
-              <p class="uikit-gw__brand-name">{% if s.brand_a_url != blank %}<a href="{{ s.brand_a_url }}" target="_blank" rel="noopener">{{ brand_a }}</a>{% else %}{{ brand_a }}{% endif %}</p>
-              <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_a | handleize }}_email]" value="yes" data-gw-consent="a_email"{{ req }}><span>{{ s.brand_a_email_label | default: 'Email me recipes, news and offers.' }}</span></label>
-              <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_a | handleize }}_sms]" value="yes" data-gw-consent="a_sms"{{ req }}><span>{{ s.brand_a_sms_label | default: 'Text me.' }}{% if s.brand_a_sms_terms != blank %}<span class="uikit-gw__terms">{{ s.brand_a_sms_terms }}</span>{% endif %}</span></label>
-            </div>
-            {%- if brand_b != blank -%}
-            <div class="uikit-gw__brand">
-              <p class="uikit-gw__brand-name">{% if s.brand_b_url != blank %}<a href="{{ s.brand_b_url }}" target="_blank" rel="noopener">{{ brand_b }}</a>{% else %}{{ brand_b }}{% endif %}</p>
-              <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_b | handleize }}_email]" value="yes" data-gw-consent="b_email"{{ req }}><span>{{ s.brand_b_email_label | default: 'Email me news and offers.' }}</span></label>
-              <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_b | handleize }}_sms]" value="yes" data-gw-consent="b_sms"{{ req }}><span>{{ s.brand_b_sms_label | default: 'Text me.' }}{% if s.brand_b_sms_terms != blank %}<span class="uikit-gw__terms">{{ s.brand_b_sms_terms }}</span>{% endif %}</span></label>
-            </div>
-            {%- endif -%}
-          </fieldset>
-          <p class="uikit-body-s uikit-gw__err" role="alert" data-gw-err hidden>{{ s.error_text | default: 'Something went wrong and your entry was not saved. Please try again in a moment.' }}</p>
-          <button type="submit" class="uikit-btn uikit-btn--primary uikit-gw__submit">{{ s.button_label | default: 'Enter to win' }}</button>
-          {%- if s.fine_print != blank -%}<div class="uikit-gw__fine">{{ s.fine_print }}</div>{%- endif -%}
-        {%- endif -%}
-      {%- endform -%}
+          {%- endif -%}
+        </fieldset>
+        <p class="uikit-body-s uikit-gw__err" role="alert" data-gw-err hidden>{{ s.error_text | default: 'Something went wrong and your entry was not saved. Please try again in a moment.' }}</p>
+        <button type="submit" class="uikit-btn uikit-btn--primary uikit-gw__submit">{{ s.button_label | default: 'Enter to win' }}</button>
+        {%- if s.fine_print != blank -%}<div class="uikit-gw__fine">{{ s.fine_print }}</div>{%- endif -%}
+      </form>
       <div class="uikit-gw__ok uikit-gw__ok--js" role="status" data-gw-ok hidden>
         {%- if s.success_eyebrow != blank -%}<p class="uikit-overline">{{ s.success_eyebrow }}</p>{%- endif -%}
         <h3 class="uikit-gw__ok-heading">{{ s.success_heading | default: "You're in. Good luck." }}</h3>
