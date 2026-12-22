@@ -110,6 +110,7 @@
   color: var(--uk-muted);
 }
 .uikit-overline--gold { color: var(--uk-gold); }
+.uikit-overline a, .uikit-steps__text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .uikit-muted { color: var(--uk-muted); }
 
 .uikit p { margin: 0; }

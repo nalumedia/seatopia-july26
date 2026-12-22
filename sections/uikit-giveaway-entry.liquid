@@ -62,13 +62,13 @@
           <fieldset class="uikit-gw__consents">
             <legend class="uikit-label-s">{{ s.consent_legend | default: 'To enter, give both brands permission to contact you' }}</legend>
             <div class="uikit-gw__brand">
-              <p class="uikit-gw__brand-name">{{ brand_a }}</p>
+              <p class="uikit-gw__brand-name">{% if s.brand_a_url != blank %}<a href="{{ s.brand_a_url }}" target="_blank" rel="noopener">{{ brand_a }}</a>{% else %}{{ brand_a }}{% endif %}</p>
               <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_a | handleize }}_email]" value="yes" data-gw-consent="a_email"{{ req }}><span>{{ s.brand_a_email_label | default: 'Email me recipes, news and offers.' }}</span></label>
               <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_a | handleize }}_sms]" value="yes" data-gw-consent="a_sms"{{ req }}><span>{{ s.brand_a_sms_label | default: 'Text me.' }}{% if s.brand_a_sms_terms != blank %}<span class="uikit-gw__terms">{{ s.brand_a_sms_terms }}</span>{% endif %}</span></label>
             </div>
             {%- if brand_b != blank -%}
             <div class="uikit-gw__brand">
-              <p class="uikit-gw__brand-name">{{ brand_b }}</p>
+              <p class="uikit-gw__brand-name">{% if s.brand_b_url != blank %}<a href="{{ s.brand_b_url }}" target="_blank" rel="noopener">{{ brand_b }}</a>{% else %}{{ brand_b }}{% endif %}</p>
               <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_b | handleize }}_email]" value="yes" data-gw-consent="b_email"{{ req }}><span>{{ s.brand_b_email_label | default: 'Email me news and offers.' }}</span></label>
               <label class="uikit-gw__check"><input type="checkbox" name="contact[{{ brand_b | handleize }}_sms]" value="yes" data-gw-consent="b_sms"{{ req }}><span>{{ s.brand_b_sms_label | default: 'Text me.' }}{% if s.brand_b_sms_terms != blank %}<span class="uikit-gw__terms">{{ s.brand_b_sms_terms }}</span>{% endif %}</span></label>
             </div>
@@ -114,6 +114,9 @@
   .uikit-gw__consents legend { padding: 0 0 6px; color: var(--uk-heading); }
   .uikit-gw__brand { border-top: 1px solid var(--uk-rule); padding-top: 12px; display: grid; gap: 8px; }
   .uikit-gw__brand-name { margin: 0; font-family: var(--uk-font-heading); font-size: 20px; color: var(--uk-heading); }
+  .uikit-gw__brand-name a { color: inherit; text-decoration: none; }
+  .uikit-gw__brand-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .uikit.uikit-gw .uikit-gw__text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .uikit-gw__check { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.4; cursor: pointer; }
   .uikit-gw__check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--uk-deep-blue); }
   .uikit-gw__terms { display: block; font-size: 12px; line-height: 1.5; color: var(--uk-muted); margin-top: 4px; }
@@ -230,10 +233,12 @@
     { "type": "text", "id": "consent_legend", "label": "Consent legend", "default": "To enter, give both brands permission to contact you" },
     { "type": "checkbox", "id": "require_all", "label": "All consent boxes required to enter", "default": true },
     { "type": "text", "id": "brand_a", "label": "Brand A name", "default": "Seatopia" },
+    { "type": "url", "id": "brand_a_url", "label": "Brand A link" },
     { "type": "text", "id": "brand_a_email_label", "label": "Brand A email consent", "default": "Email me Seatopia recipes, news and offers." },
     { "type": "text", "id": "brand_a_sms_label", "label": "Brand A SMS consent", "default": "Text me from Seatopia." },
     { "type": "richtext", "id": "brand_a_sms_terms", "label": "Brand A SMS terms" },
     { "type": "text", "id": "brand_b", "label": "Brand B name" },
+    { "type": "url", "id": "brand_b_url", "label": "Brand B link" },
     { "type": "text", "id": "brand_b_email_label", "label": "Brand B email consent" },
     { "type": "text", "id": "brand_b_sms_label", "label": "Brand B SMS consent" },
     { "type": "richtext", "id": "brand_b_sms_terms", "label": "Brand B SMS terms" },

@@ -30,9 +30,9 @@
         "min_height": 760,
         "wash": 45,
         "heading_tag": "h1",
-        "eyebrow": "Seatopia × Jono Pandolfi",
+        "eyebrow": "Seatopia × <a href=\"https://www.jonopandolfi.com/\" target=\"_blank\" rel=\"noopener\">Jono Pandolfi</a>",
         "heading": "The longest night, the warmest table.",
-        "text": "<p>Win Seatopia's 12 Servings: Salmon Lovers Box and a Jono Pandolfi Coupe 4-Piece Place Setting in Blue Band, everything you need to host a solstice table of your own.</p>",
+        "text": "<p>Win Seatopia's 12 Servings: Salmon Lovers Box and a <a href=\"https://www.jonopandolfi.com/\" target=\"_blank\" rel=\"noopener\">Jono Pandolfi</a> Coupe 4-Piece Place Setting in Blue Band, everything you need to host a solstice table of your own.</p>",
         "cta_label": "Enter the giveaway",
         "cta_link": "#enter",
         "link_label": "See the prize",
@@ -55,7 +55,7 @@
       "settings": {
         "eyebrow": "I. Before the light goes",
         "heading": "Set the table slowly.",
-        "text": "<p>Linen, taper candles and a handwritten name tag tied to every glass. A sprig of red berries on each plate. Underneath it all, Jono Pandolfi's Blue Band coupe plates: the same setting that's in this giveaway.</p>",
+        "text": "<p>Linen, taper candles and a handwritten name tag tied to every glass. A sprig of red berries on each plate. Underneath it all, <a href=\"https://www.jonopandolfi.com/\" target=\"_blank\" rel=\"noopener\">Jono Pandolfi's</a> Blue Band coupe plates: the same setting that's in this giveaway.</p>",
         "tone": "light",
         "media_side": "right",
         "image_a_asset": "gw-solstice-host.jpg",
@@ -102,7 +102,7 @@
       "settings": {
         "eyebrow": "IV. Pass the salmon",
         "heading": "The course everyone remembers.",
-        "text": "<p><a href=\"/blogs/seafood-recipes/pistachio-crusted-atlantic-salmon-pomegranate-relish\">Pistachio-Crusted Atlantic Salmon with Pomegranate Relish</a>, served on a Blue Band entrée plate. Sashimi-grade salmon from Seatopia, handmade stoneware from Jono Pandolfi: the two things on this plate are the two things you could win.</p>",
+        "text": "<p><a href=\"/blogs/seafood-recipes/pistachio-crusted-atlantic-salmon-pomegranate-relish\">Pistachio-Crusted Atlantic Salmon with Pomegranate Relish</a>, served on a Blue Band entrée plate. Sashimi-grade salmon from Seatopia, handmade stoneware from <a href=\"https://www.jonopandolfi.com/\" target=\"_blank\" rel=\"noopener\">Jono Pandolfi</a>: the two things on this plate are the two things you could win.</p>",
         "cta_label": "See the prize",
         "cta_link": "#prizes",
         "tone": "light",
@@ -139,14 +139,15 @@
         "coupe": {
           "type": "partner",
           "settings": {
-            "eyebrow": "From Jono Pandolfi",
+            "eyebrow": "From <a href=\"https://www.jonopandolfi.com/\" target=\"_blank\" rel=\"noopener\">Jono Pandolfi</a>",
             "title": "Coupe 4-Piece Place Setting in Blue Band",
-            "text": "<p>Jono's most popular setting, the same dishes used at Girl &amp; The Goat in LA and Lilia in Brooklyn:</p>",
+            "text": "<p><a href=\"https://www.jonopandolfi.com/\" target=\"_blank\" rel=\"noopener\">Jono's</a> most popular setting, the same dishes used at Girl &amp; The Goat in LA and Lilia in Brooklyn:</p>",
             "items": "10.5\" Coupe Entrée Plate\n8.5\" Coupe Salad Plate\n8.5\" Coupe Alaska Bowl\n5.75\" Coupe Cereal Bowl",
             "image_asset": "gw-solstice-coupe.jpg",
             "image_alt": "Jono Pandolfi Coupe place setting in Blue Band: entrée plate, salad plate, Alaska bowl and cereal bowl, with onions and radishes",
             "image_pos": "50% 70%",
-            "value": 211
+            "value": 211,
+            "link": "https://www.jonopandolfi.com/"
           }
         }
       },
@@ -170,7 +171,7 @@
           "type": "step",
           "settings": {
             "title": "Follow both brands",
-            "text": "Follow @seatopia and @jonopandolfi on Instagram."
+            "text": "Follow @seatopia and <a href=\"https://www.jonopandolfi.com/\" target=\"_blank\" rel=\"noopener\">@jonopandolfi</a> on Instagram."
           }
         },
         "s2": {
@@ -204,7 +205,7 @@
         "image_pos_mobile": "50% 70%",
         "eyebrow": "Enter the giveaway",
         "heading": "Set your own solstice table.",
-        "text": "<p>One winner takes home Seatopia's 12 Servings: Salmon Lovers Box and a Jono Pandolfi Coupe 4-Piece Place Setting in Blue Band.</p>",
+        "text": "<p>One winner takes home Seatopia's 12 Servings: Salmon Lovers Box and a <a href=\"https://www.jonopandolfi.com/\" target=\"_blank\" rel=\"noopener\">Jono Pandolfi</a> Coupe 4-Piece Place Setting in Blue Band.</p>",
         "closing_line": "",
         "form_heading": "Enter the giveaway",
         "email_label": "Email address",
@@ -232,7 +233,9 @@
         "klaviyo_key": "UzEgpY",
         "klaviyo_list": "Tbd7Mc",
         "klaviyo_metric": "Giveaway Entry Submitted",
-        "klaviyo_source": "Winter Solstice giveaway page"
+        "klaviyo_source": "Winter Solstice giveaway page",
+        "brand_b_url": "https://www.jonopandolfi.com/",
+        "brand_a_url": "/"
       }
     }
   },

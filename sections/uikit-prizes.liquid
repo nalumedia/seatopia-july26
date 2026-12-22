@@ -110,17 +110,17 @@
           {%- when 'partner' -%}
             <article class="uikit-prizes__card" {{ block.shopify_attributes }}>
               {%- if b.image != blank or b.image_asset != blank -%}
-                <div class="uikit-prizes__media" style="--pz-pos: {{ b.image_pos | default: '50% 50%' }};">
+                <{% if b.link != blank %}a href="{{ b.link }}" target="_blank" rel="noopener"{% else %}div{% endif %} class="uikit-prizes__media" style="--pz-pos: {{ b.image_pos | default: '50% 50%' }};">
                   {%- if b.image != blank -%}
                     {{ b.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500,800,1200', sizes: '(min-width: 990px) 50vw, 100vw', alt: b.image_alt | default: b.image.alt }}
                   {%- else -%}
                     <img src="{{ b.image_asset | asset_url }}" alt="{{ b.image_alt | escape }}" loading="lazy" width="1600" height="900">
                   {%- endif -%}
-                </div>
+                </{% if b.link != blank %}a{% else %}div{% endif %}>
               {%- endif -%}
               <div class="uikit-prizes__body">
                 {%- if b.eyebrow != blank -%}<p class="uikit-overline">{{ b.eyebrow }}</p>{%- endif -%}
-                <h3 class="uikit-prizes__title">{{ b.title }}</h3>
+                <h3 class="uikit-prizes__title">{% if b.link != blank %}<a href="{{ b.link }}" target="_blank" rel="noopener">{{ b.title }}</a>{% else %}{{ b.title }}{% endif %}</h3>
                 {%- if b.text != blank -%}<div class="uikit-body-m uikit-prose uikit-prizes__text">{{ b.text }}</div>{%- endif -%}
                 {%- if b.items != blank -%}
                   <ul class="uikit-body-s uikit-prizes__list" role="list">
@@ -148,6 +148,9 @@
   .uikit-prizes__body { display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 26px; flex: 1; }
   .uikit.uikit-prizes .uikit-prizes__title { font-family: var(--uk-font-heading); font-weight: 400; font-size: 28px; line-height: 1.12; letter-spacing: -.02em; color: var(--uk-heading); margin: 0; }
   .uikit-prizes__text { color: var(--uk-text); }
+  .uikit-prizes__text a, .uikit-prizes__title a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .uikit-prizes__title a { text-decoration: none; }
+  .uikit-prizes__title a:hover { text-decoration: underline; }
   .uikit-prizes__list { margin: 0; padding: 0 0 0 18px; color: var(--uk-text); display: grid; gap: 2px; }
   .uikit-prizes__value { margin-top: auto; padding-top: 10px; color: var(--uk-heading); }
   .uikit-prizes__note { margin-top: 20px; max-width: 70ch; }
@@ -189,6 +192,7 @@
       "settings": [
         { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "From our partner" },
         { "type": "text", "id": "title", "label": "Title" },
+        { "type": "url", "id": "link", "label": "Partner link", "info": "Wraps the photo and title, e.g. the partner's website." },
         { "type": "richtext", "id": "text", "label": "Text" },
         { "type": "textarea", "id": "items", "label": "Pieces", "info": "One per line." },
         { "type": "image_picker", "id": "image", "label": "Image" },
