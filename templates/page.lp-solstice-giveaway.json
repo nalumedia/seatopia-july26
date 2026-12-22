@@ -34,7 +34,9 @@
         "heading": "The longest night, the warmest table.",
         "text": "<p>Win Seatopia's 12 Servings: Salmon Lovers Box and a Jono Pandolfi Coupe 4-Piece Place Setting in Blue Band, everything you need to host a solstice table of your own.</p>",
         "cta_label": "Enter the giveaway",
-        "cta_link": "#enter"
+        "cta_link": "#enter",
+        "link_label": "See the prize",
+        "link_url": "#prizes"
       }
     },
     "quote": {
@@ -43,8 +45,9 @@
         "eyebrow": "From Seatopia's Winter Solstice Guide",
         "heading": "“The dark is where renewal begins.”",
         "text": "<p>The solstice is the turning point. From here the days grow longer again, and for centuries people have met it the same way: with fire, good food and the people they love. This year, one household gets everything they need to set that table.</p>",
-        "cta_label": "Read the Solstice guide",
-        "cta_link": "shopify://pages/winter-solstice"
+        "cta_label": "",
+        "cta_link": "shopify://pages/winter-solstice",
+        "eyebrow_gold": true
       }
     },
     "ch1": {
@@ -129,7 +132,8 @@
             "eyebrow": "From Seatopia",
             "contents_lead": "Twelve portions of",
             "text": "<p>Sashimi-grade and blast-frozen at harvest. Every supplier is third-party tested for nutrition, mercury and microplastics. Perfect for crudo, searing, roasting and everything in between.</p>",
-            "image_pos": "50% 50%"
+            "image_pos": "50% 50%",
+            "image": "shopify://shop_images/12-servings-salmon-lovers-box-607944.png"
           }
         },
         "coupe": {
@@ -158,7 +162,8 @@
         "style": "editorial",
         "anchor": "how-to-enter",
         "spacing": "default",
-        "note": "<p>The winner is chosen at random after entries close and contacted by DM from our official accounts only. We'll never ask for payment details.</p>"
+        "note": "<p>The winner is chosen at random after entries close and contacted by DM from our official accounts only. We'll never ask for payment details.</p>",
+        "num_color": "ink"
       },
       "blocks": {
         "s1": {

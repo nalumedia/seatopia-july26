@@ -56,12 +56,12 @@
   .uikit-chapter__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
   .uikit-chapter--flip .uikit-chapter__copy { order: 2; }
   .uikit-chapter__copy { display: grid; gap: 18px; max-width: 480px; }
-  .uikit-chapter__eyebrow { color: var(--uk-gold); }
+  .uikit.uikit-chapter .uikit-chapter__eyebrow { color: var(--uk-gold); }
   .uikit.uikit-chapter .uikit-chapter__heading { text-wrap: balance; }
   .uikit-chapter__text { color: var(--uk-text); }
   .uikit-chapter__text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .uikit-chapter__media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .uikit-chapter__fig { margin: 0; aspect-ratio: 3 / 4; border-radius: var(--uk-radius-media); overflow: hidden; background: var(--uk-gray-4); }
+  .uikit-chapter__fig { margin: 0; aspect-ratio: 3 / 4; border-radius: 0; overflow: hidden; background: var(--uk-gray-4); }
   .uikit-chapter__fig img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--ch-pos, 50% 50%); }
   .uikit-chapter__media:has(.uikit-chapter__fig:only-child) { grid-template-columns: 1fr; }
   @media (max-width: 989px) {

@@ -8,7 +8,7 @@
   assign hiw_style = section.settings.style | default: 'kit'
   assign hiw_anchor = section.settings.anchor | handleize
 -%}
-<div class="uikit uikit-section uikit-steps-wrap uikit-steps-wrap--{{ hiw_style }}{% if section.settings.spacing == 'tight' %} uikit-section--tight{% endif %}"{% if hiw_anchor != blank %} id="{{ hiw_anchor }}"{% endif %}>
+<div class="uikit uikit-section uikit-steps-wrap uikit-steps-wrap--{{ hiw_style }}{% if section.settings.num_color == 'ink' %} uikit-steps-wrap--num-ink{% endif %}{% if section.settings.spacing == 'tight' %} uikit-section--tight{% endif %}"{% if hiw_anchor != blank %} id="{{ hiw_anchor }}"{% endif %}>
   <div class="uikit-container">
     {%- if section.settings.heading != blank or section.settings.cta_label != blank -%}
       <div class="uikit-steps__head">
@@ -64,6 +64,7 @@
   .uikit-steps-wrap--editorial .uikit-steps { gap: 24px; }
   .uikit-steps-wrap--editorial .uikit-steps__item { gap: 0; padding-top: 28px; border-top: 1px solid var(--uk-rule); }
   .uikit-steps-wrap--editorial .uikit-steps__num { display: block; font-family: var(--uk-font-body); font-size: 28px; font-weight: 400; letter-spacing: -0.04em; line-height: 1; color: var(--uk-sky-blue); margin-bottom: 22px; }
+  .uikit-steps-wrap--editorial.uikit-steps-wrap--num-ink .uikit-steps__num { color: var(--uk-text); }
   .uikit-steps-wrap--editorial .uikit-steps__media { margin-bottom: 22px; border-radius: var(--uk-radius-media); }
   .uikit-steps-wrap--editorial .uikit-steps__title { display: block; font-family: var(--uk-font-heading); font-weight: 300; font-size: 30px; line-height: 1.08; letter-spacing: -0.025em; color: var(--uk-heading); margin-bottom: 14px; text-wrap: balance; }
   .uikit-steps-wrap--editorial .uikit-steps__text { font-size: 15px; line-height: 1.45; color: var(--uk-text); max-width: 34em; }
@@ -92,6 +93,10 @@
     {
       "type": "select", "id": "style", "label": "Style", "default": "kit",
       "options": [ { "value": "kit", "label": "Kit (bold labels)" }, { "value": "editorial", "label": "Editorial (ruled, serif titles)" } ]
+    },
+    {
+      "type": "select", "id": "num_color", "label": "Step number colour (editorial)", "default": "sky",
+      "options": [ { "value": "sky", "label": "Sky blue" }, { "value": "ink", "label": "Ink" } ]
     },
     { "type": "text", "id": "cta_label", "label": "Button label" },
     { "type": "url", "id": "cta_link", "label": "Button link" },
