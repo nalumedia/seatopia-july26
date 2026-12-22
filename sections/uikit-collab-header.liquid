@@ -1,0 +1,98 @@
+{%- comment -%}
+  UI kit — collab landing-page header. Figma HREVmqoe7KKA0T6tfvDReB nodes 494:1036 (bar) + 497:962 (header).
+
+  Replaces the store announcement bar + header on a partner landing page: a gold notice bar, then a white
+  bar with the Seatopia logo × partner name on the left and a closing-date note + CTA on the right.
+  Hide the store header/announcement on the page with the page metafields custom.enable_header = false and
+  custom.enable_announcement_bar = false. Carries the kit stylesheet + fonts like uikit-promo-bar does, so it
+  can sit first in the template.
+{%- endcomment -%}
+{%- render 'uikit-fonts' -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign logo = settings.logo
+-%}
+
+<div class="uikit uikit-collab" style="--ch-accent: {{ s.accent }}; --ch-bar-fg: {{ s.bar_text_color }};">
+  {%- if s.bar_text != blank -%}
+    <div class="uikit-collab__bar">
+      {%- if s.bar_link != blank -%}<a class="uikit-collab__bar-link" href="{{ s.bar_link }}">{{ s.bar_text }}</a>{%- else -%}<span>{{ s.bar_text }}</span>{%- endif -%}
+    </div>
+  {%- endif -%}
+  <header class="uikit-collab__header">
+    <div class="uikit-collab__lockup">
+      <a class="uikit-collab__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+        {%- if logo != blank -%}
+          {{ logo | image_url: width: 500 | image_tag: width: 125, height: 19, loading: 'eager', alt: shop.name, class: 'uikit-collab__logo-img' }}
+        {%- else -%}
+          <span class="uikit-collab__wordmark">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+      {%- if s.partner_name != blank -%}
+        <span class="uikit-collab__times" aria-hidden="true">×</span>
+        {%- if s.partner_url != blank -%}
+          <a class="uikit-collab__partner" href="{{ s.partner_url }}" target="_blank" rel="noopener">{{ s.partner_name }}</a>
+        {%- else -%}
+          <span class="uikit-collab__partner">{{ s.partner_name }}</span>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+    <div class="uikit-collab__actions">
+      {%- if s.note != blank -%}<span class="uikit-collab__note">{{ s.note }}</span>{%- endif -%}
+      {%- if s.cta_label != blank -%}<a class="uikit-collab__cta" href="{{ s.cta_link | default: '#enter' }}">{{ s.cta_label }}</a>{%- endif -%}
+    </div>
+  </header>
+</div>
+
+<style>
+  .uikit.uikit-collab { background: #fff; }
+  .uikit.uikit-collab .uikit-collab__header { background: #fff; }
+  .uikit-collab__bar { display: flex; align-items: center; justify-content: center; min-height: 30px; padding: 8px 24px; background: var(--ch-accent); color: var(--ch-bar-fg); text-align: center; font-family: var(--uk-font-body); font-size: 11px; font-weight: 500; line-height: 1.15; letter-spacing: 0.01em; }
+  .uikit.uikit-collab .uikit-collab__bar-link { color: inherit; text-decoration: none; }
+  .uikit.uikit-collab .uikit-collab__bar-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .uikit-collab__header { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 77px; padding: 20px 96px; border-bottom: 1px solid #e9e9e9; }
+  .uikit-collab__lockup { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .uikit-collab__logo { display: inline-flex; flex: none; line-height: 0; }
+  .uikit-collab__logo-img { width: 125px; height: auto; max-height: 24px; object-fit: contain; }
+  .uikit-collab__wordmark { font-family: var(--uk-font-heading); font-size: 22px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--uk-deep-deep-blue); }
+  .uikit-collab__times { font-family: var(--uk-font-heading); font-weight: 300; font-size: 24px; line-height: 1; letter-spacing: -0.03em; color: var(--ch-accent); }
+  .uikit.uikit-collab .uikit-collab__partner { font-family: var(--uk-font-heading); font-weight: 300; font-size: 24px; line-height: 1; letter-spacing: -0.03em; color: var(--uk-deep-deep-blue); text-decoration: none; white-space: nowrap; }
+  .uikit.uikit-collab .uikit-collab__partner:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .uikit-collab__actions { display: flex; align-items: center; gap: 24px; flex: none; }
+  .uikit-collab__note { font-family: var(--uk-font-body); font-size: 11px; font-weight: 500; line-height: 1.15; letter-spacing: 0.01em; color: var(--uk-deep-deep-blue); white-space: nowrap; }
+  .uikit.uikit-collab .uikit-collab__cta { display: inline-flex; align-items: center; justify-content: center; height: 36px; min-width: 168px; padding: 0 24px; border-radius: 4px; background: var(--ch-accent); color: var(--uk-white); font-family: var(--uk-font-body); font-size: 13px; font-weight: 500; line-height: 1.15; letter-spacing: 0.02em; text-decoration: none; transition: background-color .18s ease; }
+  .uikit.uikit-collab .uikit-collab__cta:hover, .uikit.uikit-collab .uikit-collab__cta:focus-visible { background: var(--uk-dark-blue); color: var(--uk-white); }
+  @media (max-width: 1023px) { .uikit-collab__header { padding: 16px 32px; } }
+  @media (max-width: 749px) {
+    .uikit-collab__header { min-height: 64px; padding: 12px 20px; gap: 12px; }
+    .uikit-collab__lockup { gap: 10px; }
+    .uikit-collab__logo-img { width: 96px; }
+    .uikit-collab__times, .uikit.uikit-collab .uikit-collab__partner { font-size: 18px; }
+    .uikit-collab__note { display: none; }
+    .uikit.uikit-collab .uikit-collab__cta { min-width: 0; height: 34px; padding: 0 16px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "UI kit — collab header",
+  "tag": "section",
+  "settings": [
+    { "type": "paragraph", "content": "Partner landing-page header. Hide the store header and announcement bar on the page with the page metafields custom.enable_header and custom.enable_announcement_bar set to false." },
+    { "type": "header", "content": "Notice bar" },
+    { "type": "text", "id": "bar_text", "label": "Text", "default": "A Winter Solstice giveaway: one winner, a $440 solstice table" },
+    { "type": "url", "id": "bar_link", "label": "Link" },
+    { "type": "color", "id": "accent", "label": "Accent (bar + button)", "default": "#d4a157" },
+    { "type": "color", "id": "bar_text_color", "label": "Bar text", "default": "#ffffff" },
+    { "type": "header", "content": "Lockup" },
+    { "type": "text", "id": "partner_name", "label": "Partner name", "default": "Jono Pandolfi" },
+    { "type": "url", "id": "partner_url", "label": "Partner link" },
+    { "type": "header", "content": "Right side" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Entries close [END DATE]" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Enter Now" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "UI kit — collab header" }]
+}
+{% endschema %}

@@ -9,15 +9,18 @@
  */
 {
   "sections": {
-    "promo": {
-      "type": "uikit-promo-bar",
+    "header": {
+      "type": "uikit-collab-header",
       "settings": {
-        "text": "A Winter Solstice giveaway with Jono Pandolfi: one winner takes home the whole solstice table.",
-        "link": "#enter",
-        "cart_promo": "",
-        "partner": "none",
-        "background": "#335566",
-        "text_color": "#ffffff"
+        "bar_text": "A Winter Solstice giveaway: one winner, a $440 solstice table",
+        "bar_link": "#enter",
+        "accent": "#d4a157",
+        "bar_text_color": "#ffffff",
+        "partner_name": "Jono Pandolfi",
+        "partner_url": "https://www.jonopandolfi.com/",
+        "note": "Entries close [END DATE]",
+        "cta_label": "Enter Now",
+        "cta_link": "#enter"
       }
     },
     "hero": {
@@ -244,7 +247,7 @@
     }
   },
   "order": [
-    "promo",
+    "header",
     "hero",
     "quote",
     "ch1",
