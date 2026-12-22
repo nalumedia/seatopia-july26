@@ -48,6 +48,12 @@
             {%- if s.success_eyebrow != blank -%}<p class="uikit-overline">{{ s.success_eyebrow }}</p>{%- endif -%}
             <h3 class="uikit-gw__ok-heading">{{ s.success_heading | default: "You're in. Good luck." }}</h3>
             {%- if s.success_text != blank -%}<div class="uikit-body-m uikit-prose">{{ s.success_text }}</div>{%- endif -%}
+            {%- if s.success_follow_1_url != blank or s.success_follow_2_url != blank -%}
+              <div class="uikit-gw__follow">
+                {%- if s.success_follow_1_url != blank -%}<a class="uikit-gw__follow-link" href="{{ s.success_follow_1_url }}" target="_blank" rel="noopener">{% render 'icon-brand', icon: 'instagram', size: 'sm' %}<span>{{ s.success_follow_1_label | default: 'Follow on Instagram' }}</span></a>{%- endif -%}
+                {%- if s.success_follow_2_url != blank -%}<a class="uikit-gw__follow-link" href="{{ s.success_follow_2_url }}" target="_blank" rel="noopener">{% render 'icon-brand', icon: 'instagram', size: 'sm' %}<span>{{ s.success_follow_2_label | default: 'Follow on Instagram' }}</span></a>{%- endif -%}
+              </div>
+            {%- endif -%}
             {%- if s.success_cta_label != blank -%}<div><a class="uikit-btn uikit-btn--primary" href="{{ s.success_cta_link | default: routes.root_url }}">{{ s.success_cta_label }}</a></div>{%- endif -%}
           </div>
         {%- else -%}
@@ -83,6 +89,12 @@
         {%- if s.success_eyebrow != blank -%}<p class="uikit-overline">{{ s.success_eyebrow }}</p>{%- endif -%}
         <h3 class="uikit-gw__ok-heading">{{ s.success_heading | default: "You're in. Good luck." }}</h3>
         {%- if s.success_text != blank -%}<div class="uikit-body-m uikit-prose">{{ s.success_text }}</div>{%- endif -%}
+        {%- if s.success_follow_1_url != blank or s.success_follow_2_url != blank -%}
+          <div class="uikit-gw__follow">
+            {%- if s.success_follow_1_url != blank -%}<a class="uikit-gw__follow-link" href="{{ s.success_follow_1_url }}" target="_blank" rel="noopener">{% render 'icon-brand', icon: 'instagram', size: 'sm' %}<span>{{ s.success_follow_1_label | default: 'Follow on Instagram' }}</span></a>{%- endif -%}
+            {%- if s.success_follow_2_url != blank -%}<a class="uikit-gw__follow-link" href="{{ s.success_follow_2_url }}" target="_blank" rel="noopener">{% render 'icon-brand', icon: 'instagram', size: 'sm' %}<span>{{ s.success_follow_2_label | default: 'Follow on Instagram' }}</span></a>{%- endif -%}
+          </div>
+        {%- endif -%}
         {%- if s.success_cta_label != blank -%}<div><a class="uikit-btn uikit-btn--primary" href="{{ s.success_cta_link | default: routes.root_url }}">{{ s.success_cta_label }}</a></div>{%- endif -%}
       </div>
     </div>
@@ -114,6 +126,10 @@
   .uikit-gw__consents legend { padding: 0 0 6px; color: var(--uk-heading); }
   .uikit-gw__brand { border-top: 1px solid var(--uk-rule); padding-top: 12px; display: grid; gap: 8px; }
   .uikit-gw__brand-name { margin: 0; font-family: var(--uk-font-heading); font-size: 20px; color: var(--uk-heading); }
+  .uikit-gw__follow { display: flex; flex-wrap: wrap; gap: 10px; }
+  .uikit.uikit-gw .uikit-gw__follow-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; transition: background .18s ease, border-color .18s ease; }
+  .uikit.uikit-gw .uikit-gw__follow-link:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+  .uikit-gw__follow-link svg { width: 16px; height: 16px; fill: currentColor; }
   .uikit-gw__brand-name a { color: inherit; text-decoration: none; }
   .uikit-gw__brand-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .uikit.uikit-gw .uikit-gw__text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
@@ -153,7 +169,7 @@
     var post = function (path, body) {
       return fetch('https://a.klaviyo.com/client/' + path + '/?company_id=' + encodeURIComponent(KEY), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/vnd.api+json', 'revision': '2024-10-15' },
+        headers: { 'Content-Type': 'application/vnd.api+json', 'revision': '2026-10-15' },
         body: JSON.stringify(body)
       }).then(function (r) { if (!r.ok) throw new Error('klaviyo ' + r.status); });
     };
@@ -249,6 +265,10 @@
     { "type": "text", "id": "success_eyebrow", "label": "Eyebrow", "default": "Entry received" },
     { "type": "text", "id": "success_heading", "label": "Heading", "default": "You're in. Good luck." },
     { "type": "richtext", "id": "success_text", "label": "Text" },
+    { "type": "text", "id": "success_follow_1_label", "label": "Follow link 1 label", "default": "Follow @seatopia" },
+    { "type": "url", "id": "success_follow_1_url", "label": "Follow link 1" },
+    { "type": "text", "id": "success_follow_2_label", "label": "Follow link 2 label" },
+    { "type": "url", "id": "success_follow_2_url", "label": "Follow link 2" },
     { "type": "text", "id": "success_cta_label", "label": "Button label", "default": "Explore Seatopia" },
     { "type": "url", "id": "success_cta_link", "label": "Button link" },
     { "type": "header", "content": "Legal" },
