@@ -313,6 +313,7 @@
                   {%- render 'cart-favorites',
                     products: collections['build-your-own-box'].products,
                     limit: 8,
+                    lead: section.settings.cart_lead_product,
                     heading: section.settings.cart_recommendations_heading
                   -%}
                 </div>
@@ -914,6 +915,7 @@
                 {%- render 'cart-favorites',
                   products: collections['build-your-own-box'].products,
                   limit: 4,
+                  lead: section.settings.cart_lead_product,
                   compact: true,
                   alc_unlocked: alc_unlocked,
                   heading: section.settings.cart_recommendations_heading
@@ -1242,6 +1244,12 @@
       "id": "cart_recommendations_heading",
       "default": "You may also like",
       "label": "t:sections.global.settings.heading.label"
+    },
+    {
+      "type": "product",
+      "id": "cart_lead_product",
+      "label": "Lead product",
+      "info": "Pinned to the first row of the favorites list in the empty and the filled cart (the gift card, 2026-12-24)."
     },
     {
       "type": "range",

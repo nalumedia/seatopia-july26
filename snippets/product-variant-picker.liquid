@@ -58,7 +58,7 @@
 					<div class="form__label flex items-center justify-between gap-2 w-full">
 						{%- if kit -%}
 							<div class="flex gap-2 uikit-pack__label">
-								Pack size
+								{% if product.gift_card? %}Amount{% else %}Pack size{% endif %}
 								<span class="font-medium sr-only" id="{{ section_id }}-{{ product_id }}-option{{ option.position }}">{{ option.selected_value }}</span>
 							</div>
 							{%- if kit_note != blank -%}<span class="uikit-pack__note">{{ kit_note | escape }}</span>{%- endif -%}
@@ -226,7 +226,10 @@
                             assign k_port = k_pf | split: '^' | first | plus: 0
                           endif
                         -%}
-                        {%- if k_port > 0 -%}
+                        {%- if product.gift_card? -%}
+                          {%- comment -%} Gift card amounts: "$50", not "$50.00 · $50" (2026-12-24). {%- endcomment -%}
+                          <span class="uikit-pack__name">{{ value.name | remove: '.00' | escape }}</span>
+                        {%- elsif k_port > 0 -%}
                           {%- assign k_pp = kv.price | divided_by: k_port -%}
                           <span class="uikit-pack__name">{{ value.name | replace: 'Pack', 'pack' | escape }} <span class="uikit-pack__dot">&middot;</span> {{ kv.price | money | remove: '.00' }}</span>
                           {%- if kit_base_pp > k_pp -%}

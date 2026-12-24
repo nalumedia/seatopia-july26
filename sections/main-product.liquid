@@ -241,7 +241,7 @@ ul.metafield-single_line_text_field-array {
       {%- endif -%}
       <product-info
         id="ProductInfo-{{ section.id }}-{{ product.id }}"
-        class="fdgd product__info block{% if section.settings.enable_sticky_info %} sticky{% endif %} w-full{% if kit_mode %} uikit-pdp{% endif %}{% if kit_blocks.size > 0 %} uikit-pdp--v2{% endif %}"
+        class="fdgd product__info block{% if section.settings.enable_sticky_info %} sticky{% endif %} w-full{% if kit_mode %} uikit-pdp{% endif %}{% if kit_blocks.size > 0 %} uikit-pdp--v2{% endif %}{% if kit_mode and product.gift_card? %} uikit-pdp--gift{% endif %}"
         data-animate="fade-up"
         data-immediate
         data-section-id="{{ section.id }}"
@@ -1193,7 +1193,8 @@ ul.metafield-single_line_text_field-array {
 {%- capture farm_notes_mb -%}{%- render 'uikit-farm-notes', product: product, mobile: true -%}{%- endcapture -%}
 {%- if farm_notes_mb contains 'uikit-farmnotes' -%}
 {{ farm_notes_mb }}
-{%- else -%}
+{%- elsif product.metafields.custom.about_the_farm != blank -%}
+{%- comment -%} Same gate as the desktop strip: a product with no farm (the gift card) used to render an empty Chef Notes box here. {%- endcomment -%}
 <div class="cstm-pdp-chef-mb cstm-jtpl-main-items-list">
   <div class="cstm-pdp-chef-conrainer product__highlights with-heading flex flex-col gap-5 relative">
     <p class="product__text rte">Chef Notes</p>

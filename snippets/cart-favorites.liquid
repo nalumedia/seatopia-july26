@@ -11,6 +11,7 @@
 
   Accepts:
   - products: {Array} products to offer
+  - lead: {Product} optional product pinned to the first row (the gift card, Ryan 2026-12-24); a gift card's chips are its amounts
   - limit: {Number} max rows (default 6)
   - heading: {String}
   - compact: {Boolean} no pack-size chips, just the default pack's name and one Add button
@@ -53,15 +54,38 @@
 -%}
 {%- capture fav_rows -%}
   {%- assign shown = 0 -%}
-  {%- for p in products -%}
+  {%- comment -%} The lead product (cart-drawer setting, the gift card since 2026-12-24) takes the first row, then the collection in order. {%- endcomment -%}
+  {%- assign fav_total = products.size -%}
+  {%- if lead != blank -%}{%- assign fav_total = fav_total | plus: 1 -%}{%- endif -%}
+  {%- for fav_i in (1..fav_total) -%}
+    {%- liquid
+      if lead != blank and forloop.first
+        assign p = lead
+      elsif lead != blank
+        assign fav_idx = forloop.index0 | minus: 1
+        assign p = products[fav_idx]
+      else
+        assign p = products[forloop.index0]
+      endif
+    -%}
+    {%- if p == blank -%}{%- continue -%}{%- endif -%}
+    {%- if lead != blank and forloop.first == false and p.id == lead.id -%}{%- continue -%}{%- endif -%}
     {%- if shown >= fav_limit -%}{%- break -%}{%- endif -%}
     {%- assign needle = ',' | append: p.id | append: ',' -%}
     {%- if in_cart contains needle or p.available == false -%}{%- continue -%}{%- endif -%}
     {%- liquid
       assign v0 = p.selected_or_first_available_variant
+      assign gc = false
+      if p.gift_card?
+        assign gc = true
+      endif
       assign chips = true
       if p.variants.size > 5 or p.has_only_default_variant
         assign chips = false
+      endif
+      if gc and p.variants.size <= 8 and p.has_only_default_variant == false
+        # gift card: the chips are the amounts, and they show in the compact (filled-cart) row too
+        assign chips = true
       endif
       for v in p.variants
         assign t = v.title | downcase | strip
@@ -69,7 +93,7 @@
         if t == 'single'
           assign n = 1
         endif
-        if n < 1
+        if n < 1 and gc == false
           assign chips = false
         endif
       endfor
@@ -110,7 +134,7 @@
             endif
           endif
         -%}
-        <button type="button" class="cart-fav__pack{% if v.id == v0.id %} is-active{% endif %}" data-fav-variant="{{ v.id }}" data-fav-omega="{{ v_omega }}" data-fav-portion="{{ v_portion }}" data-fav-plan="{{ plan_id }}" data-fav-otp="{{ otp_price | money_without_trailing_zeros }}" data-fav-sub="{{ sub_price | money_without_trailing_zeros }}" aria-label="{{ v.title | escape }}, {{ price | money }}"{% unless v.available %} disabled{% endunless %}>{{ n }}</button>
+        <button type="button" class="cart-fav__pack{% if v.id == v0.id %} is-active{% endif %}" data-fav-variant="{{ v.id }}" data-fav-omega="{{ v_omega }}" data-fav-portion="{{ v_portion }}" data-fav-plan="{{ plan_id }}" data-fav-otp="{{ otp_price | money_without_trailing_zeros }}" data-fav-sub="{{ sub_price | money_without_trailing_zeros }}" aria-label="{{ v.title | escape }}, {{ price | money }}"{% unless v.available %} disabled{% endunless %}>{%- if gc -%}{{ v.title | remove: '.00' }}{%- else -%}{{ n }}{%- endif -%}</button>
       {%- endfor -%}
     {%- endcapture -%}
     {%- liquid
@@ -144,14 +168,17 @@
         endif
       endif
     -%}
-    <li class="cart-fav" data-fav>
+    <li class="cart-fav{% if gc %} cart-fav--gift{% endif %}" data-fav>
       {%- if p.featured_image -%}
         <a class="cart-fav__img" href="{{ p.url }}" tabindex="-1">{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 48, height: 48, alt: p.title }}</a>
       {%- endif -%}
       <span class="cart-fav__body">
         <a href="{{ p.url }}" class="cart-fav__name reversed-link">{{ p.title | escape }}</a>
-        {%- if chips and compact != true -%}
-          <span class="cart-fav__packs" role="group" aria-label="Size for {{ p.title | escape }}">{{ fav_chips }}</span>
+        {%- assign show_chips = chips -%}
+        {%- if compact == true and gc == false -%}{%- assign show_chips = false -%}{%- endif -%}
+        {%- if show_chips -%}
+          <span class="cart-fav__packs" role="group" aria-label="{% if gc %}Amount{% else %}Size{% endif %} for {{ p.title | escape }}">{{ fav_chips }}</span>
+          {%- if gc -%}<span class="cart-fav__meta"><span class="cart-fav__variant">Sent by email, redeemed at checkout</span></span>{%- endif -%}
           {%- if omega0 != '' -%}<span class="cart-fav__meta"><span class="cart-fav__omega" data-fav-omega-label>+ {{ omega0 }} mg EPA+DHA{% if portion0 != '' %} <small>· {{ portion0 }} per portion</small>{% endif %}</span></span>{%- endif -%}
         {%- else -%}
           <span class="cart-fav__meta">
@@ -227,6 +254,7 @@
   }
   .cart-fav__pack.is-active { background: #2e4b59; border-color: #2e4b59; color: #fff; }
   .cart-fav__pack[disabled] { opacity: .35; cursor: not-allowed; }
+  .cart-fav--gift .cart-fav__pack { min-width: 0; padding: 0 5px; font-size: 11px; }
   .cart-fav__add {
     white-space: nowrap; padding: 7px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600;
     background: #fff; color: #2e4b59; border: 1px solid rgba(46, 75, 89, 0.45);

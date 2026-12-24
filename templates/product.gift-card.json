@@ -3,25 +3,22 @@
     "main-product": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "text": "{{ product.vendor }}",
-            "text_size": "text-base"
-          }
-        },
         "title": {
           "type": "title",
           "settings": {
             "title_size": "product-title-md",
+            "title_size_mobile": "product-title-md",
             "show_price": true,
             "show_rating": true
           }
         },
-        "description": {
-          "type": "description",
+        "pdp_intro": {
+          "type": "pdp_intro",
           "settings": {
-            "text_size": "text-base"
+            "show_source": false,
+            "lead": "Lab-tested seafood, delivered to their door. They choose the fish.",
+            "great_for": "birthdays · new parents · hosts · the cook who has everything",
+            "unit": ""
           }
         },
         "variant_picker": {
@@ -30,206 +27,455 @@
             "show_variant_labels": true,
             "picker_type": "button",
             "enable_color_swatches": true,
-            "size_chart": ""
-          }
-        },
-        "inventory": {
-          "type": "inventory",
-          "settings": {
-            "inventory_threshold": 15,
-            "show_inventory_transfer": true,
-            "color_scheme": "accent-1"
+            "color_swatch_type": "color",
+            "size_chart": "",
+            "kit_note": "From $50 to $1,000"
           }
         },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
             "show_quantity_selector": true,
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_price": true,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true,
+            "enable_back_in_stock": false,
+            "show_back_in_stock_name": false,
+            "show_back_in_stock_phone": false
           }
         },
-        "share": {
-          "type": "share",
+        "uikit_note": {
+          "type": "uikit_note",
           "settings": {
-            "share_label": "Share",
-            "show_help_desk": true,
-            "help_label": "Need help?",
-            "help_type": "drawer",
-            "help_page": ""
+            "line_1": "Delivered by email, with a code they redeem at checkout.",
+            "link_label": "",
+            "link_url": "",
+            "line_2": "Send it today or pick the date."
+          }
+        },
+        "pdp_members": {
+          "type": "pdp_members",
+          "settings": {
+            "caption": "How it works",
+            "item_1": "Choose an amount, from $50 to $1,000",
+            "item_2": "Send it to them with a note on the day you choose, or keep the code and hand it over yourself",
+            "item_3": "They redeem it at checkout toward curated boxes, a box they build, or single species",
+            "item_4": "Any balance left stays on the card for next time",
+            "item_5": "Every box ordered plants a mangrove tree in Tarakan, Indonesia",
+            "link_1_label": "Browse curated boxes",
+            "link_1_url": "/pages/curated-boxes",
+            "link_2_label": "See all seafood",
+            "link_2_url": "/collections/all-seafood"
+          }
+        },
+        "pdp_proof": {
+          "type": "pdp_proof",
+          "settings": {
+            "descriptor": "",
+            "omega_title": "Omega-3s quantified",
+            "omega_text": "We test and publish omega-3, protein, selenium, vitamin D and B12, product by product.",
+            "mercury_title": "≤ 0.1 ppm mercury",
+            "mercury_text": "Tested to a tenth of the FDA action level.",
+            "micro_title": "No microplastics detected",
+            "micro_text": "In third-party testing, down to 1 micron.",
+            "ocean_title": "A mangrove for every order",
+            "ocean_text": "Every box ordered plants one mangrove tree in Tarakan, Indonesia.",
+            "ocean_link": "/pages/our-regenerative-impact",
+            "foot": "Third-party Certificates of Analysis from Edacious and EMSL. Values vary by sample and season."
           }
         }
       },
       "block_order": [
-        "vendor",
         "title",
-        "description",
+        "pdp_intro",
         "variant_picker",
-        "inventory",
         "buy_buttons",
-        "share"
+        "uikit_note",
+        "pdp_members",
+        "pdp_proof"
       ],
       "settings": {
         "enable_sticky_info": true,
-        "media_size": 60,
-        "gallery_layout": "thumbnail",
+        "media_size": 66,
+        "gallery_layout": "scroll",
         "thumbnail_position": "beside",
+        "image_ratio": "adapt",
         "image_zoom": "lightbox",
         "hide_variants": false,
         "enable_video_autoplay": true,
         "enable_video_looping": true,
         "mobile_layout": "full_width",
+        "image_ratio_mobile": "adapt",
         "mobile_thumbnail": false,
-        "padding_top": 24,
+        "padding_top": 0,
         "padding_bottom": 84,
         "divider": false,
         "full_width": true,
         "rounded": false
       }
     },
-    "help-drawer": {
-      "type": "help-drawer",
+    "plate": {
+      "type": "uikit-photo-band",
       "blocks": {
-        "content-1": {
-          "type": "content",
+        "c_sashimi": {
+          "type": "chip",
           "settings": {
-            "icon": "rocket",
-            "heading": "Shipping Information",
-            "text": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "color_text": "#b45309",
-            "color_background": "#fffbeb",
-            "gradient_background": "",
-            "color_highlight": "#ffddbf",
-            "gradient_highlight": ""
+            "title": "Sashimi-grade",
+            "text": "Blast-frozen to -10°F at harvest, vacuum sealed"
           }
         },
-        "content-2": {
-          "type": "content",
+        "c_hg": {
+          "type": "chip",
           "settings": {
-            "icon": "headphone",
-            "heading": "Customer Support",
-            "text": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "color_text": "#0369a1",
-            "color_background": "#f0f9ff",
-            "gradient_background": "",
-            "color_highlight": "#ffddbf",
-            "gradient_highlight": ""
+            "title": "Low mercury, tested to a tenth of the FDA action level",
+            "text": "Our limit is 0.1 ppm methylmercury"
           }
         },
-        "content-3": {
-          "type": "content",
+        "c_mp": {
+          "type": "chip",
           "settings": {
-            "icon": "chat_bubble",
-            "heading": "FAQ’s",
-            "text": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "color_text": "#be123c",
-            "color_background": "#fff1f2",
-            "gradient_background": "",
-            "color_highlight": "#ffddbf",
-            "gradient_highlight": ""
-          }
-        },
-        "content-4": {
-          "type": "content",
-          "settings": {
-            "icon": "phone",
-            "heading": "Contact Us",
-            "text": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "color_text": "#4d7c0f",
-            "color_background": "#f7fee7",
-            "gradient_background": "",
-            "color_highlight": "#ffddbf",
-            "gradient_highlight": ""
+            "title": "Zero microplastics detected in third-party testing",
+            "text": "Tested down to 1 micron by EMSL"
           }
         }
       },
       "block_order": [
-        "content-1",
-        "content-2",
-        "content-3",
-        "content-4"
+        "c_sashimi",
+        "c_hg",
+        "c_mp"
       ],
       "settings": {
-        "heading": "Need help?",
-        "description": "<p>If you have any questions, you are always welcome to contact us. We'll get back to you as soon as possible, within 24 hours on weekdays.</p>"
+        "image": "shopify://shop_images/seatopia-sushi-date-night-box-15_6db10296-2b90-4edd-87b3-8ec2ab3145dd.jpg",
+        "image_alt": "A sashimi spread of salmon, scallops and yellowtail on ceramic plates",
+        "min_height": 600,
+        "wash": 55,
+        "heading_tag": "h2",
+        "partner": "none",
+        "eyebrow": "The Seatopia gift card",
+        "heading": "Seafood they'll actually be excited to cook.",
+        "text": "<p>Every portion comes from a named farm and is third-party lab tested for nutrition, mercury and microplastics, with the results published. It arrives blast-frozen and vacuum sealed, with a frozen delivery guarantee. The gift card lets them choose what lands on the plate.</p>",
+        "cta_label": "Seafood that meets the Seatopia Standard",
+        "cta_link": "/pages/why-clean-seafood-matters"
       }
     },
-    "product-recommendations": {
-      "type": "product-recommendations",
-      "disabled": true,
+    "steps": {
+      "type": "uikit-how-it-works",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/give-delicious-seatopia-gift-card-7872183.png",
+            "title": "Pick an amount",
+            "text": "$50 to $1,000. The balance works toward anything at checkout, and whatever is left stays on the card."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/king-salmon-poke.jpg",
+            "title": "Send it, or keep it",
+            "text": "Add their email and a note and choose the send date, or leave the recipient blank and the code comes to you to hand over yourself."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/fish-shell-variety-box-700099.jpg",
+            "title": "They pick the fish",
+            "text": "Curated boxes, a box they build themselves, or single species. It arrives blast-frozen and vacuum sealed, with a frozen delivery guarantee."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
       "settings": {
-        "product_limit": 6,
-        "columns": 4,
-        "carousel_on_desktop": true,
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "heading": "You may also like",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "divider": false,
-        "full_width": false,
-        "rounded": true
+        "heading": "Three steps to give it.",
+        "style": "kit",
+        "cta_label": "See what they can choose from",
+        "cta_link": "/collections/all-seafood",
+        "anchor": "how"
       }
     },
-    "recently-viewed": {
-      "type": "recently-viewed",
+    "boxes": {
+      "type": "uikit-box-grid",
+      "blocks": {
+        "c_box": {
+          "type": "box",
+          "settings": {
+            "product": "salmon-box",
+            "title": "Salmon Lover's Box",
+            "group": "",
+            "tag": "Best first order",
+            "tag_gold": true,
+            "text": "King salmon, Atlantic salmon and steelhead. 12, 18 or 24 portions.",
+            "show_savings": true,
+            "show_price": true,
+            "show_buy": true
+          }
+        },
+        "c_ora": {
+          "type": "box",
+          "settings": {
+            "product": "king-salmon",
+            "default_pack": "4-Pack",
+            "title": "Ora King Salmon",
+            "group": "",
+            "tag": "Richest",
+            "tag_gold": false,
+            "text": "Sashimi-grade 8.5 oz skin-on portions from Ōra King, New Zealand.",
+            "show_savings": false,
+            "show_price": true,
+            "show_buy": true
+          }
+        },
+        "c_atl": {
+          "type": "box",
+          "settings": {
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "title": "Atlantic Salmon",
+            "group": "",
+            "tag": "",
+            "tag_gold": false,
+            "text": "Skin-off 6 oz portions. Mild and lean, from the fridge to the pan.",
+            "show_savings": false,
+            "show_price": true,
+            "show_buy": true
+          }
+        }
+      },
+      "block_order": [
+        "c_box",
+        "c_ora",
+        "c_atl"
+      ],
       "settings": {
-        "product_limit": 6,
-        "columns": 4,
-        "carousel_on_desktop": true,
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "heading": "Recently Viewed",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "divider": false,
-        "full_width": false,
-        "rounded": false
+        "layout": "grid",
+        "anchor": "spend",
+        "heading": "What they can spend it on",
+        "text": "Three good first orders. Every one is third-party tested, farm named, snap-frozen at harvest.",
+        "cta_label": "See all seafood",
+        "cta_link": "/collections/all-seafood",
+        "show_filters": false,
+        "default_group": ""
+      }
+    },
+    "doctors": {
+      "type": "uikit-trust",
+      "settings": {
+        "heading": "Trusted by doctors and thousands of subscribers",
+        "text": "What the doctors who eat it say.",
+        "stat_1": "54,000+::orders delivered",
+        "stat_2": "Thousands::of subscribers",
+        "stat_3": "140+::analytes on our lab panel"
+      },
+      "blocks": {
+        "d_hyman": {
+          "type": "doctor",
+          "settings": {
+            "image": "shopify://shop_images/05212021_Mark_Hyman9087-Edit.jpg",
+            "face_x": 51,
+            "face_y": 31,
+            "face_size": 20,
+            "name": "Dr. Mark Hyman, MD",
+            "role": "Functional medicine physician",
+            "disclosure": "Paid partner",
+            "quote": "“That’s why Seatopia is always in my freezer. I can thaw exactly what I need to help meet my goal of eating fatty fish 3–4 times a week.”",
+            "link": "shopify://pages/mark-hyman",
+            "link_label": "Why he supports Seatopia"
+          }
+        },
+        "d_norwitz": {
+          "type": "doctor",
+          "settings": {
+            "image": "shopify://shop_images/Nick_1.webp",
+            "face_x": 39,
+            "face_y": 23,
+            "face_size": 35,
+            "name": "Dr. Nick Norwitz, MD PhD",
+            "role": "Physician and researcher",
+            "disclosure": "Paid partner",
+            "quote": "“Given how much seafood I eat, quality matters. Seatopia delivers on nutrient density and purity, while proving that exceptional nutrition and regenerative aquaculture can go hand in hand.”",
+            "link": "/pages/nick-norwitz-seatopia",
+            "link_label": "Why he supports Seatopia"
+          }
+        },
+        "d_means": {
+          "type": "doctor",
+          "settings": {
+            "image": "shopify://shop_images/DrCaseyMeans-Seatopia-33.jpg",
+            "face_x": 35,
+            "face_y": 18,
+            "face_size": 24,
+            "name": "Dr. Casey Means, MD",
+            "role": "Physician and author",
+            "disclosure": "",
+            "quote": "“Regenerative aquaculture is seafood production that enhances, rather than depletes, the oceans.”",
+            "link": "/pages/casey-means-good-energy",
+            "link_label": "Why she supports Seatopia"
+          }
+        }
+      },
+      "block_order": [
+        "d_hyman",
+        "d_norwitz",
+        "d_means"
+      ]
+    },
+    "faq": {
+      "type": "uikit-faq",
+      "blocks": {
+        "q_get": {
+          "type": "question",
+          "settings": {
+            "question": "How does the recipient get it?",
+            "answer": "<p>By email. Add their address and a message in the form above and we send the gift card code on the date you choose. Leave the recipient blank and the code comes to you after checkout, to forward or print.</p>"
+          }
+        },
+        "q_spend": {
+          "type": "question",
+          "settings": {
+            "question": "What can they buy with it?",
+            "answer": "<p>Any seafood at seatopia.fish: curated boxes, a box they build themselves, or single species like King Salmon, Branzino and Black Tiger Shrimp. The card is applied at checkout, and any balance left stays on it for the next order.</p>"
+          }
+        },
+        "q_many": {
+          "type": "question",
+          "settings": {
+            "question": "Can I buy one for several people?",
+            "answer": "<p>Order one card per person, so each gets their own code and message.</p>"
+          }
+        },
+        "q_test": {
+          "type": "question",
+          "settings": {
+            "question": "Is the seafood tested?",
+            "answer": "<p>Every supplier is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard. Third-party Certificates of Analysis from Edacious and EMSL are published, farm by farm.</p>"
+          }
+        },
+        "q_farms": {
+          "type": "question",
+          "settings": {
+            "question": "Where does the seafood come from?",
+            "answer": "<p>Named farms, each with its own page and published lab panels. We source from best-in-class aquaculture: we are farmed and we say so. <a href=\"/pages/meet-our-farms\">Meet the farms</a>.</p>"
+          }
+        },
+        "q_ship": {
+          "type": "question",
+          "settings": {
+            "question": "How does the seafood ship?",
+            "answer": "<p>Every portion is individually vacuum sealed and blast-frozen to -10°F at harvest, then shipped frozen nationwide with a frozen delivery guarantee. Orders received by Tuesday 12pm EST ship that week and arrive 1–3 days after shipment. <a href=\"/policies/shipping-policy\">Frozen delivery guarantee terms</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_get",
+        "q_spend",
+        "q_many",
+        "q_test",
+        "q_farms",
+        "q_ship"
+      ],
+      "settings": {
+        "heading": "Gift card questions, answered",
+        "faq_schema": false,
+        "footnote": "<p>Nutrition results describe tested samples; values vary by sample and season. Dr. Mark Hyman and Dr. Nick Norwitz are paid partners. <a href=\"/policies/shipping-policy\">Frozen delivery guarantee terms</a>.</p>"
+      }
+    },
+    "reviews": {
+      "type": "uikit-reviews",
+      "blocks": {
+        "r_lori": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "The Best",
+            "quote": "The most delicious fish we have ever had. Every piece is so fresh and perfect!",
+            "name": "Lori O.",
+            "date": "11/16/2026",
+            "product": "white-fish-box",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_tpm": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Honestly best fish I’ve ever had",
+            "quote": "I’ve never been able to cook really good fish at home, and I swear this is some of the best fish I’ve ever had, at home OR in a restaurant. The quality is incredible, it tastes so fresh, and I love that it comes in individually portioned packets.",
+            "name": "T. P. M.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_rosemary": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Scallops - tender and flavorful!",
+            "quote": "I made a fresh mixed veggie/scallop stirfry with shallots, coconut aminos and sesame oil and it was heavenly. The scallops were tender...buttery and delish!",
+            "name": "Rosemary L.",
+            "date": "11/11/2026",
+            "product": "scallop-meat-16oz",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_nathan": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Best tasting",
+            "quote": "The best tasting salmon I have ever had.",
+            "name": "Nathan R.",
+            "date": "11/10/2026",
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        },
+        "r_andrea": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "king salmon",
+            "quote": "this was the most delicious salmon, I have had in a long time. thank you!!!",
+            "name": "Andrea B.",
+            "date": "11/17/2026",
+            "product": "king-salmon",
+            "product_label": "",
+            "disclosure": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "r_lori",
+        "r_tpm",
+        "r_rosemary",
+        "r_nathan",
+        "r_andrea"
+      ],
+      "settings": {
+        "anchor": "customer-reviews",
+        "heading": "What people are saying",
+        "show_rating": true,
+        "all_reviews_link": "/pages/reviews",
+        "all_reviews_label": "Read all reviews"
       }
     }
   },
   "order": [
     "main-product",
-    "help-drawer",
-    "product-recommendations",
-    "recently-viewed"
+    "plate",
+    "steps",
+    "boxes",
+    "doctors",
+    "faq",
+    "reviews"
   ]
 }
