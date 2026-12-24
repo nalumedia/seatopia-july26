@@ -29,7 +29,11 @@
         </div>
       {% else %}
         <div class="cstm-default-content">
-        {{- article.content -}}
+        {%- comment -%}
+          T-073 SEO: every template using this section puts the article title in the
+          main-article-banner H1, so H1s pasted into the body become H2.
+        {%- endcomment -%}
+        {{- article.content | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' -}}
         </div>
       {% endif %}
      
