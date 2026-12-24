@@ -1,0 +1,392 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-article-banner": {
+      "type": "main-article-banner",
+      "custom_css": [
+        ".media img {object-position: 50% 60%;}"
+      ],
+      "blocks": {
+        "spacing": {
+          "type": "spacing",
+          "settings": {
+            "height": 68,
+            "height_mobile": 0
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "title-lg tracking-heading",
+            "show_tags": true,
+            "show_date": false,
+            "show_comments": false,
+            "show_author": true
+          }
+        }
+      },
+      "block_order": [
+        "spacing",
+        "title"
+      ],
+      "settings": {
+        "transparent_header": true,
+        "show_image": true,
+        "image": "shopify://shop_images/kasey-cooke-black-tiger-shrimp-paprikash-hero.jpg",
+        "image_height": "750px",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-center",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_overlay": "#000000",
+        "overlay_opacity": 40,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": true,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    },
+    "collab_card": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_id": "recipe-collab",
+        "liquid": "<style>\n  .sea-collab {\n    --ink: #171717;\n    --muted: #5c5c5c;\n    --line: #e5e2dc;\n    --wash: #faf8f4;\n    --gold: #bb8f50;\n    border: 1px solid var(--line);\n    border-radius: 18px;\n    background: var(--wash);\n    padding: 24px 28px;\n    display: flex;\n    align-items: center;\n    gap: 20px;\n    flex-wrap: wrap;\n    color: var(--ink);\n  }\n  .sea-collab__avatar {\n    flex: 0 0 auto;\n    width: 68px;\n    height: 68px;\n    border-radius: 50%;\n    overflow: hidden;\n    border: 2px solid #fff;\n    box-shadow: 0 0 0 2px var(--gold);\n    background: #eee;\n  }\n  .sea-collab__badge::before {\n    content: \"\\00b7\";\n    margin: 0 .5em 0 0;\n  }\n  .sea-collab__avatar img {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    object-position: 50% 30%;\n    display: block;\n  }\n  .sea-collab__body {\n    flex: 1 1 260px;\n    min-width: 0;\n  }\n  .sea-collab__eyebrow {\n    font-size: 11px;\n    letter-spacing: .14em;\n    text-transform: uppercase;\n    color: var(--gold);\n    font-weight: 600;\n    margin: 0 0 5px;\n  }\n  .sea-collab__name {\n    font-size: 21px;\n    font-weight: 600;\n    line-height: 1.2;\n    margin: 0 0 4px;\n  }\n  .sea-collab__role {\n    font-size: 15px;\n    color: var(--muted);\n    line-height: 1.45;\n    margin: 0;\n  }\n  .sea-collab__cred {\n    font-size: 13px;\n    color: var(--muted);\n    line-height: 1.5;\n    margin: 10px 0 0;\n    padding-top: 10px;\n    border-top: 1px solid var(--line);\n  }\n  .sea-collab__follow {\n    flex: 0 0 auto;\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    padding: 11px 20px;\n    border: 1px solid var(--ink);\n    border-radius: 999px;\n    font-size: 15px;\n    font-weight: 600;\n    text-decoration: none;\n    color: var(--ink);\n    background: #fff;\n    transition: background .18s ease, color .18s ease;\n  }\n  .sea-collab__follow:hover {\n    background: var(--ink);\n    color: #fff;\n  }\n  .sea-collab__follow svg {\n    width: 18px;\n    height: 18px;\n  }\n  @media (max-width: 749px) {\n    .sea-collab {\n      padding: 20px;\n      gap: 16px;\n    }\n    .sea-collab__follow {\n      width: 100%;\n      justify-content: center;\n    }\n    .sea-collab__name {\n      font-size: 19px;\n    }\n  }\n  .sea-collab__avatar--initials {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    background: #f1e6d6;\n    color: #8a6a3a;\n    font-size: 22px;\n    font-weight: 600;\n    letter-spacing: .04em;\n  }\n</style>\n\n<div class=\"sea-collab\">\n  <div class=\"sea-collab__avatar sea-collab__avatar--initials\" aria-hidden=\"true\"><span>KC</span></div>\n\n  <div class=\"sea-collab__body\">\n    <p class=\"sea-collab__eyebrow\">\n      <span>Guest recipe</span>\n    </p>\n    <p class=\"sea-collab__name\">Recipe by Kasey Lee Cooke</p>\n    <p class=\"sea-collab__role\">Hungarian paprikash and hand-dropped nokedli, made with <a href=\"/products/black-tiger-shrimp-mangrove-regeneration\" title=\"Seatopia Mangrove Black Tiger Shrimp\">our Mangrove Black Tiger Shrimp</a></p>\n  </div>\n\n  <a class=\"sea-collab__follow\" href=\"https://www.instagram.com/kaseyleecooke/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Follow Kasey Lee Cooke on Instagram\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\"></rect>\n      <circle cx=\"12\" cy=\"12\" r=\"4\"></circle>\n      <circle cx=\"17.5\" cy=\"6.5\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"></circle>\n    </svg>\n    <span>Follow</span>\n  </a>\n</div>",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "padding_top": 28,
+        "padding_bottom": 8,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
+    "recipe": {
+      "type": "solstice-recipe",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/kasey-cooke-paprikash-step-1-nokedli-batter.jpg",
+            "alt": "Flour, water and an egg yolk in a glass mixing bowl on a walnut board, ready to mix nokedli dumpling batter",
+            "caption": "Step 1",
+            "position": ""
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/kasey-cooke-paprikash-step-2-nokedli-boiling.jpg",
+            "alt": "Nokedli dumplings floating in a pot of simmering salted water",
+            "caption": "Step 2",
+            "position": ""
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/kasey-cooke-paprikash-step-3-onions-golden.jpg",
+            "alt": "Diced onions cooking until golden in a stainless steel pot",
+            "caption": "Step 5",
+            "position": ""
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/kasey-cooke-paprikash-step-4-creme-fraiche-in-sauce.jpg",
+            "alt": "A spoonful of crème fraîche melting into the red paprika and tomato sauce",
+            "caption": "Step 7",
+            "position": ""
+          }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/kasey-cooke-paprikash-step-5-blended-sauce.jpg",
+            "alt": "Smooth blended orange paprikash sauce in a saucepan",
+            "caption": "Step 8",
+            "position": ""
+          }
+        },
+        "group_dumplings": {
+          "type": "group",
+          "settings": {
+            "heading": "Nokedli dumplings",
+            "before": "<p>Yields 2 servings</p>",
+            "items": "<ul><li>165g all purpose flour</li><li>100g water</li><li>7g salt</li><li>2 whole eggs</li></ul>",
+            "after": ""
+          }
+        },
+        "group_sauce": {
+          "type": "group",
+          "settings": {
+            "heading": "Paprikash sauce",
+            "before": "",
+            "items": "<ul><li>1 medium onion (300g diced)</li><li>4 cloves garlic</li><li>300g stock (shrimp or chicken)</li><li>150g tomato (fresh or canned)</li><li>20g Hungarian paprika</li><li>12g salt</li><li>100g crème fraîche</li></ul>",
+            "after": "<p><strong>PLACEHOLDER:</strong> shrimp amount and size, and the oil (type and amount), are not in Kasey's recipe yet.</p>"
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": "<p>Combine all ingredients in a mixing bowl. Mix vigorously until fully incorporated and a sticky, cohesive batter forms with slight gluten development.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": "<p>Bring a pot of salted water to a steady boil. Using a small spoon, drop half-spoonfuls of batter into the boiling water, working in batches to avoid overcrowding. Cook until the dumplings float, then continue cooking for 1 minute.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": "<p>Check that the dumplings are cooked through, then remove with a slotted spoon and drain well. Serve immediately.</p>"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "PLACEHOLDER: Cook the shrimp.",
+            "text": "<p>This step is not in Kasey's recipe yet (amount, thawing, seasoning, oil and cook time). It must be supplied before this page is published.</p>"
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": "<p>After cooking the shrimp, add oil as needed to the same pot, retaining any flavorful browned residue. Add the onion and salt. Cook over medium to medium-high heat, stirring frequently, until softened and golden brown. Add the garlic and cook for 30–60 seconds until fragrant.</p>"
+          }
+        },
+        "step_6": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": "<p>Reduce the heat to low, add the paprika, and stir for 30–60 seconds until aromatic. Do not allow it to scorch.</p>"
+          }
+        },
+        "step_7": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": "<p>Deglaze with the stock, scraping the bottom of the pot. Bring to a boil, then add the tomato. Reduce to a simmer and cook uncovered for 10–20 minutes, until the flavors develop and the sauce thickens slightly. Reduce the heat and stir in the crème fraîche. Warm gently without boiling.</p>"
+          }
+        },
+        "step_8": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": "<p>Blend until completely smooth. Adjust seasoning and consistency as needed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "group_dumplings",
+        "group_sauce",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "step_6",
+        "step_7",
+        "step_8"
+      ],
+      "settings": {
+        "section_id": "recipe",
+        "intro": "",
+        "meta": "<p><strong>Serves:</strong> the dumplings yield 2 servings &middot; <strong>Prep and cook time:</strong> PLACEHOLDER, not in Kasey's recipe yet</p>",
+        "ingredients_heading": "Ingredients",
+        "method_heading": "Method",
+        "notes_heading": "Notes",
+        "menu_heading": "",
+        "emit_schema": true,
+        "author_name": "Kasey Lee Cooke",
+        "recipe_yield": "",
+        "prep_time": "",
+        "cook_time": "",
+        "recipe_category": "Main course",
+        "padding_top": 32,
+        "padding_bottom": 40
+      },
+      "custom_css": [
+        ".sol-rec__top--photos {grid-template-columns: minmax(0, 1fr); gap: 28px;}",
+        ".sol-rec__photos {grid-template-columns: repeat(5, minmax(0, 1fr));}",
+        ".sol-rec__photo img {aspect-ratio: 4 / 5; height: auto; object-fit: cover;}",
+        ".sol-rec__photo figcaption {margin-top: 8px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #5c5c5c;}",
+        "@media screen and (max-width: 749px) {.sol-rec__photos {grid-template-columns: repeat(2, minmax(0, 1fr)); } }"
+      ]
+    },
+    "shop_the_plate": {
+      "type": "featured-collection",
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "collection": "",
+        "products": [
+          "black-tiger-shrimp-mangrove-regeneration",
+          "shrimp-and-salmon-box"
+        ],
+        "product_limit": 2,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Shop this recipe",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Kasey cooks with our Mangrove Black Tiger Shrimp. Feeding the family? The Shrimp and Salmon Box brings 64 oz of shrimp, 8 king salmon portions and 4 packs of cold-smoked steelhead lox.</p>",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "blog-posts": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "seafood-recipes",
+        "post_limit": 8,
+        "columns": 3,
+        "carousel_on_desktop": true,
+        "show_view_all": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "image_ratio": "landscape",
+        "show_tags": false,
+        "show_date": false,
+        "show_comments": false,
+        "show_author": false,
+        "show_excerpt": false,
+        "heading": "More seafood to cook this week",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Recipes from our kitchen and from the people who cook with us.</p>",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
+    },
+    "newsletter_banner": {
+      "type": "newsletter-banner",
+      "blocks": {
+        "h_news": {
+          "type": "heading",
+          "settings": {
+            "heading": "Be the first to know",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "t_news": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Get on the list for more seasonal seafood, cooking temperatures and recipes from our kitchen, straight to your inbox.</p>",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_font": "body",
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "f_news": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "h_news",
+        "t_news",
+        "f_news"
+      ],
+      "name": "t:sections.newsletter-banner.presets.name",
+      "settings": {
+        "transparent_header": false,
+        "transparent_footer": false,
+        "image": "shopify://shop_images/IMG_4676.heic",
+        "image_height": "650px",
+        "content_width": "medium",
+        "content_position": "md:items-center md:justify-center",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-start",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_highlight": "#e0a580",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    }
+  },
+  "order": [
+    "main-article-banner",
+    "collab_card",
+    "recipe",
+    "shop_the_plate",
+    "blog-posts",
+    "newsletter_banner"
+  ]
+}
