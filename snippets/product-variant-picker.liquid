@@ -58,7 +58,7 @@
 					<div class="form__label flex items-center justify-between gap-2 w-full">
 						{%- if kit -%}
 							<div class="flex gap-2 uikit-pack__label">
-								{% if product.gift_card? %}Amount{% else %}Pack size{% endif %}
+								{% if product.gift_card? %}Amount{% else %}Pack size{% endif %}{%- comment -%} Amount label for the gift card (2026-12-24) {%- endcomment -%}
 								<span class="font-medium sr-only" id="{{ section_id }}-{{ product_id }}-option{{ option.position }}">{{ option.selected_value }}</span>
 							</div>
 							{%- if kit_note != blank -%}<span class="uikit-pack__note">{{ kit_note | escape }}</span>{%- endif -%}

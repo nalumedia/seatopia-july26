@@ -1194,7 +1194,7 @@ ul.metafield-single_line_text_field-array {
 {%- if farm_notes_mb contains 'uikit-farmnotes' -%}
 {{ farm_notes_mb }}
 {%- elsif product.metafields.custom.about_the_farm != blank -%}
-{%- comment -%} Same gate as the desktop strip: a product with no farm (the gift card) used to render an empty Chef Notes box here. {%- endcomment -%}
+{%- comment -%} Same gate as the desktop strip: a product with no farm (the gift card) used to render an empty Chef Notes box here (fixed 2026-12-24). {%- endcomment -%}
 <div class="cstm-pdp-chef-mb cstm-jtpl-main-items-list">
   <div class="cstm-pdp-chef-conrainer product__highlights with-heading flex flex-col gap-5 relative">
     <p class="product__text rte">Chef Notes</p>

@@ -42,7 +42,7 @@
       {%- if s.closing_line != blank -%}<p class="uikit-label-m uikit-gw__closing">{{ s.closing_line }}</p>{%- endif -%}
     </div>
     <div class="uikit-gw__card-wrap">
-      {%- comment -%} Not a Shopify contact form on purpose (Mikaella, 2026-12-22): entries go to Klaviyo only, never to the helpdesk inbox. The inline return false guards against a native submit if the script ever fails to load. {%- endcomment -%}
+      {%- comment -%} Not a Shopify contact form on purpose (Mikaella, 2026-12-22; shipped 2026-12-24): entries go to Klaviyo only, never to the helpdesk inbox. The inline return false guards against a native submit if the script ever fails to load. {%- endcomment -%}
       <form id="{{ form_id }}" class="uikit-gw__card" action="#enter" method="post" onsubmit="return false">
         <h3 class="uikit-gw__card-heading">{{ s.form_heading | default: 'Enter the giveaway' }}</h3>
         <div class="uikit-gw__row">

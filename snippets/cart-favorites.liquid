@@ -178,7 +178,7 @@
         {%- if compact == true and gc == false -%}{%- assign show_chips = false -%}{%- endif -%}
         {%- if show_chips -%}
           <span class="cart-fav__packs" role="group" aria-label="{% if gc %}Amount{% else %}Size{% endif %} for {{ p.title | escape }}">{{ fav_chips }}</span>
-          {%- if gc -%}<span class="cart-fav__meta"><span class="cart-fav__variant">Sent by email, redeemed at checkout</span></span>{%- endif -%}
+          {%- if gc -%}<span class="cart-fav__meta"><span class="cart-fav__variant">Sent by email, redeemed at checkout</span>{%- comment -%} gift card row (2026-12-24) {%- endcomment -%}</span>{%- endif -%}
           {%- if omega0 != '' -%}<span class="cart-fav__meta"><span class="cart-fav__omega" data-fav-omega-label>+ {{ omega0 }} mg EPA+DHA{% if portion0 != '' %} <small>· {{ portion0 }} per portion</small>{% endif %}</span></span>{%- endif -%}
         {%- else -%}
           <span class="cart-fav__meta">
