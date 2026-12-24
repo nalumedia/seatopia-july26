@@ -16,7 +16,7 @@
         <li>The host assembles the board; you brought everything on it.</li>
         <li>Tuck in a printed copy of the <a href="/blogs/seafood-recipes/sea-cuterie-board">seacuterie recipe</a>.</li>
       </ul>
-      <a class="hot-more" href="/products/seatopia-steelhead-4oz-smoked">Cold-smoked lox →</a>
+      {% if all_products['seatopia-steelhead-4oz-smoked'] != empty and all_products['seatopia-steelhead-4oz-smoked'].available == true %}<a class="hot-more" href="/products/seatopia-steelhead-4oz-smoked">Cold-smoked lox →</a>{% endif %}
     </div>
     <div class="hot-gift">
       <p class="hot-eyebrow hot-gold">The bagel-spread kit</p>

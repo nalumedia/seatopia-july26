@@ -87,22 +87,22 @@
 <section class="hot-chapter hot-wrap" id="menu"><div class="hot-chapter-head"><div><p class="hot-eyebrow">The menu</p><h2>Hanukkah: eight nights, one small plate each</h2></div><p class="hot-lede">Eight nights of Hanukkah fish recipes, one small plate each: a lox-and-bagel table, beet-cured steelhead, gravlax, latke-style fritters and salmon roe.</p></div>
 {%- render 'hot-ch-hanukkah', section_id: section.id -%}
 </section>
-<section class="hot-chapter hot-wrap" id="freezer"><div class="hot-chapter-head"><div><p class="hot-eyebrow">In the freezer</p><h2>The fish for Hanukkah</h2></div><p class="hot-lede">Our fish is blast-frozen to −10°F at harvest and vacuum sealed, and the roe and caviar tins arrive frozen, so it all keeps until the night you want it. <a href="/pages/holiday-seafood-guide#freezer">See every pick for the season</a>.</p></div><div class="hot-prods"><div class="hot-prod"><a class="hot-prod-img" href="/products/seatopia-steelhead-4oz-smoked">{{ all_products['seatopia-steelhead-4oz-smoked'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Cold-Smoked Lox" }}</a>
+<section class="hot-chapter hot-wrap" id="freezer"><div class="hot-chapter-head"><div><p class="hot-eyebrow">In the freezer</p><h2>The fish for Hanukkah</h2></div><p class="hot-lede">Our fish is blast-frozen to −10°F at harvest and vacuum sealed, and the roe and caviar tins arrive frozen, so it all keeps until the night you want it. <a href="/pages/holiday-seafood-guide#freezer">See every pick for the season</a>.</p></div><div class="hot-prods">{% if all_products['seatopia-steelhead-4oz-smoked'] != empty and all_products['seatopia-steelhead-4oz-smoked'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/seatopia-steelhead-4oz-smoked">{{ all_products['seatopia-steelhead-4oz-smoked'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Cold-Smoked Lox" }}</a>
 <div><h4><a href="/products/seatopia-steelhead-4oz-smoked">Steelhead, Cold-Smoked Lox</a></h4><p class="hot-meta">from {{ all_products['seatopia-steelhead-4oz-smoked'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">For the bagel spread, the crêpes and the seacuterie board.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>850 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>22 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 4 oz portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['seatopia-steelhead-4oz-smoked'], section_id: section.id, product_id: 'hg46' %}
 </div></div>
-</div>
-<div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-pastrami-smoked-4oz">{{ all_products['steelhead-pastrami-smoked-4oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Pastrami Smoked Lox" }}</a>
+</div>{% endif %}
+{% if all_products['steelhead-pastrami-smoked-4oz'] != empty and all_products['steelhead-pastrami-smoked-4oz'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-pastrami-smoked-4oz">{{ all_products['steelhead-pastrami-smoked-4oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Pastrami Smoked Lox" }}</a>
 <div><h4><a href="/products/steelhead-pastrami-smoked-4oz">Pastrami Smoked Lox</a></h4><p class="hot-meta">from {{ all_products['steelhead-pastrami-smoked-4oz'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">Peppery and dark-edged. The cucumber bites, the cream cheese bowl, the fritters.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>1,420 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>18 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 4 oz portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['steelhead-pastrami-smoked-4oz'], section_id: section.id, product_id: 'hg47' %}
 </div></div>
-</div>
+</div>{% endif %}
 <div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-sashimi-loin-12oz">{{ all_products['steelhead-sashimi-loin-12oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Sashimi Loin" }}</a>
 <div><h4><a href="/products/steelhead-sashimi-loin-12oz">Steelhead, Sashimi Loin</a></h4><p class="hot-meta">from {{ all_products['steelhead-sashimi-loin-12oz'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">The loin behind the cider poach, the fish ham, the Wellington and the beet cure.</p>
 <div class="hot-fish">
@@ -219,14 +219,14 @@
 <section class="hot-chapter hot-wrap" id="menu"><div class="hot-chapter-head"><div><p class="hot-eyebrow">The menu</p><h2>Holiday brunch, the slow kind</h2></div><p class="hot-lede">Holiday brunch, the slow kind: braided steelhead lox crêpes, a smoked trout skillet, cured king salmon and a spoon of roe, from Hanukkah mornings to New Year’s Day.</p></div>
 {%- render 'hot-ch-brunch', section_id: section.id -%}
 </section>
-<section class="hot-chapter hot-wrap" id="freezer"><div class="hot-chapter-head"><div><p class="hot-eyebrow">In the freezer</p><h2>The fish for Holiday brunch</h2></div><p class="hot-lede">Our fish is blast-frozen to −10°F at harvest and vacuum sealed, and the roe and caviar tins arrive frozen, so it all keeps until the night you want it. <a href="/pages/holiday-seafood-guide#freezer">See every pick for the season</a>.</p></div><div class="hot-prods"><div class="hot-prod"><a class="hot-prod-img" href="/products/seatopia-steelhead-4oz-smoked">{{ all_products['seatopia-steelhead-4oz-smoked'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Cold-Smoked Lox" }}</a>
+<section class="hot-chapter hot-wrap" id="freezer"><div class="hot-chapter-head"><div><p class="hot-eyebrow">In the freezer</p><h2>The fish for Holiday brunch</h2></div><p class="hot-lede">Our fish is blast-frozen to −10°F at harvest and vacuum sealed, and the roe and caviar tins arrive frozen, so it all keeps until the night you want it. <a href="/pages/holiday-seafood-guide#freezer">See every pick for the season</a>.</p></div><div class="hot-prods">{% if all_products['seatopia-steelhead-4oz-smoked'] != empty and all_products['seatopia-steelhead-4oz-smoked'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/seatopia-steelhead-4oz-smoked">{{ all_products['seatopia-steelhead-4oz-smoked'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Cold-Smoked Lox" }}</a>
 <div><h4><a href="/products/seatopia-steelhead-4oz-smoked">Steelhead, Cold-Smoked Lox</a></h4><p class="hot-meta">from {{ all_products['seatopia-steelhead-4oz-smoked'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">For the bagel spread, the crêpes and the seacuterie board.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>850 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>22 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 4 oz portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['seatopia-steelhead-4oz-smoked'], section_id: section.id, product_id: 'hg46' %}
 </div></div>
-</div>
+</div>{% endif %}
 <div class="hot-prod"><a class="hot-prod-img" href="/products/smoke-in-chimneys-smoked-trout-filet">{{ all_products['smoke-in-chimneys-smoked-trout-filet'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Smoked Trout Filets" }}</a>
 <div><h4><a href="/products/smoke-in-chimneys-smoked-trout-filet">Smoked Trout Filets</a></h4><p class="hot-meta">from {{ all_products['smoke-in-chimneys-smoked-trout-filet'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">Already cooked. The breakfast skillet and the tostadas.</p>
 <div class="hot-fish">
@@ -273,22 +273,22 @@
 <section class="hot-chapter hot-wrap" id="menu"><div class="hot-chapter-head"><div><p class="hot-eyebrow">The menu</p><h2>New Year's Eve: a board and a toast, not another roast</h2></div><p class="hot-lede">New Year’s Eve at home: a seacuterie board, a build-your-own sushi night, crudos and a tin of caviar for midnight, with a plan for Thursday, December 31.</p></div>
 {%- render 'hot-ch-nye', section_id: section.id -%}
 </section>
-<section class="hot-chapter hot-wrap" id="freezer"><div class="hot-chapter-head"><div><p class="hot-eyebrow">In the freezer</p><h2>The fish for New Year’s Eve</h2></div><p class="hot-lede">Our fish is blast-frozen to −10°F at harvest and vacuum sealed, and the roe and caviar tins arrive frozen, so it all keeps until the night you want it. <a href="/pages/holiday-seafood-guide#freezer">See every pick for the season</a>.</p></div><div class="hot-prods"><div class="hot-prod"><a class="hot-prod-img" href="/products/seatopia-steelhead-4oz-smoked">{{ all_products['seatopia-steelhead-4oz-smoked'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Cold-Smoked Lox" }}</a>
+<section class="hot-chapter hot-wrap" id="freezer"><div class="hot-chapter-head"><div><p class="hot-eyebrow">In the freezer</p><h2>The fish for New Year’s Eve</h2></div><p class="hot-lede">Our fish is blast-frozen to −10°F at harvest and vacuum sealed, and the roe and caviar tins arrive frozen, so it all keeps until the night you want it. <a href="/pages/holiday-seafood-guide#freezer">See every pick for the season</a>.</p></div><div class="hot-prods">{% if all_products['seatopia-steelhead-4oz-smoked'] != empty and all_products['seatopia-steelhead-4oz-smoked'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/seatopia-steelhead-4oz-smoked">{{ all_products['seatopia-steelhead-4oz-smoked'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Cold-Smoked Lox" }}</a>
 <div><h4><a href="/products/seatopia-steelhead-4oz-smoked">Steelhead, Cold-Smoked Lox</a></h4><p class="hot-meta">from {{ all_products['seatopia-steelhead-4oz-smoked'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">For the bagel spread, the crêpes and the seacuterie board.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>850 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>22 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 4 oz portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['seatopia-steelhead-4oz-smoked'], section_id: section.id, product_id: 'hg46' %}
 </div></div>
-</div>
-<div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-pastrami-smoked-4oz">{{ all_products['steelhead-pastrami-smoked-4oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Pastrami Smoked Lox" }}</a>
+</div>{% endif %}
+{% if all_products['steelhead-pastrami-smoked-4oz'] != empty and all_products['steelhead-pastrami-smoked-4oz'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-pastrami-smoked-4oz">{{ all_products['steelhead-pastrami-smoked-4oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Pastrami Smoked Lox" }}</a>
 <div><h4><a href="/products/steelhead-pastrami-smoked-4oz">Pastrami Smoked Lox</a></h4><p class="hot-meta">from {{ all_products['steelhead-pastrami-smoked-4oz'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">Peppery and dark-edged. The cucumber bites, the cream cheese bowl, the fritters.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>1,420 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>18 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 4 oz portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['steelhead-pastrami-smoked-4oz'], section_id: section.id, product_id: 'hg47' %}
 </div></div>
-</div>
+</div>{% endif %}
 <div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-sashimi-loin-12oz">{{ all_products['steelhead-sashimi-loin-12oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Sashimi Loin" }}</a>
 <div><h4><a href="/products/steelhead-sashimi-loin-12oz">Steelhead, Sashimi Loin</a></h4><p class="hot-meta">from {{ all_products['steelhead-sashimi-loin-12oz'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">The loin behind the cider poach, the fish ham, the Wellington and the beet cure.</p>
 <div class="hot-fish">
@@ -365,22 +365,22 @@
 {% render 'product-card-quick-add', product: all_products['king-salmon'], section_id: section.id, product_id: 'hg48' %}
 </div></div>
 </div>
-<div class="hot-prod"><a class="hot-prod-img" href="/products/seatopia-steelhead-4oz-smoked">{{ all_products['seatopia-steelhead-4oz-smoked'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Cold-Smoked Lox" }}</a>
+{% if all_products['seatopia-steelhead-4oz-smoked'] != empty and all_products['seatopia-steelhead-4oz-smoked'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/seatopia-steelhead-4oz-smoked">{{ all_products['seatopia-steelhead-4oz-smoked'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Cold-Smoked Lox" }}</a>
 <div><h4><a href="/products/seatopia-steelhead-4oz-smoked">Steelhead, Cold-Smoked Lox</a></h4><p class="hot-meta">from {{ all_products['seatopia-steelhead-4oz-smoked'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">For the bagel spread, the crêpes and the seacuterie board.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>850 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>22 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 4 oz portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['seatopia-steelhead-4oz-smoked'], section_id: section.id, product_id: 'hg46' %}
 </div></div>
-</div>
-<div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-pastrami-smoked-4oz">{{ all_products['steelhead-pastrami-smoked-4oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Pastrami Smoked Lox" }}</a>
+</div>{% endif %}
+{% if all_products['steelhead-pastrami-smoked-4oz'] != empty and all_products['steelhead-pastrami-smoked-4oz'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-pastrami-smoked-4oz">{{ all_products['steelhead-pastrami-smoked-4oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Pastrami Smoked Lox" }}</a>
 <div><h4><a href="/products/steelhead-pastrami-smoked-4oz">Pastrami Smoked Lox</a></h4><p class="hot-meta">from {{ all_products['steelhead-pastrami-smoked-4oz'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">Peppery and dark-edged. The cucumber bites, the cream cheese bowl, the fritters.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>1,420 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>18 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 4 oz portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['steelhead-pastrami-smoked-4oz'], section_id: section.id, product_id: 'hg47' %}
 </div></div>
-</div>
+</div>{% endif %}
 <div class="hot-prod"><a class="hot-prod-img" href="/products/lab-tested-salmon-roe-caviar">{{ all_products['lab-tested-salmon-roe-caviar'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Salmon Roe Caviar" }}</a>
 <div><h4><a href="/products/lab-tested-salmon-roe-caviar">Salmon Roe Caviar</a></h4><p class="hot-meta">from {{ all_products['lab-tested-salmon-roe-caviar'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">The garnish that ties the whole season together. Night eight, the crêpes, the tartare.</p>
 <div class="hot-fish">

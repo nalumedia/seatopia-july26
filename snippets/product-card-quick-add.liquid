@@ -23,7 +23,12 @@
   - product_id: {String}
   - default_pack: {String} optional. Variant title to preselect, e.g. "4-Pack" (case-insensitive).
     Falls back to the first available variant when blank, missing or sold out (T-060).
+
+  Renders nothing when product is missing (T-083). all_products[handle] returns Shopify's empty
+  object for a draft or deleted product; that object is truthy, and so is its .available, so it
+  has to be compared with empty before the form tag sees it.
 {%- endcomment -%}
+{%- if product != empty and product != blank -%}
 {%- liquid
   assign qa_variant = product.selected_or_first_available_variant
   if default_pack != blank
@@ -163,5 +168,6 @@
     {%- endform -%}
   {%- endif -%}
 </div>
+{%- endif -%}
 
 {%- comment -%} Styles: assets/theme.css (.card-qa). Chip script: layout/theme.liquid (window.__cardQuickAdd). {%- endcomment -%}

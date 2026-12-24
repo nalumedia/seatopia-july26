@@ -164,103 +164,103 @@
     </div>
     <p class="hot-lede">The fish behind this guide's menus, plus the ones we reach for alongside them. The fish is blast-frozen to −10°F at harvest and vacuum sealed, and the roe and caviar tins arrive frozen, so it all keeps until the night you want it. Prices are per pack and start at the figure shown.</p>
   </div>
-  <div class="hot-prods"><div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-2x-6oz-filets">{{ all_products['steelhead-2x-6oz-filets'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead" }}</a>
+  <div class="hot-prods">{% if all_products['steelhead-2x-6oz-filets'] != empty and all_products['steelhead-2x-6oz-filets'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-2x-6oz-filets">{{ all_products['steelhead-2x-6oz-filets'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead" }}</a>
 <div><h4><a href="/products/steelhead-2x-6oz-filets">Steelhead</a></h4><p class="hot-meta">from {{ all_products['steelhead-2x-6oz-filets'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">The stuffing fish. Six-ounce fillets, skin on, for flaking and crisping.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>2,130 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>27 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 6 oz skin-on portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['steelhead-2x-6oz-filets'], section_id: section.id, product_id: 'hg44' %}
 </div></div>
-</div><div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-sashimi-loin-12oz">{{ all_products['steelhead-sashimi-loin-12oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Sashimi Loin" }}</a>
+</div>{% endif %}{% if all_products['steelhead-sashimi-loin-12oz'] != empty and all_products['steelhead-sashimi-loin-12oz'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-sashimi-loin-12oz">{{ all_products['steelhead-sashimi-loin-12oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Sashimi Loin" }}</a>
 <div><h4><a href="/products/steelhead-sashimi-loin-12oz">Steelhead, Sashimi Loin</a></h4><p class="hot-meta">from {{ all_products['steelhead-sashimi-loin-12oz'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">The loin behind the cider poach, the fish ham, the Wellington and the beet cure.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>2,560 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>67 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 12 oz loin. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['steelhead-sashimi-loin-12oz'], section_id: section.id, product_id: 'hg45' %}
 </div></div>
-</div><div class="hot-prod"><a class="hot-prod-img" href="/products/seatopia-steelhead-4oz-smoked">{{ all_products['seatopia-steelhead-4oz-smoked'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Cold-Smoked Lox" }}</a>
+</div>{% endif %}{% if all_products['seatopia-steelhead-4oz-smoked'] != empty and all_products['seatopia-steelhead-4oz-smoked'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/seatopia-steelhead-4oz-smoked">{{ all_products['seatopia-steelhead-4oz-smoked'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Steelhead, Cold-Smoked Lox" }}</a>
 <div><h4><a href="/products/seatopia-steelhead-4oz-smoked">Steelhead, Cold-Smoked Lox</a></h4><p class="hot-meta">from {{ all_products['seatopia-steelhead-4oz-smoked'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">For the bagel spread, the crêpes and the seacuterie board.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>850 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>22 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 4 oz portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['seatopia-steelhead-4oz-smoked'], section_id: section.id, product_id: 'hg46' %}
 </div></div>
-</div><div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-pastrami-smoked-4oz">{{ all_products['steelhead-pastrami-smoked-4oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Pastrami Smoked Lox" }}</a>
+</div>{% endif %}{% if all_products['steelhead-pastrami-smoked-4oz'] != empty and all_products['steelhead-pastrami-smoked-4oz'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/steelhead-pastrami-smoked-4oz">{{ all_products['steelhead-pastrami-smoked-4oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Pastrami Smoked Lox" }}</a>
 <div><h4><a href="/products/steelhead-pastrami-smoked-4oz">Pastrami Smoked Lox</a></h4><p class="hot-meta">from {{ all_products['steelhead-pastrami-smoked-4oz'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">Peppery and dark-edged. The cucumber bites, the cream cheese bowl, the fritters.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>1,420 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>18 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 4 oz portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['steelhead-pastrami-smoked-4oz'], section_id: section.id, product_id: 'hg47' %}
 </div></div>
-</div><div class="hot-prod"><a class="hot-prod-img" href="/products/king-salmon">{{ all_products['king-salmon'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "King Salmon" }}</a>
+</div>{% endif %}{% if all_products['king-salmon'] != empty and all_products['king-salmon'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/king-salmon">{{ all_products['king-salmon'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "King Salmon" }}</a>
 <div><h4><a href="/products/king-salmon">King Salmon</a></h4><p class="hot-meta">from {{ all_products['king-salmon'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">For the gravlax, the miso cure and the apple-farro plate.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>3,430 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>64 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 8.5 oz skin-on portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['king-salmon'], section_id: section.id, product_id: 'hg48' %}
 </div></div>
-</div><div class="hot-prod"><a class="hot-prod-img" href="/products/atlantic-salmon-2x-6oz-portions">{{ all_products['atlantic-salmon-2x-6oz-portions'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Atlantic Salmon" }}</a>
+</div>{% endif %}{% if all_products['atlantic-salmon-2x-6oz-portions'] != empty and all_products['atlantic-salmon-2x-6oz-portions'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/atlantic-salmon-2x-6oz-portions">{{ all_products['atlantic-salmon-2x-6oz-portions'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Atlantic Salmon" }}</a>
 <div><h4><a href="/products/atlantic-salmon-2x-6oz-portions">Atlantic Salmon</a></h4><p class="hot-meta">from {{ all_products['atlantic-salmon-2x-6oz-portions'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">The harvest bowl, the papillote, the carpaccio and the rösti.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>1,960 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>28 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 6 oz portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['atlantic-salmon-2x-6oz-portions'], section_id: section.id, product_id: 'hg49' %}
 </div></div>
-</div><div class="hot-prod"><a class="hot-prod-img" href="/products/whole-trout-12oz">{{ all_products['whole-trout-12oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Whole Trout" }}</a>
+</div>{% endif %}{% if all_products['whole-trout-12oz'] != empty and all_products['whole-trout-12oz'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/whole-trout-12oz">{{ all_products['whole-trout-12oz'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Whole Trout" }}</a>
 <div><h4><a href="/products/whole-trout-12oz">Whole Trout</a></h4><p class="hot-meta">from {{ all_products['whole-trout-12oz'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">Salt-baked or roasted with grapes. One fish serves two.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>830 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>31 g</b> protein</span><span class="hot-fish-chip"><b>29 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 6 oz serving. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['whole-trout-12oz'], section_id: section.id, product_id: 'hg50' %}
 </div></div>
-</div><div class="hot-prod"><a class="hot-prod-img" href="/products/smoke-in-chimneys-smoked-trout-filet">{{ all_products['smoke-in-chimneys-smoked-trout-filet'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Smoked Trout Filets" }}</a>
+</div>{% endif %}{% if all_products['smoke-in-chimneys-smoked-trout-filet'] != empty and all_products['smoke-in-chimneys-smoked-trout-filet'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/smoke-in-chimneys-smoked-trout-filet">{{ all_products['smoke-in-chimneys-smoked-trout-filet'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Smoked Trout Filets" }}</a>
 <div><h4><a href="/products/smoke-in-chimneys-smoked-trout-filet">Smoked Trout Filets</a></h4><p class="hot-meta">from {{ all_products['smoke-in-chimneys-smoked-trout-filet'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">Already cooked. The breakfast skillet and the tostadas.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>765 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>28 g</b> protein</span><span class="hot-fish-chip"><b>27 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 5.5 oz fillet. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['smoke-in-chimneys-smoked-trout-filet'], section_id: section.id, product_id: 'hg51' %}
 </div></div>
-</div><div class="hot-prod"><a class="hot-prod-img" href="/products/branzino-bundle-2x-6oz-portions">{{ all_products['branzino-bundle-2x-6oz-portions'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Branzino" }}</a>
+</div>{% endif %}{% if all_products['branzino-bundle-2x-6oz-portions'] != empty and all_products['branzino-bundle-2x-6oz-portions'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/branzino-bundle-2x-6oz-portions">{{ all_products['branzino-bundle-2x-6oz-portions'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Branzino" }}</a>
 <div><h4><a href="/products/branzino-bundle-2x-6oz-portions">Branzino</a></h4><p class="hot-meta">from {{ all_products['branzino-bundle-2x-6oz-portions'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">Crisp skin over farro, or sliced thin with blood orange.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>1,360 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>27 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 6 oz skin-on portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['branzino-bundle-2x-6oz-portions'], section_id: section.id, product_id: 'hg52' %}
 </div></div>
-</div><div class="hot-prod"><a class="hot-prod-img" href="/products/black-tiger-shrimp-mangrove-regeneration">{{ all_products['black-tiger-shrimp-mangrove-regeneration'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Mangrove Black Tiger Shrimp" }}</a>
+</div>{% endif %}{% if all_products['black-tiger-shrimp-mangrove-regeneration'] != empty and all_products['black-tiger-shrimp-mangrove-regeneration'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/black-tiger-shrimp-mangrove-regeneration">{{ all_products['black-tiger-shrimp-mangrove-regeneration'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Mangrove Black Tiger Shrimp" }}</a>
 <div><h4><a href="/products/black-tiger-shrimp-mangrove-regeneration">Mangrove Black Tiger Shrimp</a></h4><p class="hot-meta">from {{ all_products['black-tiger-shrimp-mangrove-regeneration'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">Pumpkin shrimp, harissa shrimp, fresh rolls. A 16 oz bag serves four.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>18 mcg</b> selenium</span><span class="hot-fish-chip"><b>40 mg</b> EPA + DHA</span></p>
 <p class="hot-fish-basis">As tested, per 4 oz portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['black-tiger-shrimp-mangrove-regeneration'], section_id: section.id, product_id: 'hg53' %}
 </div></div>
-</div><div class="hot-prod"><a class="hot-prod-img" href="/products/half-shell-scallops-2x-12oz-bag">{{ all_products['half-shell-scallops-2x-12oz-bag'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Half-Shell Scallops" }}</a>
+</div>{% endif %}{% if all_products['half-shell-scallops-2x-12oz-bag'] != empty and all_products['half-shell-scallops-2x-12oz-bag'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/half-shell-scallops-2x-12oz-bag">{{ all_products['half-shell-scallops-2x-12oz-bag'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Half-Shell Scallops" }}</a>
 <div><h4><a href="/products/half-shell-scallops-2x-12oz-bag">Half-Shell Scallops</a></h4><p class="hot-meta">from {{ all_products['half-shell-scallops-2x-12oz-bag'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">Ceviche in the shell, tartare, the seafood pasta.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>8 g</b> protein</span><span class="hot-fish-chip"><b>7 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 2 oz serving. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['half-shell-scallops-2x-12oz-bag'], section_id: section.id, product_id: 'hg54' %}
 </div></div>
-</div><div class="hot-prod"><a class="hot-prod-img" href="/products/lab-tested-salmon-roe-caviar">{{ all_products['lab-tested-salmon-roe-caviar'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Salmon Roe Caviar" }}</a>
+</div>{% endif %}{% if all_products['lab-tested-salmon-roe-caviar'] != empty and all_products['lab-tested-salmon-roe-caviar'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/lab-tested-salmon-roe-caviar">{{ all_products['lab-tested-salmon-roe-caviar'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Salmon Roe Caviar" }}</a>
 <div><h4><a href="/products/lab-tested-salmon-roe-caviar">Salmon Roe Caviar</a></h4><p class="hot-meta">from {{ all_products['lab-tested-salmon-roe-caviar'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">The garnish that ties the whole season together. Night eight, the crêpes, the tartare.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>525 mg</b> EPA + DHA</span><span class="hot-fish-chip"><b>27 mcg</b> selenium</span></p>
 <p class="hot-fish-basis">As tested, per 30 g tin. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['lab-tested-salmon-roe-caviar'], section_id: section.id, product_id: 'hg55' %}
 </div></div>
-</div><div class="hot-prod"><a class="hot-prod-img" href="/products/marshallberg-classic-osetra-caviar">{{ all_products['marshallberg-classic-osetra-caviar'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Osetra Caviar" }}</a>
+</div>{% endif %}{% if all_products['marshallberg-classic-osetra-caviar'] != empty and all_products['marshallberg-classic-osetra-caviar'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/marshallberg-classic-osetra-caviar">{{ all_products['marshallberg-classic-osetra-caviar'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Osetra Caviar" }}</a>
 <div><h4><a href="/products/marshallberg-classic-osetra-caviar">Osetra Caviar</a></h4><p class="hot-meta">from {{ all_products['marshallberg-classic-osetra-caviar'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">For midnight. A tin, a spoon, something sparkling.</p>
 <div class="hot-fish">
 {% render 'product-card-quick-add', product: all_products['marshallberg-classic-osetra-caviar'], section_id: section.id, product_id: 'hg56' %}
 </div></div>
-</div><div class="hot-prod"><a class="hot-prod-img" href="/products/barramundi-2-pack">{{ all_products['barramundi-2-pack'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Barramundi" }}</a>
+</div>{% endif %}{% if all_products['barramundi-2-pack'] != empty and all_products['barramundi-2-pack'].available == true %}<div class="hot-prod"><a class="hot-prod-img" href="/products/barramundi-2-pack">{{ all_products['barramundi-2-pack'].featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1000px) 25vw, 50vw', alt: "Barramundi" }}</a>
 <div><h4><a href="/products/barramundi-2-pack">Barramundi</a></h4><p class="hot-meta">from {{ all_products['barramundi-2-pack'].price_min | money_without_trailing_zeros }}</p><p class="hot-blurb">The quiet white-fish main with shaved fennel.</p>
 <div class="hot-fish">
 <p class="hot-fish-hl"><span class="hot-fish-chip"><b>530 mg</b> EPA + DHA</span></p>
 <p class="hot-fish-basis">As tested, per 6 oz portion. Values vary by sample and season.</p>
 {% render 'product-card-quick-add', product: all_products['barramundi-2-pack'], section_id: section.id, product_id: 'hg57' %}
 </div></div>
-</div></div>
+</div>{% endif %}</div>
   <p class="hot-btns" style="margin-top:28px"><a class="hot-btn" href="/collections/all">Build your own box</a><a class="hot-btn hot-btn-ghost" href="/products/salmon-box">Salmon Lover's Box</a></p>
 </section>
 
