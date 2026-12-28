@@ -31,7 +31,7 @@
       endif
       assign fp_mg = fp_rec.epaDhaMg | divided_by: fp_serv | round | times: 100 | money_without_currency | split: '.' | first
       if fp_rec.servingOz
-        assign fp_oz = fp_rec.servingOz | round: 1 | append: ' oz' | replace: '.0 oz', ' oz'
+        assign fp_oz = fp_rec.servingOz | round: 2 | append: ' oz' | replace: '.0 oz', ' oz'
       endif
     endif
   -%}

@@ -70,7 +70,7 @@
         echo ' mg EPA+DHA'
         if rec.servingOz
           echo ' per '
-          echo rec.servingOz | round: 1 | replace: '.0', ''
+          echo rec.servingOz | round: 2 | replace: '.0', ''
           echo ' oz '
           if descriptor != blank
             echo descriptor | escape
@@ -89,6 +89,22 @@
       echo '</p>'
     endfor
   endcapture
+  comment
+    Single-item products (one tin, no ColdTrack kit) have no box_components: with the block's own_sku
+    setting on, read the lab row by the variant's own SKU instead (Osetra caviar, 2026-12-28).
+  endcomment
+  if omega_panels == blank and s.own_sku and nb and nb[current_variant.sku].perServing.epaDhaMg
+    assign rec = nb[current_variant.sku]
+    capture omega_panels
+      echo '<p class="uikit-proof__detail">'
+      echo sum_title | escape
+      echo ' tested at '
+      echo rec.perServing.epaDhaMg | round | times: 100 | money_without_currency | remove: '.00'
+      echo ' mg EPA+DHA per '
+      echo rec.servingOz | round: 2 | replace: '.0', ''
+      echo ' oz serving.</p>'
+    endcapture
+  endif
   if omega_panels == blank
     assign omega_panels = '<p class="uikit-proof__detail">' | append: s.omega_text | append: '</p>'
   endif

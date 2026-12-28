@@ -5,6 +5,8 @@
   2-pack"), the species lead (serif) and the "Great for" line. Price and farm are per-variant panels
   switched by snippets/uikit-box-contents-js (data-bcon-variant).
 
+  source_text (optional richtext) prints when no pack has box_components, e.g. the single Osetra tin.
+
   Params: product, lead, great_for, show_source, unit (singular pack unit word, default portion).
   Copy note: lead and great_for are sensory / usage descriptors set per template; the claims guide has no
   ruling on them (flagged to Clark 2026-12-19). Nothing here states a nutrition, safety or test result.
@@ -117,7 +119,7 @@
   endcapture
 -%}
 <box-contents class="uikit-intro" data-product-id="{{ product.id }}">
-  {%- if show_source != false and source_panels != blank -%}{{ source_panels }}{%- endif -%}
+  {%- if show_source != false and source_panels != blank -%}{{ source_panels }}{%- elsif show_source != false and source_text != blank -%}<div class="uikit-intro__source">{{ source_text }}</div>{%- endif -%}
   {{ price_panels }}
   {%- if lead != blank -%}<p class="uikit-intro__lead">{{ lead }}</p>{%- endif -%}
   {%- if great_for != blank -%}<p class="uikit-intro__great"><b>Great for</b> {{ great_for }}</p>{%- endif -%}

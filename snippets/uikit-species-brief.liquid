@@ -22,6 +22,9 @@
   layout: standard (four paragraphs) | compact (lead + figures in one paragraph, standards + sourcing behind a
   disclosure) | accordion (whole brief minus the lead inside a 'Nutrition facts and lab results' details row) |
   summary (one line under the title: descriptor + species + farm + lead).
+  - own_sku (optional): a single-variant product with no box_components is looked up by its own SKU
+    (Osetra caviar, 2026-12-28). Off by default, so other products are unchanged.
+  - farm_text (optional): richtext used for the Meet the farm body instead of the Farm metaobject.
 {%- endcomment -%}
 {%- liquid
   assign nb = shop.metafields.custom.nutrition_by_sku.value
@@ -46,11 +49,21 @@
   capture panels
     for v in product.variants
       assign comps = v.metafields.custom.box_components.value
+      assign c_name = ''
+      assign use_own = false
       if comps == blank or comps.size == 0
-        continue
+        if own_sku and product.has_only_default_variant and v.sku != blank
+          assign use_own = true
+          assign c_sku = v.sku
+        else
+          continue
+        endif
+      else
+        assign c = comps | first
+        assign c_sku = c.sku
+        assign c_name = c.name
       endif
-      assign c = comps | first
-      assign key = '|' | append: c.sku | append: '|'
+      assign key = '|' | append: c_sku | append: '|'
       if seen contains key
         continue
       endif
@@ -62,7 +75,7 @@
         assign comps2 = v2.metafields.custom.box_components.value
         if comps2 != blank and comps2.size > 0
           assign c2 = comps2 | first
-          if c2.sku == c.sku
+          if c2.sku == c_sku
             assign ids = ids | append: v2.id | append: ' '
             if v2.id == current_variant.id
               assign is_current = true
@@ -71,18 +84,22 @@
         endif
       endfor
       assign ids = ids | strip
+      if use_own
+        assign ids = v.id
+        assign is_current = true
+      endif
 
       assign rec = blank
-      if nb and nb[c.sku] and nb[c.sku].perServing
-        assign rec = nb[c.sku]
+      if nb and nb[c_sku] and nb[c_sku].perServing
+        assign rec = nb[c_sku]
       endif
       assign ps = rec.perServing
 
-      assign sup = c.sku | split: '-' | slice: 1, 1 | first
+      assign sup = c_sku | split: '-' | slice: 1, 1 | first
       assign sup_handle = sup | downcase
       assign fb_name = ''
-      if c.name contains ','
-        assign fb_name = c.name | split: ',' | first | strip
+      if c_name contains ','
+        assign fb_name = c_name | split: ',' | first | strip
       endif
       capture fl
         render 'uikit-farm-lookup', code: sup, fallback_name: fb_name
@@ -199,7 +216,7 @@
         endif
         if rec.servingOz
           echo ' per '
-          echo rec.servingOz | round: 1 | replace: '.0', ''
+          echo rec.servingOz | round: 2 | replace: '.0', ''
           echo ' oz '
           if descriptor != blank
             echo descriptor | escape
@@ -249,6 +266,11 @@
       if accordion and farm_acc and farm_name != blank
         assign fm_acc = shop.metaobjects.farm[sup_handle]
         echo '<details class="uikit-brief__acc"><summary>Meet the farm</summary><div class="uikit-brief__acc-body">'
+        if farm_text != blank
+          echo farm_text
+          echo '</div></details></div>'
+          continue
+        endif
         echo '<p><strong>'
         echo farm_name | escape
         if farm_region != blank
