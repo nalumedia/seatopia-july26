@@ -6,7 +6,7 @@
         "spacing": {
           "type": "spacing",
           "settings": {
-            "height": 68,
+            "height": 0,
             "height_mobile": 0
           }
         },
@@ -26,24 +26,23 @@
         "title"
       ],
       "settings": {
-        "transparent_header": true,
-        "show_image": true,
-        "image": "shopify://shop_images/8773A1EF-25D5-4C28-8E08-1162A56D5DAE_4_5005_c.jpg",
+        "transparent_header": false,
+        "show_image": false,
         "image_height": "750px",
         "content_position": "md:items-center md:justify-center",
         "text_alignment": "left",
         "image_height_mobile": "auto",
         "content_position_mobile": "items-end justify-center",
         "text_alignment_mobile": "left",
-        "color_text": "#ffffff",
-        "color_overlay": "#000000",
-        "overlay_opacity": 40,
-        "padding_top": 0,
-        "padding_bottom": 0,
+        "color_text": "",
+        "color_overlay": "",
+        "overlay_opacity": 0,
+        "padding_top": 40,
+        "padding_bottom": 8,
         "divider": false,
-        "full_width": true,
-        "rounded": true,
-        "enable_parallax": true,
+        "full_width": false,
+        "rounded": false,
+        "enable_parallax": false,
         "parallax_direction": "vertical"
       }
     },
@@ -52,7 +51,7 @@
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
         "section_id": "recipe-collab",
-        "liquid": "<style>\n  .sea-collab {\n    --ink: #171717;\n    --muted: #5c5c5c;\n    --line: #e5e2dc;\n    --wash: #faf8f4;\n    --gold: #bb8f50;\n    border: 1px solid var(--line);\n    border-radius: 18px;\n    background: var(--wash);\n    padding: 24px 28px;\n    display: flex;\n    align-items: center;\n    gap: 20px;\n    flex-wrap: wrap;\n    color: var(--ink);\n  }\n  .sea-collab__avatar {\n    flex: 0 0 auto;\n    width: 68px;\n    height: 68px;\n    border-radius: 50%;\n    overflow: hidden;\n    border: 2px solid #fff;\n    box-shadow: 0 0 0 2px var(--gold);\n    background: #eee;\n  }\n  .sea-collab__badge::before {\n    content: \"\\00b7\";\n    margin: 0 .5em 0 0;\n  }\n  .sea-collab__avatar img {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    object-position: 50% 30%;\n    display: block;\n  }\n  .sea-collab__body {\n    flex: 1 1 260px;\n    min-width: 0;\n  }\n  .sea-collab__eyebrow {\n    font-size: 11px;\n    letter-spacing: .14em;\n    text-transform: uppercase;\n    color: var(--gold);\n    font-weight: 600;\n    margin: 0 0 5px;\n  }\n  .sea-collab__name {\n    font-size: 21px;\n    font-weight: 600;\n    line-height: 1.2;\n    margin: 0 0 4px;\n  }\n  .sea-collab__role {\n    font-size: 15px;\n    color: var(--muted);\n    line-height: 1.45;\n    margin: 0;\n  }\n  .sea-collab__cred {\n    font-size: 13px;\n    color: var(--muted);\n    line-height: 1.5;\n    margin: 10px 0 0;\n    padding-top: 10px;\n    border-top: 1px solid var(--line);\n  }\n  .sea-collab__follow {\n    flex: 0 0 auto;\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    padding: 11px 20px;\n    border: 1px solid var(--ink);\n    border-radius: 999px;\n    font-size: 15px;\n    font-weight: 600;\n    text-decoration: none;\n    color: var(--ink);\n    background: #fff;\n    transition: background .18s ease, color .18s ease;\n  }\n  .sea-collab__follow:hover {\n    background: var(--ink);\n    color: #fff;\n  }\n  .sea-collab__follow svg {\n    width: 18px;\n    height: 18px;\n  }\n  @media (max-width: 749px) {\n    .sea-collab {\n      padding: 20px;\n      gap: 16px;\n    }\n    .sea-collab__follow {\n      width: 100%;\n      justify-content: center;\n    }\n    .sea-collab__name {\n      font-size: 19px;\n    }\n  }\n</style>\n\n<div class=\"sea-collab\">\n  <div class=\"sea-collab__avatar\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/nourishedbymelissa.jpg\" alt=\"Melissa of Nourished by Melissa\" width=\"136\" height=\"136\" loading=\"lazy\" decoding=\"async\">\n  </div>\n\n  <div class=\"sea-collab__body\">\n    <p class=\"sea-collab__eyebrow\">\n      <span>Guest recipe</span>\n    </p>\n    <p class=\"sea-collab__name\">Recipe by Nourished by Melissa</p>\n    <p class=\"sea-collab__role\">A holiday entr&eacute;e made with <a href=\"/products/king-salmon\" title=\"Seatopia King Salmon\">our King Salmon</a></p>\n    <p class=\"sea-collab__cred\">Serves 4 &middot; about 1 hour &middot; gluten-free and dairy-free</p>\n  </div>\n\n  <a class=\"sea-collab__follow\" href=\"https://www.instagram.com/nourishedbymelissa\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\"></rect>\n      <circle cx=\"12\" cy=\"12\" r=\"4\"></circle>\n      <circle cx=\"17.5\" cy=\"6.5\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"></circle>\n    </svg>\n    <span>Follow</span>\n  </a>\n</div>",
+        "liquid": "<style>\n  .sea-collab {\n    --ink: #171717;\n    --muted: #5c5c5c;\n    --line: #e5e2dc;\n    --wash: #faf8f4;\n    --gold: #bb8f50;\n    border: 1px solid var(--line);\n    border-radius: 18px;\n    background: var(--wash);\n    padding: 24px 28px;\n    display: flex;\n    align-items: center;\n    gap: 20px;\n    flex-wrap: wrap;\n    color: var(--ink);\n  }\n  .sea-collab__avatar {\n    flex: 0 0 auto;\n    width: 68px;\n    height: 68px;\n    border-radius: 50%;\n    overflow: hidden;\n    border: 2px solid #fff;\n    box-shadow: 0 0 0 2px var(--gold);\n    background: #eee;\n  }\n  .sea-collab__badge::before {\n    content: \"\\00b7\";\n    margin: 0 .5em 0 0;\n  }\n  .sea-collab__avatar img {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    object-position: 50% 30%;\n    display: block;\n  }\n  .sea-collab__body {\n    flex: 1 1 260px;\n    min-width: 0;\n  }\n  .sea-collab__eyebrow {\n    font-size: 11px;\n    letter-spacing: .14em;\n    text-transform: uppercase;\n    color: var(--gold);\n    font-weight: 600;\n    margin: 0 0 5px;\n  }\n  .sea-collab__name {\n    font-size: 21px;\n    font-weight: 600;\n    line-height: 1.2;\n    margin: 0 0 4px;\n  }\n  .sea-collab__role {\n    font-size: 15px;\n    color: var(--muted);\n    line-height: 1.45;\n    margin: 0;\n  }\n  .sea-collab__cred {\n    font-size: 13px;\n    color: var(--muted);\n    line-height: 1.5;\n    margin: 10px 0 0;\n    padding-top: 10px;\n    border-top: 1px solid var(--line);\n  }\n  .sea-collab__follow {\n    flex: 0 0 auto;\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    padding: 11px 20px;\n    border: 1px solid var(--ink);\n    border-radius: 999px;\n    font-size: 15px;\n    font-weight: 600;\n    text-decoration: none;\n    color: var(--ink);\n    background: #fff;\n    transition: background .18s ease, color .18s ease;\n  }\n  .sea-collab__follow:hover {\n    background: var(--ink);\n    color: #fff;\n  }\n  .sea-collab__follow svg {\n    width: 18px;\n    height: 18px;\n  }\n  @media (max-width: 749px) {\n    .sea-collab {\n      padding: 20px;\n      gap: 16px;\n    }\n    .sea-collab__follow {\n      width: 100%;\n      justify-content: center;\n    }\n    .sea-collab__name {\n      font-size: 19px;\n    }\n  }\n</style>\n\n<div class=\"sea-collab\">\n  <div class=\"sea-collab__avatar\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/nourishedbymelissa.jpg\" alt=\"Melissa of Nourished by Melissa\" width=\"136\" height=\"136\" loading=\"lazy\" decoding=\"async\">\n  </div>\n\n  <div class=\"sea-collab__body\">\n    <p class=\"sea-collab__eyebrow\">\n      <span>Guest recipe</span>\n      <span class=\"sea-collab__badge\">Paid partner</span>\n    </p>\n    <p class=\"sea-collab__name\">Recipe by Nourished by Melissa</p>\n    <p class=\"sea-collab__role\">A holiday entr&eacute;e made with <a href=\"/products/king-salmon\" title=\"Seatopia King Salmon\">our King Salmon</a></p>\n    <p class=\"sea-collab__cred\">Serves 4 &middot; about 1 hour &middot; gluten-free and dairy-free</p>\n  </div>\n\n  <a class=\"sea-collab__follow\" href=\"https://www.instagram.com/nourishedbymelissa\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\"></rect>\n      <circle cx=\"12\" cy=\"12\" r=\"4\"></circle>\n      <circle cx=\"17.5\" cy=\"6.5\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"></circle>\n    </svg>\n    <span>Follow</span>\n  </a>\n</div>",
         "padding_top": 28,
         "padding_bottom": 8,
         "divider": false,
@@ -892,6 +891,22 @@
         "funnel_url": "/pages/curated-boxes"
       }
     },
+    "photo_strip": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_id": "the-dish",
+        "liquid": "<style>\n  .sea-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 360px)); gap: 16px; justify-content: center; }\n  .sea-strip img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 16px; background: #e9e4dc; }\n  @media (max-width: 749px) {\n    .sea-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }\n    .sea-strip img:first-child { grid-column: 1 / -1; max-width: 360px; margin: 0 auto; }\n  }\n</style>\n<div class=\"sea-strip\">\n  <img src=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/8773A1EF-25D5-4C28-8E08-1162A56D5DAE_4_5005_c.jpg\" alt=\"Four seared salmon portions with cilantro on a platter of pulao, on a candlelit table\" width=\"360\" height=\"476\" loading=\"eager\" decoding=\"async\">\n  <img src=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/5E51D2B3-E729-4D7F-85B6-DD08E07EFF4A_4_5005_c.jpg\" alt=\"Golden seared salmon portions over rice with peas and carrots on a green leaf-shaped platter\" width=\"360\" height=\"480\" loading=\"eager\" decoding=\"async\">\n  <img src=\"https://cdn.shopify.com/s/files/1/0222/9882/0682/files/2BAE6944-9955-431F-B0B6-7F18F63C3C9B_4_5005_c.jpg\" alt=\"The salmon pulao platter in the middle of a table set with white plates and candles\" width=\"360\" height=\"480\" loading=\"eager\" decoding=\"async\">\n</div>\n",
+        "padding_top": 16,
+        "padding_bottom": 8,
+        "divider": false,
+        "narrow": false,
+        "rounded": false,
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": ""
+      }
+    },
     "spice_note": {
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.presets.name",
@@ -912,6 +927,7 @@
   },
   "order": [
     "main-article-banner",
+    "photo_strip",
     "collab_card",
     "rich_text_intro",
     "at_a_glance",
