@@ -314,7 +314,7 @@
                   {%- render 'cart-favorites',
                     products: collections['build-your-own-box'].products,
                     limit: 8,
-                    lead: section.settings.cart_lead_product,
+                    leads: section.settings.cart_lead_products,
                     heading: section.settings.cart_recommendations_heading
                   -%}
                 </div>
@@ -410,6 +410,8 @@
     .cart-lines .horizontal-product__details .flex.flex-col.gap-1 { gap: 2px; }
     .cart-lines .horizontal-product__title { font-size: 15px; }
     .cart-lines .horizontal-product__details dl { gap: 2px; }
+    .cart-free { color: #22543a; font-weight: 700; }
+    .cart-free-qty { font-size: 12px; white-space: nowrap; opacity: .7; }
     .cart-lines .cart-quantity { height: 34px; width: 52px; }
     .cart-lines .horizontal-product__quantity .grid { gap: 4px; }
     .cart-lines .horizontal-product--sub {
@@ -462,6 +464,9 @@
     .drawer__footer-top > button span { font-size: 12px; opacity: .7; }
     .drawer__footer-bottom .tax-note { font-size: 12px; opacity: .7; }
   </style>
+  {%- capture promo_active -%}{%- render 'promo-active' -%}{%- endcapture -%}
+  {%- assign free_offer = promo_active | strip | split: '|' -%}
+  {%- assign free_gift_id = free_offer[11] | plus: 0 -%}
   <div class="cart-box">
   <ul class="horizontal-products grid cart-lines" role="list">
 
@@ -485,6 +490,16 @@
         assign is_gift_wrap_item = false
         if gift_wrap_id != nil and item.id == gift_wrap_id
           assign is_gift_wrap_item = true
+        endif
+      -%}
+
+      {%- liquid
+        # the free promo tin: reads "Free", and its quantity is fixed at one (snippets/promo-links.liquid)
+        assign free_line = false
+        if item.final_line_price == 0 and item.properties._promo_gift != blank
+          assign free_line = true
+        elsif item.final_line_price == 0 and item.variant_id == free_gift_id
+          assign free_line = true
         endif
       -%}
 
@@ -568,7 +583,9 @@
                     <span class="sr-only">{{ 'products.price.sale_price' | t }}</span>
                     <span class="price__regular whitespace-nowrap">
                       {%- liquid
-                        if settings.currency_code_enabled
+                        if free_line
+                          echo '<strong class="cart-free">Free</strong>'
+                        elsif settings.currency_code_enabled
                           echo item.final_price | money_with_currency
                         else
                           echo item.final_price | money
@@ -629,7 +646,7 @@
               -%}
               <div class="grid gap-3">
                 <div class="cart-quantity__info flex items-center gap-3">
-                  <quantity-input class="cart-quantity flex items-center relative">
+                  {%- if free_line -%}<input type="hidden" name="updates[]" id="Quantity-{{ section.id }}-{{ item.key }}" data-index="{{ item.key }}" value="1"><span class="cart-free-qty">1 per order</span>{%- else -%}<quantity-input class="cart-quantity flex items-center relative">
                     <label class="sr-only" for="Quantity-{{ section.id }}-{{ item.key }}">{{- 'products.quantity.label' | t -}}</label>
                     <input class="quantity__input input text-center w-full h-full"
                       type="number" name="updates[]"
@@ -647,7 +664,7 @@
                       <button type="button" name="plus" class="quantity__button flex justify-center w-full items-end" aria-label="{{ 'products.quantity.increase' | t: product: item.product.title | escape }}">{%- render 'icon', icon: 'increase', size: 'sm', class: 'stroke-1' -%}</button>
                       <button type="button" name="minus" class="quantity__button flex justify-center w-full items-start" aria-label="{{ 'products.quantity.decrease' | t: product: item.product.title | escape }}">{%- render 'icon', icon: 'decrease', size: 'sm', class: 'stroke-1' -%}</button>
                     </div>
-                  </quantity-input>
+                  </quantity-input>{%- endif -%}
                 </div>
                 <div class="text-xs text-right relative">
                   <div id="Loader-{{ section.id }}-{{ item.key }}" class="loader absolute right-0" hidden>
@@ -680,6 +697,16 @@
         assign is_gift_wrap_item = false
         if gift_wrap_id != nil and item.id == gift_wrap_id
           assign is_gift_wrap_item = true
+        endif
+      -%}
+
+      {%- liquid
+        # the free promo tin: reads "Free", and its quantity is fixed at one (snippets/promo-links.liquid)
+        assign free_line = false
+        if item.final_line_price == 0 and item.properties._promo_gift != blank
+          assign free_line = true
+        elsif item.final_line_price == 0 and item.variant_id == free_gift_id
+          assign free_line = true
         endif
       -%}
 
@@ -729,7 +756,7 @@
                     {%- endfor -%}
                   </dl>
                 {%- endif -%}
-                {%- if item.variant.selling_plan_allocations.size > 0 and is_gift_wrap_item == false -%}
+                {%- if item.variant.selling_plan_allocations.size > 0 and is_gift_wrap_item == false and free_line == false -%}
                   {%- liquid
                     assign otp_alloc = item.variant.selling_plan_allocations.first
                     assign otp_sub_price = otp_alloc.price | times: item.quantity
@@ -758,7 +785,9 @@
                     <span class="sr-only">{{ 'products.price.sale_price' | t }}</span>
                     <span class="price__regular whitespace-nowrap">
                       {%- liquid
-                        if settings.currency_code_enabled
+                        if free_line
+                          echo '<strong class="cart-free">Free</strong>'
+                        elsif settings.currency_code_enabled
                           echo item.final_price | money_with_currency
                         else
                           echo item.final_price | money
@@ -820,7 +849,7 @@
               <div class="grid gap-3">
                 {%- unless is_gift_wrap_item -%}
                   <div class="cart-quantity__info flex items-center gap-3">
-                    <quantity-input class="cart-quantity flex items-center relative">
+                    {%- if free_line -%}<input type="hidden" name="updates[]" id="Quantity-{{ section.id }}-{{ item.key }}" data-index="{{ item.key }}" value="1"><span class="cart-free-qty">1 per order</span>{%- else -%}<quantity-input class="cart-quantity flex items-center relative">
                       <label class="sr-only" for="Quantity-{{ section.id }}-{{ item.key }}">{{- 'products.quantity.label' | t -}}</label>
                       <input class="quantity__input input text-center w-full h-full"
                         type="number" name="updates[]"
@@ -838,7 +867,7 @@
                         <button type="button" name="plus" class="quantity__button flex justify-center w-full items-end" aria-label="{{ 'products.quantity.increase' | t: product: item.product.title | escape }}">{%- render 'icon', icon: 'increase', size: 'sm', class: 'stroke-1' -%}</button>
                         <button type="button" name="minus" class="quantity__button flex justify-center w-full items-start" aria-label="{{ 'products.quantity.decrease' | t: product: item.product.title | escape }}">{%- render 'icon', icon: 'decrease', size: 'sm', class: 'stroke-1' -%}</button>
                       </div>
-                    </quantity-input>
+                    </quantity-input>{%- endif -%}
                   </div>
                 {%- else -%}
                   <div class="cart-quantity flex items-center relative">
@@ -915,8 +944,8 @@
                 -%}
                 {%- render 'cart-favorites',
                   products: collections['build-your-own-box'].products,
-                  limit: 4,
-                  lead: section.settings.cart_lead_product,
+                  limit: 5,
+                  leads: section.settings.cart_lead_products,
                   compact: true,
                   alc_unlocked: alc_unlocked,
                   heading: section.settings.cart_recommendations_heading
@@ -1247,10 +1276,11 @@
       "label": "t:sections.global.settings.heading.label"
     },
     {
-      "type": "product",
-      "id": "cart_lead_product",
-      "label": "Lead product",
-      "info": "Pinned to the first row of the favorites list in the empty and the filled cart (set to the gift card, 2026-12-24)."
+      "type": "product_list",
+      "id": "cart_lead_products",
+      "label": "Lead products",
+      "limit": 5,
+      "info": "Pinned to the top of the favorites list, in this order, in the empty and the filled cart."
     },
     {
       "type": "range",

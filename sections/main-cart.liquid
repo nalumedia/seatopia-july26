@@ -1,4 +1,6 @@
 <style>
+  .cart-free { color: #22543a; font-weight: 700; }
+  .cart-free-qty { font-size: 13px; white-space: nowrap; opacity: .7; }
   #shopify-section-{{ section.id }} {
     --section-padding-top: {{ section.settings.padding_top }}px;
     --section-padding-bottom: {{ section.settings.padding_bottom }}px;
@@ -80,7 +82,19 @@
                   </tr>
                 </thead>
                 <tbody>
+                  {%- capture promo_active -%}{%- render 'promo-active' -%}{%- endcapture -%}
+                  {%- assign free_offer = promo_active | strip | split: '|' -%}
+                  {%- assign free_gift_id = free_offer[11] | plus: 0 -%}
                   {%- for item in cart.items -%}
+      {%- liquid
+        # the free promo tin: reads "Free", and its quantity is fixed at one (snippets/promo-links.liquid)
+        assign free_line = false
+        if item.final_line_price == 0 and item.properties._promo_gift != blank
+          assign free_line = true
+        elsif item.final_line_price == 0 and item.variant_id == free_gift_id
+          assign free_line = true
+        endif
+      -%}
                     {%- liquid
                       assign is_gift_wrap_item = false
 
@@ -158,7 +172,9 @@
                                     <span class="sr-only">{{ 'products.price.sale_price' | t }}</span>
                                     <span class="price__regular whitespace-nowrap">
                                       {%- liquid
-                                        if settings.currency_code_enabled
+                                        if free_line
+                                          echo '<strong class="cart-free">Free</strong>'
+                                        elsif settings.currency_code_enabled
                                           echo item.final_price | money_with_currency
                                         else
                                           echo item.final_price | money
@@ -317,7 +333,7 @@
                                     </div>
                                   </x-modal>
                                 {%- endif -%}
-                                <quantity-input class="cart-quantity flex items-center relative">
+                                {%- if free_line -%}<input type="hidden" name="updates[]" id="Quantity-{{ section.id }}-{{ item.key }}" data-index="{{ item.key }}" value="1"><span class="cart-free-qty">1 per order</span>{%- else -%}<quantity-input class="cart-quantity flex items-center relative">
                                   <label class="sr-only" for="Quantity-{{ section.id }}-{{ item.key }}">
                                     {{- 'products.quantity.label' | t -}}
                                   </label>
@@ -347,7 +363,7 @@
                                       {%- render 'icon', icon: 'decrease', size: 'sm', class: 'stroke-1' -%}
                                     </button>
                                   </div>
-                                </quantity-input>
+                                </quantity-input>{%- endif -%}
                               </div>
                             {%- else -%}
                               <div class="cart-quantity flex items-center relative">
@@ -395,7 +411,9 @@
                         <td class="text-right hidden md:table-cell">
                           <span class="price text-base-xl">
                             {%- liquid
-                              if settings.currency_code_enabled
+                              if free_line
+                                echo '<strong class="cart-free">Free</strong>'
+                              elsif settings.currency_code_enabled
                                 echo item.final_line_price | money_with_currency
                               else
                                 echo item.final_line_price | money

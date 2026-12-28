@@ -81,6 +81,10 @@
 
     /* The gift line. Added only while the cart meets the offer, and kept only if Shopify really made it $0. */
     var isGift = function (l) { return !!(l.properties && l.properties._promo_gift); };
+    var ownFree = function (cart, offer) {
+      return cart.items.filter(function (l) { return !isGift(l) && l.variant_id === offer.gift && l.final_line_price === 0; });
+    };
+    var charged = function () { document.documentElement.setAttribute('data-gift', 'charged'); };
     function giftStep(cart) {
       var offer = offers[active];
       var gifts = cart.items.filter(isGift);
@@ -93,6 +97,17 @@
       if (stray.length) return drop(stray[0]);
       if (!offer || !offer.gift) return null;
 
+      /* One free unit per order (Ryan, 2026-12-28). A plain code makes every unit of the gift variant $0, so a tin the
+         shopper added (product page, box builder, subscription) is the free one: no gift line on top, and only one. */
+      var own = ownFree(cart, offer).sort(function (a, b) { return (b.selling_plan_allocation ? 1 : 0) - (a.selling_plan_allocation ? 1 : 0); });
+      if (own.length) {
+        if (mine.length) return drop(mine[0]);
+        if (own.length > 1) return post('cart/change.js', { id: own[1].key, quantity: 0 });
+        if (own[0].quantity > 1) return post('cart/change.js', { id: own[0].key, quantity: 1 });
+        store.set('had:' + active, null);
+        return null;
+      }
+
       var paid = cart.items.filter(function (l) { return !isGift(l); });
       var subs = paid.filter(function (l) { return l.selling_plan_allocation; });
       var sum = (offer.sub ? subs : paid).reduce(function (n, l) { return n + l.final_line_price; }, 0);
@@ -100,16 +115,23 @@
       var shape = active + ':' + paid.map(function (l) { return l.key + 'x' + l.quantity; }).join(',');
 
       if (mine.length) {
-        if (!ok) return drop(mine[0]);
+        /* Picked from the cart's product list: stays while the box is still under the minimum (checkout is closed there). */
+        var picked = mine[0].properties._promo_pick;
+        var card = paid.some(function (l) { return l.gift_card; }); /* gift-card carts skip the order minimum */
+        if (!ok && (!picked || offer.sub || card)) return drop(mine[0]);
         if (mine[0].quantity !== 1) return post('cart/change.js', { id: mine[0].key, quantity: 1 });
-        if (mine[0].final_line_price > 0) { store.set('refused', shape); return drop(mine[0]); }
+        if (mine[0].final_line_price > 0) { store.set('refused', shape); charged(); return drop(mine[0]); }
         store.set('had:' + active, '1');
+        store.set('declined:' + active, null);
+        document.documentElement.removeAttribute('data-gift');
         return null;
       }
       if (!ok) { store.set('had:' + active, null); return null; }
       /* It was there and we did not take it out, so the shopper did. Leave it out. */
       if (store.get('had:' + active)) { store.set('had:' + active, null); store.set('declined:' + active, '1'); }
-      if (store.get('declined:' + active) || store.get('refused') === shape) return null;
+      if (store.get('refused') === shape) { charged(); return null; }
+      document.documentElement.removeAttribute('data-gift');
+      if (store.get('declined:' + active)) return null;
       return post('cart/add.js', { items: [{ id: offer.gift, quantity: 1, properties: { _promo_gift: active } }] })
         .catch(function () { store.set('refused', shape); return 'failed'; });
     }
@@ -127,7 +149,7 @@
           var move = left > 0 ? giftStep(cart) : null;
           if (!move) {
             /* What the cart line may say: ok = Shopify accepted it, no = it did not, off = the shopper took the gift out. */
-            var out = offers[active] && offers[active].gift && !cart.items.some(isGift);
+            var out = offers[active] && offers[active].gift && !cart.items.some(isGift) && !ownFree(cart, offers[active]).length;
             document.documentElement.setAttribute('data-promo', out && store.get('declined:' + active) ? 'off' : good && !out ? 'ok' : 'no');
             return;
           }

@@ -649,6 +649,7 @@
           const items = adds.map((it) => {
             const item = { id: Number(it.add), quantity: 1 };
             if (it.plan) item.selling_plan = Number(it.plan); /* no plan = one-time */
+            if (it.gift) item.properties = { _promo_gift: it.gift, _promo_pick: '1' }; /* free tin: snippets/promo-links.liquid keeps it to one */
             return item;
           });
           const res = await getJSON('cart/add.js', Object.assign({ items }, withSections));
@@ -707,7 +708,7 @@
          subscription is unlocked: data-fav-kind sub|otp). */
       adds.forEach((add) => {
         const src = chip || add;
-        if (chip) add.dataset.planAdd = chip.dataset.favVariant;
+        if (chip) { add.dataset.planAdd = chip.dataset.favVariant; add.dataset.favGift = chip.dataset.favGift || ''; }
         const plan = src.dataset.favPlan;
         const kind = add.dataset.favKind;
         const sub = kind ? kind === 'sub' && plan : mode === 'sub' && plan;
@@ -716,6 +717,8 @@
         if (label) label.textContent = sub ? src.dataset.favSub : src.dataset.favOtp;
       });
       const src = chip || adds[0];
+      const free = row.querySelector('[data-fav-free]');
+      if (free) free.hidden = !src.dataset.favGift; /* only the free pack size says Free */
       /* the chip's published EPA+DHA for that pack size */
       const omega = row.querySelector('[data-fav-omega-label]');
       if (omega) { const mg = src.dataset.favOmega, per = src.dataset.favPortion; omega.innerHTML = mg ? '+ ' + mg + ' mg EPA+DHA' + (per ? ' <small>· ' + per + ' per portion</small>' : '') : ''; omega.hidden = !mg; }
@@ -768,7 +771,7 @@
       } else if (el.hasAttribute('data-plan-unsub')) {
         apply([{ variant: d.planVariant, plan: null }], scope);
       } else if (el.hasAttribute('data-plan-add')) {
-        apply([{ add: d.planAdd, plan: d.planId }], scope);
+        apply([{ add: d.planAdd, plan: d.favGift ? null : d.planId, gift: d.favGift }], scope);
       } else if (el.hasAttribute('data-plan-unsub-all') || (el.hasAttribute('data-plan-all') && d.planAll === 'onetime')) {
         apply([{ allOneTime: true }], scope);
       } else if (el.hasAttribute('data-plan-all') && d.planAll === 'subscribe' && gate) {

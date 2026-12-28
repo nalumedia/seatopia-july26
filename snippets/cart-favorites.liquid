@@ -11,7 +11,8 @@
 
   Accepts:
   - products: {Array} products to offer
-  - lead: {Product} optional product pinned to the first row (the gift card, Ryan 2026-12-24); a gift card's chips are its amounts
+  - leads: {Array} optional products pinned to the first rows, in order (the two caviars, then the gift card; Ryan 2026-12-28).
+    A gift card's chips are its amounts
   - limit: {Number} max rows (default 6)
   - heading: {String}
   - compact: {Boolean} no pack-size chips, just the default pack's name and one Add button
@@ -27,9 +28,33 @@
   assign sub_count = 0
   assign convertible_otp = 0
   assign preferred_plan = blank
+  # Free gift: when the cart carries a listed code with a gift (snippets/promo-offers.liquid), that variant's row reads
+  # "Free" and its button adds one marked gift line. The row goes once a tin is in the cart, so a second can't be added.
+  capture promo_active
+    render 'promo-active'
+  endcapture
+  assign offer = promo_active | strip | split: '|'
+  assign gift_id = offer[11] | plus: 0
+  assign gift_code = offer[2] | default: ''
+  if offer[0] == 'sub'
+    assign gift_id = 0
+  endif
+
+  assign lead_ids = ','
+  assign lead_total = 0
+  for lp in leads
+    assign lead_ids = lead_ids | append: lp.id | append: ','
+    assign lead_total = lead_total | plus: 1
+  endfor
   assign in_cart = ','
   for item in cart.items
     assign in_cart = in_cart | append: item.product_id | append: ','
+    if item.product.gift_card? and offer[0] == 'min'
+      assign gift_id = 0
+    endif
+    if item.properties._promo_gift != blank
+      continue
+    endif
     if item.selling_plan_allocation
       assign sub_count = sub_count | plus: 1
       if preferred_plan == blank
@@ -54,27 +79,38 @@
 -%}
 {%- capture fav_rows -%}
   {%- assign shown = 0 -%}
-  {%- comment -%} The lead product (cart-drawer setting, the gift card since 2026-12-24) takes the first row, then the collection in order. {%- endcomment -%}
-  {%- assign fav_total = products.size -%}
-  {%- if lead != blank -%}{%- assign fav_total = fav_total | plus: 1 -%}{%- endif -%}
+  {%- comment -%} The lead products (cart-drawer setting) take the first rows, then the collection in order. {%- endcomment -%}
+  {%- assign fav_total = products.size | plus: lead_total -%}
   {%- for fav_i in (1..fav_total) -%}
     {%- liquid
-      if lead != blank and forloop.first
-        assign p = lead
-      elsif lead != blank
-        assign fav_idx = forloop.index0 | minus: 1
-        assign p = products[fav_idx]
+      assign p = blank
+      assign is_lead = false
+      if fav_i <= lead_total
+        assign is_lead = true
+        for lp in leads
+          if forloop.index == fav_i
+            assign p = lp
+          endif
+        endfor
       else
-        assign p = products[forloop.index0]
+        assign fav_idx = fav_i | minus: lead_total | minus: 1
+        assign p = products[fav_idx]
       endif
     -%}
     {%- if p == blank -%}{%- continue -%}{%- endif -%}
-    {%- if lead != blank and forloop.first == false and p.id == lead.id -%}{%- continue -%}{%- endif -%}
     {%- if shown >= fav_limit -%}{%- break -%}{%- endif -%}
     {%- assign needle = ',' | append: p.id | append: ',' -%}
+    {%- if is_lead == false and lead_ids contains needle -%}{%- continue -%}{%- endif -%}
     {%- if in_cart contains needle or p.available == false -%}{%- continue -%}{%- endif -%}
     {%- liquid
       assign v0 = p.selected_or_first_available_variant
+      if gift_id > 0
+        for v in p.variants
+          if v.id == gift_id and v.available
+            assign v0 = v
+          endif
+        endfor
+      endif
       assign gc = false
       if p.gift_card?
         assign gc = true
@@ -124,6 +160,16 @@
           if subscribe_mode and plan_id != ''
             assign price = sub_price
           endif
+          assign otp_label = otp_price | money_without_trailing_zeros
+          assign sub_label = sub_price | money_without_trailing_zeros
+          assign v_gift = ''
+          if gift_id > 0 and v.id == gift_id
+            assign v_gift = gift_code
+            assign plan_id = ''
+            assign otp_label = 'Free'
+            assign sub_label = 'Free'
+            assign price = 0
+          endif
           assign v_omega = ''
           assign v_portion = ''
           if fav_nb and v.sku != blank and fav_nb[v.sku].epaDhaMg
@@ -134,7 +180,7 @@
             endif
           endif
         -%}
-        <button type="button" class="cart-fav__pack{% if v.id == v0.id %} is-active{% endif %}" data-fav-variant="{{ v.id }}" data-fav-omega="{{ v_omega }}" data-fav-portion="{{ v_portion }}" data-fav-plan="{{ plan_id }}" data-fav-otp="{{ otp_price | money_without_trailing_zeros }}" data-fav-sub="{{ sub_price | money_without_trailing_zeros }}" aria-label="{{ v.title | escape }}, {{ price | money }}"{% unless v.available %} disabled{% endunless %}>{%- if gc -%}{{ v.title | remove: '.00' }}{%- else -%}{{ n }}{%- endif -%}</button>
+        <button type="button" class="cart-fav__pack{% if v.id == v0.id %} is-active{% endif %}" data-fav-variant="{{ v.id }}" data-fav-omega="{{ v_omega }}" data-fav-portion="{{ v_portion }}" data-fav-gift="{{ v_gift }}" data-fav-plan="{{ plan_id }}" data-fav-otp="{{ otp_label }}" data-fav-sub="{{ sub_label }}" aria-label="{{ v.title | escape }}, {{ price | money }}"{% unless v.available %} disabled{% endunless %}>{%- if gc -%}{{ v.title | remove: '.00' }}{%- else -%}{{ n }}{%- endif -%}</button>
       {%- endfor -%}
     {%- endcapture -%}
     {%- liquid
@@ -158,6 +204,18 @@
         assign price0 = sub0
         assign plan0 = plan_any0
       endif
+      assign gift0 = ''
+      assign otp0_label = otp0 | money_without_trailing_zeros
+      assign sub0_label = sub0 | money_without_trailing_zeros
+      assign price0_label = price0 | money_without_trailing_zeros
+      if gift_id > 0 and v0.id == gift_id
+        assign gift0 = gift_code
+        assign plan0 = ''
+        assign plan_any0 = ''
+        assign otp0_label = 'Free'
+        assign sub0_label = 'Free'
+        assign price0_label = 'Free'
+      endif
       assign omega0 = ''
       assign portion0 = ''
       if fav_nb and v0.sku != blank and fav_nb[v0.sku].epaDhaMg
@@ -168,7 +226,7 @@
         endif
       endif
     -%}
-    <li class="cart-fav{% if gc %} cart-fav--gift{% endif %}" data-fav>
+    <li class="cart-fav{% if gc %} cart-fav--gift{% endif %}{% if gift0 != '' %} cart-fav--free{% endif %}" data-fav>
       {%- if p.featured_image -%}
         <a class="cart-fav__img" href="{{ p.url }}" tabindex="-1">{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 48, height: 48, alt: p.title }}</a>
       {%- endif -%}
@@ -187,6 +245,7 @@
             {%- if omega0 != '' -%}<span class="cart-fav__omega" data-fav-omega-label>+ {{ omega0 }} mg EPA+DHA{% if portion0 != '' %} <small>· {{ portion0 }} per portion</small>{% endif %}</span>{%- endif -%}
           </span>
         {%- endif -%}
+        {%- if gift0 != '' -%}<span class="cart-fav__free" data-fav-free><s>{{ v0.price | money_without_trailing_zeros }}</s> <strong>Free</strong> with {{ gift_code | escape }}{% if offer[0] == 'min' %} on orders of {{ offer[5] | plus: 0 | money_without_trailing_zeros }}+{% endif %} &middot; 1 per order</span>{%- endif -%}
       </span>
       {%- if alc_unlocked and plan_any0 != '' -%}
         {%- comment -%} Subscription unlocked: the choice lives on the row, not in a block-wide switch (Ryan, 2026-12-01). {%- endcomment -%}
@@ -199,8 +258,8 @@
           </button>
         </span>
       {%- else -%}
-      <button type="button" class="cart-fav__add" data-plan-add="{{ v0.id }}"{% if plan0 != '' %} data-plan-id="{{ plan0 }}"{% endif %} data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-portion="{{ portion0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
-        Add &middot; <span data-fav-label>{{ price0 | money_without_trailing_zeros }}</span>
+      <button type="button" class="cart-fav__add" data-plan-add="{{ v0.id }}"{% if plan0 != '' %} data-plan-id="{{ plan0 }}"{% endif %} data-fav-gift="{{ gift0 }}" data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-portion="{{ portion0 }}" data-fav-otp="{{ otp0_label }}" data-fav-sub="{{ sub0_label }}">
+        Add &middot; <span data-fav-label>{{ price0_label }}</span>
       </button>
       {%- endif -%}
     </li>
@@ -247,6 +306,9 @@
   .cart-fav__variant { opacity: .6; }
   .cart-fav__omega { font-weight: 600; color: #bb8f50; }
   .cart-fav__omega small { font-size: 11px; font-weight: 500; opacity: .8; }
+  .cart-fav__free { font-size: 12px; line-height: 1.3; color: #22543a; }
+  .cart-fav__free s { color: #6f6f6f; }
+  html[data-gift="charged"] .cart-fav--free { display: none; } /* Shopify did not make it free: never keep saying so */
   .cart-fav__packs { display: flex; gap: 4px; flex-wrap: wrap; }
   .cart-fav__pack {
     min-width: 28px; height: 24px; padding: 0 6px; border-radius: 6px; cursor: pointer;
