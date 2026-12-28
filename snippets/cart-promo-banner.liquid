@@ -1,16 +1,19 @@
 {%- comment -%}
-  Cart drawer savings line for campaign codes. Shows only when a campaign landing page has
-  set the cart attribute "promo" (page.eudemonia-uikit and page.hyman-uikit do, and applies the code to the
-  cart at the same time; see uikit-promo-bar).
+  Cart savings line for promo codes, in the drawer and on /cart. Shows only when a ?discount= link or a campaign
+  page has put a code on the cart (cart attribute "promo"; see snippets/promo-links.liquid). The terms of each
+  code live in snippets/promo-offers.liquid.
 
   Every line is worked out from the cart, so it never claims a saving the customer won't get
   (claims guide rule 11): the amount comes from the discount Shopify actually applied, and
-  below the minimum it says how far there is to go instead.
+  below the minimum it says how far there is to go instead. Shopify does not give Liquid shipping discounts, so
+  free shipping and gifts read as confirmed only once promo-links.liquid has seen the code accepted (html[data-promo]).
 
   The prepaid 3-month Eudēmonia plan carries its own $100 saving and the code doesn't
   combine with it, so that line wins when the plan is in the cart.
 {%- endcomment -%}
+{%- capture promo_active -%}{%- render 'promo-active' -%}{%- endcapture -%}
 {%- liquid
+  assign offer = promo_active | strip | split: '|'
   assign promo = cart.attributes.promo | default: '' | strip | upcase
 
   assign plan_in_cart = false
@@ -42,27 +45,15 @@
     endfor
   endfor
 
-  assign min_cents = 0
-  assign off_label = ''
+  assign state = offer[0] | default: ''
+  assign gap = offer[1] | plus: 0
+  assign kind = offer[3] | default: ''
+  assign off_label = offer[4] | default: ''
   assign off_scope = ''
-  assign sub_only = false
-  assign partner = ''
-  case promo
-    when 'EUDEMONIA26'
-      assign min_cents = 20000
-      assign off_label = '$50'
-    when 'HYMAN'
-      assign min_cents = 20000
-      assign off_label = '$50'
-      assign off_scope = ' your first order'
-    when 'AG1CLUB50'
-      # AG1 1 Club partner offer (page.lp-ag1, 2026-12-14): $50 off the first subscription order of $200+, subscription only.
-      assign min_cents = 20000
-      assign off_label = '$50'
-      assign off_scope = ' your first subscription order'
-      assign sub_only = true
-      assign partner = 'ag1'
-  endcase
+  if offer[6] != blank
+    assign off_scope = ' ' | append: offer[6]
+  endif
+  assign partner = offer[8] | default: ''
   capture mark
     if partner != ''
       echo '<span class="cart-promo__mark">'
@@ -77,15 +68,23 @@
 {%- elsif plan_in_cart -%}
   <p class="cart-promo cart-promo--on{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>✓ You’re saving <strong>$100</strong> on the 3-month Eudēmonia plan.</span></p>
 {%- elsif promo == '' -%}
-{%- elsif applied > 0 -%}
+{%- elsif applied > 0 and kind != 'shipping' and kind != 'gift' -%}
   <p class="cart-promo cart-promo--on{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>✓ You’re saving <strong>{{ applied | money_without_trailing_zeros }}</strong> with {{ promo }}.</span></p>
-{%- elsif min_cents > 0 and cart.items_subtotal_price < min_cents -%}
-  {%- assign gap = min_cents | minus: cart.items_subtotal_price -%}
+{%- elsif state == '' -%}
+{%- elsif cart.item_count == 0 -%}
+  <p class="cart-promo{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>{{ offer[10] | escape }}</span></p>
+{%- elsif kind == 'amount' and state == 'min' -%}
   <p class="cart-promo{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>Add <strong>{{ gap | money }}</strong> more to save {{ off_label }}{% if off_scope != '' %} on{{ off_scope }}{% endif %} with {{ promo }}.</span></p>
-{%- elsif sub_only and sub_in_cart == false -%}
+{%- elsif kind == 'amount' and state == 'sub' -%}
   <p class="cart-promo{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>Choose <strong>Subscribe &amp; Save</strong> to take {{ off_label }} off{{ off_scope }} with {{ promo }}.</span></p>
-{%- elsif off_label != '' -%}
-  <p class="cart-promo cart-promo--on{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>✓ {{ promo }} is on your order: {{ off_label }} off{% if off_scope != '' %}{{ off_scope }}{% endif %} at checkout.</span></p>
+{%- elsif kind == 'amount' -%}
+  <p class="cart-promo cart-promo--on{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>✓ {{ promo }} is on your order: {{ off_label }} off{{ off_scope }} at checkout.</span></p>
+{%- elsif state == 'min' -%}
+  <p class="cart-promo{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>Add <strong>{{ gap | money }}</strong> more to get {{ off_label }} with {{ promo }}.</span></p>
+{%- elsif state == 'sub' -%}
+  <p class="cart-promo{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span>Choose <strong>Subscribe &amp; Save</strong> to get {{ off_label }} with {{ promo }}.</span></p>
+{%- else -%}
+  <p class="cart-promo cart-promo--on cart-promo--check{% if partner != '' %} cart-promo--partner{% endif %}" role="status">{{ mark }}<span><span class="cart-promo__ok">✓ You’re getting <strong>{{ off_label }}</strong> with {{ promo }}.</span><span class="cart-promo__wait">{{ promo }} isn’t applied to this cart yet. If your order qualifies, you’ll see it at checkout.</span></span></p>
 {%- endif -%}
 <style>
   .cart-promo { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: rgba(187,143,80,.12); color: #2e4b59; font-size: 14px; line-height: 1.35; }

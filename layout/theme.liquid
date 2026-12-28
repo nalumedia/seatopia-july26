@@ -178,6 +178,7 @@
     {%- endif -%}
 
     {%- render 'js-variables' -%}
+    {%- render 'promo-links' -%}
 
     <!-- Begin Growth Head Scripts -->
 
@@ -525,85 +526,6 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <!-- END Free Gift Script -->
 
-<!-- free caviar -->
-
-{% comment %} <script>
-(function () {
-  // ===== CONFIG =====
-  // Only run on these paths (edit to your landing page URL path)
-  var ALLOWED_PATHS = [
-    '/pages/free-caviar',                              // example landing page
-    '/collections/essentials/products/salmon-roe-caviar-2' // or product LP
-  ];
-
-  // Your FREE gift variant (numeric variant id)
-  var GIFT_VARIANT_ID = 47549112385787;
-
-  // Optional: properties to tag the line for reporting
-  var GIFT_PROPERTIES = { _promo: 'Free Caviar', _limit: '1' };
-
-  // ===== GUARDS =====
-  var pathOk = ALLOWED_PATHS.some(function(p){ return location.pathname.startsWith(p); });
-  if (!pathOk) return;
-
-  if (!GIFT_VARIANT_ID || isNaN(GIFT_VARIANT_ID)) {
-    console.warn('[Seatopia Gift] Invalid GIFT_VARIANT_ID'); return;
-  }
-
-  var REMOVAL_FLAG = 'seatopia_gift_removed_' + GIFT_VARIANT_ID;
-
-  function getCart() {
-    return fetch('/cart.js', { credentials: 'same-origin' }).then(function(r){
-      if (!r.ok) throw new Error('cart.js ' + r.status);
-      return r.json();
-    });
-  }
-  function addToCart(payload) {
-    return fetch('/cart/add.js', {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function(r){
-      return r.json().then(function(j){
-        if (!r.ok || j.status === 422) {
-          console.warn('[Seatopia Gift] add.js error:', j);
-          throw new Error((j && j.description) || 'Add failed');
-        }
-        return j;
-      });
-    });
-  }
-  function hasGift(items) {
-    return (items || []).some(function(i){ return String(i.variant_id) === String(GIFT_VARIANT_ID); });
-  }
-  function shouldSkip() {
-    try { return sessionStorage.getItem(REMOVAL_FLAG) === '1'; } catch(e){ return false; }
-  }
-
-  // Auto-add once on page load (respect removal + no duplicates)
-  document.addEventListener('DOMContentLoaded', function(){
-    if (shouldSkip()) return;
-    getCart().then(function(cart){
-      if (hasGift(cart.items)) return;
-      return addToCart({ id: GIFT_VARIANT_ID, quantity: 1, properties: GIFT_PROPERTIES });
-    }).catch(function(err){
-      console.warn('[Seatopia Gift] flow error:', err);
-    });
-  });
-
-  // If your theme dispatches a cart replaced event, you could set removal flag
-  // document.addEventListener('seatopia:cart:replaced', function (e) {
-  //   var prev = e.detail && e.detail.prev ? e.detail.prev.items : [];
-  //   var next = e.detail && e.detail.next ? e.detail.next.items : [];
-  //   var prevHad = hasGift(prev), nextHas = hasGift(next);
-  //   if (prevHad && !nextHas) { try { sessionStorage.setItem(REMOVAL_FLAG, '1'); } catch(e){} }
-  // });
-})();
-</script> {% endcomment %}
-
-
-<!-- end free caviar -->
 {%- comment -%} T-027: mobile sticky "get the fish" bar on recipe articles that have a featured product. {%- endcomment -%}
 {%- if request.page_type == 'article' -%}{%- render 'recipe-sticky-product', article: article -%}{%- endif -%}
 {% render 'inf-footer-scripts' %}

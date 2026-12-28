@@ -278,6 +278,7 @@
                   {%- if section.settings.free_shipping_promo_label != blank -%}
                     <p class="ship-qual__promo ship-qual__promo--center">{{ section.settings.free_shipping_promo_label }}</p>
                   {%- endif -%}
+                  {%- render 'cart-promo-banner' -%}
                   <h2 class="drawer__empty-text heading leading-none tracking-tight">{{ 'cart.general.empty' | t }}</h2>
                   <div class="drawer__empty-message text-sm md:text-base leading-tight rte">
                     {{- section.settings.empty_cart_message -}}

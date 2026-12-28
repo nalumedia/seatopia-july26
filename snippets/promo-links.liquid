@@ -1,0 +1,188 @@
+{%- comment -%}
+  Promo links (T-086): ?discount=CODE on any page applies a listed code to the cart, shows the offer in the gold
+  bar and keeps the cart right (gift line, confirmed free shipping). Rendered once in layout/theme.liquid's head,
+  before the header, so the bar can be painted with the offer on the first frame.
+
+  Offers live in snippets/promo-offers.liquid. sections/uikit-promo-bar.liquid (campaign pages with a fixed code)
+  calls the same SeatopiaPromo.apply().
+
+  The raw URL value is only ever compared with the list. It is never printed.
+{%- endcomment -%}
+{%- capture offer_list -%}{%- render 'promo-offers' -%}{%- endcapture -%}
+{%- assign promo_rows = offer_list | strip | split: '~' -%}
+{%- assign promo_today = 'now' | date: '%Y%m%d' | plus: 0 -%}
+<script>
+  window.SeatopiaPromo = (function () {
+    var offers = {}, expired = {};
+    {%- for row in promo_rows -%}
+      {%- assign cells = row | strip | split: '|' -%}
+      {%- if cells[0] == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign ends = cells[7] | remove: '-' | plus: 0 -%}
+      {%- if ends > 0 and ends < promo_today %}
+    expired[{{ cells[0] | json }}] = true;
+      {%- else %}
+    offers[{{ cells[0] | json }}] = { min: {{ cells[3] | plus: 0 }}, sub: {% if cells[5] == '1' %}true{% else %}false{% endif %}, bar: {{ cells[8] | json }}, gift: {{ cells[9] | plus: 0 }}, also: {{ cells[10] | default: '' | json }} };
+      {%- endif -%}
+    {%- endfor %}
+
+    var root = ((window.Shopify && Shopify.routes && Shopify.routes.root) || '/');
+    var clean = function (v) { return String(v || '').trim().toUpperCase(); };
+    var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+    var linked = '';
+    try { linked = clean(new URLSearchParams(window.location.search).get('discount')); } catch (e) {}
+    if (!has(offers, linked)) linked = '';
+    var onCart = clean({{ cart.attributes.promo | default: '' | json }});
+    var active = linked || (has(offers, onCart) ? onCart : '');
+
+    var store = {
+      get: function (k) { try { return sessionStorage.getItem('promo:' + k); } catch (e) { return null; } },
+      set: function (k, v) { try { v === null ? sessionStorage.removeItem('promo:' + k) : sessionStorage.setItem('promo:' + k, v); } catch (e) {} }
+    };
+    function getCart() {
+      return fetch(root + 'cart.js', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); });
+    }
+    function post(path, body) {
+      return fetch(root + path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        return r.json().then(function (j) { if (!r.ok) throw new Error(j.description || j.message || r.status); return j; });
+      });
+    }
+    var isCartPage = function () { return /\/cart\/?$/.test(window.location.pathname); };
+
+    /* Redraw whatever shows the cart: the drawer re-renders itself; the cart page has no such hook, so it reloads. */
+    function redraw(cart) {
+      if (isCartPage()) { window.location.reload(); return; }
+      if (cart && typeof cart.item_count === 'number') {
+        document.querySelectorAll('cart-count').forEach(function (el) { el.innerText = cart.item_count; el.hidden = cart.item_count === 0; });
+      }
+      if (!window.customElements) return;
+      customElements.whenDefined('cart-drawer').then(function () {
+        document.dispatchEvent(new CustomEvent('cart:refresh', { detail: { open: false } }));
+      });
+    }
+
+    /* Put a code on the cart, once per cart. The newest link wins over a code that was already there. */
+    function apply(value) {
+      var code = clean(value);
+      if (!code || has(expired, code)) return Promise.resolve();
+      return getCart().then(function (cart) {
+        if (cart.attributes && cart.attributes.promo === code) return;
+        var also = has(offers, code) ? offers[code].also : '';
+        return post('cart/update.js', { attributes: { promo: code }, discount: also ? code + ',' + also : code }).then(function (next) {
+          if (has(offers, code)) active = code;
+          redraw(next);
+          watch();
+        });
+      }).catch(function () {});
+    }
+
+    /* The gift line. Added only while the cart meets the offer, and kept only if Shopify really made it $0. */
+    var isGift = function (l) { return !!(l.properties && l.properties._promo_gift); };
+    function giftStep(cart) {
+      var offer = offers[active];
+      var gifts = cart.items.filter(isGift);
+      var mine = offer && offer.gift ? gifts.filter(function (l) { return l.properties._promo_gift === active && l.variant_id === offer.gift; }) : [];
+      var stray = gifts.filter(function (l) { return mine.indexOf(l) !== 0; });
+      var drop = function (line) {
+        store.set('had:' + active, null);
+        return post('cart/change.js', { id: line.key, quantity: 0 });
+      };
+      if (stray.length) return drop(stray[0]);
+      if (!offer || !offer.gift) return null;
+
+      var paid = cart.items.filter(function (l) { return !isGift(l); });
+      var subs = paid.filter(function (l) { return l.selling_plan_allocation; });
+      var sum = (offer.sub ? subs : paid).reduce(function (n, l) { return n + l.final_line_price; }, 0);
+      var ok = paid.length > 0 && sum >= offer.min && (!offer.sub || subs.length > 0);
+      var shape = active + ':' + paid.map(function (l) { return l.key + 'x' + l.quantity; }).join(',');
+
+      if (mine.length) {
+        if (!ok) return drop(mine[0]);
+        if (mine[0].quantity !== 1) return post('cart/change.js', { id: mine[0].key, quantity: 1 });
+        if (mine[0].final_line_price > 0) { store.set('refused', shape); return drop(mine[0]); }
+        store.set('had:' + active, '1');
+        return null;
+      }
+      if (!ok) { store.set('had:' + active, null); return null; }
+      /* It was there and we did not take it out, so the shopper did. Leave it out. */
+      if (store.get('had:' + active)) { store.set('had:' + active, null); store.set('declined:' + active, '1'); }
+      if (store.get('declined:' + active) || store.get('refused') === shape) return null;
+      return post('cart/add.js', { items: [{ id: offer.gift, quantity: 1, properties: { _promo_gift: active } }] })
+        .catch(function () { store.set('refused', shape); return 'failed'; });
+    }
+
+    var busy = false, again = false;
+    function sync() {
+      if (busy) { again = true; return; }
+      busy = true;
+      var changed = false, last = null;
+      var step = function (left) {
+        return getCart().then(function (cart) {
+          last = cart;
+          var codes = cart.discount_codes || [];
+          var good = codes.some(function (d) { return d.applicable && clean(d.code) === active; });
+          var move = left > 0 ? giftStep(cart) : null;
+          if (!move) {
+            /* What the cart line may say: ok = Shopify accepted it, no = it did not, off = the shopper took the gift out. */
+            var out = offers[active] && offers[active].gift && !cart.items.some(isGift);
+            document.documentElement.setAttribute('data-promo', out && store.get('declined:' + active) ? 'off' : good && !out ? 'ok' : 'no');
+            return;
+          }
+          return move.then(function (res) { if (res === 'failed') return; changed = true; return step(left - 1); });
+        });
+      };
+      step(4).catch(function () {}).then(function () {
+        busy = false;
+        if (changed) redraw(last);
+        if (again) { again = false; sync(); }
+      });
+    }
+
+    /* The cart is changed from many places (drawer, cart page, box builder, recipe and product forms), and not all of
+       them redraw it. They all call Shopify's cart endpoints, so watch those requests. */
+    var watching = false, timer;
+    function watch() {
+      if (!active) return;
+      sync();
+      if (watching || !window.PerformanceObserver) return;
+      watching = true;
+      try {
+        new PerformanceObserver(function (list) {
+          if (!list.getEntries().some(function (e) { return /\/cart\/(add|change|update|clear)/.test(e.name); })) return;
+          clearTimeout(timer);
+          timer = setTimeout(sync, 250);
+        }).observe({ type: 'resource' });
+      } catch (e) {}
+    }
+
+    /* Called inline straight after the gold bar's markup, before it is painted or turned into a slider. */
+    function paintBar(bar) {
+      if (!bar || !linked || !offers[linked].bar) return;
+      var slide = document.createElement('div');
+      slide.className = 'announcement__slide flex h-full items-center px-4';
+      var text = document.createElement('p');
+      text.className = 'announcement__content announcement-text flex items-center w-full justify-center text-center leading-tight';
+      text.textContent = offers[linked].bar;
+      slide.appendChild(text);
+      bar.removeAttribute('autoplay');
+      bar.replaceChildren(slide);
+      bar.parentElement.setAttribute('data-promo-bar', '');
+    }
+
+    var ready = function (fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); };
+    ready(function () {
+      if (linked && linked !== onCart) apply(linked); else watch();
+    });
+
+    return { apply: apply, paintBar: paintBar };
+  })();
+</script>
+<style>
+  [data-promo-bar] > .fader, [data-promo-bar] > .slideshow-control { display: none; }
+  .cart-promo--check { display: none; }
+  html[data-promo="ok"] .cart-promo--check, html[data-promo="no"] .cart-promo--check { display: flex; }
+  html[data-promo="ok"] .cart-promo__wait, html[data-promo="no"] .cart-promo__ok { display: none; }
+</style>

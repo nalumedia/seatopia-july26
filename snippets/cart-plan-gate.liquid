@@ -33,6 +33,7 @@
   assign sub_otp_equiv = 0
   assign plan_label = ''
   assign plan_name_full = ''
+  # Never offer a plan on a promo gift line (property _promo_gift, snippets/promo-links.liquid): it would renew at full price.
   assign gift_wrap_id = blank
   if linklists.gift-wrapping.links != blank and linklists.gift-wrapping.links.first.type == 'product_link'
     assign gift_wrap_id = linklists.gift-wrapping.links.first.object.variants.first.id
@@ -49,7 +50,7 @@
   assign in_cart_handles = ''
   for item in cart.items
     assign in_cart_handles = in_cart_handles | append: ',' | append: item.product.handle
-    if gift_wrap_id != blank and item.variant_id == gift_wrap_id
+    if item.properties._promo_gift != blank or gift_wrap_id != blank and item.variant_id == gift_wrap_id
       continue
     endif
     if item.selling_plan_allocation
@@ -299,7 +300,7 @@
         [
           {%- assign first = true -%}
           {%- for item in cart.items -%}
-            {%- if gift_wrap_id != blank and item.variant_id == gift_wrap_id -%}{%- continue -%}{%- endif -%}
+            {%- if item.properties._promo_gift != blank or gift_wrap_id != blank and item.variant_id == gift_wrap_id -%}{%- continue -%}{%- endif -%}
             {%- liquid
               assign plan_id = null
               if item.variant.selling_plan_allocations.size > 0
@@ -369,7 +370,7 @@
       <ul class="plan-gate__lines" role="list">
         {%- for item in cart.items -%}
           {%- if item.selling_plan_allocation -%}{%- continue -%}{%- endif -%}
-          {%- if gift_wrap_id != blank and item.variant_id == gift_wrap_id -%}{%- continue -%}{%- endif -%}
+          {%- if item.properties._promo_gift != blank or gift_wrap_id != blank and item.variant_id == gift_wrap_id -%}{%- continue -%}{%- endif -%}
           <li class="plan-gate__line">
             <span class="plan-gate__line-name">{{ item.product.title | escape }}{% unless item.product.has_only_default_variant %} &middot; {{ item.variant.title | escape }}{% endunless %}{% if item.quantity > 1 %} &times; {{ item.quantity }}{% endif %}</span>
             {%- if item.variant.selling_plan_allocations.size > 0 -%}
@@ -442,7 +443,7 @@
       [
         {%- assign first = true -%}
         {%- for item in cart.items -%}
-          {%- if gift_wrap_id != blank and item.variant_id == gift_wrap_id -%}{%- continue -%}{%- endif -%}
+          {%- if item.properties._promo_gift != blank or gift_wrap_id != blank and item.variant_id == gift_wrap_id -%}{%- continue -%}{%- endif -%}
           {%- liquid
             assign plan_id = null
             if item.selling_plan_allocation == null and item.variant.selling_plan_allocations.size > 0

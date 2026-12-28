@@ -1,0 +1,27 @@
+{%- comment -%}
+  Promo offers: the ONE list of discount codes the theme knows how to talk about (T-086).
+  A code on this list can be used in a link on any page: https://seatopia.fish/any-page?discount=CODE
+  Read by snippets/promo-active.liquid (cart copy, shipping ladder, gold bar) and snippets/promo-links.liquid (JS).
+
+  Claims guide rule 11: only list a code that is live in Shopify, and give it the same end date.
+  This list is copy and cart help only. Shopify's discount holds the real rules.
+
+  One offer per line, cells separated by | , every line ends with ~ :
+    1 code      upper case
+    2 kind      amount   = money off, shown in the cart by Shopify
+                shipping = free shipping, with or without a gift
+                gift     = free gift only
+    3 label     amount: "$50".  shipping / gift: "free shipping", "free caviar + free shipping"
+    4 minimum   in cents, 0 for none
+    5 scope     words after the saving, e.g. "your first order" (amount only)
+    6 sub       1 = subscription orders only (the minimum then counts subscription lines), blank = any order
+    7 partner   logo name for snippets/partner-logo.liquid, or blank
+    8 ends      last day it runs, YYYY-MM-DD in store time, or blank
+    9 bar       gold bar text
+   10 gift      variant id added to the cart at $0, or blank. It must be sold on the online store: 49079429497083 is
+                the 1-Pack of Salmon Roe Caviar. The gift is always added as a one-time line, so it never renews.
+   11 with      a second code to apply together with this one (both must be allowed to combine), or blank
+{%- endcomment -%}
+HYMAN|amount|$50|20000|your first order||||$50 off your first order of $200+ with code HYMAN|||~
+AG1CLUB50|amount|$50|20000|your first subscription order|1|ag1||$50 off your first subscription order of $200+ with code AG1CLUB50|||~
+EUDEMONIA26|amount|$50|20000||||2026-12-14|$50 off orders of $200+ with code EUDEMONIA26|||~

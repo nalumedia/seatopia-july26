@@ -1,0 +1,58 @@
+{%- comment -%}
+  The offer on this cart, decided in one place (T-086). Outputs nothing when the cart has no listed, unexpired code;
+  otherwise one line of cells separated by | :
+
+    0 state   min = under the offer's minimum, sub = needs a subscription, ok = the cart meets the terms
+    1 gap     cents still needed when state is min
+    2...12    the offer's own cells, as documented in snippets/promo-offers.liquid
+
+  Use with capture:
+    {%- capture promo_active -%}{%- render 'promo-active' -%}{%- endcapture -%}
+    {%- assign offer = promo_active | strip | split: '|' -%}
+
+  The code comes from the cart attribute "promo", set by snippets/promo-links.liquid.
+{%- endcomment -%}
+{%- capture offer_list -%}{%- render 'promo-offers' -%}{%- endcapture -%}
+{%- liquid
+  assign promo = cart.attributes.promo | default: '' | strip | upcase
+  if promo != ''
+    assign today = 'now' | date: '%Y%m%d' | plus: 0
+    assign rows = offer_list | strip | split: '~'
+    for row in rows
+      assign line = row | strip
+      assign cells = line | split: '|'
+      if cells[0] != promo
+        continue
+      endif
+      assign ends = cells[7] | remove: '-' | plus: 0
+      if ends > 0 and ends < today
+        break
+      endif
+
+      assign min_cents = cells[3] | plus: 0
+      assign sub_total = 0
+      assign has_sub = false
+      for item in cart.items
+        if item.selling_plan_allocation
+          assign has_sub = true
+          assign sub_total = sub_total | plus: item.final_line_price
+        endif
+      endfor
+      assign counted = cart.items_subtotal_price
+      if cells[5] == '1' and has_sub
+        assign counted = sub_total
+      endif
+
+      assign state = 'ok'
+      assign gap = 0
+      if counted < min_cents
+        assign state = 'min'
+        assign gap = min_cents | minus: counted
+      elsif cells[5] == '1' and has_sub == false
+        assign state = 'sub'
+      endif
+      echo state | append: '|' | append: gap | append: '|' | append: line
+      break
+    endfor
+  endif
+-%}

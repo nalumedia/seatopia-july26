@@ -504,7 +504,7 @@
       for (const l of this.cart.items || []) {
         const vid = String(l.variant_id);
         let qty = l.quantity;
-        if (this.pending.has(vid)) { qty = this.pending.get(vid); seen.add(vid); }
+        if (this.pending.has(vid) && !this.isGift(l)) { qty = this.pending.get(vid); seen.add(vid); }
         if (qty <= 0) continue;
         const v = this.variants.get(vid);
         out.push({ key: l.key, variant_id: vid, title: l.product_title, variant: l.variant_title, each: l.final_price, orig: l.original_price, qty, line: l.final_price * qty, image: l.image, sub: !!l.selling_plan_allocation, v });
@@ -519,8 +519,10 @@
       }
       return out;
     }
-    qtyFor(vid) { vid = String(vid); if (this.pending.has(vid)) return this.pending.get(vid); const l = (this.cart.items || []).find((x) => String(x.variant_id) === vid); return l ? l.quantity : 0; }
-    lineFor(vid) { vid = String(vid); return (this.cart.items || []).find((x) => String(x.variant_id) === vid) || null; }
+    qtyFor(vid) { vid = String(vid); if (this.pending.has(vid)) return this.pending.get(vid); const l = this.lineFor(vid); return l ? l.quantity : 0; }
+    /* a promo gift line (snippets/promo-links.liquid) is not the shopper's to step or subscribe */
+    isGift(l) { return !!(l.properties && l.properties._promo_gift); }
+    lineFor(vid) { vid = String(vid); return (this.cart.items || []).find((x) => String(x.variant_id) === vid && !this.isGift(x)) || null; }
     cardVariantId(card) { const el = card.querySelector('[data-bab-variant]'); return el ? String(el.value) : null; }
     fetchCfg(type, method) { if (window.theme && theme.utils && theme.utils.fetchConfig) return theme.utils.fetchConfig(type, method); return { method: method || 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' } }; }
     route(name, fallback) { return (window.theme && theme.routes && theme.routes[name]) || fallback; }
@@ -583,7 +585,7 @@
       this.plan = mode;
       this.querySelectorAll('[data-bab-plan-option]').forEach((b) => { const on = b.dataset.babPlanOption === mode; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       this.paint();
-      const lines = (this.cart.items || []).filter((l) => { const v = this.variants.get(String(l.variant_id)); return v && v.plan && (mode === 'subscribe') !== !!l.selling_plan_allocation; });
+      const lines = (this.cart.items || []).filter((l) => { const v = this.variants.get(String(l.variant_id)); return v && v.plan && !this.isGift(l) && (mode === 'subscribe') !== !!l.selling_plan_allocation; });
       if (!lines.length) return;
       this.inFlight = true;
       try {

@@ -21,22 +21,9 @@
 
 {%- if section.settings.cart_promo != blank -%}
   <script>
-    /* Campaign pages: apply the code to the cart and tag the cart, so the cart drawer can
-       show the saving (snippets/cart-promo-banner.liquid). Runs once per cart. */
-    (function () {
-      var code = {{ section.settings.cart_promo | strip | upcase | json }};
-      fetch('/cart.js', { headers: { 'Accept': 'application/json' } })
-        .then(function (r) { return r.json(); })
-        .then(function (cart) {
-          if (cart.attributes && cart.attributes.promo === code) return;
-          return fetch('/cart/update.js', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ attributes: { promo: code }, discount: code })
-          });
-        })
-        .catch(function () {});
-    })();
+    /* Campaign pages: apply the code to the cart, so the cart drawer can show the saving
+       (snippets/cart-promo-banner.liquid). Same helper as ?discount= links: snippets/promo-links.liquid. */
+    if (window.SeatopiaPromo) SeatopiaPromo.apply({{ section.settings.cart_promo | strip | upcase | json }});
   </script>
 {%- endif -%}
 

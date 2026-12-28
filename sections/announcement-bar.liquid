@@ -321,7 +321,10 @@
       </div>
     {%- endif -%}
     {% comment %} {%- if announcement_block_count > 0 or meta_count > 0 -%} {% endcomment %}
-      <div class="announcement-bar h-full flex justify-center lg:justify-{{ section.settings.announcement_position }}{% unless section.settings.show_navigation %} without-nav{% endunless %} relative">
+      {%- capture promo_active -%}{%- render 'promo-active' -%}{%- endcapture -%}
+      {%- assign promo_offer = promo_active | strip | split: '|' -%}
+      {%- assign promo_bar = promo_offer[10] | default: '' -%}
+      <div{% if promo_bar != blank %} data-promo-bar{% endif %} class="announcement-bar h-full flex justify-center lg:justify-{{ section.settings.announcement_position }}{% unless section.settings.show_navigation %} without-nav{% endunless %} relative">
         <announcement-bar
           id="Slider-{{ section.id }}"
           class="announcement__slides w-full"
@@ -346,10 +349,20 @@
             elsif request.page_type == 'article' and article.metafields.custom.announcement_bar.value != blank
               assign page_banners = article.metafields.custom.announcement_bar.value
             endif
+            if promo_bar != blank
+              assign page_banners = blank
+            endif
             assign meta_count = page_banners.size | default: 0
             assign block_count = section.blocks.size
             assign max_block_index = block_count | minus: 1
           -%}
+
+          {%- comment -%} ================= PROMO CODE ON THE CART (T-086): replaces every other message ================= {%- endcomment -%}
+          {%- if promo_bar != blank -%}
+            <div class="announcement__slide flex h-full items-center px-4">
+              <p class="announcement__content announcement-text flex items-center w-full justify-center text-center leading-tight">{{ promo_bar | escape }}</p>
+            </div>
+          {%- endif -%}
 
           {%- comment -%} ================= META FIRST ================= {%- endcomment -%}
           {%- if page_banners != blank -%}
@@ -400,6 +413,7 @@
           {%- assign start_index = meta_count -%}
           {%- assign max_index = section.blocks.size | minus: 1 -%}
           {%- for i in (start_index..max_index) -%}
+            {%- if promo_bar != blank -%}{%- break -%}{%- endif -%}
             {%- assign block = section.blocks[i] -%}
             {%- if block != blank -%}
               {%- liquid
@@ -439,6 +453,7 @@
             {%- endif -%}
           {%- endfor -%}
         </announcement-bar>
+        <script>if (window.SeatopiaPromo) SeatopiaPromo.paintBar(document.currentScript.previousElementSibling);</script>
 
         {%- liquid
           assign total_slides = meta_count

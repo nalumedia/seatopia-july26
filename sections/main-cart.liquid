@@ -35,6 +35,7 @@
         {%- render 'icon', icon: 'empty', size: 'xxxl' -%}
         <div class="grid gap-5">
           <p class="heading leading-none tracking-tight">{{ 'cart.general.empty' | t }}</p>
+          {%- if cart.item_count == 0 -%}{%- render 'cart-promo-banner' -%}{%- endif -%}
         </div>
       </div>
       <a class="empty-state__link button button--primary button--fixed" href="{{ routes.all_products_collection_url }}" is="hover-link">
@@ -627,6 +628,7 @@
                         endif
                       endif
                     -%}
+                    {%- render 'cart-promo-banner' -%}
 
                   {%- when 'custom_field' -%}
                     {%- assign custom_name = block.settings.title | escape -%}

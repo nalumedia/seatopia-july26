@@ -60,6 +60,15 @@
     assign stage = 'done'
   endif
 -%}
+{%- comment -%} T-086: a cart that meets a free-shipping code's terms is not told to spend more for free shipping. {%- endcomment -%}
+{%- capture promo_active -%}{%- render 'promo-active' -%}{%- endcapture -%}
+{%- liquid
+  assign offer = promo_active | strip | split: '|'
+  assign promo_ships = false
+  if stage == 'free' and offer[0] == 'ok' and offer[3] == 'shipping'
+    assign promo_ships = true
+  endif
+-%}
 {%- liquid
   # One bar for the whole journey: $0 -> $125 flat-rate minimum -> free-shipping threshold (Ryan, 2026-12-01).
   assign bar_max = plan_min
@@ -72,7 +81,7 @@
   endif
   assign flat_pos = plan_min | times: 100.0 | divided_by: bar_max
 -%}
-{%- if cart.item_count > 0 and has_gift_card == false -%}
+{%- if cart.item_count > 0 and has_gift_card == false and promo_ships == false -%}
   <div class="ship-qual ship-qual--{{ stage }}">
     {%- if promo_label != blank and stage != 'done' -%}
       <p class="ship-qual__promo">{{ promo_label }}</p>
