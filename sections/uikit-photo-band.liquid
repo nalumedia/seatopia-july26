@@ -123,7 +123,7 @@
               {%- if rec and rec.perServing -%}
                 {%- liquid
                   assign ps = rec.perServing
-                  assign oz = rec.servingOz | round: 1 | append: ' oz' | replace: '.0 oz', ' oz'
+                  assign oz = rec.servingOz | round: 2 | append: ' oz' | replace: '.0 oz', ' oz'
                   assign mg = ps.epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
                 -%}
                 <figure class="uikit-pband__results" {{ block.shopify_attributes }}>
