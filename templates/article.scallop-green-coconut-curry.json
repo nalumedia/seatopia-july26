@@ -3,7 +3,7 @@
     "main-article-banner": {
       "type": "main-article-banner",
       "custom_css": [
-        ".media img {object-position: 50% 42%;}"
+        ".media img {object-position: 50% 43%;}"
       ],
       "blocks": {
         "spacing": {
@@ -29,7 +29,7 @@
         "title"
       ],
       "settings": {
-        "transparent_header": true,
+        "transparent_header": false,
         "show_image": true,
         "image": "shopify://shop_images/E21D9FB9-D9D4-421A-B55D-2F3893A592CE_1_102_o.jpg",
         "image_height": "750px",
@@ -40,13 +40,13 @@
         "text_alignment_mobile": "left",
         "color_text": "#ffffff",
         "color_overlay": "#000000",
-        "overlay_opacity": 40,
+        "overlay_opacity": 35,
         "padding_top": 0,
         "padding_bottom": 0,
         "divider": false,
         "full_width": true,
         "rounded": true,
-        "enable_parallax": true,
+        "enable_parallax": false,
         "parallax_direction": "vertical"
       }
     },
