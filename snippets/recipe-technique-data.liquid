@@ -42,7 +42,8 @@
 
   # QA PREVIEW ONLY, never merge
   if t_cands == ''
-    case article.handle
+    assign t_h = article.handle | split: '/' | last
+    case t_h
       when 'shahi-salmon-pulao'
         assign t_cands = 'crispy-skin^^~'
       when 'crispy-skin-branzino-caper-brown-butter'
