@@ -81,8 +81,8 @@
         var fresh = now() - (parseInt(was.promo_at, 10) || 0) < 3600;
         /* Already there: leave it, unless the code itself fell off the cart or the visit is a new one. */
         if (was.promo === code && onIt(cart, code) && fresh) return;
-        /* Shopify can refuse a code. Do not try again straight away: the cart page reloads after each try. */
-        if (now() - (parseInt(store.get('put:' + code), 10) || 0) < 20) return;
+        /* Shopify can refuse a code. On the cart page do not try again straight away: it reloads after each try. */
+        if (isCartPage() && now() - (parseInt(store.get('put:' + code), 10) || 0) < 20) return;
         store.set('put:' + code, String(now()));
         var also = has(offers, code) ? offers[code].also : '';
         return post('cart/update.js', { attributes: { promo: code, promo_at: String(now()) }, discount: also ? code + ',' + also : code }).then(function (next) {
