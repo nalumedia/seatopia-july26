@@ -64,19 +64,34 @@
       });
     }
 
-    /* Put a code on the cart, once per cart. The newest link wins over a code that was already there. */
+    var now = function () { return Math.floor(Date.now() / 1000); };
+    /* Is this code still on the cart? Codes the cart does not qualify for yet stay listed, so they count. */
+    var onIt = function (cart, code) {
+      return !Array.isArray(cart.discount_codes) || cart.discount_codes.some(function (d) { return clean(d.code) === code; });
+    };
+
+    /* Put a code on the cart. The newest link wins over a code that was already there. promo_at is the time of the last
+       link or campaign-page visit: sections/announcement-bar.liquid shows the offer for 24 hours after it. */
+    var applying = Promise.resolve();
     function apply(value) {
       var code = clean(value);
       if (!code || has(expired, code)) return Promise.resolve();
-      return getCart().then(function (cart) {
-        if (cart.attributes && cart.attributes.promo === code) return;
+      applying = getCart().then(function (cart) {
+        var was = cart.attributes || {};
+        var fresh = now() - (parseInt(was.promo_at, 10) || 0) < 3600;
+        /* Already there: leave it, unless the code itself fell off the cart or the visit is a new one. */
+        if (was.promo === code && onIt(cart, code) && fresh) return;
+        /* Shopify can refuse a code. On the cart page do not try again straight away: it reloads after each try. */
+        if (isCartPage() && now() - (parseInt(store.get('put:' + code), 10) || 0) < 20) return;
+        store.set('put:' + code, String(now()));
         var also = has(offers, code) ? offers[code].also : '';
-        return post('cart/update.js', { attributes: { promo: code }, discount: also ? code + ',' + also : code }).then(function (next) {
+        return post('cart/update.js', { attributes: { promo: code, promo_at: String(now()) }, discount: also ? code + ',' + also : code }).then(function (next) {
           if (has(offers, code)) active = code;
           redraw(next);
           watch();
         });
       }).catch(function () {});
+      return applying;
     }
 
     /* The gift line. Added only while the cart meets the offer, and kept only if Shopify really made it $0. */
@@ -145,6 +160,16 @@
         return getCart().then(function (cart) {
           last = cart;
           var codes = cart.discount_codes || [];
+          /* The code was removed or replaced (T-093): stop talking about it. If the new code is a listed offer, use that. */
+          var said = clean(cart.attributes && cart.attributes.promo);
+          if (left > 0 && has(offers, said) && !onIt(cart, said)) {
+            var other = codes.map(function (d) { return clean(d.code); }).filter(function (c) { return has(offers, c); })[0] || '';
+            return post('cart/update.js', { attributes: { promo: other, promo_at: other ? String(now()) : '' } }).then(function () {
+              active = other;
+              changed = true;
+              return step(left - 1);
+            });
+          }
           var good = codes.some(function (d) { return d.applicable && clean(d.code) === active; });
           var move = left > 0 ? giftStep(cart) : null;
           if (!move) {
@@ -196,7 +221,9 @@
 
     var ready = function (fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); };
     ready(function () {
-      if (linked && linked !== onCart) apply(linked); else watch();
+      if (linked) apply(linked);
+      /* After any link or campaign code is on the cart, so the check for a missing code does not race it. */
+      applying.then(watch);
     });
 
     return { apply: apply, paintBar: paintBar };

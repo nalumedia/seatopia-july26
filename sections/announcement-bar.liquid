@@ -324,6 +324,11 @@
       {%- capture promo_active -%}{%- render 'promo-active' -%}{%- endcapture -%}
       {%- assign promo_offer = promo_active | strip | split: '|' -%}
       {%- assign promo_bar = promo_offer[10] | default: '' -%}
+      {%- comment -%} T-093: the offer holds the bar for 24 hours after the last link or campaign-page visit, then the
+        normal messages return. The cart keeps its own saving line for as long as the code is on it. {%- endcomment -%}
+      {%- assign promo_at = cart.attributes.promo_at | default: 0 | plus: 0 -%}
+      {%- assign promo_age = 'now' | date: '%s' | minus: promo_at -%}
+      {%- if promo_age > 86400 -%}{%- assign promo_bar = '' -%}{%- endif -%}
       <div{% if promo_bar != blank %} data-promo-bar{% endif %} class="announcement-bar h-full flex justify-center lg:justify-{{ section.settings.announcement_position }}{% unless section.settings.show_navigation %} without-nav{% endunless %} relative">
         <announcement-bar
           id="Slider-{{ section.id }}"
