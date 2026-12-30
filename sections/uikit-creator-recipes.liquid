@@ -1,0 +1,239 @@
+{%- comment -%}
+  UI kit — creator recipes (T-097). The homepage "Inspiration" block: the newest recipes that have a creator
+  video, each tied to its creator, technique and product. Nothing is picked by hand. A recipe joins the row when
+  its custom.recipe_video field (a vertical video) is filled in; everything else on the card comes from fields the
+  recipe pages already use:
+    creator    custom.recipe_creators  -> recipe_creator entry (photo, name, category, filter tag)
+    technique  custom.technique_primary, read through snippets/recipe-technique-data
+    product    custom.featured_product, drawn by snippets/recipe-featured-product (EPA+DHA + variance line)
+  A missing field drops that line, never the card.
+
+  Video: always muted (the creators' music is not licensed for the site), one at a time, and no video bytes are
+  requested until its card is on screen. Reduced motion or data saver = covers only, play on request.
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{{ 'custom-jtpl.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+{%- liquid
+  assign s = section.settings
+  assign blog = blogs[s.blog]
+  assign limit = s.limit | default: 8
+  assign shown = 0
+  assign hub = pages['seafood-fundamentals']
+-%}
+{%- capture cards -%}
+  {%- for a in blog.articles -%}
+    {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+    {%- assign vid = a.metafields.custom.recipe_video.value -%}
+    {%- if vid == blank or vid.sources == blank -%}{%- continue -%}{%- endif -%}
+    {%- liquid
+      assign src = ''
+      assign src_w = 99999
+      for so in vid.sources
+        if so.format == 'mp4' and so.width >= 400 and so.width < src_w
+          assign src = so.url
+          assign src_w = so.width
+        endif
+      endfor
+      if src == ''
+        continue
+      endif
+      assign shown = shown | plus: 1
+      assign creators = a.metafields.custom.recipe_creators.value
+      assign first_creator = creators | first
+      capture t_data
+        render 'recipe-technique-data', article: a
+      endcapture
+      assign t_data = t_data | strip
+      assign t_slug = ''
+      if t_data != '' and t_data != 'none' and hub != empty
+        assign t_first = t_data | split: '~' | first | split: '^'
+        assign t_slug = t_first[0]
+        assign t_name = t_first[1]
+        if t_slug == 'box'
+          assign t_url = hub.url | append: '#box'
+        else
+          assign t_url = hub.url | append: '#technique-' | append: t_slug
+        endif
+      endif
+    -%}
+    <li class="uikit-cr__card">
+      <div class="uikit-cr__media">
+        <a class="uikit-cr__open" href="{{ a.url }}" tabindex="-1" aria-hidden="true">
+          {{ vid.preview_image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '300,450,600,720', sizes: '(min-width: 990px) 282px, 72vw', alt: '', class: 'uikit-cr__cover' }}
+          <video class="uikit-cr__video" muted loop playsinline preload="none" data-src="{{ src }}" width="720" height="1280"></video>
+        </a>
+        {%- if t_slug != '' -%}
+          <a class="uikit-cr__technique uikit-label-s" href="{{ t_url }}"><span class="uikit-cr__sr">Technique: </span>{{ t_name | escape }}</a>
+        {%- endif -%}
+        <button class="uikit-cr__toggle" type="button" aria-label="Play video: {{ a.title | escape }}" data-title="{{ a.title | escape }}">
+          <svg class="uikit-cr__i-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+          <svg class="uikit-cr__i-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      {%- if creators != blank -%}
+        <div class="uikit-cr__creator">
+          {%- if first_creator.photo.value != blank -%}
+            {{ first_creator.photo.value | image_url: width: 120, height: 120, crop: 'center' | image_tag: loading: 'lazy', width: 40, height: 40, alt: '', class: 'uikit-cr__face' }}
+          {%- endif -%}
+          <p class="uikit-cr__who">
+            <span class="uikit-label-s">
+              {%- for c in creators -%}
+                {%- if forloop.index > 1 %} &amp; {% endif -%}
+                {%- if c.filter_tag.value != blank -%}<a href="{{ blog.url }}/tagged/{{ c.filter_tag.value | handleize }}">{{ c.name.value | escape }}</a>{%- else -%}{{ c.name.value | escape }}{%- endif -%}
+              {%- endfor -%}
+            </span>
+            {%- if creators.size == 1 -%}
+              {%- if first_creator.category.value != blank -%}
+                <span class="uikit-body-s">{{ first_creator.category.value | escape }}</span>
+              {%- elsif first_creator.instagram_handle.value != blank -%}
+                <span class="uikit-body-s">@{{ first_creator.instagram_handle.value | escape }}</span>
+              {%- endif -%}
+            {%- endif -%}
+          </p>
+        </div>
+      {%- endif -%}
+      <h3 class="uikit-cr__title"><a href="{{ a.url }}">{{ a.title }}</a></h3>
+      <div class="uikit-cr__product">{%- render 'recipe-featured-product', article: a -%}</div>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+<uikit-creator-recipes class="uikit uikit-section uikit-cr"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+  <div class="uikit-container">
+    <div class="uikit-cr__head">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="uikit-overline uikit-overline--gold">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 class="uikit-h2">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}<p class="uikit-body-m uikit-cr__text">{{ s.text }}</p>{%- endif -%}
+      </div>
+      <div class="uikit-cr__nav">
+        <button class="uikit-cr__arrow" type="button" data-dir="-1" aria-label="Previous recipes" disabled><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.5 4-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="uikit-cr__arrow" type="button" data-dir="1" aria-label="More recipes"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.5 4 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <ul class="uikit-cr__rail" role="list">{{ cards }}</ul>
+    <div class="uikit-cr__foot">
+      {%- if s.cta_label != blank and s.cta_link != blank -%}<a class="uikit-btn uikit-btn--primary" href="{{ s.cta_link }}">{{ s.cta_label }}</a>{%- endif -%}
+      {%- if s.follow_label != blank and s.follow_link != blank -%}<a class="uikit-btn uikit-btn--secondary" href="{{ s.follow_link }}" target="_blank" rel="noopener">{{ s.follow_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</uikit-creator-recipes>
+<script>
+  if (!customElements.get('uikit-creator-recipes')) {
+    customElements.define('uikit-creator-recipes', class extends HTMLElement {
+      connectedCallback() {
+        this.rail = this.querySelector('.uikit-cr__rail');
+        this.cards = [...this.querySelectorAll('.uikit-cr__card')];
+        this.arrows = [...this.querySelectorAll('.uikit-cr__arrow')];
+        this.auto = !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData);
+        this.seen = false; this.current = null; this.held = false;
+        this.arrows.forEach(b => b.addEventListener('click', () => this.rail.scrollBy({ left: b.dataset.dir * this.rail.clientWidth * .9, behavior: this.auto ? 'smooth' : 'auto' })));
+        this.rail.addEventListener('scroll', () => { clearTimeout(this.t); this.t = setTimeout(() => this.settle(), 140); }, { passive: true });
+        this.cards.forEach(card => {
+          card.querySelector('.uikit-cr__toggle').addEventListener('click', () => {
+            if (card.classList.contains('is-playing')) { this.held = true; this.stop(card); } else { this.held = false; this.play(card); }
+          });
+          card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && this.auto && !this.held) this.play(card); });
+        });
+        this.io = new IntersectionObserver(es => { this.seen = es[es.length - 1].isIntersecting; this.seen ? this.settle() : this.current && this.stop(this.current); }, { threshold: .35 });
+        this.io.observe(this.rail);
+        this.arrowState();
+      }
+      disconnectedCallback() { this.io && this.io.disconnect(); }
+      arrowState() {
+        const r = this.rail, max = r.scrollWidth - r.clientWidth;
+        this.arrows[0].disabled = r.scrollLeft < 8; this.arrows[1].disabled = r.scrollLeft > max - 8;
+        this.querySelector('.uikit-cr__nav').hidden = max < 8;
+      }
+      visible(card) { const r = this.rail.getBoundingClientRect(), c = card.getBoundingClientRect(); return Math.min(c.right, r.right, innerWidth) - Math.max(c.left, r.left, 0) > c.width * .6; }
+      settle() {
+        this.arrowState();
+        if (this.current && !this.visible(this.current)) { this.stop(this.current); this.held = false; }
+        if (!this.seen || !this.auto || this.held || this.current) return;
+        const next = this.cards.find(c => this.visible(c)); if (next) this.play(next);
+      }
+      play(card) {
+        if (this.current && this.current !== card) this.stop(this.current);
+        this.current = card;
+        const v = card.querySelector('video'); if (!v.src) v.src = v.dataset.src;
+        v.muted = true; this.label(card, true);
+        const p = v.play(); if (p) p.catch(() => { if (this.current === card && v.paused) this.stop(card); });
+        v.addEventListener('playing', () => v.classList.add('is-ready'), { once: true });
+      }
+      stop(card) { card.querySelector('video').pause(); this.label(card, false); if (this.current === card) this.current = null; }
+      label(card, on) { card.classList.toggle('is-playing', on); const b = card.querySelector('.uikit-cr__toggle'); b.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' video: ' + b.dataset.title); }
+    });
+  }
+</script>
+{%- endif -%}
+
+{% stylesheet %}
+  uikit-creator-recipes.uikit-cr { display: block; background: var(--uk-surface); overflow: hidden; }
+  .uikit-cr__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 40px; }
+  .uikit-cr__head .uikit-overline { margin: 0 0 10px; }
+  .uikit-cr .uikit-cr__head .uikit-h2 { margin: 0; }
+  .uikit-cr .uikit-cr__text { margin: 14px 0 0; max-width: 560px; color: var(--uk-heading); }
+  .uikit-cr__nav { display: flex; gap: 10px; flex: none; }
+  .uikit-cr__nav[hidden] { display: none; }
+  .uikit-cr__arrow { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--uk-heading); background: transparent; color: var(--uk-heading); cursor: pointer; transition: background .2s, color .2s; }
+  .uikit-cr__arrow:hover:not(:disabled) { background: var(--uk-heading); color: #fff; }
+  .uikit-cr__arrow:disabled { opacity: .3; cursor: default; }
+  .uikit-cr__rail { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 4); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .uikit-cr__rail::-webkit-scrollbar { display: none; }
+  .uikit-cr__card { display: flex; flex-direction: column; min-width: 0; scroll-snap-align: start; }
+  .uikit-cr__media { position: relative; aspect-ratio: 9 / 16; border-radius: var(--uk-radius-card); overflow: hidden; background: var(--uk-heading); }
+  .uikit-cr__open { position: absolute; inset: 0; display: block; }
+  .uikit-cr .uikit-cr__cover, .uikit-cr__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .uikit-cr__video { opacity: 0; transition: opacity .25s; }
+  .uikit-cr__video.is-ready { opacity: 1; }
+  .uikit-cr__technique { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 80px); min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: var(--uk-radius-pill); background: #fff; color: var(--uk-heading); text-decoration: none; }
+  .uikit-cr__technique:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .uikit-cr__toggle { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(28,36,39,.72); color: #fff; cursor: pointer; }
+  .uikit-cr__i-pause, .is-playing .uikit-cr__i-play { display: none; }
+  .is-playing .uikit-cr__i-pause { display: block; }
+  .uikit-cr :is(a, button):focus-visible { outline: 2px solid var(--uk-gold); outline-offset: 3px; }
+  .uikit-cr__creator { display: flex; align-items: center; gap: 12px; margin-top: 18px; min-height: 44px; }
+  .uikit-cr .uikit-cr__face { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+  .uikit-cr .uikit-cr__who { display: grid; gap: 2px; margin: 0; min-width: 0; }
+  .uikit-cr__who a { color: var(--uk-heading); text-decoration: none; }
+  .uikit-cr__who a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .uikit-cr__who .uikit-body-s { color: var(--uk-muted); }
+  .uikit-cr .uikit-cr__title { margin: 14px 0 16px; font-family: var(--uk-font-heading); font-weight: 300; font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; color: var(--uk-heading); text-wrap: balance; }
+  .uikit-cr__title a { color: inherit; text-decoration: none; }
+  .uikit-cr__title a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .uikit-cr__product { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--uk-rule); }
+  .uikit-cr__product:empty { display: none; }
+  .uikit-cr__product .recipe-product { align-items: flex-start; }
+  .uikit-cr__foot { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
+  @media (max-width: 989px) { .uikit-cr__rail { grid-auto-columns: 38%; } }
+  @media (max-width: 749px) {
+    .uikit-cr__head { margin-bottom: 28px; }
+    .uikit-cr__nav { display: none; }
+    .uikit-cr__rail { grid-auto-columns: 72%; gap: 16px; margin: 0 calc(var(--uk-gutter) * -1); padding: 0 var(--uk-gutter); scroll-padding: 0 var(--uk-gutter); }
+    .uikit-cr .uikit-cr__title { font-size: 24px; }
+    .uikit-cr__foot { margin-top: 32px; }
+    .uikit-cr__foot .uikit-btn { flex: 1 1 100%; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "UI kit — creator recipes",
+  "tag": "section",
+  "settings": [
+    { "type": "paragraph", "content": "Shows the newest recipes whose Recipe video field is filled in. Creator, technique and product come from each recipe's own fields." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Inspiration" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Cook along with our creators" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "blog", "id": "blog", "label": "Blog" },
+    { "type": "range", "id": "limit", "label": "Recipes to show", "min": 4, "max": 12, "step": 1, "default": 8 },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "See all recipes" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "text", "id": "follow_label", "label": "Second button label" },
+    { "type": "url", "id": "follow_link", "label": "Second button link" },
+    { "type": "text", "id": "anchor", "label": "Anchor id" }
+  ],
+  "presets": [{ "name": "UI kit — creator recipes" }]
+}
+{% endschema %}
