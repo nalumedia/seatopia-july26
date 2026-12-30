@@ -28,12 +28,13 @@
     {%- if vid == blank or vid.sources == blank -%}{%- continue -%}{%- endif -%}
     {%- liquid
       assign src = ''
-      # The 720p file is sharp enough for a card this size and about 40% lighter than the 1080p one
+      assign hls = ''
+      # Liquid only exposes the 1080p mp4 and the adaptive stream; the script prefers the stream where it plays
       for so in vid.sources
         if so.format == 'mp4'
-          if src == '' or so.url contains '720p'
-            assign src = so.url
-          endif
+          assign src = so.url
+        elsif so.format == 'm3u8'
+          assign hls = so.url
         endif
       endfor
       if src == ''
@@ -62,7 +63,7 @@
       <div class="uikit-cr__media">
         <a class="uikit-cr__open" href="{{ a.url }}" tabindex="-1" aria-hidden="true">
           {{ vid.preview_image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '300,450,600,720', sizes: '(min-width: 990px) 282px, 72vw', alt: '', class: 'uikit-cr__cover' }}
-          <video class="uikit-cr__video" muted loop playsinline preload="none" data-src="{{ src }}" width="720" height="1280"></video>
+          <video class="uikit-cr__video" muted loop playsinline preload="none" data-src="{{ src }}"{% if hls != '' %} data-hls="{{ hls }}"{% endif %} width="720" height="1280"></video>
         </a>
         {%- if t_slug != '' -%}
           <a class="uikit-cr__technique uikit-label-s" href="{{ t_url }}"><span class="uikit-cr__sr">Technique: </span>{{ t_name | escape }}</a>
@@ -157,9 +158,13 @@
       play(card) {
         if (this.current && this.current !== card) this.stop(this.current);
         this.current = card;
-        const v = card.querySelector('video'); if (!v.src) v.src = v.dataset.src;
+        const v = card.querySelector('video'); if (!v.src) {
+          const hls = v.dataset.hls && v.canPlayType('application/vnd.apple.mpegurl');
+          if (hls) v.addEventListener('error', () => { v.src = v.dataset.src; if (this.current === card) v.play().catch(() => {}); }, { once: true });
+          v.src = hls ? v.dataset.hls : v.dataset.src;
+        }
         v.muted = true; this.label(card, true);
-        const p = v.play(); if (p) p.catch(() => { if (this.current === card && v.paused) this.stop(card); });
+        const p = v.play(); if (p) p.catch(e => { if (e.name === 'NotAllowedError' && this.current === card) this.stop(card); });
         v.addEventListener('playing', () => v.classList.add('is-ready'), { once: true });
       }
       stop(card) { card.querySelector('video').pause(); this.label(card, false); if (this.current === card) this.current = null; }
