@@ -1440,6 +1440,25 @@ ul.metafield-single_line_text_field-array {
   {%- endcomment -%}
   {%- liquid
     assign sd = product | structured_data | strip
+    # Lab figure in the search data, from the component actually packed (custom.box_components), so a farm change
+    # needs no copy edit. Skipped when the stored description already states a figure.
+    assign sd_comps = product.selected_or_first_available_variant.metafields.custom.box_components.value
+    unless product.description contains ' mg'
+      if sd_comps != blank and sd_comps.size == 1
+        assign sd_rec = shop.metafields.custom.omega_by_sku.value[sd_comps[0].sku]
+        if sd_rec and sd_rec.epaDhaMg > 0
+          assign sd_mg = sd_rec.epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first
+          assign sd_oz = sd_rec.servingOz | round: 2 | append: ' oz' | replace: '.0 oz', ' oz'
+          assign sd_line = 'Our ' | append: product.title | append: ' tested at ' | append: sd_mg | append: ' mg EPA+DHA per ' | append: sd_oz | append: ' serving. Values vary by sample and season. '
+          assign sd_line = sd_line | json
+          assign sd_line_len = sd_line.size | minus: 2
+          assign sd_line = sd_line | slice: 1, sd_line_len
+          assign sd_key = '"description":"'
+          assign sd_new = sd_key | append: sd_line
+          assign sd = sd | replace_first: sd_key, sd_new
+        endif
+      endif
+    endunless
     assign sd_rating = product.metafields.reviews.rating.value
     assign sd_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
     assign sd_last = sd | slice: -1
