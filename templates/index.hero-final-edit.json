@@ -939,79 +939,6 @@
         "parallax_direction": "vertical"
       }
     },
-    "image_with_text_overlay_XfR4my": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "heading_9jH8LL": {
-          "type": "heading",
-          "settings": {
-            "heading": "Winter Solstice Guide",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text_jm8MmY": {
-          "type": "text",
-          "settings": {
-            "text": "<p>A simple ritual for the longest night and a seven-course menu, by Chef Miriam Thom.</p>",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_font": "body",
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "button_tN7CVX": {
-          "type": "button",
-          "settings": {
-            "button_label": "Read the Winter Solstice guide",
-            "button_link": "shopify://pages/winter-solstice",
-            "button_style": "primary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_9jH8LL",
-        "text_jm8MmY",
-        "button_tN7CVX"
-      ],
-      "name": "t:sections.image-with-text-overlay.presets.name",
-      "settings": {
-        "section_id": "",
-        "transparent_header": false,
-        "image": "shopify://shop_images/solstice-mood-sunset-hills.jpg",
-        "image_height": "650px",
-        "content_width": "small",
-        "content_position": "md:items-center md:justify-center",
-        "text_alignment": "center",
-        "priority_image": false,
-        "image_height_mobile": "auto",
-        "content_position_mobile": "items-end justify-start",
-        "text_alignment_mobile": "left",
-        "color_text": "#ffffff",
-        "color_highlight": "#d8a657",
-        "gradient_highlight": "",
-        "color_button_text": "#11181d",
-        "color_button_background": "#d8a657",
-        "color_button_gradient": "",
-        "color_overlay": "#171717",
-        "overlay_opacity": 28,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": true,
-        "rounded": false,
-        "enable_parallax": true,
-        "narrow": false,
-        "parallax_direction": "vertical"
-      }
-    },
     "countdown-timer": {
       "type": "countdown-timer",
       "blocks": {
@@ -1366,19 +1293,6 @@
     "home_guides": {
       "type": "home-guides",
       "blocks": {
-        "holiday": {
-          "type": "guide",
-          "settings": {
-            "page": "holiday-seafood-guide",
-            "image": "shopify://shop_images/holiday-guide-hero.jpg",
-            "kicker": "Holiday menus",
-            "title": "The Holiday Season on Ocean Time",
-            "short_name": "The Holiday Season on Ocean Time",
-            "text": "Thanksgiving, eight nights of Hanukkah, the Seven Fishes, a slow brunch and a board at midnight.",
-            "link_label": "Read the guide",
-            "pdf_url": ""
-          }
-        },
         "omega": {
           "type": "guide",
           "settings": {
@@ -1405,32 +1319,6 @@
             "pdf_url": "https://cdn.shopify.com/s/files/1/0222/9882/0682/files/Seatopia-Mercury-and-Sushi-Guide.pdf?v=1794409113"
           }
         },
-        "reset": {
-          "type": "guide",
-          "settings": {
-            "page": "seatopia-reset-guide",
-            "image": "shopify://shop_images/eudemonia-kitchen-family.jpg",
-            "kicker": "A kitchen guide",
-            "title": "The Seatopia Reset",
-            "short_name": "The Seatopia Reset",
-            "text": "Fewer unknowns on your plate: tested seafood, simple ingredients, and a week of recipes.",
-            "link_label": "Read the guide",
-            "pdf_url": "https://cdn.shopify.com/s/files/1/0222/9882/0682/files/The-Seatopia-Reset-Guide.pdf?v=1794409113"
-          }
-        },
-        "seatopia101": {
-          "type": "guide",
-          "settings": {
-            "page": "seatopia-101",
-            "image": "shopify://shop_images/king-salmon-poke.jpg",
-            "kicker": "Six techniques, 30 minutes or less",
-            "title": "Seatopia 101",
-            "short_name": "Seatopia 101",
-            "text": "The recipe e-book: the 24-hour defrost, crispy skin, ceviche, poke, hand rolls and a miso marinade, each ready in 30 minutes or less.",
-            "link_label": "Read the guide",
-            "pdf_url": "https://cdn.shopify.com/s/files/1/0222/9882/0682/files/SeatopiaSimpleRecipes_e958c947-2969-4d39-8ed3-68cbe69f28a4.pdf?v=1795184518"
-          }
-        },
         "solstice": {
           "type": "guide",
           "settings": {
@@ -1443,25 +1331,36 @@
             "link_label": "Read the guide",
             "pdf_url": ""
           }
+        },
+        "fundamentals": {
+          "type": "guide",
+          "settings": {
+            "page": "seafood-fundamentals",
+            "image": "shopify://shop_images/hand_roll_prep_4_of_8.jpg",
+            "kicker": "Learn to cook it",
+            "title": "Seafood Fundamentals",
+            "short_name": "Seafood Fundamentals",
+            "text": "Core techniques with recipes and videos, plus our seasonal guides, all in one place.",
+            "link_label": "Start cooking",
+            "pdf_url": ""
+          }
         }
       },
       "block_order": [
-        "solstice",
-        "holiday",
         "omega",
+        "fundamentals",
         "mercury",
-        "reset",
-        "seatopia101"
+        "solstice"
       ],
       "settings": {
         "label": "Free guides",
         "heading": "Guides from the Seatopia kitchen",
-        "text": "<p>Short, practical guides to choosing and cooking seafood. Read them here, or unlock the PDFs below.</p>",
-        "unlock_heading": "Get the guides as PDFs",
-        "unlock_text": "<p>Enter your email to download the guides, to keep on your phone or print for the kitchen.</p>",
-        "button_label": "Unlock the guides",
-        "success": "You’re in. Your guides are ready, and we’ve added you to our emails.",
-        "fine_print": "<p>By unlocking the guides you agree to receive emails from Seatopia. Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a>.</p>",
+        "text": "<p>Short, practical guides to choosing and cooking seafood.</p>",
+        "unlock_heading": "Get the Mercury & Sushi guide as a PDF",
+        "unlock_text": "<p>Enter your email to download it, to keep on your phone or print for the kitchen.</p>",
+        "button_label": "Unlock the guide",
+        "success": "You’re in. Your guide is ready, and we’ve added you to our emails.",
+        "fine_print": "<p>By unlocking the guide you agree to receive emails from Seatopia. Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a>.</p>",
         "klaviyo_key": "UzEgpY",
         "klaviyo_list": "W9Spu3",
         "background": "#ffffff",
@@ -1751,6 +1650,60 @@
         "anchor": "recipes",
         "spacing": "default"
       }
+    },
+    "season_feature": {
+      "type": "uikit-season",
+      "blocks": {
+        "king": {
+          "type": "omega",
+          "settings": {
+            "product": "king-salmon",
+            "label": "King Salmon",
+            "sku": "SF-CSO-KGS-SHP-001"
+          }
+        },
+        "atlantic": {
+          "type": "omega",
+          "settings": {
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "label": "Atlantic Salmon",
+            "sku": "SF-BAK-ATS-SHP-002"
+          }
+        },
+        "trout": {
+          "type": "omega",
+          "settings": {
+            "product": "trout",
+            "label": "Rainbow Trout",
+            "sku": "SF-MCF-RBT-SHP-001"
+          }
+        },
+        "steelhead": {
+          "type": "omega",
+          "settings": {
+            "product": "steelhead-2x-6oz-filets",
+            "label": "Steelhead",
+            "sku": "SF-CLB-STT-SHP-009"
+          }
+        }
+      },
+      "block_order": [
+        "king",
+        "atlantic",
+        "trout",
+        "steelhead"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/omegamaxxing-01-hero-salmon-platter.jpg",
+        "eyebrow": "January at Seatopia",
+        "heading": "Omegamaxxing",
+        "text": "<p>A practical guide to getting more omega-3s from your food. It starts with knowing how much is in the fish, so we test ours and publish the number.</p>",
+        "cta_label": "Read the guide",
+        "cta_link": "shopify://pages/omegamaxxing",
+        "link_label": "Shop salmon",
+        "link_url": "shopify://pages/salmon",
+        "anchor": "omegamaxxing"
+      }
     }
   },
   "order": [
@@ -1760,6 +1713,7 @@
     "multicolumn_with_icons_WdipEA",
     "1788968720a7a5a6cb",
     "custom_liquid_UB8bMU",
+    "season_feature",
     "how_it_works",
     "featured-product",
     "recipes_latest",
@@ -1771,7 +1725,6 @@
     "reviews",
     "video_farms",
     "custom_image_with_txt_founder_inQRng",
-    "image_with_text_overlay_XfR4my",
     "countdown-timer",
     "product-bundle",
     "shop_the_feed_ciB8jx",

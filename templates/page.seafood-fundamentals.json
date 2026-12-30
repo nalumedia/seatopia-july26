@@ -593,6 +593,24 @@
             "link": "/pages/the-autumn-equinox",
             "image": "shopify://shop_images/20260825-Stetten-Wilson-92_Large_4e8d0a5d-f314-44b8-9b11-9e41315c3c73.jpg"
           }
+        },
+        "guide_summer": {
+          "type": "guide",
+          "settings": {
+            "title": "The Summer Solstice",
+            "text": "A gathering guide for the longest day of the year.",
+            "link": "/pages/summer-solstice",
+            "image": "shopify://shop_images/20260614-Stetten-Wilson-325.jpg"
+          }
+        },
+        "guide_spring": {
+          "type": "guide",
+          "settings": {
+            "title": "The Spring Equinox",
+            "text": "A gathering guide for the first day of spring.",
+            "link": "/pages/spring-equinox",
+            "image": "shopify://shop_images/20260301--Wilson-37_websize_2.jpg"
+          }
         }
       },
       "block_order": [
@@ -603,14 +621,16 @@
         "video_5",
         "video_6",
         "video_7",
-        "guide_8",
-        "guide_9",
-        "guide_solstice",
-        "guide_holiday",
-        "guide_11",
         "guide_12",
         "guide_13",
-        "guide_autumn"
+        "guide_8",
+        "guide_9",
+        "guide_11",
+        "guide_solstice",
+        "guide_spring",
+        "guide_summer",
+        "guide_autumn",
+        "guide_holiday"
       ],
       "settings": {
         "watch_anchor": "watch",
