@@ -78,7 +78,11 @@
           says "Seatopia" used to get a second " – SEATOPIA". Compare case-insensitively. {%- endcomment -%}
         {%- assign title_lc = page_title | downcase -%}
         {%- assign shop_lc = shop.name | downcase -%}
-        {%- unless title_lc contains shop_lc %} &ndash; {{ shop.name }}{% endunless -%}
+        {%- comment -%} T-072: Google cuts titles at about 60 characters. Only append " – SEATOPIA"
+          (11 characters) when the title still fits, so long titles keep their own words instead of
+          losing them to the brand suffix. {%- endcomment -%}
+        {%- assign title_len = page_title | strip | size -%}
+        {%- unless title_lc contains shop_lc or title_len > 49 %} &ndash; {{ shop.name }}{% endunless -%}
       {%- endif -%}
     </title>
 
