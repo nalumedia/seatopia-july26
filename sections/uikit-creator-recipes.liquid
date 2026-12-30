@@ -28,11 +28,12 @@
     {%- if vid == blank or vid.sources == blank -%}{%- continue -%}{%- endif -%}
     {%- liquid
       assign src = ''
-      assign src_w = 99999
+      # The 720p file is sharp enough for a card this size and about 40% lighter than the 1080p one
       for so in vid.sources
-        if so.format == 'mp4' and so.width >= 400 and so.width < src_w
-          assign src = so.url
-          assign src_w = so.width
+        if so.format == 'mp4'
+          if src == '' or so.url contains '720p'
+            assign src = so.url
+          endif
         endif
       endfor
       if src == ''
@@ -187,7 +188,8 @@
   .uikit-cr .uikit-cr__cover, .uikit-cr__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .uikit-cr__video { opacity: 0; transition: opacity .25s; }
   .uikit-cr__video.is-ready { opacity: 1; }
-  .uikit-cr__technique { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 80px); min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: var(--uk-radius-pill); background: #fff; color: var(--uk-heading); text-decoration: none; }
+  .uikit-cr__technique { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 76px); min-height: 44px; display: inline-flex; align-items: center; padding: 4px 14px; box-sizing: border-box; font-size: 13px; border-radius: var(--uk-radius-pill); background: #fff; color: var(--uk-heading); text-decoration: none; }
+  .uikit-cr__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .uikit-cr__technique:hover { text-decoration: underline; text-underline-offset: 3px; }
   .uikit-cr__toggle { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(28,36,39,.72); color: #fff; cursor: pointer; }
   .uikit-cr__i-pause, .is-playing .uikit-cr__i-play { display: none; }
