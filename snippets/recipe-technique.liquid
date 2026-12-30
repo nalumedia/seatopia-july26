@@ -12,7 +12,7 @@
   - card: one small pill for the primary technique, in the links area of snippets/article-card.liquid
           (shared with the T-081 "Featured in the ... guide" line).
 
-  kit_templates: article template suffixes whose Recipe Kit card is switched on (36 as of 2026-12-14).
+  kit_templates: article template suffixes whose Recipe Kit card is switched on (42 as of 2026-12-30).
   A new recipe template cloned from one of these needs its suffix added here, otherwise the module
   shows twice (under the title and above the card). It never disappears.
 
@@ -28,7 +28,7 @@
   endif
 
   if rt_show and mode == 'top'
-    assign kit_templates = '~air-fryer-steelhead-bites~apple-cider-poached-steelhead~black-tiger-shrimp-fresh-rolls~branzino-warm-farro-maitake-salad~brown-butter-sage-branzino~butter-pumpkin-shrimp-curry~centenarian-salmon-salad~crispy-skin-king-salmon~finnish-salmon-soup~french-nicoise-steelhead-salad~garlic-dill-baked-salmon~grilled-ora-king-charred-corn~harvest-quinoa-bowl~hot-honey-king-salmon-bowl~hot-honey-salmon-bowl~king-salmon-poke-bowls~maple-orange-glazed-salmon~miso-salmon-bento~miso-trout-cabbage~one-pan-seafood-skillet~peri-peri-salmon~persimmon-scallop-ceviche~rainbow-salad-poached-king-salmon~sashmain~scandinavian-salmon-rosti-bowl~seared-scallops-calamansi~smoked-trout-breakfast-skillet~smoked-trout-sandwich~smoked-trout-tostadas~spicy-green-salmon-crudo~strong-girl-salmon-bowl~summery-shrimp-salad~sushi-date-night~urfa-king-salmon-farro-salad~whole-roasted-trout-grapes-potatoes~yellowtail_recipe~'
+    assign kit_templates = '~air-fryer-steelhead-bites~apple-cider-poached-steelhead~black-tiger-shrimp-fresh-rolls~branzino-warm-farro-maitake-salad~broiled-half-shell-scallops~brown-butter-sage-branzino~butter-pumpkin-shrimp-curry~centenarian-salmon-salad~crispy-skin-branzino~crispy-skin-king-salmon~finnish-salmon-soup~french-nicoise-steelhead-salad~garlic-dill-baked-salmon~grilled-ora-king-charred-corn~harvest-quinoa-bowl~hot-honey-king-salmon-bowl~hot-honey-salmon-bowl~king-salmon-poke-bowls~maple-orange-glazed-salmon~miso-salmon-bento~miso-trout-cabbage~one-pan-seafood-skillet~peri-peri-salmon~persimmon-scallop-ceviche~rainbow-salad-poached-king-salmon~resolution-bowl~sashmain~scallop-green-coconut-curry~scandinavian-salmon-rosti-bowl~seared-scallops-calamansi~shahi-salmon-pulao~smoked-trout-breakfast-skillet~smoked-trout-sandwich~smoked-trout-tostadas~spicy-green-salmon-crudo~strong-girl-salmon-bowl~summery-shrimp-salad~sushi-date-night~urfa-king-salmon-farro-salad~whole-roasted-trout-grapes-potatoes~yellowtail_recipe~yuzu-sesame-salmon-canapes~'
     assign rt_key = '~' | append: template.suffix | append: '~'
     if template.suffix != blank and kit_templates contains rt_key
       assign rt_show = false
