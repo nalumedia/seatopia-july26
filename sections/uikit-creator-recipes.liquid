@@ -58,6 +58,7 @@
         endif
       endif
     -%}
+    <!--SRC {% for so in vid.sources %}[{{ so.format }} {{ so.width }}x{{ so.height }} {{ so.url | split: "." | slice: -2, 2 | join: "." }} {{ so.url | split: "/" | last }}]{% endfor %} SRC-->
     <li class="uikit-cr__card">
       <div class="uikit-cr__media">
         <a class="uikit-cr__open" href="{{ a.url }}" tabindex="-1" aria-hidden="true">
