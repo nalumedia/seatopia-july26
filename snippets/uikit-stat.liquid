@@ -8,15 +8,16 @@
   variance sentence in the same visual unit.
 
   Accepts:
-  - value: {String} the number, e.g. "0.1 ppm"
+  - value: {String} the number, e.g. "0.1 ppm", or a lab token such as [[SF-BAK-ATS-SHP-002|epa_dha]]
+    (value and label both take tokens, see snippets/lab-text.liquid)
   - label: {String} what it is
   - note: {String} optional small line, e.g. "Values vary by sample and season."
   - pos: {String} bl (default) | tl | tr | br
 {%- endcomment -%}
 {%- if value != blank and label != blank -%}
   <span class="uikit-stat uikit-stat--{{ pos | default: 'bl' }}">
-    <b class="uikit-stat__value">{{ value }}</b>
-    <span class="uikit-stat__label">{{ label }}</span>
+    <b class="uikit-stat__value">{% render 'lab-text', text: value %}</b>
+    <span class="uikit-stat__label">{% render 'lab-text', text: label %}</span>
     {%- if note != blank -%}<small class="uikit-stat__note">{{ note }}</small>{%- endif -%}
   </span>
 {%- endif -%}

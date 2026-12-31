@@ -109,7 +109,7 @@
                 {%- if block.settings.icon_name != 'none' -%}
                   <span class="uikit-hero__badge-icon">{% render 'uikit-icon', name: block.settings.icon_name %}</span>
                 {%- endif -%}
-                <span class="uikit-body-s uikit-hero__badge-text">{{ block.settings.text }}</span>
+                <span class="uikit-body-s uikit-hero__badge-text">{% render 'lab-text', text: block.settings.text %}</span>
               </li>
             {%- endfor -%}
           </ul>

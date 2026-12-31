@@ -188,16 +188,17 @@
             "name": "King Salmon",
             "detail": "8 oz portions",
             "portion": "8 oz portion",
-            "headline_value": "2,975 mg",
+            "headline_value": "",
             "headline_label": "EPA+DHA",
-            "stat_1": "Protein::43 g",
-            "stat_2": "Selenium::65 mcg",
-            "stat_3": "Omega 6:3 ratio::0.37",
-            "stat_4": "Mercury::Below LOQ",
-            "stat_5": "",
             "embed_product": "creative-king-salmon",
-            "note": "Means across Edacious samples tested July 2026: 1,320 mg EPA and 1,655 mg DHA per 8 oz portion.",
-            "recipe": "seafood-recipes/resolution-bowl-baked-king-salmon"
+            "note": "Means across Edacious samples tested July 2026: [[SF-CSO-KGS-SHP-001|epa]] EPA and [[SF-CSO-KGS-SHP-001|dha]] DHA per 8 oz portion.",
+            "recipe": "seafood-recipes/resolution-bowl-baked-king-salmon",
+            "lab_sku": "SF-CSO-KGS-SHP-001",
+            "stat_1": "Protein",
+            "stat_2": "Selenium",
+            "stat_3": "Omega 6:3 ratio::0.37",
+            "stat_4": "Mercury",
+            "stat_5": ""
           }
         },
         "p_atl": {
@@ -206,17 +207,18 @@
             "name": "Atlantic Salmon",
             "detail": "6 oz portions",
             "portion": "6 oz portion",
-            "headline_value": "2,035 mg",
+            "headline_value": "",
             "headline_label": "EPA+DHA",
             "embed_product": "bakkafrost-atlantic-salmon-fillet",
             "embed_config": "huzutw",
             "product": "atlantic-salmon-2x-6oz-portions",
             "recipe": "seafood-recipes/one-pan-mediterranean-salmon-pasta",
             "note": "Means across samples tested. Open the lab panel below for the full results.",
-            "stat_1": "Protein::35.1 g",
-            "stat_2": "Vitamin D::12.8 mcg",
-            "stat_3": "Selenium::27.2 mcg",
-            "stat_4": "Mercury::0.038 ppm",
+            "lab_sku": "SF-BAK-ATS-SHP-002",
+            "stat_1": "Protein",
+            "stat_2": "Vitamin D",
+            "stat_3": "Selenium",
+            "stat_4": "Mercury",
             "stat_5": ""
           }
         },
@@ -226,17 +228,18 @@
             "name": "Steelhead Sashimi Loin",
             "detail": "12 oz loins",
             "portion": "5 oz portion",
-            "headline_value": "1,186 mg",
+            "headline_value": "",
             "headline_label": "EPA+DHA",
             "embed_product": "caleta-bay-steelhead-trout-loin",
             "embed_config": "8uxc5v",
             "product": "steelhead-sashimi-loin-12oz",
             "recipe": "seafood-recipes/cured-steelhead-loin-lox-bagel",
             "note": "Means across samples tested. Open the lab panel below for the full results.",
-            "stat_1": "Protein::29.1 g",
-            "stat_2": "Vitamin D::11.8 mcg",
-            "stat_3": "Selenium::24.4 mcg",
-            "stat_4": "Mercury::Below LOQ",
+            "lab_sku": "SF-CLB-STT-SHP-002",
+            "stat_1": "Protein",
+            "stat_2": "Vitamin D",
+            "stat_3": "Selenium",
+            "stat_4": "Mercury",
             "stat_5": ""
           }
         }
@@ -250,7 +253,7 @@
     "chef": {
       "type": "uikit-feature",
       "settings": {
-        "image": "shopify://shop_images/eudemonia-loin-towel.jpg",
+        "image": "shopify://shop_images/Caleta_bay_Steelhead_Sahimi.jpg",
         "image_side": "right",
         "ratio": "4 / 3",
         "eyebrow": "Free with every order",
@@ -277,7 +280,7 @@
         "s2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/eudemonia-loin-towel.jpg",
+            "image": "shopify://shop_images/creative-salmon-two-portions-plate.jpg",
             "title": "Thaw it in the fridge",
             "text": "Take it out of the vacuum bag, put it on a plate wrapped in a paper towel, and leave it at least 24 hours. Never on the counter or in the sealed packaging."
           }

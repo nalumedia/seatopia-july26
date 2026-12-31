@@ -52,7 +52,7 @@
           "type": "badge",
           "settings": {
             "icon_name": "waves",
-            "text": "4,026 mg EPA+DHA per 8.5 oz Ora King, as tested. Values vary by sample and season."
+            "text": "[[SF-OKS-KGS-SHP-001|epa_dha]] EPA+DHA per [[SF-OKS-KGS-SHP-001|oz]] Ora King, as tested. Values vary by sample and season."
           }
         }
       },
@@ -146,8 +146,8 @@
             "image": "shopify://shop_images/hyman-uikit-step-plate.jpg",
             "title": "Share it the way you work",
             "text": "In the office: the kit, printed, and a QR code to your link. Telehealth: the same kit as a PDF your clients can forward. Either way, the code is yours.",
-            "stat_value": "4,026 mg",
-            "stat_label": "EPA+DHA per 8.5 oz Ora King Salmon, as tested",
+            "stat_value": "[[SF-OKS-KGS-SHP-001|epa_dha]]",
+            "stat_label": "EPA+DHA per [[SF-OKS-KGS-SHP-001|oz]] Ora King Salmon, as tested",
             "stat_note": "Values vary by sample and season."
           }
         }
@@ -176,17 +176,18 @@
             "name": "Ora King Salmon",
             "detail": "8.5 oz portions",
             "portion": "8.5 oz serving",
-            "headline_value": "4,026 mg",
+            "headline_value": "",
             "headline_label": "EPA+DHA",
             "embed_product": "",
             "embed_config": "",
-            "product": "king-salmon",
+            "product": "buy-ora-king-salmon-portion-new-zealand",
             "recipe": "seafood-recipes/king-salmon-poke-bowls",
-            "note": "Means across five samples (Edacious). Values vary by sample and season. The Certificate of Analysis is on the product page.",
-            "stat_1": "Protein::46.8 g",
-            "stat_2": "Vitamin D::42.4 mcg",
-            "stat_3": "Selenium::61.0 mcg",
-            "stat_4": "Mercury::0.017 ppm",
+            "note": "Means across [[SF-OKS-KGS-SHP-001|samples]] samples (Edacious). Values vary by sample and season. The Certificate of Analysis is on the product page.",
+            "lab_sku": "SF-OKS-KGS-SHP-001",
+            "stat_1": "Protein",
+            "stat_2": "Vitamin D",
+            "stat_3": "Selenium",
+            "stat_4": "Mercury",
             "stat_5": ""
           }
         },
@@ -196,17 +197,18 @@
             "name": "Alpine King Salmon",
             "detail": "2 × 7 oz",
             "portion": "7 oz serving",
-            "headline_value": "2,588 mg",
+            "headline_value": "",
             "headline_label": "EPA+DHA",
             "embed_product": "mt-cook-king-salmon",
             "embed_config": "5wfy5l",
             "product": "mt-cook-alpine-salmon-7oz-filet",
             "recipe": "seafood-recipes/mt-cook-salmon-roe-poke-bowl-with-orange-butter-rice",
-            "note": "Means across five samples (Edacious). Values vary by sample and season. The Certificate of Analysis is on the product page.",
-            "stat_1": "Protein::36.6 g",
-            "stat_2": "Vitamin D::44.6 mcg",
-            "stat_3": "Selenium::59.2 mcg",
-            "stat_4": "Mercury::0.033 ppm",
+            "note": "Means across [[SF-MCA-KGS-SHP-001|samples]] samples (Edacious). Values vary by sample and season. The Certificate of Analysis is on the product page.",
+            "lab_sku": "SF-MCA-KGS-SHP-001",
+            "stat_1": "Protein",
+            "stat_2": "Vitamin D",
+            "stat_3": "Selenium",
+            "stat_4": "Mercury",
             "stat_5": ""
           }
         },
@@ -216,17 +218,18 @@
             "name": "Atlantic Salmon",
             "detail": "2 × 6 oz",
             "portion": "6 oz serving",
-            "headline_value": "2,035 mg",
+            "headline_value": "",
             "headline_label": "EPA+DHA",
             "embed_product": "bakkafrost-atlantic-salmon-fillet",
             "embed_config": "huzutw",
             "product": "atlantic-salmon-2x-6oz-portions",
             "recipe": "seafood-recipes/one-pan-mediterranean-salmon-pasta",
-            "note": "Means across nine samples (Edacious). Values vary by sample and season. The Certificate of Analysis is on the product page.",
-            "stat_1": "Protein::35.1 g",
-            "stat_2": "Vitamin D::12.8 mcg",
-            "stat_3": "Selenium::27.2 mcg",
-            "stat_4": "Mercury::0.038 ppm",
+            "note": "Means across [[SF-BAK-ATS-SHP-002|samples]] samples (Edacious). Values vary by sample and season. The Certificate of Analysis is on the product page.",
+            "lab_sku": "SF-BAK-ATS-SHP-002",
+            "stat_1": "Protein",
+            "stat_2": "Vitamin D",
+            "stat_3": "Selenium",
+            "stat_4": "Mercury",
             "stat_5": ""
           }
         },
@@ -236,17 +239,18 @@
             "name": "Steelhead Sashimi Loin",
             "detail": "2 × 5 oz",
             "portion": "5 oz serving",
-            "headline_value": "1,186 mg",
+            "headline_value": "",
             "headline_label": "EPA+DHA",
             "embed_product": "caleta-bay-steelhead-trout-loin",
             "embed_config": "8uxc5v",
             "product": "steelhead-sashimi-loin-12oz",
             "recipe": "seafood-recipes/cured-steelhead-loin-lox-bagel",
-            "note": "Means across six samples (Edacious). Values vary by sample and season. The Certificate of Analysis is on the product page.",
-            "stat_1": "Protein::29.1 g",
-            "stat_2": "Vitamin D::11.8 mcg",
-            "stat_3": "Selenium::24.4 mcg",
-            "stat_4": "Mercury::Below LOQ",
+            "note": "Means across [[SF-CLB-STT-SHP-002|samples]] samples (Edacious). Values vary by sample and season. The Certificate of Analysis is on the product page.",
+            "lab_sku": "SF-CLB-STT-SHP-002",
+            "stat_1": "Protein",
+            "stat_2": "Vitamin D",
+            "stat_3": "Selenium",
+            "stat_4": "Mercury",
             "stat_5": ""
           }
         }
@@ -319,8 +323,8 @@
             "disclosure": "Paid partner",
             "link": "/pages/nick-norwitz-seatopia",
             "link_label": "Why he supports Seatopia",
-            "stat_value": "2,035 mg",
-            "stat_label": "EPA+DHA per 6 oz Atlantic Salmon, as tested",
+            "stat_value": "[[SF-BAK-ATS-SHP-002|epa_dha]]",
+            "stat_label": "EPA+DHA per [[SF-BAK-ATS-SHP-002|oz]] Atlantic Salmon, as tested",
             "stat_note": "Values vary by sample and season."
           }
         }

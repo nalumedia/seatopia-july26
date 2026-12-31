@@ -1,0 +1,61 @@
+{%- comment -%}
+  One lab figure, formatted, straight from the shop metafield custom.nutrition_by_sku (built by
+  scripts/nutrition/build_nutrition_by_sku.py from the context repo's lab data). Never type a
+  lab figure into a template: point at the SKU and it follows the next data refresh.
+
+  Accepts:
+  - sku: {String} component SKU, e.g. SF-BAK-ATS-SHP-002
+  - field: {String} epa_dha | epa | dha | protein | vitamin_d | selenium | mercury | oz | samples
+
+  Prints nothing when the SKU or the analyte is not in the data. Render it inside a capture and
+  strip it.
+{%- endcomment -%}
+{%- liquid
+  assign lv_nb = shop.metafields.custom.nutrition_by_sku.value
+  assign lv_rec = lv_nb[sku]
+  assign lv_ps = lv_rec.perServing
+  assign lv_mg = null
+  assign lv_num = null
+  assign lv_unit = ''
+  case field
+    when 'epa_dha'
+      assign lv_mg = lv_ps.epaDhaMg
+    when 'epa'
+      assign lv_mg = lv_ps.epaMg
+    when 'dha'
+      assign lv_mg = lv_ps.dhaMg
+    when 'protein'
+      assign lv_num = lv_ps.proteinG
+      assign lv_unit = ' g'
+    when 'vitamin_d'
+      assign lv_num = lv_ps.vitaminDMcg
+      assign lv_unit = ' mcg'
+    when 'selenium'
+      assign lv_num = lv_ps.seleniumMcg
+      assign lv_unit = ' mcg'
+    when 'oz'
+      assign lv_num = lv_rec.servingOz
+      assign lv_unit = ' oz'
+    when 'samples'
+      assign lv_num = lv_rec.n
+  endcase
+  if lv_mg != null
+    assign lv_out = lv_mg | round | times: 100 | money_without_currency | split: '.' | first | append: ' mg'
+    echo lv_out
+  elsif lv_num != null
+    if field == 'oz'
+      assign lv_out = lv_num | round: 2 | append: '~' | replace: '.0~', '' | remove: '~' | append: lv_unit
+    else
+      assign lv_out = lv_num | round: 1 | append: '~' | replace: '.0~', '' | remove: '~' | append: lv_unit
+    endif
+    echo lv_out
+  elsif field == 'mercury' and lv_ps.mercuryPpm != null
+    assign lv_hg = lv_ps.mercuryPpm | append: ''
+    if lv_hg contains 'LOQ'
+      echo 'Below LOQ'
+    else
+      assign lv_out = lv_ps.mercuryPpm | round: 3 | append: ' ppm'
+      echo lv_out
+    endif
+  endif
+-%}

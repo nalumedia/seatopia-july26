@@ -57,7 +57,7 @@
             assign acres_html = '<span class="uikit-benefits__live" data-live="acresEquivalent">' | append: acres_fallback | append: '</span>'
             assign block_text = block.settings.text | escape | replace: '[mangroves]', trees_html | replace: '[acres]', acres_html
           -%}
-          <p class="{% if block.settings.title != blank %}uikit-body-s uikit-muted{% else %}uikit-body-m uikit-benefits__text{% endif %}">{{ block_text }}</p>
+          <p class="{% if block.settings.title != blank %}uikit-body-s uikit-muted{% else %}uikit-body-m uikit-benefits__text{% endif %}">{% render 'lab-text', text: block_text %}</p>
           {%- if item_link != blank -%}</a>{%- endif -%}
         </li>
       {%- endfor -%}
