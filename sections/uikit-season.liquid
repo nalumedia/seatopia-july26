@@ -56,7 +56,7 @@
           assign box_img = box.featured_image
         -%}
         <a class="uikit-season__box" href="{{ box.url }}">
-          {%- if box_img -%}{{ box_img | image_url: width: 480 | image_tag: loading: 'lazy', width: 132, height: 132, class: 'uikit-season__boximg', alt: '' }}{%- endif -%}
+          {%- if box_img -%}{{ box_img | image_url: width: 528 | image_tag: loading: 'lazy', widths: '132,264,396,528', sizes: '132px', width: 132, height: 132, class: 'uikit-season__boximg', alt: '' }}{%- endif -%}
           <span class="uikit-season__boxbody">
             <span class="uikit-season__boxname">{{ s.box_label | default: box.title }}</span>
             {%- if s.box_text != blank -%}<span class="uikit-body-s">{{ s.box_text }}</span>{%- endif -%}
