@@ -12,7 +12,8 @@
   Accepts:
   - products: {Array} products to offer
   - leads: {Array} optional products pinned to the first rows, in order (the two caviars, then the gift card; Ryan 2026-12-28).
-    A gift card's chips are its amounts
+    A gift card's chips are its amounts. A product sold only on a plan (the prepaid Omegamaxxing Box) shows the
+    plan's price and name, and always adds on that plan
   - limit: {Number} max rows (default 6)
   - heading: {String}
   - compact: {Boolean} no pack-size chips, just the default pack's name and one Add button
@@ -155,6 +156,10 @@
             endfor
             assign sub_price = alloc.price
             assign plan_id = alloc.selling_plan.id
+            if v.requires_selling_plan
+              # sold only on its plan (a prepaid box): the plan price is the only price
+              assign otp_price = sub_price
+            endif
           endif
           assign price = otp_price
           if subscribe_mode and plan_id != ''
@@ -198,9 +203,14 @@
         assign sub0 = alloc.price
         assign plan_any0 = alloc.selling_plan.id
       endif
+      assign plan_only = false
+      if v0.requires_selling_plan and plan_any0 != ''
+        assign plan_only = true
+        assign otp0 = sub0
+      endif
       assign price0 = otp0
       assign plan0 = ''
-      if subscribe_mode and plan_any0 != ''
+      if plan_any0 != '' and subscribe_mode or plan_any0 != '' and plan_only
         assign price0 = sub0
         assign plan0 = plan_any0
       endif
@@ -236,6 +246,7 @@
         {%- if compact == true and gc == false -%}{%- assign show_chips = false -%}{%- endif -%}
         {%- if show_chips -%}
           <span class="cart-fav__packs" role="group" aria-label="{% if gc %}Amount{% else %}Size{% endif %} for {{ p.title | escape }}">{{ fav_chips }}</span>
+          {%- if plan_only -%}<span class="cart-fav__meta"><span class="cart-fav__variant">{{ alloc.selling_plan.name | escape }}</span></span>{%- endif -%}
           {%- if gc -%}<span class="cart-fav__meta"><span class="cart-fav__variant">Sent by email, redeemed at checkout</span>{%- comment -%} gift card row (2026-12-24) {%- endcomment -%}</span>{%- endif -%}
           {%- if omega0 != '' -%}<span class="cart-fav__meta"><span class="cart-fav__omega" data-fav-omega-label>+ {{ omega0 }} mg EPA+DHA{% if portion0 != '' %} <small>· {{ portion0 }} per portion</small>{% endif %}</span></span>{%- endif -%}
         {%- else -%}
@@ -247,7 +258,7 @@
         {%- endif -%}
         {%- if gift0 != '' -%}<span class="cart-fav__free" data-fav-free><s>{{ v0.price | money_without_trailing_zeros }}</s> <strong>Free</strong> with {{ gift_code | escape }}{% if offer[0] == 'min' %} on orders of {{ offer[5] | plus: 0 | money_without_trailing_zeros }}+{% endif %} &middot; 1 per order</span>{%- endif -%}
       </span>
-      {%- if alc_unlocked and plan_any0 != '' -%}
+      {%- if alc_unlocked and plan_any0 != '' and plan_only == false -%}
         {%- comment -%} Subscription unlocked: the choice lives on the row, not in a block-wide switch (Ryan, 2026-12-01). {%- endcomment -%}
         <span class="cart-fav__adds">
           <button type="button" class="cart-fav__add cart-fav__add--sub" data-plan-add="{{ v0.id }}" data-plan-id="{{ plan_any0 }}" data-fav-kind="sub" data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-portion="{{ portion0 }}" data-fav-otp="{{ otp0 | money_without_trailing_zeros }}" data-fav-sub="{{ sub0 | money_without_trailing_zeros }}">
@@ -258,7 +269,7 @@
           </button>
         </span>
       {%- else -%}
-      <button type="button" class="cart-fav__add" data-plan-add="{{ v0.id }}"{% if plan0 != '' %} data-plan-id="{{ plan0 }}"{% endif %} data-fav-gift="{{ gift0 }}" data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-portion="{{ portion0 }}" data-fav-otp="{{ otp0_label }}" data-fav-sub="{{ sub0_label }}">
+      <button type="button" class="cart-fav__add" data-plan-add="{{ v0.id }}"{% if plan0 != '' %} data-plan-id="{{ plan0 }}"{% endif %}{% if plan_only %} data-fav-kind="sub"{% endif %} data-fav-gift="{{ gift0 }}" data-fav-plan="{{ plan_any0 }}" data-fav-omega="{{ omega0 }}" data-fav-portion="{{ portion0 }}" data-fav-otp="{{ otp0_label }}" data-fav-sub="{{ sub0_label }}">
         Add &middot; <span data-fav-label>{{ price0_label }}</span>
       </button>
       {%- endif -%}

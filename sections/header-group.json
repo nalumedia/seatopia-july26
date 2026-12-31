@@ -27,6 +27,18 @@
             "highlighted_scribble": "circle"
           }
         },
+        "announcement_omx": {
+          "type": "announcement",
+          "settings": {
+            "icon": "none",
+            "text": "The Omegamaxxing Box: two at-home omega-3 tests and free shipping on all 3 boxes",
+            "link": "shopify://products/omegamaxxing-prepaid-3-boxes",
+            "hide_icon_mobile": false,
+            "text_mobile": "Omegamaxxing Box: 2 omega-3 tests included",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
         "announcement-1": {
           "type": "announcement",
           "settings": {
@@ -42,6 +54,7 @@
       },
       "block_order": [
         "announcement_mrCFnq",
+        "announcement_omx",
         "announcement-1"
       ],
       "settings": {

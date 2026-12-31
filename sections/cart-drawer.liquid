@@ -311,10 +311,11 @@
                     {%- endif -%}
                   </ul>
                   {%- comment -%} Start the cart from the box builder's favorites, one tap each. {%- endcomment -%}
+                  {%- assign empty_leads = section.settings.empty_cart_lead_products | default: section.settings.cart_lead_products -%}
                   {%- render 'cart-favorites',
                     products: collections['build-your-own-box'].products,
                     limit: 8,
-                    leads: section.settings.cart_lead_products,
+                    leads: empty_leads,
                     heading: section.settings.cart_recommendations_heading
                   -%}
                 </div>
@@ -1285,7 +1286,14 @@
       "id": "cart_lead_products",
       "label": "Lead products",
       "limit": 5,
-      "info": "Pinned to the top of the favorites list, in this order, in the empty and the filled cart."
+      "info": "Pinned to the top of the favorites list, in this order."
+    },
+    {
+      "type": "product_list",
+      "id": "empty_cart_lead_products",
+      "label": "Lead products, empty cart",
+      "limit": 5,
+      "info": "Used instead of the list above while the cart is empty. Leave blank to use the same list."
     },
     {
       "type": "range",
