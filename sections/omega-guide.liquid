@@ -155,6 +155,8 @@
   .om-oils__fill { display: block; height: 100%; width: var(--om-w); background: rgb(var(--color-foreground)); border-radius: 2px; transform-origin: left center; }
   .om-oils__fill--mid { opacity: .55; }
   .om-oils__fill--low { opacity: .3; }
+  .om-oils__fill--ours { background: #b98d4f; }
+  .om-oils .om-oils__head th { width: auto; padding-block: var(--sp-10) var(--sp-4); border-block-start: 0; }
   .om-oils__pct { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 500; padding-inline-end: var(--sp-4); }
   .om-oils__note { font-family: var(--font-heading-family); font-style: italic; }
   [data-om-bars] .om-oils__fill { transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.8,.2,1); }
@@ -379,6 +381,17 @@
 
       {%- capture om_oils -%}Safflower oil (regular)|75|~75%|Limit — highest|hi^Grapeseed oil|70|~70%|Limit|hi^Sunflower oil (regular)|65|~65%|Limit|hi^Corn oil|55|~55%|Limit|hi^Cottonseed oil|52|~50–55%|Limit|hi^Soybean oil / “vegetable oil”|52|~50–55%|Limit — the most common|hi^Rice bran oil|35|~35%|Moderate|mid^Peanut oil|30|~30%|Moderate|mid^Canola / rapeseed oil|20|~20%|Middle ground; also has some plant omega-3|mid^High-oleic sunflower or safflower|10|~5–15%|Better choice|low^Olive oil, avocado oil|10|~10%|Good choice|low^Coconut oil, butter, ghee|3|~2–3%|Low omega-6 (but mostly saturated fat)|low{%- endcapture -%}
       {%- assign oils = om_oils | split: '^' -%}
+      {%- comment -%}
+        Our fish on the same measure and bar scale: name|handle|omega_by_sku SKU|linoleic acid as % of total fat.
+        Percentages: mean across Edacious samples of Linoleic Acid (C18:2 cis-9,12) / Total Fats, from the context repo's
+        data/nutrition/lab/raw/edaciousallsamplescombined.csv (2026-12-31). They are not in a shop metafield, so update
+        them here when a panel or a farm changes. EPA+DHA is live from custom.omega_by_sku.
+        One row per fin fish species on sale, plus salmon roe, highest first. Do not drop the high ones.
+        Shrimp and scallops are left out: they carry almost no fat, so a share of it says little.
+      {%- endcomment -%}
+      {%- capture om_fish -%}Steelhead|steelhead-2x-6oz-filets|SF-CLB-STT-SHP-009|25^Branzino|branzino-bundle-2x-6oz-portions|SF-EST-BRZ-SHP-001|19^Bream|bream-6oz-filets|SF-EST-BRE-SHP-001|18^Rainbow Trout|trout|SF-MCF-RBT-SHP-001|16^Barramundi|barramundi-2-pack|SF-AUS-BRM-SHP-001|14^Atlantic Salmon|atlantic-salmon-2x-6oz-portions|SF-BAK-ATS-SHP-002|11^Salmon Roe Caviar|lab-tested-salmon-roe-caviar|SF-YRV-SLC-BLK-001|10^King Salmon|king-salmon|SF-CSO-KGS-SHP-001|3{%- endcapture -%}
+      {%- assign fish = om_fish | split: '^' -%}
+      {%- assign om_data = shop.metafields.custom.omega_by_sku.value -%}
       <div data-om-bars>
         <table class="om-oils">
           <caption><span class="heading title-sm">Oils ranked by omega-6</span> <span class="om-italic text-base text-opacity">Percent of the oil’s fat that is linoleic acid (approximate)</span></caption>
@@ -393,7 +406,25 @@
               </tr>
             {%- endfor -%}
           </tbody>
+          <tbody class="om-oils__ours">
+            <tr class="om-oils__head">
+              <th scope="rowgroup" colspan="4"><span class="heading title-sm">Our fish, on the same scale</span> <span class="om-italic text-base text-opacity">Percent of the fish’s fat that is linoleic acid, with its EPA+DHA</span></th>
+            </tr>
+            {%- for row in fish -%}
+              {%- liquid
+                assign o = row | split: '|'
+                assign om = om_data[o[2]]
+              -%}
+              <tr>
+                <th scope="row" class="text-base"><a class="link" href="/products/{{ o[1] }}">{{ o[0] }}</a></th>
+                <td class="om-oils__bar" aria-hidden="true"><span class="om-oils__track"><span class="om-oils__fill om-oils__fill--ours" style="--om-w: {{ o[3] | times: 1.33 }}%; transition-delay: {{ forloop.index0 | plus: 12 | times: 50 }}ms;"></span></span></td>
+                <td class="om-oils__pct text-base">~{{ o[3] }}%</td>
+                <td class="om-oils__note text-base text-opacity">{%- if om.epaDhaMg -%}{{ om.epaDhaMg | round | times: 100 | money_without_currency | remove: '.00' }} mg EPA+DHA per {{ om.servingOz | round: 2 | append: '' | replace: '.0', '' }} oz{%- endif -%}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
         </table>
+        <p class="text-sm text-opacity" style="margin-block-start: var(--sp-4);">Our fish: as tested, averaged across samples. Values vary by sample and season. Fish is a whole food, so its fat is only part of the portion. An oil is all fat.</p>
       </div>
 
       <div class="om-head" data-om-animate>
