@@ -1,0 +1,470 @@
+{
+  "sections": {
+    "main-product": {
+      "type": "main-product",
+      "blocks": {
+        "eyebrow": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "text": "One box a month for three months, paid once",
+            "text_size": "text-base"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "product-title-md",
+            "title_size_mobile": "product-title-md",
+            "show_price": true,
+            "show_rating": false
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "text_size": "text-base"
+          }
+        },
+        "subscription_CThHTM": {
+          "type": "subscription",
+          "settings": {
+            "subscription-title": "",
+            "hide_product_id": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_price": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true,
+            "enable_back_in_stock": false,
+            "show_back_in_stock_name": false,
+            "show_back_in_stock_phone": false
+          }
+        },
+        "t_frozen": {
+          "type": "text",
+          "settings": {
+            "icon": "truck",
+            "icon_width": 20,
+            "text": "Blast-frozen, with a frozen delivery guarantee",
+            "text_size": "text-base"
+          }
+        },
+        "t_tested": {
+          "type": "text",
+          "settings": {
+            "icon": "check_mark",
+            "icon_width": 20,
+            "text": "Every supplier is third-party tested for nutrition, mercury and microplastics",
+            "text_size": "text-base"
+          }
+        },
+        "t_chef": {
+          "type": "text",
+          "settings": {
+            "icon": "support",
+            "icon_width": 20,
+            "text": "A free 1:1 chef class with every order",
+            "text_size": "text-base"
+          }
+        },
+        "tab_inside": {
+          "type": "collapsible_tab",
+          "settings": {
+            "style": "with-background",
+            "icon": "check_mark",
+            "heading": "What’s in each box",
+            "content": "",
+            "page": "",
+            "liquid": "<p><strong>12 portions</strong></p><ul><li>4 × 8 oz King Salmon</li><li>4 × 6 oz Atlantic Salmon</li><li>2 × 12 oz Steelhead Sashimi Loins</li><li>1 × 30 g Salmon Roe</li></ul><p><strong>18 portions</strong></p><ul><li>4 × 8 oz King Salmon</li><li>4 × 6 oz Atlantic Salmon</li><li>3 × 12 oz Steelhead Sashimi Loins</li><li>4 × 6 oz Steelhead Fillets</li><li>1 × 30 g Salmon Roe</li></ul><p><strong>24 portions</strong></p><ul><li>6 × 8 oz King Salmon</li><li>6 × 6 oz Atlantic Salmon</li><li>4 × 12 oz Steelhead Sashimi Loins</li><li>4 × 6 oz Steelhead Fillets</li><li>2 × 30 g Salmon Roe</li></ul><p>Every 12 oz loin counts as two portions. The roe is extra. You get the same box each month.</p>",
+            "opened": false
+          }
+        },
+        "tab_plan": {
+          "type": "collapsible_tab",
+          "settings": {
+            "style": "with-background",
+            "icon": "rocket",
+            "heading": "How the 3 boxes work",
+            "content": "",
+            "page": "",
+            "liquid": "<p>You pay once for three boxes, and we send one a month. The plan ends after box 3.</p><p>Two at-home Omega-3 Index Plus tests come with it, one in box 1 and one in box 3.</p>",
+            "opened": false
+          }
+        },
+        "tab_ship": {
+          "type": "collapsible_tab",
+          "settings": {
+            "style": "with-background",
+            "icon": "truck",
+            "heading": "Shipping and the frozen guarantee",
+            "content": "",
+            "page": "",
+            "liquid": "<p>Orders received by Tuesday 12pm EST ship that week and arrive 1–3 days after shipment. We ship nationwide.</p><p><a href=\"/policies/shipping-policy\">Frozen delivery guarantee terms</a></p>",
+            "opened": false
+          }
+        },
+        "sticky_buy_button": {
+          "type": "sticky_buy_button",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "show_variant_labels": true,
+            "picker_type": "button",
+            "enable_color_swatches": true,
+            "color_swatch_type": "color",
+            "size_chart": ""
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "title",
+        "description",
+        "variant_picker",
+        "subscription_CThHTM",
+        "buy_buttons",
+        "t_frozen",
+        "t_tested",
+        "t_chef",
+        "tab_inside",
+        "tab_plan",
+        "tab_ship",
+        "sticky_buy_button"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_sticky_info": true,
+        "media_size": 58,
+        "gallery_layout": "thumbnail",
+        "thumbnail_position": "beside",
+        "image_ratio": "square",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "mobile_layout": "full_width",
+        "image_ratio_mobile": "square",
+        "mobile_thumbnail": false,
+        "padding_top": 0,
+        "padding_bottom": 40,
+        "divider": false,
+        "full_width": true,
+        "rounded": false
+      }
+    },
+    "panels": {
+      "type": "uikit-panels",
+      "settings": {
+        "eyebrow": "The Seatopia Standard",
+        "anchor": "lab-panels",
+        "heading": "Your box, by the numbers",
+        "text": "<p>Third-party lab tested for nutrition, mercury and microplastics. Here is what our samples measured, per portion, with a recipe for each. Values vary by sample and season.</p>",
+        "total_value": "",
+        "total_label": "",
+        "footnote": "<p>Every supplier is third-party tested for nutrition, mercury and microplastics, then randomly audited to ensure consistent compliance with the Seatopia Standard. Our limit is 0.1 ppm methylmercury – a tenth of the FDA action level. LOQ is the lowest level the lab can measure.</p>"
+      },
+      "blocks": {
+        "p_king": {
+          "type": "panel",
+          "settings": {
+            "name": "King Salmon",
+            "detail": "8 oz portions",
+            "portion": "8 oz portion",
+            "headline_value": "2,975 mg",
+            "headline_label": "EPA+DHA",
+            "stat_1": "Protein::43 g",
+            "stat_2": "Selenium::65 mcg",
+            "stat_3": "Omega 6:3 ratio::0.37",
+            "stat_4": "Mercury::Below LOQ",
+            "stat_5": "",
+            "embed_product": "creative-king-salmon",
+            "note": "Means across Edacious samples tested July 2026: 1,320 mg EPA and 1,655 mg DHA per 8 oz portion.",
+            "recipe": "seafood-recipes/seatopia-king-salmon-crudo"
+          }
+        },
+        "p_atl": {
+          "type": "panel",
+          "settings": {
+            "name": "Atlantic Salmon",
+            "detail": "6 oz portions",
+            "portion": "6 oz portion",
+            "headline_value": "1,963 mg",
+            "headline_label": "EPA+DHA",
+            "embed_product": "bakkafrost-atlantic-salmon-fillet",
+            "embed_config": "huzutw",
+            "product": "atlantic-salmon-2x-6oz-portions",
+            "recipe": "seafood-recipes/one-pan-mediterranean-salmon-pasta",
+            "note": "Means across samples tested. Open the lab panel below for the full results.",
+            "stat_1": "Protein::36.7 g",
+            "stat_2": "Vitamin D::13.2 mcg",
+            "stat_3": "Selenium::28.1 mcg",
+            "stat_4": "Potassium::919 mg",
+            "stat_5": "Mercury::0.037 ppm"
+          }
+        },
+        "p_stl": {
+          "type": "panel",
+          "settings": {
+            "name": "Steelhead Sashimi Loin",
+            "detail": "12 oz loins",
+            "portion": "5 oz portion",
+            "headline_value": "1,067 mg",
+            "headline_label": "EPA+DHA",
+            "embed_product": "caleta-bay-steelhead-trout-loin",
+            "embed_config": "8uxc5v",
+            "product": "steelhead-sashimi-loin-12oz",
+            "recipe": "seafood-recipes/cured-steelhead-loin-lox-bagel",
+            "note": "Means across samples tested. Open the lab panel below for the full results.",
+            "stat_1": "Protein::29.7 g",
+            "stat_2": "Vitamin D::11.3 mcg",
+            "stat_3": "Selenium::27.8 mcg",
+            "stat_4": "Vitamin B12::3.1 mcg",
+            "stat_5": "Mercury::Below LOQ"
+          }
+        }
+      },
+      "block_order": [
+        "p_king",
+        "p_atl",
+        "p_stl"
+      ]
+    },
+    "chef": {
+      "type": "uikit-feature",
+      "settings": {
+        "image": "shopify://shop_images/eudemonia-loin-towel.jpg",
+        "image_side": "right",
+        "ratio": "4 / 3",
+        "eyebrow": "Free with every order",
+        "heading": "We know of a great sushi place. Your kitchen.",
+        "text": "<p>Every order comes with a free 1:1 class with our culinary team: defrosting, crispy skin, slicing sashimi, miso marinades. Recipes from the Seatopia kitchen come with it.</p>",
+        "cta_label": "Book your chef 1:1",
+        "cta_link": "/pages/seafood-fundamentals#classes"
+      }
+    },
+    "steps": {
+      "type": "uikit-how-it-works",
+      "settings": {
+        "heading": "How to prepare your seafood."
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hyman-uikit-step-box.jpg",
+            "title": "Straight into the freezer",
+            "text": "Every portion is sealed on its own, so you thaw only what you need."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/eudemonia-loin-towel.jpg",
+            "title": "Thaw it in the fridge",
+            "text": "Take it out of the vacuum bag, put it on a plate wrapped in a paper towel, and leave it at least 24 hours. Never on the counter or in the sealed packaging."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/eudemonia-pat-dry.jpg",
+            "title": "Pat dry, then cook",
+            "text": "Pat it dry just before cooking for a better sear and texture. Or slice it raw: it’s sashimi-grade."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "doctors": {
+      "type": "uikit-trust",
+      "settings": {
+        "heading": "Trusted by doctors and thousands of subscribers",
+        "text": "What the doctors who eat it say, and what our subscribers say.",
+        "stat_1": "54,000+::orders delivered",
+        "stat_2": "Thousands::of subscribers",
+        "stat_3": "140+::analytes on our lab panel"
+      },
+      "blocks": {
+        "d_hyman": {
+          "type": "doctor",
+          "settings": {
+            "image": "shopify://shop_images/05212021_Mark_Hyman9087-Edit.jpg",
+            "face_x": 51,
+            "face_y": 31,
+            "face_size": 20,
+            "name": "Dr. Mark Hyman, MD",
+            "role": "Functional medicine physician",
+            "disclosure": "Paid partner",
+            "quote": "“That’s why Seatopia is always in my freezer. I can thaw exactly what I need to help meet my goal of eating fatty fish 3–4 times a week.”",
+            "link": "shopify://pages/mark-hyman",
+            "link_label": "Why he supports Seatopia"
+          }
+        },
+        "d_norwitz": {
+          "type": "doctor",
+          "settings": {
+            "image": "shopify://shop_images/Nick_1.webp",
+            "face_x": 39,
+            "face_y": 23,
+            "face_size": 35,
+            "name": "Dr. Nick Norwitz, MD PhD",
+            "role": "Physician and researcher",
+            "disclosure": "Paid partner",
+            "quote": "“Given how much seafood I eat, quality matters. Seatopia delivers on nutrient density and purity, while proving that exceptional nutrition and regenerative aquaculture can go hand in hand.”",
+            "link": "/pages/nick-norwitz-seatopia",
+            "link_label": "Why he supports Seatopia"
+          }
+        },
+        "d_means": {
+          "type": "doctor",
+          "settings": {
+            "image": "shopify://shop_images/DrCaseyMeans-Seatopia-33.jpg",
+            "face_x": 35,
+            "face_y": 18,
+            "face_size": 24,
+            "name": "Dr. Casey Means, MD",
+            "role": "Physician and author",
+            "disclosure": "",
+            "quote": "“Regenerative aquaculture is seafood production that enhances, rather than depletes, the oceans.”",
+            "link": "/pages/casey-means-good-energy",
+            "link_label": "Why she supports Seatopia"
+          }
+        },
+        "r0": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "I look forward to every meal from Seatopia. Each of the different versions of Salmon is unique and tasty. I highly recommend the Salmon Lover's box for quality and taste.",
+            "name": "James J., verified buyer",
+            "disclosure": ""
+          }
+        },
+        "r1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "I would typically only eat wild fish, but then I tasted the salmon at Seatopia. Now I’m completely hooked!",
+            "name": "Andreia W., verified buyer",
+            "disclosure": ""
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "Heard James on the Hyman podcast. Raving fan — already turned my trainer on to it.",
+            "name": "Gaith T., verified buyer",
+            "disclosure": ""
+          }
+        }
+      },
+      "block_order": [
+        "d_hyman",
+        "d_norwitz",
+        "d_means",
+        "r0",
+        "r1",
+        "r2"
+      ]
+    },
+    "fresh": {
+      "type": "uikit-feature",
+      "settings": {
+        "image": "shopify://shop_images/omegamaxxing-11-salmon-fillets.jpg",
+        "image_side": "left",
+        "ratio": "4 / 3",
+        "eyebrow": "Rethinking the freezer",
+        "heading": "Freshness is something you preserve.",
+        "text": "<p>Blast-frozen to -10°F at harvest, vacuum sealed, with a frozen delivery guarantee. Sashimi-grade means something specific here: our own handling standard, start to finish.</p>",
+        "cta_label": "Read the science",
+        "cta_link": "/pages/seafood-freshness-omega-3-science"
+      }
+    },
+    "faq": {
+      "type": "uikit-faq",
+      "settings": {
+        "heading": "Questions, answered",
+        "footnote": "<p>Dr. Mark Hyman and Dr. Nick Norwitz are paid partners. <a href=\"/policies/shipping-policy\">Frozen delivery guarantee terms</a>.</p>"
+      },
+      "blocks": {
+        "q_plan": {
+          "type": "question",
+          "settings": {
+            "question": "How does the 3-box plan work?",
+            "answer": "<p>Pick your size and pay once for three boxes. We send one a month for three months, the same box each time. The plan ends after box 3.</p>"
+          }
+        },
+        "q_sashimi": {
+          "type": "question",
+          "settings": {
+            "question": "Is this sashimi grade?",
+            "answer": "<p>There is no official or regulated definition of “sashimi-grade” or “sushi-grade” fish in the United States. Sellers use the terms to signal that fish is safe to eat raw, but they are not a certification or a legal standard. So here is ours.</p><p>All of our seafood is vacuum sealed and blast frozen to -10 °F at peak freshness, which preserves taste, texture and colour, and is processed in an accredited facility. It is lab tested for mercury and microplastics. Farmed fish raised on formulated feed are exempt from the FDA Food Code’s parasite-freezing rule, and we blast-freeze at harvest anyway. That is what sashimi-grade means to us.</p><p>There is always some risk in eating anything raw or undercooked. If you are concerned or particularly sensitive, consult your doctor. The FDA conservatively suggests cooking to an internal temperature of 145 °F.</p>"
+          }
+        },
+        "q_mercury": {
+          "type": "question",
+          "settings": {
+            "question": "Is your seafood mercury free?",
+            "answer": "<p>Most fish naturally contain trace amounts of mercury, and it is close to impossible to find seafood that is genuinely “mercury free.” Mercury can sit below what a test can detect, so “mercury free” may not be true even when a result reads zero.</p><p>That is why we talk about mercury <strong>safe</strong> instead, and why we define it: our standard is 0.1 ppm methylmercury or below, a tenth of the FDA’s 1.0 ppm action level. Every supplier is tested against that standard before we approve them, then audited at random to make sure they stay compliant.</p><p>We also test selenium and look at the selenium-to-mercury ratio, because selenium in fish binds mercury so that less of it is absorbed.</p><p>FDA and EPA recommend 2 to 3 servings a week, 4 oz each, from their “Best Choices” list for people who are pregnant or breastfeeding. Salmon is on that list.</p>"
+          }
+        },
+        "q_serving": {
+          "type": "question",
+          "settings": {
+            "question": "What counts as a serving?",
+            "answer": "<p>We consider one portion to be 4 to 6 ounces of cooked fish, which matches the FDA’s definition of a serving of seafood. That is the guideline behind how much fish by weight goes into a box described in servings. Some of our fish, such as king salmon, come in larger pieces of 7.5 to 8.5 oz, so a single piece can be two nutritional servings.</p><p>Many of our members work with a nutritionist or practitioner, or use an app, to decide what they should be eating for protein, fats or specific nutrients. The right amount and frequency for you is personal, and our job is to give you the data that makes the decision easy.</p>"
+          }
+        },
+        "q_kits": {
+          "type": "question",
+          "settings": {
+            "question": "When do the omega-3 tests come?",
+            "answer": "<p>One ships in box 1 and one ships in box 3. Register each kit on our <a href=\"/pages/omegaindex\">Omega Index page</a> with the barcode on the collection card before you mail it, or you won’t receive your results.</p><p>Persons with bleeding disorders or taking blood thinners should consult with their physicians prior to using this kit.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_plan",
+        "q_kits",
+        "q_sashimi",
+        "q_mercury",
+        "q_serving"
+      ]
+    },
+    "tests": {
+      "type": "uikit-feature",
+      "settings": {
+        "image": "shopify://shop_images/omegaquant-omega-3-index-plus-test-8392869.jpg",
+        "image_side": "right",
+        "ratio": "1 / 1",
+        "eyebrow": "Two tests included",
+        "heading": "Guidelines count servings. We think you should count what’s in your blood.",
+        "text": "<p>Two at-home Omega-3 Index Plus tests come with your three boxes, one in box 1 and one in box 3. It’s a finger-prick test you mail back in the prepaid envelope. Results take 2–4 weeks and are saved to your Seatopia account.</p>",
+        "cta_label": "Read the Omegamaxxing guide",
+        "cta_link": "/pages/omegamaxxing"
+      }
+    }
+  },
+  "order": [
+    "main-product",
+    "panels",
+    "tests",
+    "chef",
+    "steps",
+    "doctors",
+    "fresh",
+    "faq"
+  ]
+}

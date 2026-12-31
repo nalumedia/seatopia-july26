@@ -107,8 +107,19 @@
   assign sub_if_all_gap = plan_min | minus: sub_if_all
 -%}
 
+{%- comment -%}
+  A product sold only on a plan (requires_selling_plan, e.g. a prepaid box) can't be switched to
+  one-time: Shopify rejects the change, and the variant price is one box of several. With one in
+  the cart, leave the whole-cart toggle out. Other lines keep their own switches.
+{%- endcomment -%}
+{%- assign plan_only_line = false -%}
+{%- for item in cart.items -%}
+  {%- if item.product.requires_selling_plan -%}{%- assign plan_only_line = true -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+
 {%- if part == 'toggle' -%}
-  {%- if cart.item_count > 0 and convertible > 0 or cart.item_count > 0 and sub_total > 0 -%}
+  {%- if plan_only_line -%}
+  {%- elsif cart.item_count > 0 and convertible > 0 or cart.item_count > 0 and sub_total > 0 -%}
     {%- liquid
       assign mode = 'mixed'
       if sub_total == 0
