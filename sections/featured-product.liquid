@@ -1164,6 +1164,8 @@
 
 
 
+      {%- comment -%} Nothing to say, no empty box (prepaid boxes have no notes). {%- endcomment -%}
+      {%- if product.metafields.custom.farm_notes != blank or product.metafields.custom.chef_notes != blank or product.metafields.custom.feed_notes != blank or product.metafields.custom.about_the_farm != blank -%}
       <div class="cstm-pdp-chef-mb cstm-jtpl-main-items-list">
   <div class="cstm-pdp-chef-conrainer product__highlights with-heading flex flex-col gap-5 relative">
     <p class="product__text rte">Chef Notes</p>
@@ -1214,9 +1216,7 @@
 
   </div>
 </div>
-
-
-          
+      {%- endif -%}
         </product-info>
       </div>
     {%- else -%}
