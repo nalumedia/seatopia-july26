@@ -1,0 +1,23 @@
+{%- comment -%}
+  UI kit — what comes with the plan, as a card near the title: photo, count, one line, value.
+  Params: item (product), count, heading, text, anchor (link to the section that explains it).
+{%- endcomment -%}
+{%- if item != blank -%}
+<a class="uikit uikit-incl" href="{{ anchor | default: item.url }}">
+  {{ item.featured_image | image_url: width: 300 | image_tag: loading: 'eager', width: 84, height: 84, class: 'uikit-incl__img', alt: item.featured_image.alt }}
+  <span class="uikit-incl__body">
+    <span class="uikit-incl__title">{{ heading }}</span>
+    <span class="uikit-incl__text">{{ text }}</span>
+    {%- if item.price > 0 -%}<span class="uikit-incl__value">{{ item.price | times: count | money_without_trailing_zeros }} value, included</span>{%- endif -%}
+  </span>
+</a>
+<style>
+  .uikit.uikit-incl { display: flex; align-items: center; gap: 16px; margin-block: 4px 8px; padding: 12px; border: 1px solid var(--uk-gold); border-radius: var(--uk-radius-card); background: #fbf7f0; color: var(--uk-heading); text-decoration: none; font-family: var(--uk-font-body); }
+  .uikit-incl:focus-visible { outline: 2px solid var(--uk-sky-blue); outline-offset: 2px; }
+  .uikit-incl__img { flex: 0 0 84px; width: 84px; height: 84px; object-fit: cover; border-radius: 10px; }
+  .uikit-incl__body { display: grid; gap: 3px; min-width: 0; }
+  .uikit-incl__title { font-family: var(--uk-font-heading); font-size: 22px; line-height: 1.1; }
+  .uikit-incl__text { font-size: 14px; line-height: 1.4; }
+  .uikit-incl__value { font-size: 13px; font-weight: 600; color: #8a6430; }
+</style>
+{%- endif -%}

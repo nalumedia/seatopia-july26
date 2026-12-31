@@ -73,18 +73,6 @@
             "text_size": "text-base"
           }
         },
-        "tab_inside": {
-          "type": "collapsible_tab",
-          "settings": {
-            "style": "with-background",
-            "icon": "check_mark",
-            "heading": "What’s in each box",
-            "content": "",
-            "page": "",
-            "liquid": "<p><strong>12 portions</strong></p><ul><li>4 × 8 oz King Salmon</li><li>4 × 6 oz Atlantic Salmon</li><li>2 × 12 oz Steelhead Sashimi Loins</li><li>1 × 30 g Salmon Roe</li></ul><p><strong>18 portions</strong></p><ul><li>4 × 8 oz King Salmon</li><li>4 × 6 oz Atlantic Salmon</li><li>3 × 12 oz Steelhead Sashimi Loins</li><li>4 × 6 oz Steelhead Fillets</li><li>1 × 30 g Salmon Roe</li></ul><p><strong>24 portions</strong></p><ul><li>6 × 8 oz King Salmon</li><li>6 × 6 oz Atlantic Salmon</li><li>4 × 12 oz Steelhead Sashimi Loins</li><li>4 × 6 oz Steelhead Fillets</li><li>2 × 30 g Salmon Roe</li></ul><p>Every 12 oz loin counts as two portions. The roe is extra. You get the same box each month.</p>",
-            "opened": false
-          }
-        },
         "tab_plan": {
           "type": "collapsible_tab",
           "settings": {
@@ -122,19 +110,41 @@
             "color_swatch_type": "color",
             "size_chart": ""
           }
+        },
+        "kit": {
+          "type": "included_kit",
+          "settings": {
+            "product": "omegaquant-omega-3-index-plus-test",
+            "count": 2,
+            "heading": "2 omega-3 tests included",
+            "text": "Your baseline in box 1. Your retest in box 3.",
+            "anchor": "#tests"
+          }
+        },
+        "contents": {
+          "type": "contents_rows",
+          "settings": {
+            "heading": "What’s in each box",
+            "items": "SF-CSO-KGS-SHP-001|king-salmon|8 oz\nSF-BAK-ATS-SHP-002|atlantic-salmon-2x-6oz-portions|6 oz\nSF-CLB-STT-SHP-002|steelhead-sashimi-loin-12oz|12 oz\nSF-CLB-STT-SHP-009|steelhead-2x-6oz-filets|6 oz\nSF-YRV-SLC-BLK-001|lab-tested-salmon-roe-caviar|30 g",
+            "sizes": "SF-SEA-OMX-12-001=4,4,2,0,1\nSF-SEA-OMX-18-001=4,4,3,4,1\nSF-SEA-OMX-24-001=6,6,4,4,2",
+            "note": "<p>EPA+DHA as tested. Values vary by sample and season. Every 12 oz loin counts as two portions, and the roe is extra. You get the same box each month.</p>",
+            "extra_product": "omegaquant-omega-3-index-plus-test",
+            "extra_text": "One in box 1, one in box 3"
+          }
         }
       },
       "block_order": [
         "eyebrow",
         "title",
         "description",
+        "kit",
         "variant_picker",
         "subscription_CThHTM",
         "buy_buttons",
+        "contents",
         "t_frozen",
         "t_tested",
         "t_chef",
-        "tab_inside",
         "tab_plan",
         "tab_ship",
         "sticky_buy_button"
@@ -187,7 +197,7 @@
             "stat_5": "",
             "embed_product": "creative-king-salmon",
             "note": "Means across Edacious samples tested July 2026: 1,320 mg EPA and 1,655 mg DHA per 8 oz portion.",
-            "recipe": "seafood-recipes/seatopia-king-salmon-crudo"
+            "recipe": "seafood-recipes/resolution-bowl-baked-king-salmon"
           }
         },
         "p_atl": {
@@ -196,18 +206,18 @@
             "name": "Atlantic Salmon",
             "detail": "6 oz portions",
             "portion": "6 oz portion",
-            "headline_value": "1,963 mg",
+            "headline_value": "2,035 mg",
             "headline_label": "EPA+DHA",
             "embed_product": "bakkafrost-atlantic-salmon-fillet",
             "embed_config": "huzutw",
             "product": "atlantic-salmon-2x-6oz-portions",
             "recipe": "seafood-recipes/one-pan-mediterranean-salmon-pasta",
             "note": "Means across samples tested. Open the lab panel below for the full results.",
-            "stat_1": "Protein::36.7 g",
-            "stat_2": "Vitamin D::13.2 mcg",
-            "stat_3": "Selenium::28.1 mcg",
-            "stat_4": "Potassium::919 mg",
-            "stat_5": "Mercury::0.037 ppm"
+            "stat_1": "Protein::35.1 g",
+            "stat_2": "Vitamin D::12.8 mcg",
+            "stat_3": "Selenium::27.2 mcg",
+            "stat_4": "Mercury::0.038 ppm",
+            "stat_5": ""
           }
         },
         "p_stl": {
@@ -216,18 +226,18 @@
             "name": "Steelhead Sashimi Loin",
             "detail": "12 oz loins",
             "portion": "5 oz portion",
-            "headline_value": "1,067 mg",
+            "headline_value": "1,186 mg",
             "headline_label": "EPA+DHA",
             "embed_product": "caleta-bay-steelhead-trout-loin",
             "embed_config": "8uxc5v",
             "product": "steelhead-sashimi-loin-12oz",
             "recipe": "seafood-recipes/cured-steelhead-loin-lox-bagel",
             "note": "Means across samples tested. Open the lab panel below for the full results.",
-            "stat_1": "Protein::29.7 g",
-            "stat_2": "Vitamin D::11.3 mcg",
-            "stat_3": "Selenium::27.8 mcg",
-            "stat_4": "Vitamin B12::3.1 mcg",
-            "stat_5": "Mercury::Below LOQ"
+            "stat_1": "Protein::29.1 g",
+            "stat_2": "Vitamin D::11.8 mcg",
+            "stat_3": "Selenium::24.4 mcg",
+            "stat_4": "Mercury::Below LOQ",
+            "stat_5": ""
           }
         }
       },
@@ -444,16 +454,76 @@
       ]
     },
     "tests": {
-      "type": "uikit-feature",
+      "type": "uikit-box-timeline",
+      "blocks": {
+        "b1": {
+          "type": "stop",
+          "settings": {
+            "month": "Month 1",
+            "phase": "Where you are now",
+            "image": "shopify://shop_images/omegaquant-kit-front.jpg",
+            "title": "Box 1 and your first test",
+            "text": "Take the finger-prick test before you start cooking and mail it back in the prepaid envelope. Your first result is your baseline.",
+            "test_label": "Test 1",
+            "test_name": "Your baseline"
+          }
+        },
+        "b2": {
+          "type": "stop",
+          "settings": {
+            "month": "Month 2",
+            "phase": "Keep cooking",
+            "image": "shopify://shop_images/omegamaxxing-24-delivery-box-overhead.jpg",
+            "title": "Box 2",
+            "text": "The same salmon, steelhead and roe, back in your freezer. Your baseline result arrives 2–4 weeks after you mail the test and is saved to your Seatopia account.",
+            "test_label": "",
+            "test_name": ""
+          }
+        },
+        "b3": {
+          "type": "stop",
+          "settings": {
+            "month": "Month 3",
+            "phase": "See where you land",
+            "image": "shopify://shop_images/omegamaxxing-01-hero-salmon-platter.jpg",
+            "title": "Box 3 and your second test",
+            "text": "Finish the box, then test again. The Omega-3 Index reflects roughly the past 3–4 months, so you can put your second number next to your first.",
+            "test_label": "Test 2",
+            "test_name": "Your retest"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
       "settings": {
-        "image": "shopify://shop_images/omegaquant-omega-3-index-plus-test-8392869.jpg",
-        "image_side": "right",
-        "ratio": "1 / 1",
         "eyebrow": "Two tests included",
-        "heading": "Guidelines count servings. We think you should count what’s in your blood.",
-        "text": "<p>Two at-home Omega-3 Index Plus tests come with your three boxes, one in box 1 and one in box 3. It’s a finger-prick test you mail back in the prepaid envelope. Results take 2–4 weeks and are saved to your Seatopia account.</p>",
-        "cta_label": "Read the Omegamaxxing guide",
-        "cta_link": "/pages/omegamaxxing"
+        "heading": "Know where you start. See where you land.",
+        "text": "<p>Guidelines count servings. We think you should count what’s in your blood. Your three boxes come with two at-home Omega-3 Index Plus tests, so you have a number at each end.</p>",
+        "quote": "Your numbers are your own, and results vary from person to person.",
+        "cta_label": "Choose your box",
+        "cta_link": "#MainContent",
+        "anchor": "tests"
+      }
+    },
+    "guide": {
+      "type": "uikit-guide-signup",
+      "settings": {
+        "image": "shopify://shop_images/omegamaxxing-02-hero-mobile-garnish.jpg",
+        "eyebrow": "Free guide",
+        "heading": "Get your free Omegamaxxing guide",
+        "text": "<p>A practical guide to getting more omega-3s from your food: reading labels, choosing seafood and cooking it well.</p>",
+        "button": "Get the guide",
+        "success": "You’re in. Your guide is ready, and we’ve added you to our emails.",
+        "guide_name": "Omegamaxxing",
+        "guide_label": "Open the guide",
+        "guide_link": "/pages/omegamaxxing",
+        "fineprint": "<p>By signing up you agree to receive emails from Seatopia. Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a>.</p>",
+        "klaviyo_key": "UzEgpY",
+        "klaviyo_list": "W9Spu3",
+        "source": "Guide: Omegamaxxing (3-box page)"
       }
     }
   },
@@ -465,6 +535,7 @@
     "steps",
     "doctors",
     "fresh",
-    "faq"
+    "faq",
+    "guide"
   ]
 }
