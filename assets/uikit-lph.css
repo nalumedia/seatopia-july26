@@ -225,3 +225,6 @@ body [id*="__byob"] .description, body [id*="__byob"] .description p { font: 300
   body [id*="__byob"] > .section > .page-width { max-width: 1084px; padding-inline: 0; margin-inline: auto; }
 }
 @media (min-width: 990px) and (max-width: 1150px) { body [id*="__byob"] > .section > .page-width { padding-inline: 30px; } }
+.lph-cards > *, .lph-cards .lph-in > *, .lph-scroll { min-width: 0; max-width: 100%; }
+@media (max-width: 989px) { .lph-cards .lph-in { grid-template-columns: minmax(0, 1fr); } .lph .lph-scroll { max-width: calc(100% + 40px); } }
+body .bab__card, body .bab__body { align-content: start; }
