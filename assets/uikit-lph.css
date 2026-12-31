@@ -195,7 +195,8 @@ body .bab__box { background: #fff; border: 0; border-radius: 0; padding: 0; }
 body .bab__ship, body .bab__lines, body .bab__empty, body .bab__opt { border-radius: 4px; }
 body .bab__toggle { grid-template-columns: 1fr; }
 body .bab__checkout { border-radius: 4px; background: #d4a157; border-color: #d4a157; }
-body .uikit-crow .uikit-btn, body [class*="uikit-crow"] button { border-radius: 4px; }
+body .uikit-cbr button { border-radius: 4px; }
+body .uikit-cbr__card, body .uikit-cbr__media { border-radius: 4px; }
 body .shop-the-feed-section .media, body .shop-the-feed-section .feed-card, body .shop-the-feed-section .card-grid > * { border-radius: 0; }
 body .shop-the-feed-section .button { border-radius: 8px; --buttons-radius: 8px; font-size: 14px; }
 @media (min-width: 990px) {
@@ -203,3 +204,5 @@ body .shop-the-feed-section .button { border-radius: 8px; --buttons-radius: 8px;
   body .uikit-pband:not(.uikit-pband--center) .uikit-pband__copy { max-width: 270px; gap: 34px; }
   body .uikit-cbox--editorial .uikit-cbox__grid { grid-template-columns: minmax(0, 508px) minmax(0, 445px); justify-content: space-between; max-width: 1084px; margin: 0 auto; }
 }
+/* footer: the frame's white version, this page only */
+body [id*="__footer"] { --color-foreground: 46 75 89 !important; --color-background: 255 255 255 !important; --gradient-background: none !important; }
