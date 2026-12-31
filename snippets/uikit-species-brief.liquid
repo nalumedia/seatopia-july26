@@ -159,7 +159,23 @@
       endif
 
       if accordion
-        echo '<details class="uikit-brief__acc"><summary>Nutrition facts and lab results</summary><div class="uikit-brief__acc-body">'
+        comment
+          The FDA panel has to be on view where the fish is sold, so the row starts open when we have one.
+          #nutrition-facts is the address for the pack QR codes.
+        endcomment
+        capture nf_panel
+          render 'nutrition-facts', sku: c_sku
+        endcapture
+        assign nf_panel = nf_panel | strip
+        echo '<details class="uikit-brief__acc"'
+        if nf_panel != blank
+          if panel_count == 1
+            echo ' id="nutrition-facts"'
+          endif
+          echo ' open'
+        endif
+        echo '><summary>Nutrition facts and lab results</summary><div class="uikit-brief__acc-body">'
+        echo nf_panel
         echo '<p>'
       elsif compact
         echo '<p class="uikit-brief__lead"><strong>'

@@ -1,0 +1,49 @@
+{%- comment -%}
+  FDA-style Nutrition Facts panel for one component SKU (Ryan, 2026-12-31). Shown at the point of purchase, inside
+  the "Nutrition facts and lab results" row of snippets/uikit-species-brief. Values are already rounded to FDA
+  increments by scripts/nutrition/build_nutrition_facts.py; never type one in here. Prints nothing for a SKU that
+  has no complete panel yet (the script lists what each held product is waiting on).
+
+  Accepts:
+  - sku: {String} component SKU, e.g. SF-BAK-ATS-SHP-002
+{%- endcomment -%}
+{%- liquid
+  capture nf_raw
+    render 'nutrition-facts-data', sku: sku
+  endcapture
+  assign nf = nf_raw | strip | split: '|'
+-%}
+{%- if nf.size == 25 -%}
+<div class="nutrition-facts" role="group" aria-label="Nutrition Facts">
+  <p class="nutrition-facts__title">Nutrition Facts</p>
+  <p class="nutrition-facts__serving"><span>Serving size</span> <span>{{ nf[0] }} oz ({{ nf[1] }}g)</span></p>
+  <p class="nutrition-facts__amount">Amount per serving</p>
+  <p class="nutrition-facts__calories"><span>Calories</span> <span>{{ nf[2] }}</span></p>
+  <table>
+    <thead><tr><th scope="col"><span class="visually-hidden">Nutrient</span></th><th scope="col">% Daily Value*</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><b>Total Fat</b> {{ nf[3] }}g</th><td>{{ nf[4] }}%</td></tr>
+      <tr class="is-sub"><th scope="row">Saturated Fat {{ nf[5] }}g</th><td>{{ nf[6] }}%</td></tr>
+      <tr class="is-sub"><th scope="row"><i>Trans</i> Fat {{ nf[7] }}g</th><td></td></tr>
+      <tr class="is-sub"><th scope="row">Polyunsaturated Fat {{ nf[8] }}g</th><td></td></tr>
+      <tr class="is-sub"><th scope="row">Monounsaturated Fat {{ nf[9] }}g</th><td></td></tr>
+      <tr><th scope="row"><b>Cholesterol</b> {{ nf[10] }}mg</th><td>{{ nf[11] }}%</td></tr>
+      <tr><th scope="row"><b>Sodium</b> {{ nf[12] }}mg</th><td>{{ nf[13] }}%</td></tr>
+      <tr><th scope="row"><b>Total Carbohydrate</b> 0g</th><td>0%</td></tr>
+      <tr class="is-sub"><th scope="row">Dietary Fiber 0g</th><td>0%</td></tr>
+      <tr class="is-sub"><th scope="row">Total Sugars 0g</th><td></td></tr>
+      <tr class="is-sub is-sub-2"><th scope="row">Includes 0g Added Sugars</th><td>0%</td></tr>
+      <tr><th scope="row"><b>Protein</b> {{ nf[14] }}g</th><td></td></tr>
+    </tbody>
+    <tbody class="is-micro">
+      <tr><th scope="row">Vitamin D {{ nf[15] }}mcg</th><td>{{ nf[16] }}%</td></tr>
+      <tr><th scope="row">Calcium {{ nf[17] }}mg</th><td>{{ nf[18] }}%</td></tr>
+      <tr><th scope="row">Iron {{ nf[19] }}mg</th><td>{{ nf[20] }}%</td></tr>
+      <tr><th scope="row">Potassium {{ nf[21] }}mg</th><td>{{ nf[22] }}%</td></tr>
+      <tr><th scope="row">Selenium {{ nf[23] }}mcg</th><td>{{ nf[24] }}%</td></tr>
+    </tbody>
+  </table>
+  <p class="nutrition-facts__foot">* The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.</p>
+</div>
+<p class="nutrition-facts__basis">Raw fish, as packaged. Values vary by sample and season.</p>
+{%- endif -%}

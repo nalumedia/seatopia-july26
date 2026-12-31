@@ -201,3 +201,24 @@
    artwork's own background instead of cropping it into the portrait slot the fish photos fill. */
 .product--scroll:has(.uikit-pdp--gift) .product__preview .product__media { background: #e5e3e1; }
 .product--scroll:has(.uikit-pdp--gift) .product__preview .product__media img { object-fit: contain; }
+
+/* FDA Nutrition Facts panel (snippets/nutrition-facts): black on white in the standard label's own type, not the kit's */
+.uikit-pdp #nutrition-facts { scroll-margin-top: 120px; }
+.uikit-pdp .nutrition-facts { box-sizing: border-box; width: 100%; max-width: 320px; margin: 0; padding: 6px 8px 8px; border: 1px solid #000; background: #fff; color: #000; font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.35; }
+.uikit-pdp .nutrition-facts p { margin: 0; font-size: inherit; line-height: inherit; color: inherit; }
+.uikit-pdp .nutrition-facts .nutrition-facts__title { padding-bottom: 2px; border-bottom: 1px solid #000; font-size: 40px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.uikit-pdp .nutrition-facts .nutrition-facts__serving { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 10px solid #000; font-size: 16px; font-weight: 800; }
+.uikit-pdp .nutrition-facts .nutrition-facts__amount { padding-top: 4px; font-size: 13px; font-weight: 800; }
+.uikit-pdp .nutrition-facts .nutrition-facts__calories { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 5px solid #000; font-size: 30px; font-weight: 900; line-height: 1.1; }
+.uikit-pdp .nutrition-facts .nutrition-facts__calories span + span { font-size: 40px; line-height: 1; }
+.uikit-pdp .nutrition-facts table { width: 100%; margin: 0; border-collapse: collapse; font-size: inherit; }
+.uikit-pdp .nutrition-facts th, .uikit-pdp .nutrition-facts td { padding: 2px 0; border: 0; border-top: 1px solid #000; background: none; font-size: inherit; font-weight: 400; line-height: inherit; letter-spacing: 0; text-align: left; text-transform: none; color: inherit; }
+.uikit-pdp .nutrition-facts td, .uikit-pdp .nutrition-facts thead th { font-weight: 800; text-align: right; white-space: nowrap; }
+.uikit-pdp .nutrition-facts thead th { border-top: 0; font-size: 12px; }
+.uikit-pdp .nutrition-facts b { font-weight: 800; }
+.uikit-pdp .nutrition-facts .is-sub th { padding-left: 16px; }
+.uikit-pdp .nutrition-facts .is-sub-2 th { padding-left: 32px; }
+.uikit-pdp .nutrition-facts .is-micro td { font-weight: 400; }
+.uikit-pdp .nutrition-facts .is-micro tr:first-child > * { border-top: 10px solid #000; }
+.uikit-pdp .nutrition-facts .nutrition-facts__foot { padding-top: 5px; border-top: 5px solid #000; font-size: 11px; line-height: 1.3; }
+.uikit-pdp p.nutrition-facts__basis.nutrition-facts__basis { margin: 8px 0 16px; }
