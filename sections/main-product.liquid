@@ -171,6 +171,12 @@ ul.metafield-single_line_text_field-array {
               echo icon_list_render
             endif
           -%}
+{%- assign rows_block = section.blocks | where: 'type', 'contents_rows' | first -%}
+{%- if rows_block -%}
+  {{ 'uikit.css' | asset_url | stylesheet_tag }}
+  {%- render 'uikit-fonts' -%}
+  {%- render 'uikit-contents-rows', place: 'gallery', product: product, items: rows_block.settings.items, sizes: rows_block.settings.sizes, heading: rows_block.settings.heading, note: rows_block.settings.note, extra_product: rows_block.settings.extra_product, extra_text: rows_block.settings.extra_text -%}
+{%- endif -%}
 {%- capture farm_notes_html -%}{%- render 'uikit-farm-notes', product: product -%}{%- endcapture -%}
 {%- if section.settings.hide_farm_notes -%}
 {%- elsif farm_notes_html contains 'uikit-farmnotes' -%}
@@ -358,6 +364,10 @@ ul.metafield-single_line_text_field-array {
                 {%- render 'uikit-species-brief', product: product, lead: block.settings.lead, descriptor: block.settings.descriptor, standards: block.settings.standards, show_source: block.settings.show_source, layout: block.settings.layout, farm_acc: block.settings.farm_acc, farm_text: block.settings.farm_text, own_sku: block.settings.own_sku, storage: block.settings.storage -%}
               </div>
 
+            {%- when 'included_kit' -%}
+              <div {{ block.shopify_attributes }}>{%- render 'uikit-included-kit', item: block.settings.product, count: block.settings.count, heading: block.settings.heading, text: block.settings.text, anchor: block.settings.anchor -%}</div>
+            {%- when 'contents_rows' -%}
+              <div {{ block.shopify_attributes }}>{%- render 'uikit-contents-rows', place: 'column', product: product, items: block.settings.items, sizes: block.settings.sizes, heading: block.settings.heading, note: block.settings.note, extra_product: block.settings.extra_product, extra_text: block.settings.extra_text -%}</div>
             {%- when 'box_contents' -%}
               {%- capture bcon_card -%}{%- render 'uikit-box-contents-card', product: product, component_products: block.settings.component_products, heading: block.settings.heading, show_total: block.settings.show_total, show_per_portion: block.settings.show_per_portion, note_single: block.settings.note_single, compact: true -%}{%- endcapture -%}
               {%- if bcon_card contains 'uikit-bcon__card' -%}
@@ -2539,6 +2549,32 @@ ul.metafield-single_line_text_field-array {
         { "type": "richtext", "id": "storage", "label": "Accordion layout: Storage & preparation row", "info": "Leave empty to hide the row" },
         { "type": "select", "id": "layout", "label": "Layout", "default": "compact", "options": [ { "value": "standard", "label": "Standard paragraphs" }, { "value": "compact", "label": "Compact" }, { "value": "accordion", "label": "Accordion (Nutrition facts and lab results)" } ] },
         { "type": "select", "id": "text_size", "label": "t:sections.global.settings.text_size.label", "default": "text-base", "options": [ { "value": "text-sm", "label": "t:sections.global.settings.text_size.options__1.label" }, { "value": "text-base", "label": "t:sections.global.settings.text_size.options__2.label" }, { "value": "text-base lg:text-lg", "label": "t:sections.global.settings.text_size.options__3.label" } ] }
+      ]
+    },
+    {
+      "type": "included_kit",
+      "name": "Included with the plan",
+      "limit": 1,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "range", "id": "count", "label": "How many", "min": 1, "max": 4, "step": 1, "default": 1 },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "text", "id": "anchor", "label": "Link", "info": "e.g. #tests" }
+      ]
+    },
+    {
+      "type": "contents_rows",
+      "name": "What's in each box (rows)",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Under the photos on desktop, in this column on phones. Names and EPA+DHA come from shop custom.omega_by_sku." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "What's in each box" },
+        { "type": "textarea", "id": "items", "label": "Items", "info": "One per line: SKU|product handle for the photo|size" },
+        { "type": "textarea", "id": "sizes", "label": "Counts by size", "info": "One per line: variant SKU=count,count,... in the order of Items" },
+        { "type": "richtext", "id": "note", "label": "Note" },
+        { "type": "product", "id": "extra_product", "label": "Included product" },
+        { "type": "text", "id": "extra_text", "label": "Included product text" }
       ]
     },
     {

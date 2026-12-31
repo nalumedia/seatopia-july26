@@ -57,6 +57,12 @@
     if section.settings.hide_on_articles and request.page_type == 'article'
       assign skip_entry = true
     endif
+    comment
+      The Omegamaxxing prepaid page ends on its own guide signup (Ryan, 2026-12-31).
+    endcomment
+    if template.suffix == 'omegamaxxing-box'
+      assign skip_entry = true
+    endif
     if template.suffix == 'lp-dersu' or template.suffix == 'lp-ag1' or template.suffix == 'lp-solstice-giveaway'
       assign skip_entry = true
     endif
