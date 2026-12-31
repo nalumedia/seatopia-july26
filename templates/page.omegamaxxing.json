@@ -7,116 +7,6 @@
         "test_product": "omegaquant-omega-3-index-plus-test"
       }
     },
-    "salmon_box": {
-      "type": "featured-product",
-      "blocks": {
-        "title_yxUUQn": {
-          "type": "title",
-          "settings": {
-            "title_size": "product-title-md",
-            "title_size_mobile": "product-title-md",
-            "show_price": true,
-            "show_rating": true
-          }
-        },
-        "description_49EnLY": {
-          "type": "description",
-          "settings": {
-            "text_size": "text-base"
-          }
-        },
-        "variant_picker_DjHBEc": {
-          "type": "variant_picker",
-          "settings": {
-            "show_variant_labels": true,
-            "picker_type": "button",
-            "enable_color_swatches": true,
-            "color_swatch_type": "color",
-            "size_chart": ""
-          }
-        },
-        "subscription_eXgLGz": {
-          "type": "subscription",
-          "settings": {
-            "subscription-title": ""
-          }
-        },
-        "buy_buttons_HWpLrL": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_quantity_selector": false,
-            "show_price": true,
-            "show_dynamic_checkout": false,
-            "show_gift_card_recipient": false,
-            "enable_back_in_stock": false,
-            "show_back_in_stock_name": false,
-            "show_back_in_stock_phone": false
-          }
-        },
-        "text_y6Eg4n": {
-          "type": "text",
-          "settings": {
-            "icon": "truck",
-            "icon_width": 20,
-            "text": "Blast-frozen, with a frozen delivery guarantee",
-            "text_size": "text-base"
-          }
-        },
-        "text_RtciBX": {
-          "type": "text",
-          "settings": {
-            "icon": "check_mark",
-            "icon_width": 20,
-            "text": "Every supplier is third-party tested for nutrition, mercury and microplastics",
-            "text_size": "text-base"
-          }
-        },
-        "collapsible_tab_jnpULM": {
-          "type": "collapsible_tab",
-          "settings": {
-            "style": "with-background",
-            "icon": "truck",
-            "heading": "Orders ship Tuesday and Wednesday",
-            "content": "",
-            "page": "",
-            "liquid": "Orders received by Tuesday 12pm EST ship that week and arrive 1–3 days after shipment. We ship nationwide.\n\n<a href=\"/policies/shipping-policy\">Frozen delivery guarantee terms</a>",
-            "opened": false
-          }
-        }
-      },
-      "block_order": [
-        "title_yxUUQn",
-        "description_49EnLY",
-        "variant_picker_DjHBEc",
-        "subscription_eXgLGz",
-        "buy_buttons_HWpLrL",
-        "text_y6Eg4n",
-        "text_RtciBX",
-        "collapsible_tab_jnpULM"
-      ],
-      "settings": {
-        "section_id": "",
-        "product": "salmon-box",
-        "enable_sticky_info": true,
-        "show_chef_notes": false,
-        "media_size": 64,
-        "gallery_layout": "thumbnail",
-        "thumbnail_position": "beside",
-        "image_ratio": "square",
-        "image_zoom": "lightbox",
-        "hide_variants": true,
-        "enable_video_autoplay": true,
-        "enable_video_looping": true,
-        "mobile_layout": "full_width",
-        "image_ratio_mobile": "square",
-        "mobile_thumbnail": false,
-        "padding_top": 20,
-        "padding_bottom": 100,
-        "divider": false,
-        "full_width": false,
-        "rounded": true
-      }
-    },
     "guide_two": {
       "type": "omega-guide",
       "settings": {
@@ -360,11 +250,154 @@
         "parallax_direction": "vertical",
         "list_tag": "newsletter,omegamaxxing"
       }
+    },
+    "omega_box": {
+      "type": "featured-product",
+      "blocks": {
+        "title_yxUUQn": {
+          "type": "title",
+          "settings": {
+            "title_size": "product-title-md",
+            "title_size_mobile": "product-title-md",
+            "show_price": true,
+            "show_rating": false
+          }
+        },
+        "description_49EnLY": {
+          "type": "description",
+          "settings": {
+            "text_size": "text-base"
+          }
+        },
+        "variant_picker_DjHBEc": {
+          "type": "variant_picker",
+          "settings": {
+            "show_variant_labels": true,
+            "picker_type": "button",
+            "enable_color_swatches": true,
+            "color_swatch_type": "color",
+            "size_chart": ""
+          }
+        },
+        "subscription_eXgLGz": {
+          "type": "subscription",
+          "settings": {
+            "subscription-title": ""
+          }
+        },
+        "buy_buttons_HWpLrL": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_price": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false,
+            "enable_back_in_stock": false,
+            "show_back_in_stock_name": false,
+            "show_back_in_stock_phone": false
+          }
+        },
+        "text_y6Eg4n": {
+          "type": "text",
+          "settings": {
+            "icon": "truck",
+            "icon_width": 20,
+            "text": "Blast-frozen, with a frozen delivery guarantee",
+            "text_size": "text-base"
+          }
+        },
+        "text_RtciBX": {
+          "type": "text",
+          "settings": {
+            "icon": "check_mark",
+            "icon_width": 20,
+            "text": "Every supplier is third-party tested for nutrition, mercury and microplastics",
+            "text_size": "text-base"
+          }
+        },
+        "collapsible_tab_jnpULM": {
+          "type": "collapsible_tab",
+          "settings": {
+            "style": "with-background",
+            "icon": "truck",
+            "heading": "Orders ship Tuesday and Wednesday",
+            "content": "",
+            "page": "",
+            "liquid": "Orders received by Tuesday 12pm EST ship that week and arrive 1–3 days after shipment. We ship nationwide.\n\n<a href=\"/policies/shipping-policy\">Frozen delivery guarantee terms</a>",
+            "opened": false
+          }
+        },
+        "kit": {
+          "type": "included_kit",
+          "settings": {
+            "product": "omegaquant-omega-3-index-plus-test",
+            "count": 2,
+            "heading": "2 omega-3 tests included",
+            "text": "Your baseline in box 1. Your retest in box 3.",
+            "anchor": "/products/omegamaxxing-prepaid-3-boxes#tests"
+          }
+        },
+        "contents": {
+          "type": "contents_rows",
+          "settings": {
+            "heading": "What’s in each box",
+            "items": "SF-CSO-KGS-SHP-001|king-salmon|8 oz\nSF-BAK-ATS-SHP-002|atlantic-salmon-2x-6oz-portions|6 oz\nSF-CLB-STT-SHP-002|steelhead-sashimi-loin-12oz|12 oz\nSF-CLB-STT-SHP-009|steelhead-2x-6oz-filets|6 oz\nSF-YRV-SLC-BLK-001|lab-tested-salmon-roe-caviar|30 g",
+            "sizes": "SF-SEA-OMX-12-001=4,4,2,0,1\nSF-SEA-OMX-18-001=4,4,3,4,1\nSF-SEA-OMX-24-001=6,6,4,4,2",
+            "note": "<p>EPA+DHA as tested. Values vary by sample and season. Every 12 oz loin counts as two portions, and the roe is extra. You get the same box each month.</p>",
+            "extra_product": "omegaquant-omega-3-index-plus-test",
+            "extra_text": "One in box 1, one in box 3"
+          }
+        },
+        "eyebrow": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "text": "One box a month for three months, paid up front",
+            "text_size": "text-base"
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "title_yxUUQn",
+        "description_49EnLY",
+        "kit",
+        "variant_picker_DjHBEc",
+        "subscription_eXgLGz",
+        "buy_buttons_HWpLrL",
+        "contents",
+        "text_y6Eg4n",
+        "text_RtciBX",
+        "collapsible_tab_jnpULM"
+      ],
+      "settings": {
+        "section_id": "",
+        "product": "omegamaxxing-prepaid-3-boxes",
+        "enable_sticky_info": true,
+        "show_chef_notes": false,
+        "media_size": 64,
+        "gallery_layout": "thumbnail",
+        "thumbnail_position": "beside",
+        "image_ratio": "square",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "mobile_layout": "full_width",
+        "image_ratio_mobile": "square",
+        "mobile_thumbnail": false,
+        "padding_top": 20,
+        "padding_bottom": 100,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
     }
   },
   "order": [
     "guide_one",
-    "salmon_box",
+    "omega_box",
     "guide_two",
     "standard",
     "faq",

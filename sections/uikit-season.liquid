@@ -40,6 +40,37 @@
       {%- if s.eyebrow != blank -%}<p class="uikit-overline uikit-overline--gold">{{ s.eyebrow }}</p>{%- endif -%}
       <h2 class="uikit-h2">{{ s.heading }}</h2>
       {%- if s.text != blank -%}<div class="uikit-body-m uikit-prose">{{ s.text }}</div>{%- endif -%}
+      {%- assign box = s.box_product -%}
+      {%- if box != blank -%}
+        {%- comment -%}
+          The season's box. A plan-only product (prepaid) shows what the customer pays, with the per-box price
+          beside it, both read from the plan. Never the variant price alone: that is one box of several.
+        {%- endcomment -%}
+        {%- liquid
+          assign box_low = box.variants | sort: 'price' | first
+          assign box_plan = box_low.selling_plan_allocations.first
+          assign box_boxes = 1
+          if box.requires_selling_plan and box_plan.per_delivery_price > 0
+            assign box_boxes = box_plan.price | divided_by: box_plan.per_delivery_price
+          endif
+          assign box_img = box.featured_image
+        -%}
+        <a class="uikit-season__box" href="{{ box.url }}">
+          {%- if box_img -%}{{ box_img | image_url: width: 480 | image_tag: loading: 'lazy', width: 132, height: 132, class: 'uikit-season__boximg', alt: '' }}{%- endif -%}
+          <span class="uikit-season__boxbody">
+            <span class="uikit-season__boxname">{{ s.box_label | default: box.title }}</span>
+            {%- if s.box_text != blank -%}<span class="uikit-body-s">{{ s.box_text }}</span>{%- endif -%}
+            <span class="uikit-label-s uikit-season__boxprice">
+              {%- if box.variants.size > 1 %}From {% endif -%}
+              {%- if box_boxes > 1 -%}
+                {{ box_plan.price | money_without_trailing_zeros }} for {{ box_boxes }} boxes <span class="uikit-body-s">({{ box_plan.per_delivery_price | money_without_trailing_zeros }} a box, paid up front)</span>
+              {%- else -%}
+                {{ box_low.price | money_without_trailing_zeros }}
+              {%- endif -%}
+            </span>
+          </span>
+        </a>
+      {%- endif -%}
       {%- if omega_rows > 0 or link_rows > 0 -%}
         <div class="uikit-season__panel">
           {%- if omega_rows > 0 -%}<p class="uikit-label-s uikit-season__title">EPA+DHA per serving, as tested</p>{%- endif -%}
@@ -98,11 +129,21 @@
   .uikit-season__val { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .uikit-season__val .uikit-body-s, .uikit-season__note { color: var(--uk-muted); }
   .uikit-season .uikit-season__note { margin: 0; padding-top: 10px; }
+  .uikit-season__box { display: flex; align-items: center; gap: 20px; padding: 12px; background: var(--uk-white); border: 1px solid var(--uk-gold); border-radius: var(--uk-radius-card); color: var(--uk-heading); text-decoration: none; }
+  .uikit-season__box:focus-visible { outline: 2px solid var(--uk-sky-blue); outline-offset: 2px; }
+  .uikit-season .uikit-season__boximg { flex: 0 0 132px; width: 132px; height: 132px; object-fit: cover; border-radius: 10px; }
+  .uikit-season__boxbody { display: grid; gap: 6px; min-width: 0; }
+  .uikit-season__boxname { font-family: var(--uk-font-heading); font-size: 24px; line-height: 1.15; }
+  .uikit-season__box:hover .uikit-season__boxname { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .uikit-season__boxprice .uikit-body-s { color: var(--uk-muted); font-weight: 400; }
   .uikit-season__actions { display: flex; flex-wrap: wrap; gap: 12px; }
   @media (max-width: 989px) {
     .uikit-season__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .uikit-season__media { min-height: 0; aspect-ratio: 4 / 3; }
     .uikit-season__panel { padding: 16px; }
+    .uikit-season__box { gap: 14px; align-items: flex-start; }
+    .uikit-season .uikit-season__boximg { flex-basis: 96px; width: 96px; height: 96px; }
+    .uikit-season__boxname { font-size: 22px; }
     .uikit-season__actions .uikit-btn { flex: 1 1 100%; }
   }
 {% endstylesheet %}
@@ -116,6 +157,11 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "This season" },
     { "type": "richtext", "id": "text", "label": "Text", "info": "Claims guide applies to every line." },
+    { "type": "header", "content": "Box" },
+    { "type": "product", "id": "box_product", "label": "Box", "info": "Optional. Photo and price come from the product." },
+    { "type": "text", "id": "box_label", "label": "Box name", "info": "Empty uses the product title." },
+    { "type": "text", "id": "box_text", "label": "Box line", "info": "Claims guide applies." },
+    { "type": "header", "content": "Buttons" },
     { "type": "text", "id": "cta_label", "label": "Button label" },
     { "type": "url", "id": "cta_link", "label": "Button link" },
     { "type": "text", "id": "link_label", "label": "Second button label" },

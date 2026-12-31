@@ -172,6 +172,12 @@
             -%}
 
 
+{%- assign rows_block = section.blocks | where: 'type', 'contents_rows' | first -%}
+{%- if rows_block -%}
+  {{ 'uikit.css' | asset_url | stylesheet_tag }}
+  {%- render 'uikit-fonts' -%}
+  {%- render 'uikit-contents-rows', place: 'gallery', product: product, items: rows_block.settings.items, sizes: rows_block.settings.sizes, heading: rows_block.settings.heading, note: rows_block.settings.note, extra_product: rows_block.settings.extra_product, extra_text: rows_block.settings.extra_text -%}
+{%- endif -%}
           {%- if section.settings.show_chef_notes -%}
             <div class="cstm-jtpl-main-items-list">
               <div class="cstm-pdp-chef-conrainer product__highlights with-heading flex flex-col gap-5 relative">
@@ -659,6 +665,10 @@
                   </volume-pricing>
                 {%- endif -%}
 
+            {%- when 'included_kit' -%}
+              <div {{ block.shopify_attributes }}>{%- render 'uikit-included-kit', item: block.settings.product, count: block.settings.count, heading: block.settings.heading, text: block.settings.text, anchor: block.settings.anchor -%}</div>
+            {%- when 'contents_rows' -%}
+              <div {{ block.shopify_attributes }}>{%- render 'uikit-contents-rows', place: 'column', product: product, items: block.settings.items, sizes: block.settings.sizes, heading: block.settings.heading, note: block.settings.note, extra_product: block.settings.extra_product, extra_text: block.settings.extra_text -%}</div>
               {%- when 'variant_picker' -%}
                 {%- render 'product-variant-picker',
                   block: block,
@@ -2200,6 +2210,32 @@
           "default": "text-base",
           "label": "t:sections.global.settings.text_size.label"
         }
+      ]
+    },
+    {
+      "type": "included_kit",
+      "name": "Included with the plan",
+      "limit": 1,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "range", "id": "count", "label": "How many", "min": 1, "max": 4, "step": 1, "default": 1 },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "text", "id": "anchor", "label": "Link", "info": "e.g. #tests" }
+      ]
+    },
+    {
+      "type": "contents_rows",
+      "name": "What's in each box (rows)",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Under the photos on desktop, in this column on phones. Names and EPA+DHA come from shop custom.omega_by_sku." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "What's in each box" },
+        { "type": "textarea", "id": "items", "label": "Items", "info": "One per line: SKU|product handle for the photo|size" },
+        { "type": "textarea", "id": "sizes", "label": "Counts by size", "info": "One per line: variant SKU=count,count,... in the order of Items" },
+        { "type": "richtext", "id": "note", "label": "Note" },
+        { "type": "product", "id": "extra_product", "label": "Included product" },
+        { "type": "text", "id": "extra_text", "label": "Included product text" }
       ]
     },
     {
