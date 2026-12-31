@@ -46,10 +46,19 @@
             "show_back_in_stock_phone": false
           }
         },
-        "t_frozen": {
+        "t_ship": {
           "type": "text",
           "settings": {
             "icon": "truck",
+            "icon_width": 20,
+            "text": "<strong>Free shipping on all 3 boxes</strong>",
+            "text_size": "text-base"
+          }
+        },
+        "t_frozen": {
+          "type": "text",
+          "settings": {
+            "icon": "box",
             "icon_width": 20,
             "text": "Blast-frozen, with a frozen delivery guarantee",
             "text_size": "text-base"
@@ -81,7 +90,7 @@
             "heading": "How the 3 boxes work",
             "content": "",
             "page": "",
-            "liquid": "<p>You pay once for three boxes, and we send one a month. The plan ends after box 3.</p><p>Two at-home Omega-3 Index Plus tests come with it, one in box 1 and one in box 3.</p>",
+            "liquid": "<p>You pay once for three boxes, and we send one a month. The plan ends after box 3. Shipping is free on all three.</p><p>Two at-home Omega-3 Index Plus tests come with it, one in box 1 and one in box 3.</p>",
             "opened": false
           }
         },
@@ -93,7 +102,7 @@
             "heading": "Shipping and the frozen guarantee",
             "content": "",
             "page": "",
-            "liquid": "<p>Orders received by Tuesday 12pm EST ship that week and arrive 1–3 days after shipment. We ship nationwide.</p><p><a href=\"/policies/shipping-policy\">Frozen delivery guarantee terms</a></p>",
+            "liquid": "<p>Shipping is free on all 3 boxes.</p><p>Orders received by Tuesday 12pm EST ship that week and arrive 1–3 days after shipment. We ship nationwide.</p><p><a href=\"/policies/shipping-policy\">Frozen delivery guarantee terms</a></p>",
             "opened": false
           }
         },
@@ -140,6 +149,7 @@
         "kit",
         "variant_picker",
         "subscription_CThHTM",
+        "t_ship",
         "buy_buttons",
         "contents",
         "t_frozen",
