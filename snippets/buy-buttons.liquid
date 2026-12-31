@@ -81,7 +81,15 @@
     class: 'product-form grid gap-8',
     is: 'product-form'
   -%}
+    {%- comment -%}
+      Plan-only product with a single plan (a prepaid box): print the plan here. No custom-selling-plan
+      class, because custom-jtpl.js blanks that field after load and Shopify refuses the add without a plan.
+    {%- endcomment -%}
+    {%- if product.requires_selling_plan and product.selling_plan_groups.size == 1 and product.selling_plan_groups.first.selling_plans.size == 1 %}
+    <input type="hidden" name="selling_plan" value="{{ product.selling_plan_groups.first.selling_plans.first.id }}">
+    {%- else %}
     <input type="hidden" class="custom-selling-plan" name="selling_plan" value="">
+    {%- endif %}
     <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" disabled />
 
         {% if product.tags contains 'hidden' %}

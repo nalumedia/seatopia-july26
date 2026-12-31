@@ -348,7 +348,10 @@
               <span class="subscription-title-new">
                 <span class="sub-title-inner">
 
-                  {% if sellingPlanGroups.first.name contains 'Prepay' %}
+                  {%- comment -%} Plan-only products (prepaid boxes) have one group: name the plan itself. {%- endcomment -%}
+                  {% if requiresPlan and sellingPlanGroups.size == 1 %}
+                    {{ sellingPlanGroups[0].selling_plans.first.name | escape }}
+                  {% elsif sellingPlanGroups.first.name contains 'Prepay' %}
                     {{ sellingPlanGroups[1].name | escape }}
                   {% else %}
                       {% if sellingPlanGroups[0].name contains 'Prepaid' %}
@@ -361,7 +364,7 @@
                   {%- liquid
                     assign strSavePercentage = ''
                     assign opt = selectedOrFirstAllocation.selling_plan.price_adjustments.first
-                    if opt.value_type == 'percentage'
+                    if opt.value_type == 'percentage' and opt.value > 0
                       assign strSavePercentage = opt.value
                     endif
                     if strSavePercentage != blank
@@ -375,7 +378,7 @@
                   {%- liquid
                     assign strSavePercentage = ''
                     assign opt = selectedOrFirstAllocation.selling_plan.price_adjustments.first
-                    if opt.value_type == 'percentage'
+                    if opt.value_type == 'percentage' and opt.value > 0
                       assign strSavePercentage = opt.value
                     endif
                     if selectedOrFirstAllocation.price > currentVariant.price
@@ -406,7 +409,7 @@
                 {{- selectedOrFirstAllocation.selling_plan.name | escape -}}
               </span>
               <select
-                class="rtx-subscription-dropdown {% if allocationCount == 1 %}is-hidden{% endif %}"
+                class="rtx-subscription-dropdown {% if allocationCount == 1 or requiresPlan and sellingPlanGroups.size == 1 %}is-hidden{% endif %}"
                 name="selling_plan"
               >
                 <option
@@ -418,7 +421,7 @@
                 </option>
                 {{- sellingPlanOptions -}}
               </select>
-              <span class="rtx-subscription-plain">Receive your box every 30, 45 or 60 days. Change it anytime in your member portal.</span>
+              {%- unless requiresPlan %}<span class="rtx-subscription-plain">Receive your box every 30, 45 or 60 days. Change it anytime in your member portal.</span>{% endunless -%}
             </div>
           </div>
           {% if selectedOrFirstAllocation.selling_plan.name contains '3' %}
@@ -433,12 +436,14 @@
               Every <span class="subscription_day">{{ freq_days }}</span> days receive a
               <span class="selected-variant-text">{{ product.selected_or_first_available_variant.title }}</span>
             </li> -->
+            {%- unless requiresPlan %}
             <li>Free member gifts, rewards & access to exclusive products 🎁</li>
             <li>Make lab-tested seafood a regular part of how you eat</li>
+            {%- endunless %}
             {%- assign rtx_first = selectedOrFirstAllocation | default: currentVariant.selling_plan_allocations.first -%}
             {%- if rtx_first and rtx_first.price > currentVariant.price and rtx_first.per_delivery_price > 0 -%}
             {%- assign rtx_boxes = rtx_first.price | divided_by: rtx_first.per_delivery_price -%}
-            <li>{{ rtx_boxes }} boxes, one a month, paid up front - pause or change a date anytime.</li>
+            <li>{{ rtx_boxes }} boxes, one a month, paid up front{% unless requiresPlan %} - pause or change a date anytime{% endunless %}.</li>
             {%- comment -%}
               Prepaid callout: total and per-box price, worked out from the plan itself. When a
               campaign page has applied a code to the cart (cart.attributes.promo, see
@@ -450,7 +455,7 @@
               assign rtx_save = rtx_full | minus: rtx_first.price
               assign rtx_promo = cart.attributes.promo | default: '' | upcase
               assign rtx_code_off = 0
-              if rtx_promo == 'EUDEMONIA26' and rtx_first.price >= 20000
+              if rtx_promo == 'EUDEMONIA26' and rtx_first.price >= 20000 and requiresPlan == false
                 assign rtx_code_off = 5000
               endif
               assign rtx_after = rtx_first.price | minus: rtx_code_off
@@ -458,9 +463,9 @@
             -%}
             </ul>
             <div class="rtx-prepaid">
-              <p class="rtx-prepaid__row"><span>{{ rtx_boxes }} boxes</span><strong>{{ rtx_first.price | money }}</strong></p>
-              <p class="rtx-prepaid__row rtx-prepaid__muted"><span>Per box</span><span>{{ rtx_first.per_delivery_price | money }}{% if rtx_save > 0 %} &middot; you save {{ rtx_save | money_without_trailing_zeros }}{% endif %}</span></p>
-              {%- if product.handle == 'eudemonia-sampler-box' -%}
+              <p class="rtx-prepaid__row"><span>{{ rtx_boxes }} boxes</span><strong data-rtx-prepaid-total>{{ rtx_first.price | money }}</strong></p>
+              <p class="rtx-prepaid__row rtx-prepaid__muted"><span>Per box</span><span><span data-rtx-prepaid-each>{{ rtx_first.per_delivery_price | money }}</span>{% if rtx_save > 0 %} &middot; you save {{ rtx_save | money_without_trailing_zeros }}{% endif %}</span></p>
+              {%- if product.handle == 'eudemonia-sampler-box' or product.handle == 'omegamaxxing-prepaid-3-boxes' -%}
                 {%- comment -%} The plan ships an Omega-3 Index Plus kit in box 1 and box 3; value = 2 × the kit's own price. {%- endcomment -%}
                 {%- assign rtx_kit = all_products['omegaquant-omega-3-index-plus-test'] -%}
                 <p class="rtx-prepaid__row rtx-prepaid__kits"><span>+ 2 at-home Omega-3 Index Plus tests, in box 1 and box 3</span>{% if rtx_kit.price > 0 %}<span>{{ rtx_kit.price | times: 2 | money_without_trailing_zeros }} value</span>{% endif %}</p>
@@ -480,9 +485,11 @@
           Membership link. Must stay OUTSIDE the <label> above — an anchor inside
           a label both activates the label (selecting the plan) and navigates.
         {%- endcomment -%}
+        {%- unless requiresPlan %}
         <p class="rtx-membership-link" style="margin: 10px 0 0; font-size: 13px; line-height: 1.4;">
           <a href="/pages/seatopia-membership" style="color: #335566; text-decoration: underline; text-underline-offset: 2px;">What membership includes &rarr;</a>
         </p>
+        {%- endunless %}
 
         
 
@@ -535,7 +542,7 @@
   if (!window.retextionApi) {
     console.warn('Retextion API not loaded, using fallback');
     window.retextionApi = {
-      formatMoney: (price) => `$${(price / 100).toFixed(2)}`,
+      formatMoney: (price) => `$${(price / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
       sellingPlanPushHistory: () => {},
       productAdd: () => {}
     };
@@ -770,6 +777,12 @@ buyBox.removeEmptyOption();
         percentageOff.forEach(dl => dl.textContent = strPercentage);
         discountLabels.forEach(dl => dl.innerHTML = strDiscount);
         fullPriceLabels.forEach(fp => fp.textContent = strFullPrice);
+
+        // Prepaid callout: keep the total and per-box price on the selected size.
+        if (firstSellingPlanAllocation.per_delivery_price && firstSellingPlanAllocation.price > variant.price) {
+          buyBox.root?.querySelectorAll('[data-rtx-prepaid-total]').forEach(el => el.textContent = window.retextionApi.formatMoney(firstSellingPlanAllocation.price));
+          buyBox.root?.querySelectorAll('[data-rtx-prepaid-each]').forEach(el => el.textContent = window.retextionApi.formatMoney(firstSellingPlanAllocation.per_delivery_price));
+        }
         setTimeout(function(){
           
         

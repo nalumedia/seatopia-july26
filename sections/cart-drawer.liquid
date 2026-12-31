@@ -375,7 +375,12 @@
     assign grp_otp_total = 0
     assign grp_otp_count = 0
     assign grp_plan_label = ''
+    # Sold only on a plan (prepaid boxes): no one-time switch, and no renewal amount in the header.
+    assign grp_plan_only = false
     for item in cart.items
+      if item.product.requires_selling_plan
+        assign grp_plan_only = true
+      endif
       if gift_wrap_id != nil and item.id == gift_wrap_id
         continue
       endif
@@ -477,8 +482,8 @@
           Subscription{% if grp_plan_label != '' %} &middot; {{ grp_plan_label | escape }}{% endif %}
         </span>
         <span class="cart-group__meta">
-          renews at {{ grp_sub_total | money }}
-          <button type="button" class="cart-group__action" data-plan-unsub-all>Switch all to one-time</button>
+          {% unless grp_plan_only %}renews at {% endunless %}{{ grp_sub_total | money }}
+          {% unless grp_plan_only %}<button type="button" class="cart-group__action" data-plan-unsub-all>Switch all to one-time</button>{% endunless %}
         </span>
         <span class="cart-group__error" data-plan-error hidden></span>
       </li>
@@ -549,7 +554,7 @@
                   </dl>
                   {%- if item.selling_plan_allocation != null -%}
                     <p class="cart-plan-row">
-                      {%- if alc_unlocked -%}
+                      {%- if alc_unlocked and item.product.requires_selling_plan == false -%}
                         {%- liquid
                           # Only offer one-time if the subscription stays at the minimum without this line.
                           assign sub_without = grp_sub_total | minus: item.final_line_price
