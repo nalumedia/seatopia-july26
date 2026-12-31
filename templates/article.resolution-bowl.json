@@ -928,12 +928,28 @@
       "custom_css": [
         "span.banner__overlay {background: rgba(23, 23, 23, 0.62); opacity: 1;}"
       ]
+    },
+    "creator_video": {
+      "type": "custom-liquid",
+      "settings": {
+        "section_id": "jason-reel",
+        "liquid": "{% comment %} Jason's reel, from the article's Recipe video field. The file is a silent copy: his voiceover makes health claims the claims guide doesn't allow. No on-screen text (frames checked 2026-12-31). {% endcomment %}\n<style>\n  .sea-vid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; align-items: center; max-width: 980px; margin: 0 auto; }\n  .sea-vid__frame { border-radius: 20px; overflow: hidden; background: #f3f1ed; aspect-ratio: 9 / 16; }\n  .sea-vid__frame video { display: block; width: 100%; height: 100%; object-fit: cover; }\n  .sea-vid__eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a6428; font-weight: 600; margin: 0 0 8px; }\n  .sea-vid__heading { font-size: clamp(23px, 2.8vw, 30px); line-height: 1.15; font-weight: 600; margin: 0 0 10px; color: #171717; }\n  .sea-vid__cap { font-size: 15px; line-height: 1.55; color: #5c5c5c; margin: 0; max-width: 46ch; }\n  @media (max-width: 749px) { .sea-vid { grid-template-columns: 1fr; gap: 18px; } .sea-vid__frame { max-width: 320px; margin: 0 auto; } }\n</style>\n{% assign reel = article.metafields.custom.recipe_video.value %}\n{% if reel %}\n<div class=\"sea-vid\">\n  <div class=\"sea-vid__frame\">\n    <video autoplay muted loop playsinline controls preload=\"metadata\" poster=\"{{ reel.preview_image | image_url: width: 800 }}\" width=\"720\" height=\"1280\" aria-label=\"Jason cooks quinoa in bone broth, roasts purple sweet potato, bakes salmon with lemon and rosemary, tosses the cabbage and kale salad, and sets the salmon on top\">\n      {% for so in reel.sources %}{% if so.format == 'mp4' %}<source src=\"{{ so.url }}\" type=\"video/mp4\">{% endif %}{% endfor %}\n    </video>\n  </div>\n  <div>\n    <p class=\"sea-vid__eyebrow\">Watch it come together</p>\n    <h2 class=\"sea-vid__heading\">One pan, one pot, one big bowl.</h2>\n    <p class=\"sea-vid__cap\">Jason simmers the quinoa in bone broth while the sweet potato roasts, then slides the salmon onto the open side of the pan. The vinaigrette goes over the salad, everything gets tossed, and the salmon goes on top.</p>\n  </div>\n</div>\n{% endif %}\n",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "padding_top": 24,
+        "padding_bottom": 24,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
     }
   },
   "order": [
     "main-article-banner",
     "collab_card",
     "rich_text_intro",
+    "creator_video",
     "at_a_glance",
     "heat_note",
     "step_photos",
