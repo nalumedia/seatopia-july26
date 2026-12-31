@@ -105,7 +105,16 @@
 {%- capture qa_form_id -%}CardQuickAdd-{{ section_id }}-{{ product_id }}{%- endcapture -%}
 
 <div class="card-qa" data-card-qa>
-  {%- if product.available -%}
+  {%- if product.available and product.requires_selling_plan -%}
+    {%- comment -%}
+      Sold only on a plan (a prepaid box): the variant price is one box, not what the customer pays,
+      and a quick add without the plan is refused. Link to the page with the plan's full price instead.
+    {%- endcomment -%}
+    {%- assign qa_plan_price = qa_variant.selling_plan_allocations.first.price | default: qa_variant.price -%}
+    <a class="card-qa__add" href="{{ product.url }}" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none">
+      <span class="btn-text">Choose a size &middot; {% if product.variants.size > 1 %}from {% endif %}{{ qa_plan_price | money_without_trailing_zeros }}</span>
+    </a>
+  {%- elsif product.available -%}
     {%- form 'product', product, is: 'product-form', id: qa_form_id, class: 'card-qa__form' -%}
       <input type="hidden" name="id" value="{{ qa_variant.id }}">
 
