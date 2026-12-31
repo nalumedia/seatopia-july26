@@ -23,7 +23,7 @@
       {%- endfor -%}
     </div>
     {%- if section.settings.footnote != blank -%}
-      <div class="uikit-body-s uikit-muted uikit-prose uikit-faq__foot">{{ section.settings.footnote }}</div>
+      <div class="uikit-body-s uikit-muted uikit-prose uikit-faq__foot">{% render 'lab-text', text: section.settings.footnote %}</div>
     {%- endif -%}
   </div>
 </div>

@@ -1,0 +1,29 @@
+{%- comment -%}
+  Prints a text setting, replacing lab tokens with the current lab figures.
+  Token: [[SKU|field]], e.g. "tested at [[SF-CSO-KGS-SHP-001|epa_dha]] EPA+DHA per
+  [[SF-CSO-KGS-SHP-001|oz]] serving. Values vary by sample and season."
+  Fields: see snippets/lab-value.liquid. Text without a token prints unchanged.
+
+  Accepts:
+  - text: {String} the setting (already escaped by the caller where that matters)
+{%- endcomment -%}
+{%- if text contains '[[' -%}
+  {%- assign lt_parts = text | split: '[[' -%}
+  {%- for lt_part in lt_parts -%}
+    {%- if lt_part contains ']]' -%}
+      {%- liquid
+        assign lt_key = lt_part | split: ']]' | first
+        assign lt_cut = lt_key | append: ']]'
+        assign lt_rest = lt_part | remove_first: lt_cut
+        assign lt_sku = lt_key | split: '|' | first | strip
+        assign lt_field = lt_key | split: '|' | last | strip
+      -%}
+      {%- capture lt_val -%}{%- render 'lab-value', sku: lt_sku, field: lt_field -%}{%- endcapture -%}
+      {{- lt_val | strip -}}{{- lt_rest -}}
+    {%- else -%}
+      {{- lt_part -}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- else -%}
+  {{- text -}}
+{%- endif -%}

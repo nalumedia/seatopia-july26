@@ -34,7 +34,7 @@
         "pick_ora": {
           "type": "pick",
           "settings": {
-            "product": "king-salmon",
+            "product": "buy-ora-king-salmon-portion-new-zealand",
             "default_pack": "4-Pack",
             "title": "Ora King Salmon",
             "tag": ""
@@ -79,7 +79,7 @@
         "c_ora": {
           "type": "box",
           "settings": {
-            "product": "king-salmon",
+            "product": "buy-ora-king-salmon-portion-new-zealand",
             "default_pack": "4-Pack",
             "title": "Ora King Salmon",
             "group": "I want the richest, most buttery fish",
@@ -150,7 +150,7 @@
         "ora": {
           "type": "box",
           "settings": {
-            "product": "king-salmon",
+            "product": "buy-ora-king-salmon-portion-new-zealand",
             "default_pack": "4-Pack",
             "show_price": true,
             "show_buy": true,
@@ -370,18 +370,19 @@
             "name": "Ora King Salmon",
             "detail": "8.5 oz portions",
             "portion": "6 oz serving",
-            "headline_value": "2,414 mg",
+            "headline_value": "",
             "headline_label": "EPA+DHA",
             "embed_product": "",
             "embed_config": "",
-            "product": "king-salmon",
+            "product": "buy-ora-king-salmon-portion-new-zealand",
             "recipe": "seafood-recipes/king-salmon-poke-bowls",
-            "note": "Means across three samples, Nov 2025 panel. Values vary by sample and season. The Certificate of Analysis is on the product page.",
-            "stat_1": "Protein::33.0 g",
-            "stat_2": "Vitamin D::34.9 mcg",
-            "stat_3": "Selenium::44.8 mcg",
-            "stat_4": "Vitamin E::25.8 mg",
-            "stat_5": "Mercury::Below LOQ"
+            "note": "Means across [[SF-OKS-KGS-SHP-001|samples]] samples (Edacious). Values vary by sample and season. The Certificate of Analysis is on the product page.",
+            "lab_sku": "SF-OKS-KGS-SHP-001",
+            "stat_1": "Protein",
+            "stat_2": "Vitamin D",
+            "stat_3": "Selenium",
+            "stat_4": "Mercury",
+            "stat_5": ""
           }
         },
         "p_alp": {
@@ -390,18 +391,19 @@
             "name": "Alpine King Salmon",
             "detail": "2 × 7 oz",
             "portion": "7 oz portion",
-            "headline_value": "2,315 mg",
+            "headline_value": "",
             "headline_label": "EPA+DHA",
             "embed_product": "mt-cook-king-salmon",
             "embed_config": "5wfy5l",
             "product": "mt-cook-alpine-salmon-7oz-filet",
             "recipe": "seafood-recipes/mt-cook-salmon-roe-poke-bowl-with-orange-butter-rice",
             "note": "Means across samples tested. Open the lab panel below for the full results.",
-            "stat_1": "Protein::39.1 g",
-            "stat_2": "Vitamin D::41.9 mcg",
-            "stat_3": "Selenium::69.1 mcg",
-            "stat_4": "Vitamin E::13.9 mg",
-            "stat_5": "Mercury::0.033 ppm"
+            "lab_sku": "SF-MCA-KGS-SHP-001",
+            "stat_1": "Protein",
+            "stat_2": "Vitamin D",
+            "stat_3": "Selenium",
+            "stat_4": "Mercury",
+            "stat_5": ""
           }
         },
         "p_atl": {
@@ -410,18 +412,19 @@
             "name": "Atlantic Salmon",
             "detail": "2 × 6 oz",
             "portion": "6 oz portion",
-            "headline_value": "1,963 mg",
+            "headline_value": "",
             "headline_label": "EPA+DHA",
             "embed_product": "bakkafrost-atlantic-salmon-fillet",
             "embed_config": "huzutw",
             "product": "atlantic-salmon-2x-6oz-portions",
             "recipe": "seafood-recipes/one-pan-mediterranean-salmon-pasta",
             "note": "Means across samples tested. Open the lab panel below for the full results.",
-            "stat_1": "Protein::36.7 g",
-            "stat_2": "Vitamin D::13.2 mcg",
-            "stat_3": "Selenium::28.1 mcg",
-            "stat_4": "Potassium::919 mg",
-            "stat_5": "Mercury::0.037 ppm"
+            "lab_sku": "SF-BAK-ATS-SHP-002",
+            "stat_1": "Protein",
+            "stat_2": "Vitamin D",
+            "stat_3": "Selenium",
+            "stat_4": "Mercury",
+            "stat_5": ""
           }
         },
         "p_stl": {
@@ -430,18 +433,19 @@
             "name": "Steelhead Sashimi Loin",
             "detail": "2 × 5 oz",
             "portion": "5 oz portion",
-            "headline_value": "1,067 mg",
+            "headline_value": "",
             "headline_label": "EPA+DHA",
             "embed_product": "caleta-bay-steelhead-trout-loin",
             "embed_config": "8uxc5v",
             "product": "steelhead-sashimi-loin-12oz",
             "recipe": "seafood-recipes/cured-steelhead-loin-lox-bagel",
             "note": "Means across samples tested. Open the lab panel below for the full results.",
-            "stat_1": "Protein::29.7 g",
-            "stat_2": "Vitamin D::11.3 mcg",
-            "stat_3": "Selenium::27.8 mcg",
-            "stat_4": "Vitamin B12::3.1 mcg",
-            "stat_5": "Mercury::Below LOQ"
+            "lab_sku": "SF-CLB-STT-SHP-002",
+            "stat_1": "Protein",
+            "stat_2": "Vitamin D",
+            "stat_3": "Selenium",
+            "stat_4": "Mercury",
+            "stat_5": ""
           }
         }
       },
@@ -512,12 +516,12 @@
         "k_ora": {
           "type": "offer",
           "settings": {
-            "image_product": "king-salmon",
+            "image_product": "buy-ora-king-salmon-portion-new-zealand",
             "eyebrow": "King salmon · New Zealand",
             "title": "Ora King salmon",
-            "text": "<p>King salmon (Chinook, <em>Oncorhynchus tshawytscha</em>), raised in the Marlborough Sounds by the New Zealand King Salmon Company, from more than two decades of selective breeding. Rich, buttery and finely marbled; the one for sashimi, crudo and a crisp-skinned sear. <a href=\"/pages/ora-king-salmon-new-zealand\">Meet the farm</a>.</p><p>Our King Salmon tested at 1,140 mg EPA and 2,290 mg DHA, plus 64 mcg selenium, per 8.5 oz skin-on, sashimi-grade portion. Values vary by sample and season.</p>",
+            "text": "<p>King salmon (Chinook, <em>Oncorhynchus tshawytscha</em>), raised in the Marlborough Sounds by the New Zealand King Salmon Company, from more than two decades of selective breeding. Rich, buttery and finely marbled; the one for sashimi, crudo and a crisp-skinned sear. <a href=\"/pages/ora-king-salmon-new-zealand\">Meet the farm</a>.</p><p>Our Ora King Salmon tested at [[SF-OKS-KGS-SHP-001|epa]] EPA and [[SF-OKS-KGS-SHP-001|dha]] DHA, plus [[SF-OKS-KGS-SHP-001|selenium]] selenium, per [[SF-OKS-KGS-SHP-001|oz]] skin-on, sashimi-grade portion. Values vary by sample and season.</p>",
             "cta_label": "Shop Ora King salmon",
-            "cta_link": "/products/king-salmon",
+            "cta_link": "/products/buy-ora-king-salmon-portion-new-zealand",
             "featured": true
           }
         },
@@ -527,7 +531,7 @@
             "image_product": "mt-cook-alpine-salmon-7oz-filet",
             "eyebrow": "King salmon · New Zealand",
             "title": "Alpine King salmon",
-            "text": "<p>Freshwater king salmon from Mt. Cook, raised in fast-flowing, glacier-fed hydroelectric canals in New Zealand’s Southern Alps. Rich like Ora King, with a slightly lighter finish. <a href=\"/pages/mt-cook-alpine-salmon\">Meet the farm</a>.</p><p>Our Alpine King Salmon tested at 800 mg EPA and 1,510 mg DHA, plus 69 mcg selenium, per 7 oz skin-on portion. Values vary by sample and season.</p>",
+            "text": "<p>Freshwater king salmon from Mt. Cook, raised in fast-flowing, glacier-fed hydroelectric canals in New Zealand’s Southern Alps. Rich like Ora King, with a slightly lighter finish. <a href=\"/pages/mt-cook-alpine-salmon\">Meet the farm</a>.</p><p>Our Alpine King Salmon tested at [[SF-MCA-KGS-SHP-001|epa]] EPA and [[SF-MCA-KGS-SHP-001|dha]] DHA, plus [[SF-MCA-KGS-SHP-001|selenium]] selenium, per [[SF-MCA-KGS-SHP-001|oz]] skin-on portion. Values vary by sample and season.</p>",
             "cta_label": "Shop Alpine King salmon",
             "cta_link": "/products/mt-cook-alpine-salmon-7oz-filet",
             "featured": false
@@ -539,7 +543,7 @@
             "image_product": "atlantic-salmon-2x-6oz-portions",
             "eyebrow": "Atlantic salmon",
             "title": "Atlantic salmon",
-            "text": "<p>The everyday salmon: mild, versatile and skin-off, so it goes straight from the fridge to the pan, the oven or the air fryer.</p><p>Our Atlantic Salmon tested at 709 mg EPA and 1,254 mg DHA, plus 28 mcg selenium, per 6 oz skin-off, sashimi-grade portion. Values vary by sample and season.</p>",
+            "text": "<p>The everyday salmon: mild, versatile and skin-off, so it goes straight from the fridge to the pan, the oven or the air fryer.</p><p>Our Atlantic Salmon tested at [[SF-BAK-ATS-SHP-002|epa]] EPA and [[SF-BAK-ATS-SHP-002|dha]] DHA, plus [[SF-BAK-ATS-SHP-002|selenium]] selenium, per [[SF-BAK-ATS-SHP-002|oz]] skin-off, sashimi-grade portion. Values vary by sample and season.</p>",
             "cta_label": "Shop Atlantic salmon",
             "cta_link": "/products/atlantic-salmon-2x-6oz-portions",
             "featured": false
@@ -551,7 +555,7 @@
             "image_product": "steelhead-2x-6oz-filets",
             "eyebrow": "Steelhead",
             "title": "Steelhead",
-            "text": "<p>Salmon’s close cousin, with deep coral flesh and a milder, delicate flavor. Try the 12 oz sashimi loin for slicing, or cold-smoked lox for breakfast.</p><p>Our Steelhead tested at 565 mg EPA and 1,563 mg DHA, plus 27 mcg selenium, per 6 oz skin-on, sashimi-grade portion. Values vary by sample and season.</p>",
+            "text": "<p>Salmon’s close cousin, with deep coral flesh and a milder, delicate flavor. Try the 12 oz sashimi loin for slicing, or cold-smoked lox for breakfast.</p><p>Our Steelhead tested at [[SF-HVF-STT-SHP-001|epa]] EPA and [[SF-HVF-STT-SHP-001|dha]] DHA, plus [[SF-HVF-STT-SHP-001|selenium]] selenium, per [[SF-HVF-STT-SHP-001|oz]] skin-on, sashimi-grade portion. Values vary by sample and season.</p>",
             "cta_label": "Shop steelhead",
             "cta_link": "/products/steelhead-2x-6oz-filets",
             "featured": false
@@ -672,7 +676,7 @@
           "type": "question",
           "settings": {
             "question": "What is Ora King salmon?",
-            "answer": "<p>Ora King is a king salmon (Chinook, <em>Oncorhynchus tshawytscha</em>) raised in the Marlborough Sounds of New Zealand by the New Zealand King Salmon Company. It comes from more than two decades of selective breeding, and it is known for rich marbling, deep color and a buttery texture.</p><p>Ours arrives as skin-on, sushi-grade 8.5 oz portions, blast-frozen to -10°F at harvest and vacuum sealed. <a href=\"/products/king-salmon\">Shop Ora King salmon</a> or <a href=\"/pages/ora-king-salmon-new-zealand\">read about the farm</a>.</p>"
+            "answer": "<p>Ora King is a king salmon (Chinook, <em>Oncorhynchus tshawytscha</em>) raised in the Marlborough Sounds of New Zealand by the New Zealand King Salmon Company. It comes from more than two decades of selective breeding, and it is known for rich marbling, deep color and a buttery texture.</p><p>Ours arrives as skin-on, sushi-grade 8.5 oz portions, blast-frozen to -10°F at harvest and vacuum sealed. <a href=\"/products/buy-ora-king-salmon-portion-new-zealand\">Shop Ora King salmon</a> or <a href=\"/pages/ora-king-salmon-new-zealand\">read about the farm</a>.</p>"
           }
         },
         "q_types": {

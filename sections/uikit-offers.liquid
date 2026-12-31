@@ -39,7 +39,7 @@
             {%- if b.eyebrow != blank -%}<p class="uikit-label-s uikit-offer__eyebrow">{{ b.eyebrow }}</p>{%- endif -%}
             {%- if b.big != blank -%}<p class="uikit-offer__big">{{ b.big }}</p>{%- endif -%}
             {%- if b.title != blank -%}<h3 class="uikit-h3 uikit-offer__title">{{ b.title }}</h3>{%- endif -%}
-            {%- if b.text != blank -%}<div class="uikit-body-s uikit-prose uikit-offer__text">{{ b.text }}</div>{%- endif -%}
+            {%- if b.text != blank -%}<div class="uikit-body-s uikit-prose uikit-offer__text">{% render 'lab-text', text: b.text %}</div>{%- endif -%}
             {%- if b.code != blank -%}
               <button type="button" class="uikit-offer__code" data-uk-copy="{{ b.code | escape }}" aria-label="Copy code {{ b.code | escape }}">
                 <span class="uikit-label-m">{{ b.code }}</span><span class="uikit-body-s" data-uk-copy-label>Copy</span>

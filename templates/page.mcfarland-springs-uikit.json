@@ -213,17 +213,18 @@
             "name": "Trout Fillets",
             "detail": "6 oz, skin-on",
             "portion": "6 oz fillet",
-            "headline_value": "1,499 mg",
+            "headline_value": "",
             "headline_label": "EPA+DHA",
-            "stat_1": "Protein::37.4 g",
-            "stat_2": "Vitamin D::27.5 mcg",
-            "stat_3": "Selenium::44.5 mcg",
-            "stat_4": "Omega 6:3 ratio::0.62",
-            "stat_5": "Mercury::Below LOQ",
-            "note": "Means across Edacious samples tested November 2025 to November 2026: 424 mg EPA and 1,075 mg DHA per fillet. Lead, cadmium and inorganic arsenic also came back below LOQ.",
+            "note": "Means across Edacious samples tested November 2025 to November 2026: [[SF-MCF-RBT-SHP-001|epa]] EPA and [[SF-MCF-RBT-SHP-001|dha]] DHA per fillet. Lead, cadmium and inorganic arsenic also came back below LOQ.",
             "embed_product": "mcfarland-springs-rainbow-trout",
             "recipe": "seafood-recipes/rainbow-trout-honey-garlic-cabbage-miso-broth",
-            "product": "trout"
+            "product": "trout",
+            "lab_sku": "SF-MCF-RBT-SHP-001",
+            "stat_1": "Protein",
+            "stat_2": "Vitamin D",
+            "stat_3": "Selenium",
+            "stat_4": "Omega 6:3 ratio::0.62",
+            "stat_5": "Mercury"
           }
         },
         "p_dogs": {
@@ -232,18 +233,19 @@
             "name": "Rainbow Trout Hot Dogs",
             "detail": "3.2 oz serving",
             "portion": "3.2 oz serving",
-            "headline_value": "1,850 mg",
+            "headline_value": "",
             "headline_label": "EPA+DHA",
-            "stat_1": "Protein::15.7 g",
-            "stat_2": "Vitamin D::26.2 mcg",
-            "stat_3": "Selenium::17.2 mcg",
-            "stat_4": "Mercury::Below LOQ",
-            "stat_5": "Microplastics::None detected",
-            "note": "Means across Edacious samples: 502 mg EPA and 1,348 mg DHA per 3.2 oz. Values vary by sample and season. EMSL found zero microplastics in third-party testing (LOQ 0.1612 particles/g).",
+            "note": "Means across Edacious samples: [[SF-MCF-RBT-BLK-001|epa]] EPA and [[SF-MCF-RBT-BLK-001|dha]] DHA per 3.2 oz. Values vary by sample and season. EMSL found zero microplastics in third-party testing (LOQ 0.1612 particles/g).",
             "embed_product": "mcfarland-springs-trout-dogs",
             "embed_config": "fgohuj",
             "recipe": "seafood-recipes/trout-dogs-two-ways",
-            "product": "mcfarland-springs-trout-hot-dogs"
+            "product": "mcfarland-springs-trout-hot-dogs",
+            "lab_sku": "SF-MCF-RBT-BLK-001",
+            "stat_1": "Protein",
+            "stat_2": "Vitamin D",
+            "stat_3": "Selenium",
+            "stat_4": "Mercury",
+            "stat_5": "Microplastics::None detected"
           }
         }
       },
@@ -597,4 +599,3 @@
     "newsletter"
   ]
 }
-

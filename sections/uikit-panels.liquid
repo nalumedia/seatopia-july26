@@ -20,9 +20,29 @@
         {%- if section.settings.heading != blank -%}<h2 class="uikit-h2">{{ section.settings.heading }}</h2>{%- endif -%}
         {%- if section.settings.text != blank -%}<div class="uikit-body-m uikit-prose uikit-panels__intro">{{ section.settings.text }}</div>{%- endif -%}
       </div>
-      {%- if section.settings.total_value != blank -%}
+      {%- liquid
+        assign pn_nb = shop.metafields.custom.nutrition_by_sku.value
+        assign pn_total = 0
+        assign pn_missing = false
+        for block in section.blocks
+          if block.settings.lab_count > 0
+            assign pn_rec = pn_nb[block.settings.lab_sku]
+            if pn_rec.perServing.epaDhaMg
+              assign pn_add = pn_rec.perServing.epaDhaMg | times: block.settings.lab_count
+              assign pn_total = pn_total | plus: pn_add
+            else
+              assign pn_missing = true
+            endif
+          endif
+        endfor
+        assign pn_total_value = section.settings.total_value
+        if pn_total > 0 and pn_missing == false
+          assign pn_total_value = pn_total | divided_by: 1000.0 | round: 1 | append: ' g'
+        endif
+      -%}
+      {%- if pn_total_value != blank -%}
         <div class="uikit-panels__total">
-          <p class="uikit-panels__total-num">{{ section.settings.total_value }}</p>
+          <p class="uikit-panels__total-num">{{ pn_total_value }}</p>
           <p class="uikit-body-s uikit-panels__total-label">{{ section.settings.total_label }}</p>
         </div>
       {%- endif -%}
@@ -41,22 +61,67 @@
       {%- for block in section.blocks -%}
         {%- assign b = block.settings -%}
         {%- assign rec = b.recipe -%}
+        {%- comment -%} With a lab SKU set, the headline, portion and known stats come from the lab data; typed values are ignored for those. {%- endcomment -%}
+        {%- liquid
+          assign pn_live = false
+          assign pn_head = b.headline_value
+          assign pn_portion = b.portion
+          if b.lab_sku != blank
+            assign pn_live = true
+            assign pn_head_label = b.headline_label | downcase
+            if pn_head_label contains 'protein'
+              assign pn_head_field = 'protein'
+            else
+              assign pn_head_field = 'epa_dha'
+            endif
+          endif
+        -%}
+        {%- if pn_live -%}
+          {%- capture pn_head -%}{%- render 'lab-value', sku: b.lab_sku, field: pn_head_field -%}{%- endcapture -%}
+          {%- capture pn_oz -%}{%- render 'lab-value', sku: b.lab_sku, field: 'oz' -%}{%- endcapture -%}
+          {%- assign pn_head = pn_head | strip -%}
+          {%- assign pn_noun = b.portion | split: ' ' | last | default: 'serving' -%}
+          {%- assign pn_portion = pn_oz | strip | append: ' ' | append: pn_noun -%}
+        {%- endif -%}
         <div class="uikit-panels__panel" role="tabpanel" id="uk-panel-{{ block.id }}" aria-labelledby="uk-tab-{{ block.id }}"{% unless forloop.first %} hidden{% endunless %}>
           <div class="uikit-panels__card">
-            {%- if b.headline_value != blank -%}
-              <p class="uikit-h3 uikit-panels__result">Our {{ b.name }} tested at <strong>{{ b.headline_value }}</strong> {{ b.headline_label }} per {{ b.portion }}. Values vary by sample and season.</p>
+            {%- if pn_head != blank -%}
+              <p class="uikit-h3 uikit-panels__result">Our {{ b.name }} tested at <strong>{{ pn_head }}</strong> {{ b.headline_label }} per {{ pn_portion }}. Values vary by sample and season.</p>
             {%- endif -%}
             {%- capture stats -%}{{ b.stat_1 }}|{{ b.stat_2 }}|{{ b.stat_3 }}|{{ b.stat_4 }}|{{ b.stat_5 }}{%- endcapture -%}
             {%- assign stat_list = stats | split: '|' -%}
             <dl class="uikit-panels__stats">
               {%- for st in stat_list -%}
                 {%- assign pair = st | split: '::' -%}
+                {%- if pn_live and pair.size > 0 -%}
+                  {%- assign pn_key = pair[0] | strip | downcase -%}
+                  {%- case pn_key -%}
+                    {%- when 'epa+dha' -%}{%- assign pn_field = 'epa_dha' -%}
+                    {%- when 'epa' -%}{%- assign pn_field = 'epa' -%}
+                    {%- when 'dha' -%}{%- assign pn_field = 'dha' -%}
+                    {%- when 'protein' -%}{%- assign pn_field = 'protein' -%}
+                    {%- when 'vitamin d' -%}{%- assign pn_field = 'vitamin_d' -%}
+                    {%- when 'selenium' -%}{%- assign pn_field = 'selenium' -%}
+                    {%- when 'mercury' -%}{%- assign pn_field = 'mercury' -%}
+                    {%- else -%}{%- assign pn_field = '' -%}
+                  {%- endcase -%}
+                  {%- if pn_field != '' -%}
+                    {%- capture pn_val -%}{%- render 'lab-value', sku: b.lab_sku, field: pn_field -%}{%- endcapture -%}
+                    {%- assign pn_val = pn_val | strip -%}
+                    {%- if pn_val != blank -%}
+                      {%- assign st_live = pair[0] | strip | append: '::' | append: pn_val -%}
+                      {%- assign pair = st_live | split: '::' -%}
+                    {%- else -%}
+                      {%- assign pair = '' | split: '::' -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endif -%}
                 {%- if pair.size == 2 -%}
                   <div><dt class="uikit-body-s uikit-muted">{{ pair[0] | strip }}</dt><dd class="uikit-panels__stat">{{ pair[1] | strip }}</dd></div>
                 {%- endif -%}
               {%- endfor -%}
             </dl>
-            {%- if b.note != blank -%}<p class="uikit-body-s uikit-panels__note">{{ b.note }}</p>{%- endif -%}
+            {%- if b.note != blank -%}<p class="uikit-body-s uikit-panels__note">{% render 'lab-text', text: b.note %}</p>{%- endif -%}
             <div class="uikit-panels__embed">
               {%- if b.embed_product != blank -%}
                 {%- comment -%} Config is optional: some Edacious products (e.g. the McFarland fillet) have none. {%- endcomment -%}
@@ -189,9 +254,11 @@
       { "type": "text", "id": "name", "label": "Product name", "info": "Catalogue name, e.g. Alpine King Salmon. Not the farm." },
       { "type": "text", "id": "detail", "label": "Tab detail", "info": "e.g. 2 portions" },
       { "type": "text", "id": "portion", "label": "Portion", "info": "e.g. 7 oz portion" },
-      { "type": "text", "id": "headline_value", "label": "Headline number", "info": "e.g. 2,315 mg" },
+      { "type": "text", "id": "lab_sku", "label": "Lab SKU", "info": "Component SKU, e.g. SF-BAK-ATS-SHP-002. The headline, portion size and any stat named Protein, Vitamin D, Selenium, Mercury, EPA, DHA or EPA+DHA then come from the lab data, and typed values for those are ignored." },
+      { "type": "number", "id": "lab_count", "label": "Portions in the box", "info": "Fill in on every panel to have the headline total added up from the lab data." },
+      { "type": "text", "id": "headline_value", "label": "Headline number", "info": "Only used without a lab SKU." },
       { "type": "text", "id": "headline_label", "label": "Headline nutrient", "default": "EPA+DHA" },
-      { "type": "text", "id": "stat_1", "label": "Stat 1", "info": "Label::value, e.g. Protein::39.1 g" },
+      { "type": "text", "id": "stat_1", "label": "Stat 1", "info": "With a lab SKU: just the name, e.g. Protein. Otherwise Label::value, e.g. Omega 6:3 ratio::0.37" },
       { "type": "text", "id": "stat_2", "label": "Stat 2" },
       { "type": "text", "id": "stat_3", "label": "Stat 3" },
       { "type": "text", "id": "stat_4", "label": "Stat 4" },
