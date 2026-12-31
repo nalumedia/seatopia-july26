@@ -530,10 +530,23 @@
 
     setQty(vid, qty) { vid = String(vid); this.pending.set(vid, Math.max(0, qty)); this.paint(); this.scheduleFlush(); }
     scheduleFlush() { clearTimeout(this.flushTimer); this.flushTimer = setTimeout(() => this.flush(), FLUSH_MS); }
+    friendly(err) { return !err || err instanceof TypeError || !err.message ? 'Something went wrong. Please try again.' : err.message; }
     bundledSections() { const sections = []; document.documentElement.dispatchEvent(new CustomEvent('cart:bundled-sections', { bubbles: true, detail: { sections } })); return sections; }
-    publishCart(parsed) {
+    /* The drawer's cartUpdate listener needs cart.sections. /cart.js reads and /cart/change.js replies come without
+       them, so fetch the bundled sections first. A drawer problem never reaches the shopper as a builder error. */
+    async publishCart(parsed) {
       if (!parsed) return;
-      if (window.theme && theme.pubsub && theme.pubsub.PUB_SUB_EVENTS) theme.pubsub.publish(theme.pubsub.PUB_SUB_EVENTS.cartUpdate, { source: 'build-a-box', cart: parsed });
+      const turn = (this.publishTurn = (this.publishTurn || 0) + 1);
+      try {
+        const ids = this.bundledSections().map((x) => (x && x.id) || x).filter((x) => typeof x === 'string');
+        if (ids.length && !(parsed.sections && ids.every((id) => parsed.sections[id]))) {
+          const res = await fetch(window.location.pathname + '?sections=' + encodeURIComponent(ids.join(',')));
+          const sections = res.ok ? await res.json() : null;
+          if (turn !== this.publishTurn) return;
+          parsed = sections ? { ...parsed, sections } : null;
+        }
+        if (parsed && window.theme && theme.pubsub && theme.pubsub.PUB_SUB_EVENTS) theme.pubsub.publish(theme.pubsub.PUB_SUB_EVENTS.cartUpdate, { source: 'build-a-box', cart: parsed });
+      } catch (e) { console.warn('[build-a-box] drawer sync', e); }
       document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { source: 'build-a-box' } }));
     }
     async readCart() {
@@ -572,7 +585,7 @@
         this.publishCart(parsed);
       } catch (err) {
         for (const [vid] of batch) if (this.pending.get(vid) === batch.get(vid)) this.pending.delete(vid);
-        this.notify(err.message || 'Something went wrong.');
+        this.notify(this.friendly(err));
       } finally {
         this.inFlight = false; this.paint();
         if (this.pending.size) this.scheduleFlush();
@@ -599,7 +612,7 @@
         }
         this.notify('');
         this.publishCart(this.cart);
-      } catch (err) { this.notify(err.message || 'Something went wrong.'); }
+      } catch (err) { this.notify(this.friendly(err)); }
       finally { this.inFlight = false; this.paint(); }
     }
 
