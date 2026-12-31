@@ -8,7 +8,7 @@
           "settings": {
             "icon": "none",
             "icon_width": 20,
-            "text": "One box a month for three months, paid once",
+            "text": "One box a month for three months. Paid once, shipped free.",
             "text_size": "text-base"
           }
         },
@@ -140,12 +140,22 @@
             "extra_product": "omegaquant-omega-3-index-plus-test",
             "extra_text": "One in box 1, one in box 3"
           }
+        },
+        "ship_card": {
+          "type": "ship_card",
+          "settings": {
+            "heading": "Free shipping on all 3 boxes",
+            "text": "A ritual takes more than one box. So we’re covering the shipping on every one.",
+            "boxes": 3,
+            "label": "Ships free"
+          }
         }
       },
       "block_order": [
         "eyebrow",
         "title",
         "description",
+        "ship_card",
         "kit",
         "variant_picker",
         "subscription_CThHTM",
@@ -426,7 +436,7 @@
           "type": "question",
           "settings": {
             "question": "How does the 3-box plan work?",
-            "answer": "<p>Pick your size and pay once for three boxes. We send one a month for three months, the same box each time. The plan ends after box 3.</p>"
+            "answer": "<p>Pick your size and pay once for three boxes. We send one a month for three months, the same box each time. Shipping is free on all three. The plan ends after box 3.</p>"
           }
         },
         "q_sashimi": {
@@ -472,7 +482,7 @@
         "b1": {
           "type": "stop",
           "settings": {
-            "month": "Month 1",
+            "month": "Month 1 · Ships free",
             "phase": "Where you are now",
             "image": "shopify://shop_images/omegaquant-kit-front.jpg",
             "title": "Box 1 and your first test",
@@ -484,7 +494,7 @@
         "b2": {
           "type": "stop",
           "settings": {
-            "month": "Month 2",
+            "month": "Month 2 · Ships free",
             "phase": "Keep cooking",
             "image": "shopify://shop_images/omegamaxxing-24-delivery-box-overhead.jpg",
             "title": "Box 2",
@@ -496,7 +506,7 @@
         "b3": {
           "type": "stop",
           "settings": {
-            "month": "Month 3",
+            "month": "Month 3 · Ships free",
             "phase": "See where you land",
             "image": "shopify://shop_images/omegamaxxing-01-hero-salmon-platter.jpg",
             "title": "Box 3 and your second test",
@@ -512,7 +522,7 @@
         "b3"
       ],
       "settings": {
-        "eyebrow": "Two tests included",
+        "eyebrow": "Three boxes, two tests, free shipping",
         "heading": "Know where you start. See where you land.",
         "text": "<p>Guidelines count servings. We think you should count what’s in your blood. Your three boxes come with two at-home Omega-3 Index Plus tests, so you have a number at each end.</p>",
         "quote": "Your numbers are your own, and results vary from person to person.",
