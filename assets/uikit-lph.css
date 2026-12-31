@@ -210,8 +210,8 @@ body [id*="__footer"] { --color-foreground: 46 75 89 !important; --color-backgro
 
 /* transparent header: white nav over the hero photo until the header turns solid */
 html:not(.has-dropdown-menu):not(:has(.has-dropdown-menu)) .header-section.header-transparent:not(.header-scrolled) .header__menu > ul .menu__item,
-html:not(.has-dropdown-menu):not(:has(.has-dropdown-menu)) .header-section.header-transparent:not(.header-scrolled) :is([class*="header__member"], .header__phone, .header__signin, .header__account-line),
-html:not(.has-dropdown-menu):not(:has(.has-dropdown-menu)) .header-section.header-transparent:not(.header-scrolled) :is([class*="header__member"], .header__phone) a { color: #fff !important; }
+html:not(.has-dropdown-menu):not(:has(.has-dropdown-menu)) .header-section.header-transparent:not(.header-scrolled) :is(.header__utility, .header__phone),
+html:not(.has-dropdown-menu):not(:has(.has-dropdown-menu)) .header-section.header-transparent:not(.header-scrolled) :is(.header__utility, .header__phone) a { color: #fff !important; }
 body .uikit-cbox--editorial .uikit-cbox__gallery { background: none; }
 body .uikit-pband--center .uikit-pband__copy { max-width: 560px; }
 body .uikit-pband--center .uikit-pband__heading { max-width: 440px; margin-inline: auto; }
