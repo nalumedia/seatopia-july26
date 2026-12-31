@@ -15,6 +15,7 @@
   enable_video_autoplay
   enable_video_looping
   first_3d_model
+  media_sizes: optional `sizes` for the main photo, when the page shows it wider than the default 30vw
 {%- endcomment -%}
 
 {%- liquid
@@ -29,6 +30,7 @@
   assign featured_media = product_variant.featured_media | default: product.featured_media
 -%}
 {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(580px, 30vw){%- endcapture -%}
+{%- if media_sizes != blank -%}{%- assign sizes = media_sizes -%}{%- endif -%}
 
 <media-gallery
   id="ProductGallery-{{ section_id }}-{{ product_id }}"

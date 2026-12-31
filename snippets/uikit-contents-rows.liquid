@@ -10,10 +10,13 @@
     sizes: one per line, "variant SKU=quantity,quantity,..." in the order of items (0 = not in this size)
 
   Names and figures come from shop custom.omega_by_sku, so a farm or lab update is a data refresh.
+  The box total is each item's whole-pack EPA+DHA (custom.nutrition_by_sku) times its count, the same sum the
+  curated boxes use. If any item has no lab record the total is left out rather than shown short.
   Claims guide §8.8: the variance note sits with the figures.
 {%- endcomment -%}
 {%- liquid
   assign ob = shop.metafields.custom.omega_by_sku.value
+  assign nb = shop.metafields.custom.nutrition_by_sku.value
   assign cur = product.selected_or_first_available_variant
   assign item_lines = items | strip | newline_to_br | strip_newlines | split: '<br />'
   assign size_lines = sizes | strip | newline_to_br | strip_newlines | split: '<br />'
@@ -28,11 +31,32 @@
     {%- endfor -%}
     {%- if counts == blank -%}{%- continue -%}{%- endif -%}
     {%- assign portions = v.title | split: ' ' | first | plus: 0 -%}
+    {%- liquid
+      assign box_mg = 0
+      assign box_ok = true
+      for line in item_lines
+        assign qty = counts[forloop.index0] | strip | plus: 0
+        if qty == 0
+          continue
+        endif
+        assign sku = line | split: '|' | first | strip
+        assign pack_mg = nb[sku].epaDhaMg
+        if pack_mg
+          assign part = pack_mg | times: qty
+          assign box_mg = box_mg | plus: part
+        else
+          assign box_ok = false
+        endif
+      endfor
+    -%}
     <div data-bcon-variant="{{ v.id }}"{% if v.id != cur.id %} hidden{% endif %}>
       <div class="uikit-rows__head">
         <h2 class="uikit-rows__title">{{ heading }}</h2>
         {%- if portions > 0 -%}<span class="uikit-rows__small">{{ v.title }} · {{ v.price | divided_by: portions | money }} per portion</span>{%- endif -%}
       </div>
+      {%- if box_ok and box_mg > 0 -%}
+        <p class="uikit-rows__total"><b>{{ box_mg | round | times: 100 | money_without_currency | remove: '.00' }} mg</b> <span>EPA+DHA across each {% if portions > 0 %}{{ portions }}-portion {% endif %}box, as tested. Values vary by sample and season.</span></p>
+      {%- endif -%}
       <ul class="uikit-rows__list" role="list">
         {%- for line in item_lines -%}
           {%- liquid
@@ -79,6 +103,8 @@
   .uikit-rows--gallery { margin-top: 24px; }
   .uikit-rows__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #d4d4d4; }
   .uikit .uikit-rows__title, .uikit.uikit-rows .uikit-rows__title { margin: 0; font-family: var(--uk-font-body); font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--uk-heading); }
+  .uikit.uikit-rows .uikit-rows__total { margin: 0; padding: 14px 0; border-bottom: 1px solid #d4d4d4; font-size: 14px; line-height: 1.45; color: var(--uk-heading); }
+  .uikit-rows__total b { font-family: var(--uk-font-heading); font-weight: 400; font-size: 26px; line-height: 1; color: var(--uk-gold); margin-right: 6px; }
   .uikit-rows__small { font-size: 13px; line-height: 1.4; color: var(--uk-heading); }
   .uikit-rows__list { list-style: none; margin: 0; padding: 0; }
   .uikit-rows__item { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid #d4d4d4; }
@@ -95,7 +121,8 @@
   .uikit-rows__note p { margin: 0; }
   @media (min-width: 1024px) { .uikit.uikit-rows--column { display: none; } }
   @media (max-width: 1023px) { .uikit.uikit-rows--gallery { display: none; } .uikit-rows--column { margin-block: 20px; } }
-  @media (max-width: 560px) { .uikit-rows__mg span { display: block; } .uikit-rows__item { gap: 12px; } }
+  .product__text-inner svg { flex-shrink: 0; }
+  @media (max-width: 560px) { .product__info .label-swatch { padding-inline: 12px; } .uikit-rows__mg span { display: block; } .uikit-rows__item { gap: 12px; } }
 </style>
 {%- render 'uikit-box-contents-js' -%}
 {%- endif -%}

@@ -147,7 +147,15 @@ ul.metafield-single_line_text_field-array {
      
       {%- if media_count > 0 -%}
         <div class="product__gallery-container flex flex-col gap-0 md:gap-8 relative w-full">
+          {%- liquid
+            assign gallery_rows = section.blocks | where: 'type', 'contents_rows' | first
+            assign gallery_sizes = blank
+            if gallery_rows
+              assign gallery_sizes = '(max-width: 740px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), min(800px, 43vw)'
+            endif
+          -%}
           {%- render 'product-media-gallery',
+            media_sizes: gallery_sizes,
             product: product,
             product_id: product.id,
             section_id: section.id,
