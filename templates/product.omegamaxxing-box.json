@@ -51,7 +51,7 @@
           "settings": {
             "icon": "truck",
             "icon_width": 20,
-            "text": "<strong>Free shipping on all 3 boxes</strong>",
+            "text": "<strong>Both tests and shipping on all 3 boxes are included</strong>",
             "text_size": "text-base"
           }
         },
@@ -125,8 +125,8 @@
           "settings": {
             "product": "omegaquant-omega-3-index-plus-test",
             "count": 2,
-            "heading": "2 omega-3 tests included",
-            "text": "Your baseline in box 1. Your retest in box 3.",
+            "heading": "It starts with your omega-3 test",
+            "text": "Month 1: your baseline test, the recipe guide and a free chef 1:1. Your second test comes in box 3.",
             "anchor": "#tests"
           }
         },
@@ -140,22 +140,12 @@
             "extra_product": "omegaquant-omega-3-index-plus-test",
             "extra_text": "One in box 1, one in box 3"
           }
-        },
-        "ship_card": {
-          "type": "ship_card",
-          "settings": {
-            "heading": "Free shipping on all 3 boxes",
-            "text": "A ritual takes more than one box. So we’re covering the shipping on every one.",
-            "boxes": 3,
-            "label": "Ships free"
-          }
         }
       },
       "block_order": [
         "eyebrow",
         "title",
         "description",
-        "ship_card",
         "kit",
         "variant_picker",
         "subscription_CThHTM",
@@ -482,11 +472,11 @@
         "b1": {
           "type": "stop",
           "settings": {
-            "month": "Month 1 · Ships free",
+            "month": "Month 1",
             "phase": "Where you are now",
             "image": "shopify://shop_images/omegaquant-kit-front.jpg",
-            "title": "Box 1 and your first test",
-            "text": "Take the finger-prick test before you start cooking and mail it back in the prepaid envelope. Your first result is your baseline.",
+            "title": "Your baseline test, the guide and a chef 1:1",
+            "text": "Take the finger-prick test before you start cooking and mail it back in the prepaid envelope. Then open the recipe guide, or book your free 1:1 with a chef.",
             "test_label": "Test 1",
             "test_name": "Your baseline"
           }
@@ -494,7 +484,7 @@
         "b2": {
           "type": "stop",
           "settings": {
-            "month": "Month 2 · Ships free",
+            "month": "Month 2",
             "phase": "Keep cooking",
             "image": "shopify://shop_images/omegamaxxing-24-delivery-box-overhead.jpg",
             "title": "Box 2",
@@ -506,7 +496,7 @@
         "b3": {
           "type": "stop",
           "settings": {
-            "month": "Month 3 · Ships free",
+            "month": "Month 3",
             "phase": "See where you land",
             "image": "shopify://shop_images/omegamaxxing-01-hero-salmon-platter.jpg",
             "title": "Box 3 and your second test",
@@ -522,7 +512,7 @@
         "b3"
       ],
       "settings": {
-        "eyebrow": "Three boxes, two tests, free shipping",
+        "eyebrow": "Two tests and free shipping included",
         "heading": "Know where you start. See where you land.",
         "text": "<p>Guidelines count servings. We think you should count what’s in your blood. Your three boxes come with two at-home Omega-3 Index Plus tests, so you have a number at each end.</p>",
         "quote": "Your numbers are your own, and results vary from person to person.",

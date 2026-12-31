@@ -364,8 +364,6 @@ ul.metafield-single_line_text_field-array {
                 {%- render 'uikit-species-brief', product: product, lead: block.settings.lead, descriptor: block.settings.descriptor, standards: block.settings.standards, show_source: block.settings.show_source, layout: block.settings.layout, farm_acc: block.settings.farm_acc, farm_text: block.settings.farm_text, own_sku: block.settings.own_sku, storage: block.settings.storage -%}
               </div>
 
-            {%- when 'ship_card' -%}
-              <div {{ block.shopify_attributes }}>{%- render 'uikit-ship-card', heading: block.settings.heading, text: block.settings.text, boxes: block.settings.boxes, label: block.settings.label -%}</div>
             {%- when 'included_kit' -%}
               <div {{ block.shopify_attributes }}>{%- render 'uikit-included-kit', item: block.settings.product, count: block.settings.count, heading: block.settings.heading, text: block.settings.text, anchor: block.settings.anchor -%}</div>
             {%- when 'contents_rows' -%}
@@ -2551,18 +2549,6 @@ ul.metafield-single_line_text_field-array {
         { "type": "richtext", "id": "storage", "label": "Accordion layout: Storage & preparation row", "info": "Leave empty to hide the row" },
         { "type": "select", "id": "layout", "label": "Layout", "default": "compact", "options": [ { "value": "standard", "label": "Standard paragraphs" }, { "value": "compact", "label": "Compact" }, { "value": "accordion", "label": "Accordion (Nutrition facts and lab results)" } ] },
         { "type": "select", "id": "text_size", "label": "t:sections.global.settings.text_size.label", "default": "text-base", "options": [ { "value": "text-sm", "label": "t:sections.global.settings.text_size.options__1.label" }, { "value": "text-base", "label": "t:sections.global.settings.text_size.options__2.label" }, { "value": "text-base lg:text-lg", "label": "t:sections.global.settings.text_size.options__3.label" } ] }
-      ]
-    },
-    {
-      "type": "ship_card",
-      "name": "Free shipping card",
-      "limit": 1,
-      "settings": [
-        { "type": "paragraph", "content": "Only for a plan whose total clears the free-shipping line at every size." },
-        { "type": "text", "id": "heading", "label": "Heading" },
-        { "type": "text", "id": "text", "label": "Text" },
-        { "type": "range", "id": "boxes", "label": "Boxes in the plan", "min": 0, "max": 6, "step": 1, "default": 3 },
-        { "type": "text", "id": "label", "label": "Label on each box", "default": "Ships free" }
       ]
     },
     {
