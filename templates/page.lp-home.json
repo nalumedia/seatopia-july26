@@ -183,10 +183,11 @@
             "asset": "lph-card-couple.jpg",
             "alt": "An older couple leaning together",
             "position": "50% 50%",
-            "zoom": 100,
-            "title": "Most seafood never shows you a lab result.",
+            "zoom": 108,
+            "title": "Ask to see the lab results. We publish ours.",
             "text": "",
-            "source": ""
+            "source": "See our Certificates of Analysis",
+            "source_link": "/pages/why-clean-seafood-matters#lab-results"
           }
         }
       },
@@ -673,13 +674,12 @@
         "image_asset": "dersu-farm-fjord.jpg",
         "image_alt": "Net pens in a fjord",
         "min_height": 580,
-        "wash": 50,
+        "wash": 35,
         "heading_tag": "h2",
         "heading": "Farms named, panels published.",
-        "cta_label": "Meet our farms",
-        "cta_link": "shopify://pages/meet-our-farms",
         "caption": "Caleta Bay Aquaculture Farm",
-        "object_position_mobile": "40% 50%"
+        "object_position_mobile": "40% 50%",
+        "text": "<p>Sourced from best-in-class aquaculture. Scan the QR on the box and the farm page opens with its panels.</p><p><a href=\"/pages/meet-our-farms\" title=\"Meet our farms\">Meet our farms</a></p>"
       }
     },
     "quotes": {
@@ -742,7 +742,6 @@
         "align": "center",
         "heading_tag": "h2",
         "heading": "Recipes and cooking guides from Seatopia chefs.",
-        "text": "<p>Weekly recipes from our kitchen, in your inbox. Start with our free <a href=\"/pages/seatopia-101\" title=\"Seatopia 101\">Seatopia 101 guide</a>.</p>",
         "object_position_mobile": "45% 40%"
       },
       "blocks": {
@@ -753,7 +752,7 @@
             "button_label": "Sign up",
             "tags": "newsletter,lp-home",
             "success": "You're on the list. Your first recipes are on the way.",
-            "fine_print": "<p>Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a>.</p>"
+            "fine_print": "<p>Start with our free <a href=\"/pages/seatopia-101\" title=\"Seatopia 101\">Seatopia 101 guide</a>. Unsubscribe anytime. <a href=\"/policies/privacy-policy\" title=\"Privacy policy\">Privacy policy</a>.</p>"
           }
         }
       },
