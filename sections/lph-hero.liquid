@@ -1,0 +1,126 @@
+{%- comment -%}
+  Figma landing page hero (405:11108). The design's four seals ship as "seal" blocks switched off: they are
+  self-made marks that read as third-party certification (claims guide 8.2). "mark" blocks hold plain facts instead.
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{{ 'uikit-lph.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+<div class="lph lph-hero" allow-transparent-header>
+  <img class="lph-hero__img" src="{{ section.settings.image_asset | asset_url }}" alt="{{ section.settings.image_alt | escape }}" width="2000" height="1334" fetchpriority="high">
+  <div class="lph-hero__wash"></div>
+  <div class="lph-hero__in">
+    <h1 class="lph-display">{{ section.settings.heading }}</h1>
+    {%- if section.settings.cta_label != blank -%}<a class="lph-btn" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>{%- endif -%}
+    {%- if section.blocks.size > 0 -%}
+      <ul class="lph-hero__marks">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            {%- if block.type == 'mark' -%}
+              <span class="lph-mark lph-mark--{{ block.settings.shape }}"><span>{{ block.settings.line_1 }}</span><span>{{ block.settings.line_2 }}</span></span>
+            {%- else -%}
+              <span class="lph-seal"><img src="{{ block.settings.asset | asset_url }}" alt="{{ block.settings.alt | escape }}">{%- if block.settings.asset_2 != blank -%}<img src="{{ block.settings.asset_2 | asset_url }}" alt="">{%- endif -%}</span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP hero",
+  "class": "section-lph lph-page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Image file in assets"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label"
+    },
+    {
+      "type": "text",
+      "id": "cta_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mark",
+      "name": "Plain fact mark",
+      "settings": [
+        {
+          "type": "select",
+          "id": "shape",
+          "label": "Shape",
+          "options": [
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "ring",
+              "label": "Ring"
+            },
+            {
+              "value": "oval",
+              "label": "Oval"
+            }
+          ],
+          "default": "solid"
+        },
+        {
+          "type": "text",
+          "id": "line_1",
+          "label": "Line 1"
+        },
+        {
+          "type": "text",
+          "id": "line_2",
+          "label": "Line 2"
+        }
+      ]
+    },
+    {
+      "type": "seal",
+      "name": "Seal image",
+      "settings": [
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "File in assets"
+        },
+        {
+          "type": "text",
+          "id": "asset_2",
+          "label": "Second layer file"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  }
+}
+{% endschema %}

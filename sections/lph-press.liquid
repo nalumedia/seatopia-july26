@@ -1,0 +1,53 @@
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{{ 'uikit-lph.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+<div class="lph lph--white lph-press">
+  <p>{{ section.settings.label }}</p>
+  <ul>
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}><img src="{{ block.settings.asset | asset_url }}" alt="{{ block.settings.name | escape }}" width="{{ block.settings.width }}" height="{{ block.settings.height }}" loading="lazy"></li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "LP press row",
+  "class": "section-lph lph-page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "File in assets"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "number",
+          "id": "width",
+          "label": "Width"
+        },
+        {
+          "type": "number",
+          "id": "height",
+          "label": "Height"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

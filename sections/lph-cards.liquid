@@ -1,0 +1,95 @@
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{{ 'uikit-lph.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+<div class="lph lph-cards">
+  <div class="lph-cards__head">
+    {%- if section.settings.eyebrow != blank -%}<p>{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="lph-display">{{ section.settings.heading }}</h2>
+  </div>
+  <ul class="lph-row lph-scroll" tabindex="0" aria-label="{{ section.settings.heading | escape }}">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      <li class="lph-card" {{ block.shopify_attributes }}>
+        <div class="lph-card__img"><img src="{{ b.asset | asset_url }}" alt="{{ b.alt | escape }}" loading="lazy" width="624" height="306" style="object-position: {{ b.position | default: '50% 50%' }}; transform-origin: {{ b.position | default: '50% 50%' }}; transform: scale({{ b.zoom | default: 100 | divided_by: 100.0 }});"></div>
+        <div class="lph-card__txt">
+          <h3 class="lph-title">{{ b.title }}</h3>
+          {%- if b.text != blank -%}<p>{{ b.text }}</p>{%- endif -%}
+          {%- if b.source != blank -%}<p class="lph-fine">{%- if b.source_link != blank -%}<a href="{{ b.source_link }}" target="_blank" rel="noopener">{{ b.source }}</a>{%- else -%}{{ b.source }}{%- endif -%}</p>{%- endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+  {%- if section.settings.closing != blank -%}<p class="lph-display">{{ section.settings.closing }}</p>{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "LP cards",
+  "class": "section-lph lph-page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "closing",
+      "label": "Closing line"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "File in assets"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image description"
+        },
+        {
+          "type": "text",
+          "id": "position",
+          "label": "Image position"
+        },
+        {
+          "type": "number",
+          "id": "zoom",
+          "label": "Image zoom, percent"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "source",
+          "label": "Source"
+        },
+        {
+          "type": "text",
+          "id": "source_link",
+          "label": "Source link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

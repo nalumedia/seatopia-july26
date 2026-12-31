@@ -1,0 +1,154 @@
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{{ 'uikit-lph.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+<div class="lph lph--white lph-best" id="best-sellers">
+  <div class="lph-best__l">
+    <h2 class="lph-display">{{ section.settings.heading }}</h2>
+    <div class="lph-rte">{{ section.settings.text }}</div>
+    <div class="lph-best__chips">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'filter' -%}<button type="button" class="lph-fchip" data-lph-filter="{{ block.settings.group | escape }}" aria-pressed="{% if block.settings.group == 'best' %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.label }}</button>
+        {%- elsif block.type == 'link' -%}<a class="lph-fchip" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>{%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  <div class="lph-best__r">
+    <p data-lph-label>{{ section.settings.row_label }}</p>
+    <ul class="lph-best__track" tabindex="0" aria-label="{{ section.settings.row_label | escape }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'product' -%}
+          {%- liquid
+            assign b = block.settings
+            assign p = b.product
+            assign v = p.selected_or_first_available_variant
+            assign n = p.metafields.reviews.rating_count.value | plus: 0
+          -%}
+          {%- if p != blank and p.available -%}
+            <li class="lph-prod" data-lph-group="{{ b.group | escape }}"{% unless b.group contains 'best' %} hidden{% endunless %} {{ block.shopify_attributes }}>
+              <div class="lph-prod__pic">
+                <a href="{{ p.url }}" aria-label="{{ p.title | escape }}">
+                  {%- if b.asset != blank -%}<img src="{{ b.asset | asset_url }}" alt="" loading="lazy" width="552" height="694">
+                  {%- else -%}{{ p.featured_image | image_url: width: 760 | image_tag: loading: 'lazy', sizes: '276px', widths: '320, 552, 760', alt: '' }}{%- endif -%}
+                </a>
+                {%- if b.tag != blank -%}<span class="lph-prod__tag">{{ b.tag }}</span>{%- endif -%}
+                {%- capture fid -%}LphAdd-{{ section.id }}-{{ block.id }}{%- endcapture -%}
+                {%- form 'product', p, is: 'product-form', id: fid -%}
+                  <input type="hidden" name="id" value="{{ v.id }}">
+                  <button type="submit" class="lph-add" aria-label="Add to cart: {{ p.title | escape }}, {{ v.title | escape }}"><img src="{{ 'lph-bag.svg' | asset_url }}" alt="" width="21.76" height="21.76"><span class="btn-text">Add to cart</span></button>
+                {%- endform -%}
+              </div>
+              <h3 class="lph-title"><a href="{{ p.url }}">{{ p.title }}</a></h3>
+              <div class="lph-small">{{ b.text }} {{ v.title }}, {{ v.price | money_without_trailing_zeros }}.{%- render 'omega-line', product: p -%}</div>
+              {%- if n > 0 -%}<p class="lph-stars"><img src="{{ 'lph-star.svg' | asset_url }}" alt="" width="12" height="12">{{ p.metafields.reviews.rating.value.rating | round: 1 }} Stars, {{ n }} Review{% if n != 1 %}s{% endif %}</p>{%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+<script>
+  (function () {
+    var root = document.getElementById('shopify-section-{{ section.id }}');
+    if (!root) return;
+    var chips = root.querySelectorAll('[data-lph-filter]'), label = root.querySelector('[data-lph-label]'), first = label.textContent;
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var g = c.getAttribute('data-lph-filter');
+        chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+        root.querySelectorAll('.lph-prod').forEach(function (p) { p.hidden = p.getAttribute('data-lph-group').split(' ').indexOf(g) < 0; });
+        label.textContent = g === 'best' ? first : 'Shop ' + c.textContent;
+        root.querySelector('.lph-best__track').scrollLeft = 0;
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "LP best sellers",
+  "class": "section-lph lph-page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "row_label",
+      "label": "Row label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "filter",
+      "name": "Filter chip",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "group",
+          "label": "Group word"
+        }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Link chip",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Image file in assets"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "group",
+          "label": "Group words, space between"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

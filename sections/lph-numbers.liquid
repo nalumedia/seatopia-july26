@@ -1,0 +1,85 @@
+{%- comment -%}
+  Protein band (405:11464). The heading number is the product's published panel. "food" blocks carry the design's
+  egg / cottage cheese / chia / yogurt pictures, switched off: the equivalences are not in the claims guide.
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{{ 'uikit-lph.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+{%- liquid
+  assign nb = shop.metafields.custom.nutrition_by_sku.value
+  assign p = section.settings.product
+  assign rec = nb[p.selected_or_first_available_variant.sku]
+  assign ps = rec.perServing
+  assign oz = rec.servingOz | round: 2 | append: ' oz' | replace: '.0 oz', ' oz'
+-%}
+{%- if ps -%}
+<div class="lph lph-foods">
+  <h2 class="lph-display">Our {{ p.title }} has {{ ps.epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first }} mg of EPA+DHA and {{ ps.proteinG | round }} g of protein per {{ oz }} serving.</h2>
+  <p class="lph-foods__sub">{{ section.settings.text }}</p>
+  <ul>
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'food' -%}
+        <li {{ block.shopify_attributes }}><span class="lph-foods__pic"><img src="{{ block.settings.asset | asset_url }}" alt="" loading="lazy"></span>{{ block.settings.label }}</li>
+      {%- else -%}
+        {%- liquid
+          assign bp = block.settings.product
+          assign r = nb[bp.selected_or_first_available_variant.sku]
+          assign roz = r.servingOz | round: 2 | append: ' oz' | replace: '.0 oz', ' oz'
+        -%}
+        {%- if r.perServing.proteinG -%}
+          <li {{ block.shopify_attributes }}><a href="{{ bp.url }}"><span class="lph-foods__pic lph-foods__pic--round">{{ bp.featured_image | image_url: width: 300, height: 300, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}</span><b>{{ bp.title }}</b>{{ r.perServing.proteinG | round }} g per {{ roz }}</a></li>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+  <p class="lph-foods__note">As tested. Values vary by sample and season.</p>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "LP numbers band",
+  "class": "section-lph lph-page",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Line under the heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    },
+    {
+      "type": "food",
+      "name": "Food picture",
+      "settings": [
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "File in assets"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

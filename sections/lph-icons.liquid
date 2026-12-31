@@ -1,0 +1,34 @@
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{{ 'uikit-lph.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+<ul class="lph lph--white lph-icons" style="margin: 0; list-style: none;">
+  {%- for block in section.blocks -%}
+    <li {{ block.shopify_attributes }}><img src="{{ block.settings.asset | asset_url }}" alt="" loading="lazy"><p class="lph-title">{{ block.settings.title }}</p></li>
+  {%- endfor -%}
+</ul>
+
+{% schema %}
+{
+  "name": "LP icons",
+  "class": "section-lph lph-page",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Icon",
+      "settings": [
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "File in assets"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,113 @@
+{%- comment -%}
+  Lab stage (405:11198). Numbers are read from shop.metafields.custom.nutrition_by_sku, never typed. Product name,
+  serving size, "as tested" and the variance sentence stay with the chips (claims guide 8.8).
+{%- endcomment -%}
+{{ 'uikit.css' | asset_url | stylesheet_tag }}
+{{ 'uikit-lph.css' | asset_url | stylesheet_tag }}
+{%- render 'uikit-fonts' -%}
+{%- liquid
+  assign s = section.settings
+  assign p = s.product
+  assign rec = shop.metafields.custom.nutrition_by_sku.value[p.selected_or_first_available_variant.sku]
+  assign ps = rec.perServing
+  assign oz = rec.servingOz | round: 2 | append: ' oz' | replace: '.0 oz', ' oz'
+-%}
+<div class="lph lph-lab">
+  <img class="lph-lab__img" src="{{ s.image_asset | asset_url }}" alt="{{ s.image_alt | escape }}" loading="lazy" width="1600" height="1200" style="object-position: 50% 46.5%;">
+  <div class="lph-lab__wash"></div>
+  <div class="lph-lab__in">
+    <div class="lph-lab__copy">
+      <h2 class="lph-display">{{ s.heading }}</h2>
+      <div class="lph-rte">{{ s.text }}</div>
+    </div>
+    <div class="lph-lab__chips">
+      {%- capture ck -%}<img src="{{ 'lph-check-lab.svg' | asset_url }}" alt="" width="21.554" height="21.554">{%- endcapture -%}
+      {%- if ps.epaDhaMg -%}
+        <div class="lph-chip" style="--x: 705px; --y: 164px;">{{ ck }}<span><b>Marine Omega-3s</b><small>DHA + EPA</small></span><span class="lph-chip__r"><b>{{ ps.epaDhaMg | round | times: 100 | money_without_currency | split: '.' | first }} <i>mg</i></b><small>per {{ oz }} serving</small></span></div>
+      {%- endif -%}
+      <div class="lph-chip lph-chip--said" style="--x: 757px; --y: 217px;">{{ ck }}<span><b>{{ s.mercury_title }}</b><small>{{ s.mercury_text }}</small></span></div>
+      {%- if ps.vitaminDMcg -%}
+        <div class="lph-chip" style="--x: 693px; --y: 270px;">{{ ck }}<span><b>Vitamin D</b><small>{{ ps.vitaminDMcg | divided_by: 20.0 | times: 100 | round }}% DV</small></span><span class="lph-chip__r"><b>{{ ps.vitaminDMcg | round: 1 }} <i>mcg</i></b><small>per {{ oz }} serving</small></span></div>
+      {%- endif -%}
+      <div class="lph-chip lph-chip--said" style="--x: 937px; --y: 270px;">{{ ck }}<span><b>{{ s.grade_title }}</b><small>{{ s.grade_text }}</small></span></div>
+      {%- if ps.proteinG -%}
+        <div class="lph-chip" style="--x: 672px; --y: 323px;">{{ ck }}<span><b>Protein</b></span><span class="lph-chip__r"><b>{{ ps.proteinG | round }} <i>g</i></b><small>per {{ oz }} serving</small></span></div>
+      {%- endif -%}
+      <div class="lph-chip lph-chip--said" style="--x: 884px; --y: 323px;">{{ ck }}<span><b>{{ s.micro_title }}</b><small>{{ s.micro_text }}</small></span></div>
+      {%- if ps.dhaMg -%}
+        <div class="lph-chip" style="--x: 812px; --y: 376px;">{{ ck }}<span><b>DHA</b></span><span class="lph-chip__r"><b>{{ ps.dhaMg | round | times: 100 | money_without_currency | split: '.' | first }} <i>mg</i></b><small>per {{ oz }} serving</small></span></div>
+      {%- endif -%}
+    </div>
+    {%- if ps -%}<p class="lph-lab__note">Our {{ p.title }}, as tested. Values vary by sample and season.</p>{%- endif -%}
+    <div class="lph-lab__foot lph-fine">{{ s.footnote }}</div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP lab results",
+  "class": "section-lph lph-page",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Image file in assets"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "mercury_title",
+      "label": "Mercury chip title"
+    },
+    {
+      "type": "text",
+      "id": "mercury_text",
+      "label": "Mercury chip text"
+    },
+    {
+      "type": "text",
+      "id": "grade_title",
+      "label": "Grade chip title"
+    },
+    {
+      "type": "text",
+      "id": "grade_text",
+      "label": "Grade chip text"
+    },
+    {
+      "type": "text",
+      "id": "micro_title",
+      "label": "Microplastics chip title"
+    },
+    {
+      "type": "text",
+      "id": "micro_text",
+      "label": "Microplastics chip text"
+    },
+    {
+      "type": "richtext",
+      "id": "footnote",
+      "label": "Footnote"
+    }
+  ]
+}
+{% endschema %}
